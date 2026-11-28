@@ -182,5 +182,5 @@ Design rules:
    - `status` is computed from dates; `statusOverride` is for cancelled, postponed or sold out.
    - `currentYear` defaults to the newest year.
    - FAQ, volunteer, cause, highlights and callouts live at event level; dates, races, schedule, timing, photos and sponsors live per year.
-6. **Resolution Run:** still open. Seeded as one `resolution-run` event, flagged `needsReview`.
-7. **McKenzie River Trail Run:** in `results.json` but has no event pages. Seeded as `listed: false`, so it shows in results only. Confirm whether it should be a full event.
+6. **Resolution Run:** `resolution-run/` is the current one (confirmed). Migrated, with GPX/GeoJSON routes generated from the old coordinate files. Its 2027 details still need confirming (see `needsReview` in its data file).
+7. **McKenzie River Trail Run** is not an Ardor event (Ardor only times it), so it's removed from this site. A separate timing-company website is planned; McKenzie's results, and later the results for Ardor's own events, will move there.

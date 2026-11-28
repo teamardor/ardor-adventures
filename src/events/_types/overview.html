@@ -57,6 +57,18 @@
 </section>
 {{/if}}{{/each}}
 
+{{#if event.gallery}}
+<section class="section">
+  <div class="container">
+    <h2 class="section-title text-center">Event memories</h2>
+    <div class="row g-2">
+      {{#each event.gallery}}<div class="col-6 col-md-3"><img class="rounded-3 w-100 photo-tile" src="{{this}}" alt="{{../event.shortName}} photo" loading="lazy"></div>{{/each}}
+    </div>
+    {{#if event.hasPage.photos}}<p class="text-center mt-3"><a href="{{event.url}}photos/">More race photos</a></p>{{/if}}
+  </div>
+</section>
+{{/if}}
+
 {{> sponsors}}
 
 {{#if y.volunteer.url}}{{#if event.is.beforeRace}}

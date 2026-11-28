@@ -14,7 +14,6 @@ const SLUGS = {
   'Dia de los Muertos Endurance Run': 'dia-de-los-muertos',
   'Lincoln City Half': 'lincoln-city-half',
   'Loyalty Days Run': 'loyalty-days',
-  'McKenzie River Trail Run': 'mckenzie-river-trail-run',
   'Newport Celebration Run': 'celebration-run',
   'Newport Pride Run': 'pride-run',
   'Newport Resolution Run & Plunge': 'resolution-run',
@@ -27,6 +26,8 @@ const SLUGS = {
   'Summer Trail Series': 'summer-solstice',
   'Perpetua Fatass': 'perpetua-fatass',
 };
+// Events Ardor only times (not ours): kept off this site; results move to the timing company site.
+const NOT_OURS = new Set(['McKenzie River Trail Run']);
 const pad = (d) => d && d.replace(/^(\d{4})-(\d{1,2})-(\d{1,2})$/, (m, y, mo, da) => `${y}-${mo.padStart(2, '0')}-${da.padStart(2, '0')}`);
 const raceId = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -38,6 +39,7 @@ const get = (name) => {
 };
 
 for (const [name, years] of Object.entries(results)) {
+  if (NOT_OURS.has(name)) continue;
   const ev = get(name);
   for (const [yr, id] of Object.entries(years)) (ev.years[yr] ||= {}).timing = { raceresultEventId: id };
 }
@@ -58,9 +60,7 @@ for (const u of upcoming) {
 
 // Facts known from the old site that the JSON lists don't carry
 const extra = {
-  'mckenzie-river-trail-run': { listed: false, needsReview: 'Timing-only event? Hidden from event lists, shown in results.' },
   'summer-solstice': { name: 'Wilder Summer Solstice Run' },
-  'resolution-run': { needsReview: 'Old site had both resolution-run/ and resolution-run-new/; confirm current content.' },
 };
 
 const outDir = path.join(ROOT, 'data/events');
