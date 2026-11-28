@@ -77,7 +77,7 @@
     "2026": {
       "date": "2026-01-03",
       "timing": { "raceresultEventId": 351392 },
-      "photos": { "url": "https://bit.ly/ArdorPics" },
+      "photos": { "url": "https://ardor.run/pics" },
       "schedule": [
         { "group": "Packet Pickup", "items": [
           { "time": "Fri 4:00–6:30 PM", "title": "Early Packet Pickup", "text": "At [The Wilds Taphouse & BBQ](https://goo.gl/maps/4oV4VbVuR5M2). Grab your bib and shirt early.", "key": true },

@@ -1,29 +1,30 @@
 <!-- {"rr": true, "scripts": ["/assets/js/rr-embed.js"]} -->
 {{> event-header}}
-<section class="section">
+<section class="section results-page">
   <div class="container">
-    {{#with event.resultYears.0}}
-    <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-3">
-      <h2 class="section-title mb-0">{{year}} results{{#unless final}} <span class="badge text-bg-warning align-middle">Provisional</span>{{/unless}}</h2>
-      {{#if raceresultEventId}}<a href="https://my.raceresult.com/{{raceresultEventId}}/" target="_blank" rel="noopener">Open full results on RACE|RESULT</a>{{/if}}
-    </div>
-    {{#if raceresultEventId}}<div class="rr-box" data-rr-event="{{raceresultEventId}}" data-rr-view="results"><p class="rr-loading">Loading results…</p></div>{{/if}}
-    {{/with}}
+    {{#if yearTabs}}
+    <nav class="year-tabs" aria-label="Results by year">
+      <span class="year-tabs__label">Year</span>
+      <ul>
+        {{#each yearTabs}}<li><a href="{{url}}"{{#if active}} class="active" aria-current="page"{{/if}}>{{year}}</a></li>{{/each}}
+      </ul>
+    </nav>
+    {{/if}}
 
-    <h2 class="section-title mt-5">All years</h2>
-    <div class="table-responsive">
-      <table class="table results-years align-middle">
-        <thead><tr><th scope="col">Year</th><th scope="col">Date</th><th scope="col">Results</th></tr></thead>
-        <tbody>
-          {{#each event.resultYears}}
-          <tr>
-            <th scope="row">{{year}}</th>
-            <td>{{#if date}}{{dateShort date}}{{/if}}</td>
-            <td>{{#if raceresultEventId}}<a href="https://my.raceresult.com/{{raceresultEventId}}/" target="_blank" rel="noopener">View {{year}} results</a>{{/if}}{{#if archive}} · <a href="{{archive}}">Archive (JSON)</a>{{/if}}</td>
-          </tr>
-          {{/each}}
-        </tbody>
-      </table>
+    {{#with ry}}
+    <div class="results-head">
+      <div>
+        <h2 class="section-title mb-1">{{year}} results {{#unless final}}<span class="badge text-bg-warning align-middle">Provisional</span>{{/unless}}</h2>
+        {{#if date}}<p class="text-body-secondary mb-0">{{date date}}</p>{{/if}}
+      </div>
+      <p class="results-tip mb-0">Search by name or bib, then select a runner for splits and their finisher certificate.</p>
     </div>
+    {{#unless final}}<p class="alert alert-warning">These results are provisional. Spot a problem? <a href="/contact/">Let us know</a> and we'll fix it before they're final.</p>{{/unless}}
+    {{#if raceresultEventId}}
+    <div class="rr-box" data-rr-event="{{raceresultEventId}}" data-rr-view="results"><p class="rr-loading">Loading results…</p></div>
+    <p class="small text-body-secondary mt-3">Results not showing? <a href="https://my.raceresult.com/{{raceresultEventId}}/" rel="noopener">View them on RACE|RESULT</a>.</p>
+    {{/if}}
+    {{#if archive}}<p><a href="{{archive}}">Download archived results (JSON)</a></p>{{/if}}
+    {{/with}}
   </div>
 </section>

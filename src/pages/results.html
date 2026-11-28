@@ -1,23 +1,49 @@
-<!-- {"title": "Results | Ardor Adventures", "heading": "Race results", "subheading": "Every Ardor Adventures race, every year.", "description": "Race results for all Ardor Adventures events, timed by RACE|RESULT."} -->
+<!-- {"title": "Race Results | Ardor Adventures", "heading": "Race results", "subheading": "Every Ardor Adventures race, every year.", "description": "Race results for every Ardor Adventures event: search by event or year, then by runner name or bib."} -->
 {{> page-hero}}
-<section class="section">
+
+{{#if data.live}}
+<div class="status-bar status-bar--race-week"><div class="container">{{#each data.live}}<strong>{{name}}</strong>{{#if is.raceDay}} is racing today{{else}} is this week{{/if}}. {{/each}}<a href="/live/">Live results &amp; updates</a></div></div>
+{{/if}}
+
+<section class="section pb-0">
   <div class="container">
-    {{#if data.live}}<div class="alert alert-warning">Racing today or this week: <a href="/live/">follow live results</a>.</div>{{/if}}
-    <div class="results-filter mb-4">
-      <label for="resultsFilter" class="form-label">Find an event</label>
-      <input id="resultsFilter" class="form-control" type="search" placeholder="e.g. Turkey Trot, 2024" data-filter-target=".results-event">
-    </div>
-    <div class="row g-4">
-      {{#each data.resultsIndex}}
-      <div class="col-md-6 col-lg-4 results-event" data-filter-text="{{lower name}} {{#each resultYears}}{{year}} {{/each}}">
-        <div class="feature h-100">
-          <h2 class="h4"><a href="{{url}}results/">{{name}}</a></h2>
-          <ul class="year-chips">
-            {{#each resultYears}}<li><a href="https://my.raceresult.com/{{raceresultEventId}}/" target="_blank" rel="noopener">{{year}}</a></li>{{/each}}
-          </ul>
-        </div>
+    <h2 class="section-title">Latest results</h2>
+    <div class="row g-3">
+      {{#each data.latestResults}}
+      <div class="col-sm-6 col-lg-4">
+        <a class="result-card" href="{{url}}">
+          <img src="{{image}}" alt="" loading="lazy">
+          <span class="result-card__body">
+            <span class="result-card__name">{{eventName}}</span>
+            <span class="result-card__meta">{{#if date}}{{dateShort date}}{{else}}{{year}}{{/if}}{{#unless final}} · <span class="badge text-bg-warning">Provisional</span>{{/unless}}</span>
+          </span>
+        </a>
       </div>
       {{/each}}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="results-search">
+      <label for="resultsFilter" class="section-title h3 d-block">Find a race</label>
+      <input id="resultsFilter" class="form-control form-control-lg" type="search" placeholder="Type an event or year, e.g. Shamrock 2024" autocomplete="off" data-filter-target=".results-event" data-filter-empty="#resultsEmpty">
+      <p class="small text-body-secondary mt-2 mb-0">Pick a race and year, then search for a runner by name or bib inside the results.</p>
+    </div>
+    <div class="results-list">
+      {{#each data.resultsIndex}}
+      <article class="results-event" data-filter-text="{{lower name}} {{lower shortName}} {{#each resultYears}}{{year}} {{/each}}">
+        <a class="results-event__img" href="{{url}}results/"><img src="{{image}}" alt="" loading="lazy"></a>
+        <div class="results-event__body">
+          <h3><a href="{{url}}results/">{{name}}</a></h3>
+          <ul class="year-chips">
+            {{#each resultYears}}<li><a href="{{url}}">{{year}}</a></li>{{/each}}
+          </ul>
+        </div>
+      </article>
+      {{/each}}
+      <p id="resultsEmpty" class="text-body-secondary" hidden>No races match. Try just the event name or a year.</p>
     </div>
   </div>
 </section>

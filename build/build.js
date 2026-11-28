@@ -112,7 +112,35 @@ for (const ev of data.events) {
     const description = ev.seo?.description || ev.tagline || '';
     const pageMeta = { title, description, ogImage: ev.seo?.ogImage || ev.image, ...meta };
     const nav = ev.pages.map((x) => ({ ...x, active: x.id === p.id }));
-    renderPage({ url: p.url, out: `${p.url}index.html`, body, meta: pageMeta, ctx: { event: ev, y: ev.year, eventNav: nav, current: { ...p, isOverview: p.id === 'overview' } }, file: rel(file) });
+    const ctx = { event: ev, y: ev.year, eventNav: nav, current: { ...p, isOverview: p.id === 'overview' } };
+    if (p.id === 'results') {
+      // /results/ shows the newest year; its canonical URL is that year's own page
+      const ry = ev.resultYears[0];
+      Object.assign(ctx, { ry, yearTabs: ev.resultYears.map((r) => ({ ...r, active: r === ry })) });
+      ctx.current.label = `${ry.year} Results`;
+      pageMeta.canonical = data.site.url.replace(/\/$/, '') + ry.url;
+    }
+    renderPage({ url: p.url, out: `${p.url}index.html`, body, meta: pageMeta, ctx, file: rel(file) });
+  }
+
+  // One page per results year: /events/<slug>/results/<year>/
+  if (ev.hasPage.results) {
+    const custom = path.join(SRC, 'events', ev.slug, 'results.html');
+    const file = fs.existsSync(custom) ? custom : path.join(SRC, 'events', '_types', 'results.html');
+    const { meta, body } = readTemplate(file);
+    const resultsPage = ev.pages.find((x) => x.id === 'results');
+    const nav = ev.pages.map((x) => ({ ...x, active: x.id === 'results' }));
+    for (const ry of ev.resultYears) {
+      const pageMeta = {
+        title: `${ry.year} Results | ${ev.name}`,
+        description: `${ry.year} ${ev.name} race results${ry.date ? ` (${ry.date})` : ''}, timed by Ardor Adventures.`,
+        ogImage: ev.image, ...meta,
+      };
+      renderPage({
+        url: ry.url, out: `${ry.url}index.html`, body, meta: pageMeta, file: rel(file),
+        ctx: { event: ev, y: ev.year, eventNav: nav, current: { ...resultsPage, label: `${ry.year} Results`, isOverview: false }, ry, yearTabs: ev.resultYears.map((r) => ({ ...r, active: r === ry })) },
+      });
+    }
   }
 }
 

@@ -8,11 +8,13 @@
         {{#if y.date}}<span>{{date y.date}}{{#if y.endDate}} to {{date y.endDate}}{{/if}}</span>{{else}}<span>Next date coming soon</span>{{/if}}
         {{#if event.location.name}}<span>{{event.location.name}}{{#if event.location.city}}, {{event.location.city}}{{/if}}</span>{{/if}}
       </p>
+    {{else}}{{#if ry}}
+      {{#if ry.date}}<p class="event-hero__meta"><span>{{date ry.date}}</span></p>{{/if}}
     {{else}}
       {{#if y.date}}<p class="event-hero__meta"><span>{{date y.date}}</span></p>{{/if}}
-    {{/if}}
-    {{> event-cta}}
+    {{/if}}{{/if}}
+    {{#if ry}}{{#if event.is.beforeRace}}{{> event-cta}}{{/if}}{{else}}{{> event-cta}}{{/if}}
   </div>
 </header>
 {{> event-subnav}}
-{{> event-status}}
+{{#unless ry}}{{> event-status}}{{/unless}}

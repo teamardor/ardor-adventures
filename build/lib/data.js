@@ -61,12 +61,19 @@ function loadEvent(file, ctx) {
     return { ...ctx.sponsors[id], id, tier: typeof s === 'object' ? s.tier : undefined };
   });
 
-  // Results: every year with a RACE|RESULT id or an archive file, newest first
-  ev.resultYears = yearKeys.filter((k) => ev.years[k].timing?.raceresultEventId || ev.years[k].results?.archive)
-    .reverse()
-    .map((k) => ({ year: k, date: ev.years[k].date, ...ev.years[k].timing, archive: ev.years[k].results?.archive, final: ev.years[k].results?.final === true }));
-
   const now = ctx.today;
+
+  // Results: every year that has been raced and has a RACE|RESULT id or an archive file, newest first.
+  // Each year gets its own page at /events/<slug>/results/<year>/. Results count as final
+  // unless the year says "results": { "final": false } (provisional).
+  ev.resultYears = yearKeys
+    .filter((k) => (ev.years[k].timing?.raceresultEventId || ev.years[k].results?.archive) && !(ev.years[k].date > now))
+    .reverse()
+    .map((k) => ({
+      year: k, date: ev.years[k].date, ...ev.years[k].timing, archive: ev.years[k].results?.archive,
+      final: ev.years[k].results?.final !== false, url: `${ev.url}results/${k}/`,
+      eventSlug: ev.slug, eventName: ev.name, eventUrl: ev.url, image: ev.image,
+    }));
   ev.status = computeStatus(ev, y, now);
   const s = ev.status;
   ev.is = {
@@ -102,6 +109,10 @@ function loadAll(root) {
   const tba = listed.filter((e) => e.isPast && !e.recentlyFinished).sort((a, b) => a.name.localeCompare(b.name));
   const live = listed.filter((e) => e.is.raceDay || e.is.raceWeek).sort(byDate);
   const resultsIndex = events.filter((e) => e.resultYears.length).sort((a, b) => a.name.localeCompare(b.name));
+  // Newest race results across all events (years without a date sort by year)
+  const latestResults = events.flatMap((e) => e.resultYears)
+    .sort((a, b) => (b.date || `${b.year}-00-00`).localeCompare(a.date || `${a.year}-00-00`))
+    .slice(0, 6);
 
   // Any other data/*.json (staff, team-ardor, faq, ...) is available to templates as data.<name>
   const content = {};
@@ -109,7 +120,7 @@ function loadAll(root) {
     content[f.replace(/\.json$/, '').replace(/-([a-z])/g, (m, c) => c.toUpperCase())] = readJson(path.join(dataDir, f));
   }
 
-  return { ...content, site, sponsors, events, listed, upcoming, recent, tba, live, resultsIndex, today: ctx.today };
+  return { ...content, site, sponsors, events, listed, upcoming, recent, tba, live, resultsIndex, latestResults, today: ctx.today };
 }
 
 module.exports = { loadAll, PAGE_TYPES, addDays };

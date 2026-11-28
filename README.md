@@ -37,6 +37,8 @@ The status changes the hero buttons (Register → Live → Results/Photos), bann
 
 **Pages appear when their data exists.** Add `schedule` to a year and the Schedule page and menu link appear. Add `faq` and the FAQ appears, and so on. To start a new year, add `"2027": { … }` under `years`; the newest year becomes the current one.
 
+**Results stay on this site.** Every year with a `timing.raceresultEventId` gets its own page at `/events/<slug>/results/<year>/` with the RACE|RESULT results embedded, plus year tabs. `/results/` lists the newest results first and has a search box (e.g. "shamrock 2024"). Results count as final unless that year has `"results": { "final": false }`, which shows a "Provisional" badge. A year whose race date is still ahead is left out automatically.
+
 Text fields accept light formatting: `**bold**`, `*italic*`, `[link text](https://…)`, blank line = new paragraph, lines starting `- ` = list.
 
 Test what a page will look like on another day:
