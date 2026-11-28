@@ -1,0 +1,21 @@
+<!-- {"title": "Race Day Live | Ardor Adventures", "heading": "Race day live", "subheading": "Live results, alerts and race-day info.", "rr": true, "scripts": ["/assets/js/rr-embed.js", "/assets/js/live.js"]} -->
+{{> page-hero}}
+<section class="section">
+  <div class="container">
+    <div id="liveAlerts" class="live-alerts" data-api="{{#if site.api.enabled}}{{site.api.base}}{{/if}}" hidden></div>
+    {{#each data.live}}
+    <article class="live-event mb-5" data-event="{{slug}}">
+      <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2">
+        <h2 class="section-title mb-0">{{name}}</h2>
+        <span class="badge {{#if is.raceDay}}text-bg-danger{{else}}text-bg-secondary{{/if}}">{{#if is.raceDay}}Live today{{else}}{{date year.date}}{{/if}}</span>
+      </div>
+      <p class="mt-2"><a href="{{url}}">Event info</a>{{#if hasPage.schedule}} · <a href="{{url}}schedule/">Schedule</a>{{/if}}{{#if hasPage.course-maps}} · <a href="{{url}}course-maps/">Course maps</a>{{/if}}</p>
+      {{#if year.timing.raceresultEventId}}<div class="rr-box" data-rr-event="{{year.timing.raceresultEventId}}" data-rr-view="{{#if is.raceDay}}live{{else}}participants{{/if}}"><p class="rr-loading">Loading…</p></div>{{/if}}
+    </article>
+    {{else}}
+    <p class="lead-copy">No race is on this week.</p>
+    {{#with data.upcoming.0}}<p>Next up: <a href="{{url}}">{{name}}</a> on {{date year.date}}.</p>{{/with}}
+    {{#with data.recent.0}}<p>Just finished: <a href="{{url}}results/">{{name}} results</a>.</p>{{/with}}
+    {{/each}}
+  </div>
+</section>

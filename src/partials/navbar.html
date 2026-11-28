@@ -1,0 +1,40 @@
+<nav class="navbar navbar-expand-lg navbar-dark site-nav sticky-top" aria-label="Main">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="/">
+      <img src="/assets/images/brand/logo-simple-white.png" alt="{{site.name}}" height="40">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteNav" aria-controls="siteNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="siteNav">
+      <ul class="navbar-nav ms-auto">
+        {{#each nav}}
+        {{#if eventsMenu}}
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle{{#if active}} active{{/if}}" href="{{url}}" role="button" data-bs-toggle="dropdown" aria-expanded="false"{{#if active}} aria-current="page"{{/if}}>{{label}}</a>
+          <ul class="dropdown-menu dropdown-menu-events">
+            <li><h6 class="dropdown-header">Coming up</h6></li>
+            {{#each data.upcoming}}<li><a class="dropdown-item d-flex justify-content-between gap-3" href="{{url}}"><span>{{name}}</span><small class="text-body-secondary">{{monthDay year.date}}</small></a></li>
+            {{/each}}
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item fw-bold" href="/events/">All events</a></li>
+          </ul>
+        </li>
+        {{else}}{{#if children}}
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle{{#if active}} active{{/if}}" href="{{url}}" role="button" data-bs-toggle="dropdown" aria-expanded="false">{{label}}</a>
+          <ul class="dropdown-menu">
+            {{#each children}}<li><a class="dropdown-item" href="{{url}}">{{label}}</a></li>{{/each}}
+          </ul>
+        </li>
+        {{else}}
+        <li class="nav-item"><a class="nav-link{{#if active}} active{{/if}}" href="{{url}}"{{#if active}} aria-current="page"{{/if}}>{{label}}</a></li>
+        {{/if}}{{/if}}
+        {{/each}}
+      </ul>
+    </div>
+  </div>
+</nav>
+{{#each data.live}}{{#if is.raceDay}}
+<div class="live-banner"><div class="container"><span class="live-dot" aria-hidden="true"></span> <strong>Race day:</strong> {{name}} is on today. <a href="/live/">Live results &amp; updates</a></div></div>
+{{/if}}{{/each}}

@@ -1,0 +1,28 @@
+{
+  "slug": "mckenzie-river-trail-run",
+  "name": "McKenzie River Trail Run",
+  "years": {
+    "2023": {
+      "timing": {
+        "raceresultEventId": 248213
+      }
+    },
+    "2024": {
+      "timing": {
+        "raceresultEventId": 290485
+      }
+    },
+    "2025": {
+      "timing": {
+        "raceresultEventId": 322399
+      }
+    },
+    "2026": {
+      "timing": {
+        "raceresultEventId": 405733
+      }
+    }
+  },
+  "listed": false,
+  "needsReview": "Timing-only event? Hidden from event lists, shown in results."
+}

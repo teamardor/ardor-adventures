@@ -1,0 +1,17 @@
+<div class="event-cta">
+  {{#if event.is.regOpen}}
+    <a class="btn btn-event btn-lg" href="{{y.registration.url}}" target="_blank" rel="noopener">Register now</a>
+    {{#if y.registration.price}}<span class="event-cta__note">{{money y.registration.price}} online{{#if y.registration.raceDayPrice}}, {{money y.registration.raceDayPrice}} on race day{{/if}}</span>{{/if}}
+  {{/if}}
+  {{#if event.is.raceDay}}
+    <a class="btn btn-event btn-lg" href="/live/">Live results &amp; updates</a>
+  {{/if}}
+  {{#if event.is.postRace}}
+    {{#if y.timing.raceresultEventId}}<a class="btn btn-event btn-lg" href="{{event.url}}results/">{{event.currentYear}} results</a>{{/if}}
+    {{#if y.photos.url}}<a class="btn btn-outline-light btn-lg" href="{{event.url}}photos/">Race photos</a>{{/if}}
+  {{/if}}
+  {{#if event.is.upcoming}}
+    {{#if y.registration.opens}}<span class="event-cta__note">Registration opens {{date y.registration.opens}}</span>{{/if}}
+  {{/if}}
+  {{#if event.daysToGo}}<span class="event-cta__countdown" data-countdown="{{y.date}}">{{event.daysToGo}} days to go</span>{{/if}}
+</div>

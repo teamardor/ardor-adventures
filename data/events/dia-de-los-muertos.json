@@ -1,0 +1,98 @@
+{
+  "slug": "dia-de-los-muertos",
+  "name": "Dia de los Muertos Endurance Run",
+  "years": {
+    "2019": {
+      "timing": {
+        "raceresultEventId": 140730
+      }
+    },
+    "2020": {
+      "timing": {
+        "raceresultEventId": 161059
+      }
+    },
+    "2021": {
+      "timing": {
+        "raceresultEventId": 182968
+      }
+    },
+    "2022": {
+      "timing": {
+        "raceresultEventId": 217067
+      }
+    },
+    "2023": {
+      "timing": {
+        "raceresultEventId": 262179
+      }
+    },
+    "2024": {
+      "timing": {
+        "raceresultEventId": 276964
+      }
+    },
+    "2025": {
+      "timing": {
+        "raceresultEventId": 322404
+      }
+    },
+    "2026": {
+      "timing": {
+        "raceresultEventId": 420619
+      },
+      "date": "2026-10-23",
+      "endDate": "2026-10-25",
+      "registration": {
+        "url": "https://ardor.run/ddlm-reg"
+      },
+      "races": [
+        {
+          "id": "48hr",
+          "name": "48HR"
+        },
+        {
+          "id": "24hr",
+          "name": "24HR"
+        },
+        {
+          "id": "12hr",
+          "name": "12HR"
+        },
+        {
+          "id": "6hr",
+          "name": "6HR"
+        },
+        {
+          "id": "48hr-team-relay",
+          "name": "48HR Team Relay"
+        },
+        {
+          "id": "24hr-team-relay",
+          "name": "24HR Team Relay"
+        }
+      ],
+      "volunteer": {
+        "url": "https://ardor.run/ddlm-vol/"
+      }
+    }
+  },
+  "image": "/assets/images/events/dia-de-los-muertos.jpg",
+  "highlights": [
+    {
+      "title": "Dia de los Muertos-inspired finisher medal and vibrant Ofrenda display."
+    },
+    {
+      "title": "Live cultural performance by Huehca Omeyocan on Friday and Saturday at 8 AM."
+    },
+    {
+      "title": "Nighttime magic with luminarias lighting the path for runners."
+    },
+    {
+      "title": "Authentic tamales and pozole served during the race."
+    },
+    {
+      "title": "Relay team category—perfect for sharing the journey with friends."
+    }
+  ]
+}

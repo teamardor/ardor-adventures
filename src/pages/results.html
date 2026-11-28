@@ -1,0 +1,23 @@
+<!-- {"title": "Results | Ardor Adventures", "heading": "Race results", "subheading": "Every Ardor Adventures race, every year.", "description": "Race results for all Ardor Adventures events, timed by RACE|RESULT."} -->
+{{> page-hero}}
+<section class="section">
+  <div class="container">
+    {{#if data.live}}<div class="alert alert-warning">Racing today or this week: <a href="/live/">follow live results</a>.</div>{{/if}}
+    <div class="results-filter mb-4">
+      <label for="resultsFilter" class="form-label">Find an event</label>
+      <input id="resultsFilter" class="form-control" type="search" placeholder="e.g. Turkey Trot, 2024" data-filter-target=".results-event">
+    </div>
+    <div class="row g-4">
+      {{#each data.resultsIndex}}
+      <div class="col-md-6 col-lg-4 results-event" data-filter-text="{{lower name}} {{#each resultYears}}{{year}} {{/each}}">
+        <div class="feature h-100">
+          <h2 class="h4"><a href="{{url}}results/">{{name}}</a></h2>
+          <ul class="year-chips">
+            {{#each resultYears}}<li><a href="https://my.raceresult.com/{{raceresultEventId}}/" target="_blank" rel="noopener">{{year}}</a></li>{{/each}}
+          </ul>
+        </div>
+      </div>
+      {{/each}}
+    </div>
+  </div>
+</section>

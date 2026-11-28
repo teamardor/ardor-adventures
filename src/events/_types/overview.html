@@ -1,0 +1,72 @@
+{{> event-header}}
+
+{{#if event.intro}}
+<section class="section">
+  <div class="container narrow">
+    <h2 class="section-title">{{#if event.tagline}}{{event.tagline}}{{else}}About the race{{/if}}</h2>
+    <div class="lead-copy">{{mdBlock event.intro}}</div>
+    {{#if event.cause.summary}}<p class="cause-note">{{md event.cause.summary}}{{#if event.cause.about}} <a href="{{event.url}}our-cause/">Learn more</a>{{/if}}</p>{{/if}}
+  </div>
+</section>
+{{/if}}
+
+{{#if y.races}}
+<section class="section section--tint">
+  <div class="container">
+    <h2 class="section-title text-center">Choose your race</h2>
+    <div class="row g-4 justify-content-center">
+      {{#each y.races}}
+      <div class="col-md-6 col-lg-4">
+        <div class="race-card h-100">
+          <h3>{{name}}</h3>
+          {{#if start}}<p class="race-card__start">Start: <strong>{{time start}}</strong></p>{{/if}}
+          {{#if summary}}<p>{{md summary}}</p>{{/if}}
+          {{#if tags}}<ul class="tag-list">{{#each tags}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
+        </div>
+      </div>
+      {{/each}}
+    </div>
+    <p class="text-center mt-4">
+      {{#if event.hasPage.course-maps}}<a class="btn btn-outline-dark" href="{{event.url}}course-maps/">Course maps</a>{{/if}}
+      {{#if event.hasPage.schedule}}<a class="btn btn-outline-dark" href="{{event.url}}schedule/">Race day schedule</a>{{/if}}
+    </p>
+  </div>
+</section>
+{{/if}}
+
+{{#if event.highlights}}
+<section class="section">
+  <div class="container">
+    <h2 class="section-title text-center">Why runners love it</h2>
+    <div class="row g-4">
+      {{#each event.highlights}}
+      <div class="col-sm-6 col-lg-4"><div class="feature h-100"><h3>{{title}}</h3>{{#if text}}<p>{{md text}}</p>{{/if}}</div></div>
+      {{/each}}
+    </div>
+  </div>
+</section>
+{{/if}}
+
+{{#each event.callouts}}{{#if ../event.is.beforeRace}}
+<section class="section section--tint">
+  <div class="container">
+    <h2 class="section-title text-center">{{title}}</h2>
+    {{#if text}}<p class="text-center narrow mx-auto">{{md text}}</p>{{/if}}
+    {{#if items}}<div class="row g-4 mt-1">{{#each items}}<div class="col-md-4"><div class="feature h-100"><h3>{{title}}</h3><p>{{md text}}</p></div></div>{{/each}}</div>{{/if}}
+  </div>
+</section>
+{{/if}}{{/each}}
+
+{{> sponsors}}
+
+{{#if y.volunteer.url}}{{#if event.is.beforeRace}}
+<section class="section section--dark">
+  <div class="container text-center">
+    <h2 class="section-title">Can't run? Come help us!</h2>
+    <p class="narrow mx-auto">Race morning only works because of our volunteers.</p>
+    <a class="btn btn-event btn-lg" href="{{event.url}}volunteer/">Volunteer with us</a>
+  </div>
+</section>
+{{/if}}{{/if}}
+
+{{> event-footer-cta}}

@@ -1,0 +1,36 @@
+<!-- {"title": "Volunteer | Ardor Adventures", "heading": "Volunteer with us", "subheading": "Support athletes, build community, and make a difference."} -->
+{{> page-hero}}
+<section class="section">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4"><div class="feature h-100"><h2 class="h4">Support local events</h2><p>Help us host unforgettable race days while lifting up the Oregon Coast community.</p></div></div>
+      <div class="col-md-4"><div class="feature h-100"><h2 class="h4">Raise funds for your group</h2><p>Volunteer on behalf of a school team or nonprofit and we send donations their way.</p></div></div>
+      <div class="col-md-4"><div class="feature h-100"><h2 class="h4">Earn race credit</h2><p>Individual volunteers earn credit for future races or official Ardor Adventures swag.</p></div></div>
+    </div>
+  </div>
+</section>
+<section class="section section--tint">
+  <div class="container">
+    <h2 class="section-title">Upcoming volunteer opportunities</h2>
+    <div class="row g-3">
+      {{#each data.upcoming}}{{#if year.volunteer.url}}
+      <div class="col-md-6 col-lg-4"><div class="feature h-100 d-flex flex-column">
+        <h3 class="h5">{{name}}</h3><p>{{date year.date}}</p>
+        <div class="mt-auto d-flex gap-2">
+          <a class="btn btn-navy btn-sm" href="{{year.volunteer.url}}" target="_blank" rel="noopener">Sign up</a>
+          {{#if hasPage.volunteer}}<a class="btn btn-outline-dark btn-sm" href="{{url}}volunteer/">Details</a>{{/if}}
+        </div>
+      </div></div>
+      {{/if}}{{/each}}
+    </div>
+    <p class="mt-3">Don't see a sign-up link yet? <a href="mailto:{{site.email}}?subject=Volunteering">Email us</a> and we'll match you with a role.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Volunteer roles</h2>
+    <div class="row g-3">
+      {{#each data.community.volunteerRoles}}<div class="col-sm-6 col-lg-3"><div class="feature h-100"><h3 class="h5">{{title}}</h3><p class="mb-0">{{text}}</p></div></div>{{/each}}
+    </div>
+  </div>
+</section>

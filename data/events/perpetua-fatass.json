@@ -1,0 +1,42 @@
+{
+  "slug": "perpetua-fatass",
+  "name": "Perpetua Fatass",
+  "years": {
+    "2027": {
+      "date": "2027-01-09",
+      "registration": {
+        "url": "https://ardor.run/perpetua-reg"
+      },
+      "races": [
+        {
+          "id": "50k",
+          "name": "50K"
+        },
+        {
+          "id": "30k",
+          "name": "30K"
+        },
+        {
+          "id": "20k",
+          "name": "20K"
+        },
+        {
+          "id": "9-miles",
+          "name": "9 Miles"
+        }
+      ]
+    }
+  },
+  "image": "/assets/images/events/perpetua-fatass.jpg",
+  "highlights": [
+    {
+      "title": "Free entry and self-supported run"
+    },
+    {
+      "title": "Challenging coastal trails"
+    },
+    {
+      "title": "Potluck-style post-run celebration"
+    }
+  ]
+}

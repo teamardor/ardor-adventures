@@ -1,0 +1,3 @@
+{{#if event.is.raceWeek}}<div class="status-bar status-bar--race-week"><div class="container">It's race week! Check the {{#if event.year.schedule}}<a href="{{event.url}}schedule/">schedule</a>{{else}}race details{{/if}} and plan your morning.</div></div>{{/if}}
+{{#if event.is.postRace}}{{#if event.recentlyFinished}}<div class="status-bar status-bar--post"><div class="container">Thank you to every runner, walker and volunteer!{{#if y.results.final}}{{else}} Results are provisional until final review.{{/if}}</div></div>{{/if}}{{/if}}
+{{#if event.statusOverride}}<div class="status-bar status-bar--alert"><div class="container">This event is <strong>{{event.statusOverride}}</strong>.{{#if event.statusNote}} {{md event.statusNote}}{{/if}}</div></div>{{/if}}

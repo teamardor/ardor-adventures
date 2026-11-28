@@ -1,0 +1,12 @@
+<!-- {"title": "FAQ | Ardor Adventures", "heading": "Frequently asked questions", "subheading": "Every event has its own FAQ with race-specific details."} -->
+{{> page-hero}}
+<section class="section">
+  <div class="container narrow">
+    <ul class="link-list">
+      {{#each data.listed}}{{#if hasPage.faq}}<li><a href="{{url}}faq/">{{name}}</a></li>{{/if}}{{/each}}
+    </ul>
+    <h2 class="h4 mt-5">Volunteering &amp; race credit</h2>
+    <p>See <a href="/get-involved/volunteer/">Volunteer</a> for how race credit and group fundraising work.</p>
+    <p>Can't find your answer? <a href="/contact/">Contact us</a>.</p>
+  </div>
+</section>

@@ -1,0 +1,18 @@
+{{> event-header}}
+<section class="section">
+  <div class="container narrow">
+    {{#each event.faq}}
+    <h2 class="schedule-group">{{section}}</h2>
+    <div class="faq mb-4">
+      {{#each items}}
+      <details class="faq__item">
+        <summary>{{q}}</summary>
+        <div class="faq__answer">{{mdBlock a}}</div>
+      </details>
+      {{/each}}
+    </div>
+    {{/each}}
+    <p>Still have a question? <a href="/contact/">Contact us</a>.</p>
+  </div>
+</section>
+{{> event-footer-cta}}

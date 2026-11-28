@@ -1,0 +1,194 @@
+/* =====================================================================
+   Ardor Adventures: global styles (on top of Bootstrap 5.3.3)
+   Event colors come from event.json theme -> --event-* variables.
+   ===================================================================== */
+:root {
+  --aa-navy: #003366;
+  --aa-navy-dark: #001a33;
+  --aa-gold: #F8B400;
+  --aa-ink: #1d2733;
+  --aa-muted: #5b6776;
+  --aa-tint: #f4f6f9;
+  --event-primary: var(--aa-gold);
+  --event-secondary: var(--aa-navy);
+  --event-accent: var(--aa-navy);
+  --event-light: var(--aa-tint);
+  --radius: .75rem;
+  --bs-body-font-family: "Lato", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --bs-body-color: var(--aa-ink);
+  --bs-link-color-rgb: 0, 51, 102;
+  --bs-link-hover-color-rgb: 0, 26, 51;
+}
+h1, h2, h3, h4, h5, .h1, .h2, .h3, .h4, .h5, .navbar-brand, .btn, .eyebrow {
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  letter-spacing: .01em;
+}
+h1, h2, h3 { font-weight: 600; }
+.skip-link { position: absolute; left: 1rem; top: .5rem; z-index: 2000; background: #fff; padding: .5rem 1rem; }
+img { max-width: 100%; height: auto; }
+.narrow { max-width: 760px; }
+.container.narrow { margin-left: auto; margin-right: auto; }
+.lead-copy { font-size: 1.15rem; line-height: 1.7; }
+.eyebrow { text-transform: uppercase; color: var(--aa-muted); font-size: .9rem; letter-spacing: .08em; margin-bottom: .25rem; }
+
+/* ---------- Buttons ---------- */
+.btn { text-transform: uppercase; font-weight: 600; letter-spacing: .04em; }
+.btn-gold { background: var(--aa-gold); border-color: var(--aa-gold); color: var(--aa-navy-dark); }
+.btn-gold:hover, .btn-gold:focus { background: #ffc634; border-color: #ffc634; color: var(--aa-navy-dark); }
+.btn-navy { background: var(--aa-navy); border-color: var(--aa-navy); color: #fff; }
+.btn-navy:hover, .btn-navy:focus { background: var(--aa-navy-dark); color: #fff; }
+.btn-event { background: var(--event-primary); border-color: var(--event-primary); color: var(--aa-navy-dark); }
+.btn-event:hover, .btn-event:focus { filter: brightness(1.08); background: var(--event-primary); color: var(--aa-navy-dark); }
+
+/* ---------- Navbar ---------- */
+.site-nav { background: var(--aa-navy); transition: box-shadow .2s; }
+.site-nav.scrolled { box-shadow: 0 2px 12px rgba(0, 0, 0, .25); }
+.site-nav .navbar-brand { font-weight: 600; text-transform: uppercase; }
+.site-nav .navbar-brand img { height: 40px; width: auto; }
+.site-nav .nav-link { font-family: "Oswald", sans-serif; text-transform: uppercase; letter-spacing: .04em; color: rgba(255, 255, 255, .85); }
+.site-nav .nav-link:hover, .site-nav .nav-link.active { color: var(--aa-gold); }
+.dropdown-menu-events { min-width: 18rem; }
+.live-banner { background: #b3261e; color: #fff; padding: .4rem 0; font-size: .95rem; }
+.live-banner a { color: #fff; text-decoration: underline; }
+.live-dot { display: inline-block; width: .6rem; height: .6rem; border-radius: 50%; background: #fff; animation: pulse 1.4s infinite; }
+@keyframes pulse { 50% { opacity: .2; } }
+@media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
+
+/* ---------- Heroes ---------- */
+.home-hero, .page-hero, .event-hero {
+  position: relative; color: #fff; background-color: var(--aa-navy-dark);
+  background-image: linear-gradient(rgba(0, 26, 51, .55), rgba(0, 26, 51, .75)), var(--hero-img, url('/assets/images/brand/yaquina-head-hero.webp'));
+  background-size: cover; background-position: center;
+}
+.home-hero { padding: 9rem 0 7rem; }
+.home-hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); text-transform: uppercase; }
+.page-hero { padding: 5rem 0 4rem; }
+.page-hero h1 { font-size: clamp(2rem, 5vw, 3.25rem); text-transform: uppercase; }
+.event-hero { padding: 6rem 0 4rem; }
+.event-hero--overview { padding: 8rem 0 5rem; }
+.event-hero__title { font-size: clamp(2.25rem, 6vw, 4rem); text-transform: uppercase; margin-bottom: .5rem; }
+.event-hero__kicker { margin-bottom: .25rem; font-family: "Oswald", sans-serif; text-transform: uppercase; letter-spacing: .08em; }
+.event-hero__kicker a { color: var(--event-primary); text-decoration: none; }
+.event-hero__edition { color: var(--event-primary); font-family: "Oswald", sans-serif; text-transform: uppercase; letter-spacing: .1em; margin-bottom: .25rem; }
+.event-hero__meta { font-size: 1.15rem; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+.event-cta { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin-top: 1.5rem; }
+.event-cta__note { opacity: .9; }
+.event-cta__countdown { background: rgba(255, 255, 255, .15); border-radius: 2rem; padding: .35rem .9rem; font-weight: 700; }
+
+/* ---------- Event sub-navigation ---------- */
+.event-subnav { background: #fff; border-bottom: 1px solid #e3e7ed; position: sticky; top: 56px; z-index: 1010; }
+.event-subnav .nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+.event-subnav .nav-link { white-space: nowrap; color: var(--aa-ink); font-family: "Oswald", sans-serif; text-transform: uppercase; font-size: .95rem; padding: .9rem .9rem; border-bottom: 3px solid transparent; }
+.event-subnav .nav-link:hover { color: var(--aa-navy); }
+.event-subnav .nav-link.active { border-bottom-color: var(--event-primary); color: var(--aa-navy); font-weight: 600; }
+
+.status-bar { padding: .75rem 0; font-weight: 600; }
+.status-bar--race-week { background: var(--event-primary); color: var(--aa-navy-dark); }
+.status-bar--post { background: var(--event-light); }
+.status-bar--alert { background: #b3261e; color: #fff; }
+.status-bar a { color: inherit; }
+
+/* ---------- Sections ---------- */
+.section { padding: 4rem 0; }
+.section--tint { background: var(--event-light); }
+.section--dark { background: var(--aa-navy); color: #fff; }
+.section--dark a:not(.btn) { color: var(--aa-gold); }
+.section--band { background: var(--event-light); border-top: 4px solid var(--event-primary); }
+.section-title { font-size: clamp(1.6rem, 3vw, 2.25rem); margin-bottom: 1.25rem; text-transform: uppercase; }
+.cause-note { border-left: 4px solid var(--event-primary); padding-left: 1rem; }
+
+/* ---------- Cards ---------- */
+.feature, .race-card, .sponsor-card, .person { background: #fff; border-radius: var(--radius); padding: 1.5rem; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
+.section--dark .feature { color: var(--aa-ink); }
+.feature h3, .race-card h3 { font-size: 1.3rem; }
+.race-card { border-top: 5px solid var(--event-primary); }
+.race-card__start { font-size: 1.05rem; }
+.tag-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.tag-list li { background: var(--event-light); border-radius: 2rem; padding: .2rem .7rem; font-size: .85rem; }
+
+/* One definition of .event-card (the old ardor.css had two) */
+.event-card { background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: 0 1px 3px rgba(0, 0, 0, .1); display: flex; flex-direction: column; transition: transform .15s, box-shadow .15s; }
+.event-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0, 0, 0, .12); }
+.event-card__img img { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; display: block; }
+.event-card__body { padding: 1rem 1.25rem 1.25rem; position: relative; border-top: 4px solid var(--event-primary); flex: 1; }
+.event-card__date { position: absolute; right: 1rem; top: -2.25rem; background: #fff; border-radius: .5rem; text-align: center; padding: .35rem .6rem; line-height: 1; box-shadow: 0 2px 6px rgba(0, 0, 0, .15); }
+.event-card__month { display: block; font-size: .75rem; text-transform: uppercase; color: var(--aa-muted); }
+.event-card__day { display: block; font: 600 1.5rem "Oswald", sans-serif; color: var(--aa-navy); }
+.event-card__title { font-size: 1.3rem; margin: .25rem 0 .4rem; padding-right: 3.5rem; }
+.event-card__title a { color: var(--aa-navy); text-decoration: none; }
+.event-card__title a::after { content: ""; position: absolute; inset: 0; }
+.event-card__races { color: var(--aa-muted); margin-bottom: .4rem; font-size: .95rem; }
+.event-card__status { font-weight: 700; font-size: .9rem; margin: 0; }
+.status-registration, .status-race-week { color: #1d7a35; }
+.status-race-day { color: #b3261e; }
+
+/* ---------- Schedule / timeline ---------- */
+.schedule-key { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.5rem 0 2rem; }
+.schedule-key__item { flex: 1 1 10rem; background: var(--event-light); border-radius: var(--radius); padding: .9rem 1rem; font-weight: 700; }
+.schedule-key__item span { display: block; font: 600 1.25rem "Oswald", sans-serif; color: var(--aa-navy); }
+.schedule-group { font-size: 1.4rem; text-transform: uppercase; margin-top: 2rem; color: var(--aa-navy); }
+.timeline { list-style: none; padding: 0; margin: 0; border-left: 3px solid var(--event-primary); }
+.timeline li { display: grid; grid-template-columns: minmax(8rem, 10rem) 1fr; gap: 1rem; padding: .75rem 0 .75rem 1.25rem; position: relative; }
+.timeline li::before { content: ""; position: absolute; left: -.5rem; top: 1.1rem; width: .8rem; height: .8rem; border-radius: 50%; background: var(--event-primary); }
+.timeline__time { font: 600 1.05rem "Oswald", sans-serif; color: var(--aa-navy); }
+.timeline h3 { font-size: 1.1rem; margin: 0 0 .25rem; }
+.timeline p { margin: 0; color: var(--aa-muted); }
+@media (max-width: 575px) { .timeline li { grid-template-columns: 1fr; gap: .25rem; } }
+
+/* ---------- Course maps ---------- */
+.course { padding: 2.5rem 0; border-bottom: 1px solid #e3e7ed; }
+.course:last-child { border-bottom: 0; }
+.course__map { border-radius: var(--radius); box-shadow: 0 2px 10px rgba(0, 0, 0, .1); width: 100%; }
+.course__map--empty { aspect-ratio: 4 / 3; display: grid; place-items: center; background: var(--event-light); color: var(--aa-muted); }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: .25rem 1rem; }
+.facts dt { font-weight: 700; }
+.facts dd { margin: 0; }
+
+/* ---------- FAQ ---------- */
+.faq__item { border-bottom: 1px solid #e3e7ed; }
+.faq__item summary { cursor: pointer; padding: 1rem 2rem 1rem 0; font-weight: 700; list-style: none; position: relative; }
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary::after { content: "+"; position: absolute; right: .25rem; font-size: 1.4rem; line-height: 1; color: var(--aa-navy); }
+.faq__item[open] summary::after { content: "–"; }
+.faq__answer { padding: 0 0 1rem; }
+
+/* ---------- Results ---------- */
+.rr-box { min-height: 8rem; }
+.rr-loading { color: var(--aa-muted); }
+.year-chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.year-chips a { display: inline-block; border: 1px solid #cfd6df; border-radius: 2rem; padding: .15rem .65rem; text-decoration: none; }
+.year-chips a:hover { background: var(--aa-navy); color: #fff; border-color: var(--aa-navy); }
+
+/* ---------- Sponsors ---------- */
+.sponsor-logos { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2rem 3rem; }
+.sponsor-logos li { display: flex; flex-direction: column; align-items: center; gap: .4rem; }
+.sponsor-logos img { max-height: 80px; max-width: 180px; object-fit: contain; }
+.sponsor-logos span { font-size: .8rem; color: var(--aa-muted); text-transform: uppercase; letter-spacing: .06em; }
+.sponsor-card { text-align: center; }
+.sponsor-card img { max-height: 120px; object-fit: contain; margin: .5rem auto 1rem; display: block; }
+.sponsor-card__tier { text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; color: var(--aa-muted); margin: 0; }
+
+/* ---------- Misc ---------- */
+.stat__value { display: block; font: 700 2rem "Oswald", sans-serif; color: var(--aa-navy); }
+.stat__label { color: var(--aa-muted); }
+.person { text-align: center; }
+.person img { width: 140px; height: 140px; object-fit: cover; border-radius: 50%; margin-bottom: 1rem; }
+.person__role { color: var(--aa-muted); text-transform: uppercase; font-size: .85rem; letter-spacing: .06em; }
+.check-list { list-style: none; padding: 0; }
+.check-list li { padding-left: 1.75rem; position: relative; margin-bottom: .5rem; }
+.check-list li::before { content: "✓"; position: absolute; left: 0; color: #1d7a35; font-weight: 700; }
+.link-list { columns: 2 14rem; }
+.photo-tile { aspect-ratio: 1; object-fit: cover; }
+.countdown-big strong { font: 700 2.5rem "Oswald", sans-serif; color: var(--aa-navy); }
+.privacy-note { background: var(--event-light); border-radius: var(--radius); padding: 1rem; }
+.next-race img { aspect-ratio: 16 / 10; object-fit: cover; }
+
+/* ---------- Footer ---------- */
+.site-footer { background: var(--aa-navy-dark); color: rgba(255, 255, 255, .8); padding: 3.5rem 0 2rem; }
+.site-footer a { color: rgba(255, 255, 255, .85); text-decoration: none; }
+.site-footer a:hover { color: var(--aa-gold); }
+.site-footer hr { border-color: rgba(255, 255, 255, .2); }
+.footer-logo { max-width: 220px; }
+.footer-title { font-size: 1rem; text-transform: uppercase; color: var(--aa-gold); letter-spacing: .08em; }
+.site-footer li { margin-bottom: .35rem; }
+.social-links a { display: inline-flex; padding: .25rem; }

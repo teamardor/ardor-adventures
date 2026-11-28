@@ -1,0 +1,30 @@
+<!-- {"title": "Sponsor a Race | Ardor Adventures", "heading": "Sponsor a local race", "subheading": "Support local races, connect with your community, and grow your brand along Oregon's coast."} -->
+{{> page-hero}}
+<section class="section">
+  <div class="container narrow">
+    <h2 class="section-title">Why sponsor Ardor Adventures?</h2>
+    <p class="lead-copy">We host {{data.listed.length}} community-driven races a year, welcoming 120 to 350 participants per event, plus spectators, families, and dozens of volunteers from local schools and nonprofits.</p>
+    <ul class="check-list">
+      <li>Logo placement on shirts, bibs, and race-day signage</li>
+      <li>Visibility through our social media, newsletters, and website</li>
+      <li>Recognition in race-day announcements</li>
+      <li>Connection with active, local people in your community</li>
+    </ul>
+    <h2 class="section-title mt-5">Who you're supporting</h2>
+    <p>Many of our race-day volunteers come from local schools and nonprofits. In return for their time, we make donations that support their fundraising goals. Your sponsorship helps make that possible.</p>
+  </div>
+</section>
+<section class="section section--tint">
+  <div class="container">
+    <h2 class="section-title">Community partners over the years</h2>
+    <div class="row g-4">
+      {{#each data.community.partners}}<div class="col-md-4"><h3 class="h5">{{@key}}</h3><ul>{{#each this}}<li>{{this}}</li>{{/each}}</ul></div>{{/each}}
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container text-center">
+    <h2 class="section-title">Let's talk</h2>
+    <a class="btn btn-navy btn-lg" href="mailto:{{site.email}}?subject=Sponsorship">Email us about sponsorship</a>
+  </div>
+</section>

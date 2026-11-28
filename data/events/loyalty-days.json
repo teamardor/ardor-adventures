@@ -1,0 +1,44 @@
+{
+  "slug": "loyalty-days",
+  "name": "Loyalty Days Run",
+  "years": {
+    "2025": {
+      "timing": {
+        "raceresultEventId": 322398
+      }
+    },
+    "2026": {
+      "date": "2026-05-02",
+      "registration": {
+        "url": "https://ardor.run/loyalty-reg"
+      },
+      "races": [
+        {
+          "id": "1-mile",
+          "name": "1 Mile"
+        }
+      ],
+      "volunteer": {
+        "url": "https://ardor.run/loyalty-vol/"
+      }
+    }
+  },
+  "image": "/assets/images/events/loyalty-days.jpg",
+  "highlights": [
+    {
+      "title": "One Mile. One Community."
+    },
+    {
+      "title": "Held just before the Loyalty Days Parade in Newport, Oregon."
+    },
+    {
+      "title": "One-mile route on the parade course."
+    },
+    {
+      "title": "Finisher stickers for all participants."
+    },
+    {
+      "title": "Optional commemorative shirts available."
+    }
+  ]
+}

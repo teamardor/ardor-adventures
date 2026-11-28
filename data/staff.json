@@ -1,0 +1,8 @@
+[
+  { "name": "Ed Cortes", "role": "Founder & Race Director", "photo": "/assets/images/team/founder.jpg",
+    "bio": "In 2009, I ran my first 5K and was instantly hooked. Since then, I've completed marathons, 50Ks, 100-mile races, and more. I also work at Oregon State University's Hatfield Marine Science Center, where I'm part of a marine research team." },
+  { "name": "Brad Tyler", "role": "Event Operations", "photo": "/assets/images/team/brad.jpg",
+    "bio": "Brad keeps our races running smoothly by managing venue setups, aid stations, and finish line logistics." },
+  { "name": "Kerry Terrel", "role": "Event Photographer", "photo": "/assets/images/team/kerry.jpg",
+    "bio": "Kerry has been capturing the excitement and community spirit of Ardor Adventures for over 8 years." }
+]

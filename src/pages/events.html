@@ -1,0 +1,21 @@
+<!-- {"title": "Events | Ardor Adventures", "heading": "Our events", "subheading": "Road races, trail runs, ultras and holiday traditions on the Oregon Coast.", "description": "Every Ardor Adventures running event: dates, distances and registration."} -->
+{{> page-hero}}
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Coming up</h2>
+    <div class="row g-4">
+      {{#each data.upcoming}}<div class="col-sm-6 col-lg-4">{{> event-card}}</div>{{else}}<p>New dates are on the way.</p>{{/each}}
+    </div>
+  </div>
+</section>
+{{#if data.tba}}
+<section class="section section--tint">
+  <div class="container">
+    <h2 class="section-title">Next dates coming soon</h2>
+    <div class="row g-4">
+      {{#each data.recent}}<div class="col-sm-6 col-lg-4">{{> event-card}}</div>{{/each}}
+      {{#each data.tba}}<div class="col-sm-6 col-lg-4">{{> event-card}}</div>{{/each}}
+    </div>
+  </div>
+</section>
+{{/if}}

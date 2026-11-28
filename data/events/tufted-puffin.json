@@ -1,0 +1,57 @@
+{
+  "slug": "tufted-puffin",
+  "name": "Tufted Puffin Endurance Run",
+  "years": {
+    "2024": {
+      "timing": {
+        "raceresultEventId": 299057
+      }
+    },
+    "2025": {
+      "timing": {
+        "raceresultEventId": 322401
+      },
+      "date": "2025-08-08",
+      "endDate": "2025-08-09",
+      "registration": {
+        "url": "https://ardor.run/puffin-reg"
+      },
+      "races": [
+        {
+          "id": "24hr",
+          "name": "24HR"
+        },
+        {
+          "id": "12hr",
+          "name": "12HR"
+        },
+        {
+          "id": "6hr",
+          "name": "6HR"
+        },
+        {
+          "id": "team-relay",
+          "name": "Team Relay"
+        }
+      ],
+      "volunteer": {
+        "url": "https://ardor.run/puffin-vol/"
+      }
+    }
+  },
+  "image": "/assets/images/events/tufted-puffin.jpg",
+  "highlights": [
+    {
+      "title": "Run on Newport High School's track"
+    },
+    {
+      "title": "Timed endurance event with multiple duration options"
+    },
+    {
+      "title": "Flat and consistent course for steady pacing"
+    },
+    {
+      "title": "Great for personal distance records or team camaraderie"
+    }
+  ]
+}

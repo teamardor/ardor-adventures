@@ -1,0 +1,17 @@
+<!-- {"title": "Rogue Seals | Ardor Adventures", "heading": "Rogue Seals", "subheading": "Cold plunges, community, and coastside adventure.", "hero": "/assets/images/community/rogue-seals-1.jpg"} -->
+{{> page-hero}}
+<section class="section">
+  <div class="container narrow">
+    <p class="eyebrow">{{data.community.rogueSeals.when}} · {{data.community.rogueSeals.where}} · Rain or shine</p>
+    <h2 class="section-title">Run. Regroup. Plunge.</h2>
+    <p class="lead-copy">We meet every Sunday at 10:00 AM at Nye Beach for a cold-water dip in the Pacific. No cost, no membership: bring a towel, your sense of adventure, and maybe a warm drink for afterward.</p>
+    <p>Want to run first? Join <a href="/community/team-ardor/">Team Ardor</a> at 9:00 AM. The crew loops back to Nye Beach by 9:50 to join the Seals. Everyone is welcome, whether you run, dip, or just show up for the good vibes.</p>
+  </div>
+</section>
+<section class="section section--tint">
+  <div class="container">
+    <div class="row g-3">
+      {{#each data.community.rogueSeals.photos}}<div class="col-6 col-lg-3"><img class="rounded-3 w-100 photo-tile" src="{{this}}" alt="Rogue Seals plunge at Nye Beach" loading="lazy"></div>{{/each}}
+    </div>
+  </div>
+</section>

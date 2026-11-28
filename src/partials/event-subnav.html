@@ -1,0 +1,9 @@
+{{#if eventNav}}
+<nav class="event-subnav" aria-label="{{event.name}} pages">
+  <div class="container">
+    <ul class="nav">
+      {{#each eventNav}}<li class="nav-item"><a class="nav-link{{#if active}} active{{/if}}" href="{{url}}"{{#if active}} aria-current="page"{{/if}}>{{label}}</a></li>{{/each}}
+    </ul>
+  </div>
+</nav>
+{{/if}}

@@ -1,0 +1,24 @@
+{{> event-header}}
+<section class="section">
+  <div class="container">
+    <p class="lead-copy text-center narrow mx-auto">Community partners who help bring the {{event.name}} to life.</p>
+    <div class="row g-4 justify-content-center">
+      {{#each y.sponsorList}}
+      <div class="col-sm-6 col-lg-3">
+        <div class="sponsor-card h-100">
+          {{#if tier}}<p class="sponsor-card__tier">{{tier}}</p>{{/if}}
+          <img src="{{logo}}" alt="{{name}}" loading="lazy">
+          <h3>{{#if url}}<a href="{{url}}" target="_blank" rel="noopener">{{name}}</a>{{else}}{{name}}{{/if}}</h3>
+        </div>
+      </div>
+      {{/each}}
+    </div>
+  </div>
+</section>
+<section class="section section--band">
+  <div class="container text-center">
+    <h2 class="section-title">Interested in becoming a sponsor?</h2>
+    <p>We'd love to connect with businesses and organizations who want to support our events.</p>
+    <a class="btn btn-outline-dark" href="/contact/">Contact us</a>
+  </div>
+</section>

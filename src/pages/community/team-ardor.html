@@ -1,0 +1,28 @@
+<!-- {"title": "Team Ardor | Ardor Adventures", "heading": "Team Ardor", "subheading": "Run together. Race together. Make a difference together."} -->
+{{> page-hero}}
+<section class="section">
+  <div class="container narrow">
+    <h2 class="section-title">What is Team Ardor?</h2>
+    <p class="lead-copy">Team Ardor is our community running group: a welcoming crew of runners of all paces who train, support local races, and give back together.</p>
+    <p>We meet several times a week for group runs and build community by volunteering at Ardor Adventures events, often supporting local nonprofits and charity partners.</p>
+    <a class="btn btn-navy" href="{{data.community.teamArdor.facebookUrl}}" target="_blank" rel="noopener">Join our Facebook group</a>
+  </div>
+</section>
+<section class="section section--tint">
+  <div class="container narrow">
+    <h2 class="section-title">Weekly runs</h2>
+    <ul class="timeline">
+      {{#each data.community.teamArdor.runs}}<li><span class="timeline__time">{{day}}</span><div><h3>{{time time}} {{label}}</h3></div></li>{{/each}}
+    </ul>
+  </div>
+</section>
+<section class="section">
+  <div class="container narrow">
+    <h2 class="section-title">Perks of being on the team</h2>
+    <ul class="check-list">{{#each data.community.teamArdor.perks}}<li>{{md this}}</li>{{/each}}</ul>
+    <div class="d-flex flex-wrap gap-2 mt-4">
+      <a class="btn btn-navy" href="/get-involved/volunteer/">Volunteer &amp; earn credit</a>
+      <a class="btn btn-outline-dark" href="/community/rogue-seals/">Meet the Rogue Seals</a>
+    </div>
+  </div>
+</section>

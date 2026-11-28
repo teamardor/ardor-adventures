@@ -1,0 +1,31 @@
+#!/usr/bin/env node
+// Local preview of dist/ (no dependencies).  node build/serve.js [port]
+'use strict';
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+
+const DIST = path.resolve(__dirname, '..', 'dist');
+const PORT = Number(process.argv[2] || process.env.PORT || 8080);
+const TYPES = {
+  '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json',
+  '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp',
+  '.gif': 'image/gif', '.ico': 'image/x-icon', '.pdf': 'application/pdf', '.xml': 'application/xml',
+  '.txt': 'text/plain', '.geojson': 'application/geo+json', '.gpx': 'application/gpx+xml', '.woff2': 'font/woff2',
+};
+
+http.createServer((req, res) => {
+  let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  let file = path.normalize(path.join(DIST, p));
+  if (!file.startsWith(DIST)) { res.writeHead(403); return res.end(); }
+  if (fs.existsSync(file) && fs.statSync(file).isDirectory()) {
+    if (!p.endsWith('/')) { res.writeHead(301, { Location: p + '/' }); return res.end(); }
+    file = path.join(file, 'index.html');
+  }
+  if (!fs.existsSync(file)) {
+    res.writeHead(404, { 'Content-Type': TYPES['.html'] });
+    return res.end(fs.existsSync(path.join(DIST, '404.html')) ? fs.readFileSync(path.join(DIST, '404.html')) : 'Not found');
+  }
+  res.writeHead(200, { 'Content-Type': TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-store' });
+  fs.createReadStream(file).pipe(res);
+}).listen(PORT, '127.0.0.1', () => console.log(`Preview: http://127.0.0.1:${PORT}/  (use 127.0.0.1, not localhost: RACE|RESULT embeds treat localhost as their own dev server)`));

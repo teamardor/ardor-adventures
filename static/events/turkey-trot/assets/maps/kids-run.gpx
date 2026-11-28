@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="GPS Visualizer Sandbox https://www.gpsvisualizer.com/draw/" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+	<wpt lat="44.6198365" lon="-124.0489338">
+		<name>Finish</name>
+		<sym>Flag, Red</sym>
+	</wpt>
+	<wpt lat="44.6198309" lon="-124.048907">
+		<name>Start</name>
+		<sym>Flag, Green</sym>
+	</wpt>
+	<wpt lat="44.6193293" lon="-124.0527763">
+		<name>Restrooms</name>
+		<sym>Restroom</sym>
+	</wpt>
+	<wpt lat="44.6210255" lon="-124.0500925">
+		<name>Restrooms</name>
+		<sym>Restroom</sym>
+	</wpt>
+	<trk>
+		<name>Newport Turkey Trot Kids Run</name>
+		<desc>Length: 0.3 km (0.187 mi)</desc>
+		<trkseg>
+			<trkpt lat="44.6198269" lon="-124.0489334"></trkpt>
+			<trkpt lat="44.619762" lon="-124.0489871"></trkpt>
+			<trkpt lat="44.6196742" lon="-124.0490461"></trkpt>
+			<trkpt lat="44.6196093" lon="-124.0491534"></trkpt>
+			<trkpt lat="44.6195596" lon="-124.0492178"></trkpt>
+			<trkpt lat="44.6195138" lon="-124.0493411"></trkpt>
+			<trkpt lat="44.6194985" lon="-124.0495235"></trkpt>
+			<trkpt lat="44.6194985" lon="-124.0497917"></trkpt>
+			<trkpt lat="44.6194985" lon="-124.0498481"></trkpt>
+			<trkpt lat="44.6195062" lon="-124.0499661"></trkpt>
+			<trkpt lat="44.6195109" lon="-124.0503604"></trkpt>
+			<trkpt lat="44.6195176" lon="-124.0505776"></trkpt>
+			<trkpt lat="44.6194813" lon="-124.0505696"></trkpt>
+			<trkpt lat="44.6194785" lon="-124.0504368"></trkpt>
+			<trkpt lat="44.6194756" lon="-124.0500224"></trkpt>
+			<trkpt lat="44.6194775" lon="-124.0499875"></trkpt>
+			<trkpt lat="44.6194832" lon="-124.0499178"></trkpt>
+			<trkpt lat="44.6194832" lon="-124.0498642"></trkpt>
+			<trkpt lat="44.6194794" lon="-124.0497971"></trkpt>
+			<trkpt lat="44.6194832" lon="-124.0497059"></trkpt>
+			<trkpt lat="44.6194832" lon="-124.0496201"></trkpt>
+			<trkpt lat="44.6194813" lon="-124.049494"></trkpt>
+			<trkpt lat="44.6194928" lon="-124.0493948"></trkpt>
+			<trkpt lat="44.6195138" lon="-124.0493143"></trkpt>
+			<trkpt lat="44.6195443" lon="-124.0492365"></trkpt>
+			<trkpt lat="44.6195672" lon="-124.0491883"></trkpt>
+			<trkpt lat="44.6196112" lon="-124.0491212"></trkpt>
+			<trkpt lat="44.6196513" lon="-124.0490676"></trkpt>
+			<trkpt lat="44.619699" lon="-124.0490193"></trkpt>
+			<trkpt lat="44.6197353" lon="-124.0489871"></trkpt>
+			<trkpt lat="44.6197715" lon="-124.0489576"></trkpt>
+			<trkpt lat="44.6198059" lon="-124.0489334"></trkpt>
+			<trkpt lat="44.6198345" lon="-124.0489093"></trkpt>
+		</trkseg>
+	</trk>
+</gpx>

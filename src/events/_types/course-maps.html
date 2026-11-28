@@ -1,0 +1,26 @@
+{{> event-header}}
+<section class="section">
+  <div class="container">
+    {{#if event.courseIntro}}<div class="narrow mx-auto lead-copy">{{mdBlock event.courseIntro}}</div>{{/if}}
+    {{#each y.races}}{{#if course}}
+    <article class="course" id="{{id}}">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-7">
+          {{#if course.image}}<img class="course__map" src="{{course.image}}" alt="{{name}} course map" loading="lazy">{{else}}<div class="course__map course__map--empty">Map coming soon</div>{{/if}}
+        </div>
+        <div class="col-lg-5">
+          <h2>{{name}}</h2>
+          {{#if start}}<p class="race-card__start">Start: <strong>{{time start}}</strong></p>{{/if}}
+          {{#if course.summary}}<p>{{md course.summary}}</p>{{/if}}
+          {{#if course.facts}}<dl class="facts">{{#each course.facts}}<dt>{{@key}}</dt><dd>{{this}}</dd>{{/each}}</dl>{{/if}}
+          <div class="d-flex flex-wrap gap-2">
+            {{#if course.interactiveUrl}}<a class="btn btn-event" href="{{course.interactiveUrl}}" target="_blank" rel="noopener">Interactive map</a>{{/if}}
+            {{#if course.gpx}}<a class="btn btn-outline-dark" href="{{course.gpx}}" download>Download GPX</a>{{/if}}
+          </div>
+        </div>
+      </div>
+    </article>
+    {{/if}}{{/each}}
+  </div>
+</section>
+{{> event-footer-cta}}

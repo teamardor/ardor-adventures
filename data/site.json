@@ -1,0 +1,80 @@
+{
+  "name": "Ardor Adventures",
+  "url": "https://www.ardoradventures.com",
+  "tagline": "Running events on the Oregon Coast",
+  "location": "Newport, Oregon",
+  "email": "info@ardoradventures.com",
+  "analyticsId": "G-6P0QWN603F",
+  "api": {
+    "base": "https://api.ardoradventures.com",
+    "enabled": false
+  },
+  "social": [
+    { "name": "Facebook", "url": "https://www.facebook.com/ardoradventures", "icon": "facebook" },
+    { "name": "Instagram", "url": "https://www.instagram.com/ardoradventures", "icon": "instagram" },
+    { "name": "YouTube", "url": "https://www.youtube.com/ardoradventures", "icon": "youtube" }
+  ],
+  "nav": [
+    { "label": "Events", "url": "/events/", "eventsMenu": true },
+    { "label": "Results", "url": "/results/" },
+    { "label": "Live", "url": "/live/" },
+    { "label": "Community", "url": "/community/", "children": [
+      { "label": "Team Ardor", "url": "/community/team-ardor/" },
+      { "label": "Rogue Seals", "url": "/community/rogue-seals/" }
+    ] },
+    { "label": "Get Involved", "url": "/get-involved/", "children": [
+      { "label": "Volunteer", "url": "/get-involved/volunteer/" },
+      { "label": "Support Us", "url": "/get-involved/support-us/" }
+    ] },
+    { "label": "About", "url": "/about/" },
+    { "label": "Contact", "url": "/contact/" }
+  ],
+  "footer": [
+    { "title": "Races", "links": [
+      { "label": "All Events", "url": "/events/" },
+      { "label": "Results", "url": "/results/" },
+      { "label": "Race Day Live", "url": "/live/" }
+    ] },
+    { "title": "Get Involved", "links": [
+      { "label": "Volunteer", "url": "/get-involved/volunteer/" },
+      { "label": "Support Us", "url": "/get-involved/support-us/" },
+      { "label": "Team Ardor", "url": "/community/team-ardor/" }
+    ] },
+    { "title": "Ardor Adventures", "links": [
+      { "label": "About", "url": "/about/" },
+      { "label": "FAQ", "url": "/faq/" },
+      { "label": "Contact", "url": "/contact/" }
+    ] }
+  ],
+  "eventRedirects": {
+    "race-info/schedule/": "schedule/",
+    "race-info/course-maps/": "course-maps/",
+    "race-info/course-maps/5k/": "course-maps/",
+    "race-info/course-maps/10k/": "course-maps/",
+    "race-info/course-maps/kids-run/": "course-maps/",
+    "race-info/faq/": "faq/",
+    "race-info/our-cause/": "our-cause/",
+    "race-info/volunteer/": "volunteer/",
+    "race-info/": "",
+    "race-details/": "",
+    "race-day-guide/schedule/": "schedule/",
+    "race-day-guide/start-list/": "start-list/",
+    "startlist/": "start-list/",
+    "info/": "",
+    "register/": "",
+    "beneficiary/": "our-cause/"
+  },
+  "redirects": [
+    { "from": "/about-us/", "to": "/about/" },
+    { "from": "/volunteer/", "to": "/get-involved/volunteer/" },
+    { "from": "/schedule/", "to": "/events/" },
+    { "from": "/results/live/", "to": "/live/" },
+    { "from": "/celebration-run/", "to": "/events/celebration-run/" },
+    { "from": "/newport-pride-run/", "to": "/events/pride-run/" },
+    { "from": "/twisted-pine-run/", "to": "/events/twisted-pine/" },
+    { "from": "/races/perpetua-fatass/", "to": "/events/perpetua-fatass/" },
+    { "from": "/races/ldr/", "to": "/events/loyalty-days/" },
+    { "from": "/events/resolution-plunge/", "to": "/events/resolution-run/" }
+  ],
+  "linkCheckIgnore": ["/legacy/"]
+}

@@ -1,0 +1,66 @@
+{
+  "slug": "twisted-pine",
+  "name": "Twisted Pine Run",
+  "years": {
+    "2019": {
+      "timing": {
+        "raceresultEventId": 131450
+      }
+    },
+    "2021": {
+      "timing": {
+        "raceresultEventId": 179786
+      }
+    },
+    "2022": {
+      "timing": {
+        "raceresultEventId": 212681
+      }
+    },
+    "2023": {
+      "timing": {
+        "raceresultEventId": 259856
+      }
+    },
+    "2024": {
+      "timing": {
+        "raceresultEventId": 307484
+      }
+    },
+    "2025": {
+      "timing": {
+        "raceresultEventId": 322402
+      },
+      "date": "2025-09-26",
+      "registration": {
+        "url": "https://ardor.run/twisted-reg"
+      },
+      "races": [
+        {
+          "id": "5k",
+          "name": "5K"
+        },
+        {
+          "id": "10k",
+          "name": "10K"
+        },
+        {
+          "id": "half-marathon",
+          "name": "Half Marathon"
+        }
+      ]
+    }
+  },
+  "image": "/assets/images/events/twisted-pine.jpg",
+  "highlights": [
+    {
+      "title": "Trail running through majestic pine forests"
+    },
+    {
+      "title": "Challenging yet rewarding terrain"
+    },
+    {
+      "title": "Exclusive finisher medal"
+    }
+  ]
+}

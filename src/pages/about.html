@@ -1,0 +1,26 @@
+<!-- {"title": "About | Ardor Adventures", "heading": "About Ardor Adventures", "subheading": "Bringing people together through running, adventure, and community support.", "hero": "/assets/images/brand/about-hero.jpg"} -->
+{{> page-hero}}
+<section class="section">
+  <div class="container narrow">
+    <h2 class="section-title">Our mission</h2>
+    <p class="lead-copy">Ardor Adventures creates memorable experiences through running and community. We host races of all distances along the Oregon Coast, giving participants an adventure-filled day while giving back to the community.</p>
+    <p>Through our races we raise funds for local charities, and volunteers can earn race credit for themselves or donations for their group. <a href="/get-involved/volunteer/">Learn about volunteering</a>.</p>
+  </div>
+</section>
+<section class="section section--tint">
+  <div class="container">
+    <h2 class="section-title text-center">Meet the team</h2>
+    <div class="row g-4 justify-content-center">
+      {{#each data.staff}}
+      <div class="col-md-6 col-lg-4">
+        <div class="person h-100">
+          <img src="{{photo}}" alt="{{name}}" loading="lazy">
+          <h3>{{name}}</h3>
+          <p class="person__role">{{role}}</p>
+          <p>{{md bio}}</p>
+        </div>
+      </div>
+      {{/each}}
+    </div>
+  </div>
+</section>

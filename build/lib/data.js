@@ -1,0 +1,115 @@
+// Loads data/, fills defaults, and works out each event's status and page list.
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const { parseDay } = require('./helpers');
+
+const readJson = (file) => {
+  try { return JSON.parse(fs.readFileSync(file, 'utf8')); }
+  catch (e) { throw new Error(`${path.relative(process.cwd(), file)}: ${e.message}`); }
+};
+
+// Today's calendar date in Oregon, overridable with BUILD_DATE=YYYY-MM-DD for testing.
+function today() {
+  if (process.env.BUILD_DATE) return process.env.BUILD_DATE;
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date());
+}
+const addDays = (d, n) => { const x = parseDay(d); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+const daysBetween = (a, b) => Math.round((parseDay(b) - parseDay(a)) / 86400000);
+
+// Page types every event can have. A page is built only when its data exists,
+// so adding data to event.json is all it takes to grow an event's menu.
+const PAGE_TYPES = [
+  { id: 'overview',    label: 'Overview',    path: '',             has: () => true },
+  { id: 'schedule',    label: 'Schedule',    path: 'schedule/',    has: (e, y) => !!y.schedule?.length },
+  { id: 'course-maps', label: 'Course Maps', path: 'course-maps/', has: (e, y) => (y.races || []).some((r) => r.course) },
+  { id: 'faq',         label: 'FAQ',         path: 'faq/',         has: (e) => !!e.faq?.length },
+  { id: 'start-list',  label: 'Start List',  path: 'start-list/',  has: (e, y, s) => !!y.timing?.raceresultEventId && ['registration', 'race-week', 'race-day'].includes(s) },
+  { id: 'results',     label: 'Results',     path: 'results/',     has: (e) => e.resultYears.length > 0 },
+  { id: 'photos',      label: 'Photos',      path: 'photos/',      has: (e) => Object.values(e.years).some((y) => y.photos) },
+  { id: 'volunteer',   label: 'Volunteer',   path: 'volunteer/',   has: (e, y) => !!(e.volunteer || y.volunteer?.url) },
+  { id: 'our-cause',   label: 'Our Cause',   path: 'our-cause/',   has: (e) => !!e.cause?.about },
+  { id: 'sponsors',    label: 'Sponsors',    path: 'sponsors/',    has: (e, y) => !!y.sponsors?.length },
+];
+
+function computeStatus(ev, y, now) {
+  if (ev.statusOverride) return ev.statusOverride;
+  if (!y.date) return 'tba';
+  const end = y.endDate || y.date;
+  if (now > end) return 'post-race';
+  if (now >= y.date) return 'race-day';
+  if (daysBetween(now, y.date) <= 7) return 'race-week';
+  const r = y.registration || {};
+  const open = r.url && (!r.opens || now >= r.opens) && (!r.closes || now <= r.closes.slice(0, 10));
+  return open ? 'registration' : 'upcoming';
+}
+
+function loadEvent(file, ctx) {
+  const ev = readJson(file);
+  ev._file = path.relative(ctx.root, file);
+  ev.years = ev.years || {};
+  const yearKeys = Object.keys(ev.years).sort();
+  ev.currentYear = String(ev.currentYear || yearKeys[yearKeys.length - 1] || '');
+  const y = ev.years[ev.currentYear] || {};
+  ev.year = y;
+  ev.url = `/events/${ev.slug}/`;
+  ev.listed = ev.listed !== false;
+
+  // Sponsors: resolve ids to sponsor records
+  y.sponsorList = (y.sponsors || []).map((s) => {
+    const id = typeof s === 'string' ? s : s.id;
+    return { ...ctx.sponsors[id], id, tier: typeof s === 'object' ? s.tier : undefined };
+  });
+
+  // Results: every year with a RACE|RESULT id or an archive file, newest first
+  ev.resultYears = yearKeys.filter((k) => ev.years[k].timing?.raceresultEventId || ev.years[k].results?.archive)
+    .reverse()
+    .map((k) => ({ year: k, date: ev.years[k].date, ...ev.years[k].timing, archive: ev.years[k].results?.archive, final: ev.years[k].results?.final === true }));
+
+  const now = ctx.today;
+  ev.status = computeStatus(ev, y, now);
+  const s = ev.status;
+  ev.is = {
+    upcoming: s === 'upcoming', registration: s === 'registration', raceWeek: s === 'race-week',
+    raceDay: s === 'race-day', postRace: s === 'post-race', tba: s === 'tba',
+    regOpen: (s === 'registration' || s === 'race-week') && !!y.registration?.url,
+    beforeRace: ['upcoming', 'registration', 'race-week'].includes(s),
+  };
+  ev.daysToGo = y.date && now < y.date ? daysBetween(now, y.date) : null;
+  ev.isPast = !y.date || now > (y.endDate || y.date);
+  ev.recentlyFinished = !!y.date && ev.isPast && daysBetween(y.endDate || y.date, now) <= 21;
+
+  const hidden = new Set(ev.hidePages || []);
+  ev.pages = PAGE_TYPES.filter((p) => !hidden.has(p.id) && p.has(ev, y, s))
+    .map((p) => ({ ...p, has: undefined, label: ev.pageLabels?.[p.id] || p.label, url: ev.url + p.path }));
+  ev.hasPage = Object.fromEntries(ev.pages.map((p) => [p.id, true]));
+  return ev;
+}
+
+function loadAll(root) {
+  const dataDir = path.join(root, 'data');
+  const site = readJson(path.join(dataDir, 'site.json'));
+  const sponsors = readJson(path.join(dataDir, 'sponsors.json'));
+  const ctx = { root, sponsors, today: today() };
+  const events = fs.readdirSync(path.join(dataDir, 'events'))
+    .filter((f) => f.endsWith('.json'))
+    .map((f) => loadEvent(path.join(dataDir, 'events', f), ctx));
+
+  const byDate = (a, b) => (a.year.date || '9999').localeCompare(b.year.date || '9999');
+  const listed = events.filter((e) => e.listed);
+  const upcoming = listed.filter((e) => !e.isPast).sort(byDate);
+  const recent = listed.filter((e) => e.recentlyFinished).sort(byDate).reverse();
+  const tba = listed.filter((e) => e.isPast && !e.recentlyFinished).sort((a, b) => a.name.localeCompare(b.name));
+  const live = listed.filter((e) => e.is.raceDay || e.is.raceWeek).sort(byDate);
+  const resultsIndex = events.filter((e) => e.resultYears.length).sort((a, b) => a.name.localeCompare(b.name));
+
+  // Any other data/*.json (staff, team-ardor, faq, ...) is available to templates as data.<name>
+  const content = {};
+  for (const f of fs.readdirSync(dataDir).filter((f) => f.endsWith('.json') && !['site.json', 'sponsors.json'].includes(f))) {
+    content[f.replace(/\.json$/, '').replace(/-([a-z])/g, (m, c) => c.toUpperCase())] = readJson(path.join(dataDir, f));
+  }
+
+  return { ...content, site, sponsors, events, listed, upcoming, recent, tba, live, resultsIndex, today: ctx.today };
+}
+
+module.exports = { loadAll, PAGE_TYPES, addDays };

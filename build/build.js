@@ -1,0 +1,198 @@
+#!/usr/bin/env node
+// Ardor Adventures site build. No dependencies: Node 20+ only.
+//
+//   node build/build.js            build into dist/
+//   node build/build.js --strict   also fail on broken internal links (use in CI before deploy)
+//   BUILD_DATE=2026-11-20 node build/build.js   pretend it's another day (test status changes)
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+const { createEngine } = require('./lib/template');
+const { createHelpers } = require('./lib/helpers');
+const { loadAll } = require('./lib/data');
+const { validate } = require('./lib/validate');
+
+const ROOT = path.resolve(__dirname, '..');
+const SRC = path.join(ROOT, 'src');
+const DIST = path.resolve(ROOT, process.env.OUT_DIR || 'dist');
+const STRICT = process.argv.includes('--strict');
+const t0 = Date.now();
+
+const rel = (p) => path.relative(ROOT, p).split(path.sep).join('/');
+const walk = (dir) => fs.existsSync(dir) ? fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => {
+  const p = path.join(dir, d.name);
+  return d.isDirectory() ? walk(p) : [p];
+}) : [];
+const produced = new Set();
+const write = (file, content) => { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, content); produced.add(path.resolve(file)); };
+const copyDir = (from, to) => {
+  for (const f of walk(from)) {
+    const dest = path.join(to, path.relative(from, f));
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.copyFileSync(f, dest);
+    produced.add(path.resolve(dest));
+  }
+};
+
+// ---------------------------------------------------------------- 1. data
+const data = loadAll(ROOT);
+const { errors, warnings } = validate(data);
+warnings.forEach((w) => console.warn('  warn  ' + w));
+if (errors.length) { errors.forEach((e) => console.error('  ERROR ' + e)); process.exit(1); }
+
+// ---------------------------------------------------------------- 2. assets
+// dist/ is overwritten in place, then files left over from earlier builds are removed
+// (deleting the whole folder fails on Windows when a preview server or sync client holds a file).
+fs.mkdirSync(DIST, { recursive: true });
+copyDir(path.join(ROOT, 'static'), DIST);
+copyDir(path.join(SRC, 'css'), path.join(DIST, 'assets/css'));
+copyDir(path.join(SRC, 'js'), path.join(DIST, 'assets/js'));
+
+// Cache-busting: {{asset "/assets/css/ardor.css"}} -> /assets/css/ardor.css?v=<hash>
+const hashCache = new Map();
+const assetUrl = (p) => {
+  if (!hashCache.has(p)) {
+    const f = path.join(DIST, p);
+    hashCache.set(p, fs.existsSync(f) ? `${p}?v=${crypto.createHash('sha1').update(fs.readFileSync(f)).digest('hex').slice(0, 8)}` : p);
+    if (!fs.existsSync(f)) console.warn(`  warn  asset not found: ${p}`);
+  }
+  return hashCache.get(p);
+};
+
+// ---------------------------------------------------------------- 3. templates
+const partials = Object.fromEntries(walk(path.join(SRC, 'partials'))
+  .filter((f) => f.endsWith('.html'))
+  .map((f) => [rel(f).replace(/^src\/partials\//, '').replace(/\.html$/, ''), fs.readFileSync(f, 'utf8')]));
+const engine = createEngine({ partials, helpers: createHelpers({ assetUrl }) });
+const layout = (name) => fs.readFileSync(path.join(SRC, 'layouts', `${name}.html`), 'utf8');
+
+// Optional JSON front matter on the first line: <!-- {"title": "..."} -->
+function readTemplate(file) {
+  const src = fs.readFileSync(file, 'utf8');
+  const m = src.match(/^\s*<!--\s*(\{[\s\S]*?\})\s*-->\s*\n?/);
+  if (!m) return { meta: {}, body: src };
+  try { return { meta: JSON.parse(m[1]), body: src.slice(m[0].length) }; }
+  catch (e) { throw new Error(`${rel(file)}: bad front matter JSON: ${e.message}`); }
+}
+
+const navFor = (url) => data.site.nav.map((item) => ({
+  ...item,
+  active: item.url === '/' ? url === '/' : url.startsWith(item.url) || (item.children || []).some((c) => url.startsWith(c.url)),
+}));
+
+const pagesBuilt = [];
+function renderPage({ url, out, body, meta, ctx = {}, file, layoutName = 'base' }) {
+  const page = { url, canonical: data.site.url.replace(/\/$/, '') + url, ...meta };
+  const context = { site: data.site, data, page, nav: navFor(url), build: { year: data.today.slice(0, 4), today: data.today }, ...ctx };
+  try {
+    const inner = engine.render(body, context, file);
+    const html = engine.render(layout(layoutName), { ...context, body: inner }, `layouts/${layoutName}`);
+    write(path.join(DIST, out), html);
+    if (!meta.noindex) pagesBuilt.push(url);
+  } catch (e) { console.error(`  ERROR rendering ${file} -> ${url}: ${e.message}`); process.exitCode = 1; }
+}
+
+// ---------------------------------------------------------------- 4. site pages (src/pages)
+for (const file of walk(path.join(SRC, 'pages')).filter((f) => f.endsWith('.html'))) {
+  const r = rel(file).replace(/^src\/pages\//, '').replace(/\.html$/, '');
+  const url = r === 'index' ? '/' : r === '404' ? '/404.html' : `/${r.replace(/\/index$/, '')}/`;
+  const out = url.endsWith('.html') ? url : `${url}index.html`;
+  const { meta, body } = readTemplate(file);
+  renderPage({ url, out, body, meta, file: rel(file) });
+}
+
+// ---------------------------------------------------------------- 5. event pages
+for (const ev of data.events) {
+  for (const p of ev.pages) {
+    const custom = path.join(SRC, 'events', ev.slug, `${p.id}.html`);
+    const file = fs.existsSync(custom) ? custom : path.join(SRC, 'events', '_types', `${p.id}.html`);
+    const { meta, body } = readTemplate(file);
+    const title = p.id === 'overview' ? (ev.seo?.title || `${ev.name} | ${data.site.name}`) : `${p.label} | ${ev.name}`;
+    const description = ev.seo?.description || ev.tagline || '';
+    const pageMeta = { title, description, ogImage: ev.seo?.ogImage || ev.image, ...meta };
+    const nav = ev.pages.map((x) => ({ ...x, active: x.id === p.id }));
+    renderPage({ url: p.url, out: `${p.url}index.html`, body, meta: pageMeta, ctx: { event: ev, y: ev.year, eventNav: nav, current: { ...p, isOverview: p.id === 'overview' } }, file: rel(file) });
+  }
+}
+
+// ---------------------------------------------------------------- 6. machine-readable data
+const resultsManifest = {
+  generated: new Date().toISOString(),
+  events: data.resultsIndex.map((e) => ({ slug: e.slug, name: e.name, url: `${e.url}results/`, years: e.resultYears })),
+};
+write(path.join(DIST, 'data/results-manifest.json'), JSON.stringify(resultsManifest, null, 2));
+write(path.join(DIST, 'data/events.json'), JSON.stringify(data.listed.map((e) => ({
+  slug: e.slug, name: e.name, url: e.url, status: e.status, date: e.year.date || null, endDate: e.year.endDate || null,
+  location: e.location?.name || null, distances: (e.year.races || []).map((r) => r.name),
+  registrationUrl: e.year.registration?.url || null, raceresultEventId: e.year.timing?.raceresultEventId || null,
+})), null, 2));
+
+// ---------------------------------------------------------------- 7. server files
+const redirects = [...(data.site.redirects || [])];
+for (const ev of data.events) {
+  for (const [from, to] of Object.entries(data.site.eventRedirects || {})) redirects.push({ from: ev.url + from, to: ev.url + to });
+}
+const htaccess = [
+  '# Generated by build/build.js. Edit data/site.json, not this file.',
+  'DirectoryIndex index.html index.php',
+  'ErrorDocument 404 /404.html',
+  'Options -Indexes',
+  '<IfModule mod_rewrite.c>',
+  'RewriteEngine On',
+  'RewriteCond %{HTTPS} off',
+  'RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]',
+  '</IfModule>',
+  '<IfModule mod_alias.c>',
+  ...redirects.map((r) => `RedirectMatch 301 ^${r.from.replace(/[.+?()[\]^$]/g, '\\$&').replace(/\/$/, '')}/?$ ${r.to}`),
+  '</IfModule>',
+  '<IfModule mod_expires.c>',
+  'ExpiresActive On',
+  'ExpiresByType text/css "access plus 1 year"',
+  'ExpiresByType application/javascript "access plus 1 year"',
+  'ExpiresByType image/webp "access plus 1 month"',
+  'ExpiresByType image/jpeg "access plus 1 month"',
+  'ExpiresByType image/png "access plus 1 month"',
+  'ExpiresByType text/html "access plus 0 seconds"',
+  'ExpiresByType application/json "access plus 5 minutes"',
+  '</IfModule>',
+  'AddType image/webp .webp',
+  'AddType application/geo+json .geojson',
+  '',
+].join('\n');
+write(path.join(DIST, '.htaccess'), htaccess);
+const base = data.site.url.replace(/\/$/, '');
+write(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pagesBuilt.filter((u) => !u.endsWith('.html')).sort().map((u) => `  <url><loc>${base}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
+write(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${base}/sitemap.xml\n`);
+
+// ---------------------------------------------------------------- 8. link check
+const redirectSources = new Set(redirects.map((r) => r.from.replace(/\/?$/, '/')));
+const passthrough = data.site.linkCheckIgnore || [];
+const broken = [];
+for (const file of walk(DIST).filter((f) => f.endsWith('.html'))) {
+  const html = fs.readFileSync(file, 'utf8');
+  for (const [, href] of html.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) {
+    if (href.startsWith('//') || passthrough.some((p) => href.startsWith(p))) continue;
+    const target = path.join(DIST, decodeURI(href));
+    const ok = fs.existsSync(target) && (fs.statSync(target).isFile() || fs.existsSync(path.join(target, 'index.html')));
+    if (!ok && !redirectSources.has(href.replace(/\/?$/, '/'))) broken.push(`${rel(file).replace(/^dist/, '')} -> ${href}`);
+  }
+}
+const uniqueBroken = [...new Set(broken)];
+if (uniqueBroken.length) {
+  console[STRICT ? 'error' : 'warn'](`  ${STRICT ? 'ERROR' : 'warn '} ${uniqueBroken.length} broken internal link(s):`);
+  uniqueBroken.slice(0, 40).forEach((b) => console.warn('        ' + b));
+  if (STRICT) process.exitCode = 1;
+}
+
+// ---------------------------------------------------------------- 9. remove stale files
+let stale = 0;
+for (const f of walk(DIST)) {
+  if (!produced.has(path.resolve(f))) { try { fs.unlinkSync(f); stale++; } catch (e) { console.warn(`  warn  could not remove stale ${rel(f)}: ${e.code}`); } }
+}
+const pruneEmpty = (dir) => { for (const d of fs.readdirSync(dir, { withFileTypes: true })) if (d.isDirectory()) { const p = path.join(dir, d.name); pruneEmpty(p); if (!fs.readdirSync(p).length) try { fs.rmdirSync(p); } catch (e) { /* locked: harmless */ } } };
+pruneEmpty(DIST);
+if (stale) console.log(`  removed ${stale} stale file(s)`);
+
+const counts = data.events.reduce((n, e) => n + e.pages.length, 0);
+console.log(`Built ${pagesBuilt.length} pages (${counts} event pages, ${data.events.length} events) for ${data.today} in ${Date.now() - t0} ms -> dist/`);

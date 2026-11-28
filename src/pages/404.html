@@ -1,0 +1,12 @@
+<!-- {"title": "Page not found | Ardor Adventures", "heading": "Off course!", "subheading": "We couldn't find that page.", "noindex": true} -->
+{{> page-hero}}
+<section class="section">
+  <div class="container narrow">
+    <p>It may have moved when we rebuilt the site. Try one of these:</p>
+    <ul class="link-list">
+      <li><a href="/events/">All events</a></li>
+      <li><a href="/results/">Results</a></li>
+      {{#each data.upcoming}}<li><a href="{{url}}">{{name}}</a></li>{{/each}}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,69 @@
+{
+  "slug": "resolution-run",
+  "name": "Newport Resolution Run & Plunge",
+  "years": {
+    "2019": {
+      "timing": {
+        "raceresultEventId": 114522
+      }
+    },
+    "2020": {
+      "timing": {
+        "raceresultEventId": 142026
+      }
+    },
+    "2022": {
+      "timing": {
+        "raceresultEventId": 187484
+      }
+    },
+    "2023": {
+      "timing": {
+        "raceresultEventId": 222571
+      }
+    },
+    "2025": {
+      "timing": {
+        "raceresultEventId": 308394
+      }
+    },
+    "2026": {
+      "timing": {
+        "raceresultEventId": 351392
+      }
+    },
+    "2027": {
+      "date": "2027-01-02",
+      "registration": {
+        "url": "https://ardor.run/resolution-reg"
+      },
+      "races": [
+        {
+          "id": "half-marathon",
+          "name": "Half Marathon"
+        },
+        {
+          "id": "10k",
+          "name": "10K"
+        },
+        {
+          "id": "5k",
+          "name": "5K"
+        }
+      ]
+    }
+  },
+  "image": "/assets/images/events/resolution-run.jpg",
+  "highlights": [
+    {
+      "title": "Kick off the new year with a refreshing polar plunge"
+    },
+    {
+      "title": "Post-race hot beverages"
+    },
+    {
+      "title": "Scenic coastal route"
+    }
+  ],
+  "needsReview": "Old site had both resolution-run/ and resolution-run-new/; confirm current content."
+}

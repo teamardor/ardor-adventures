@@ -1,0 +1,27 @@
+{{> event-header}}
+<section class="section">
+  <div class="container narrow">
+    <h2 class="section-title">Running with purpose</h2>
+    <div class="lead-copy">{{mdBlock event.cause.about}}</div>
+  </div>
+</section>
+{{#if event.cause.stats}}
+<section class="section section--tint">
+  <div class="container">
+    <div class="row g-4 text-center">
+      {{#each event.cause.stats}}<div class="col-6 col-lg-3"><div class="stat"><span class="stat__value">{{value}}</span><span class="stat__label">{{label}}</span></div></div>{{/each}}
+    </div>
+  </div>
+</section>
+{{/if}}
+<section class="section">
+  <div class="container narrow text-center">
+    <h2 class="section-title">How you can help</h2>
+    {{#if event.cause.donateNote}}<p>{{md event.cause.donateNote}}</p>{{/if}}
+    <div class="d-flex flex-wrap justify-content-center gap-2">
+      {{#if event.cause.donateUrl}}<a class="btn btn-event btn-lg" href="{{event.cause.donateUrl}}" target="_blank" rel="noopener">Donate to {{event.cause.name}}</a>{{/if}}
+      {{#if event.cause.url}}<a class="btn btn-outline-dark btn-lg" href="{{event.cause.url}}" target="_blank" rel="noopener">Visit their website</a>{{/if}}
+    </div>
+  </div>
+</section>
+{{> event-footer-cta}}

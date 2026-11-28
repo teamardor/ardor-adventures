@@ -1,0 +1,29 @@
+<!-- {"rr": true, "scripts": ["/assets/js/rr-embed.js"]} -->
+{{> event-header}}
+<section class="section">
+  <div class="container">
+    {{#with event.resultYears.0}}
+    <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-3">
+      <h2 class="section-title mb-0">{{year}} results{{#unless final}} <span class="badge text-bg-warning align-middle">Provisional</span>{{/unless}}</h2>
+      {{#if raceresultEventId}}<a href="https://my.raceresult.com/{{raceresultEventId}}/" target="_blank" rel="noopener">Open full results on RACE|RESULT</a>{{/if}}
+    </div>
+    {{#if raceresultEventId}}<div class="rr-box" data-rr-event="{{raceresultEventId}}" data-rr-view="results"><p class="rr-loading">Loading results…</p></div>{{/if}}
+    {{/with}}
+
+    <h2 class="section-title mt-5">All years</h2>
+    <div class="table-responsive">
+      <table class="table results-years align-middle">
+        <thead><tr><th scope="col">Year</th><th scope="col">Date</th><th scope="col">Results</th></tr></thead>
+        <tbody>
+          {{#each event.resultYears}}
+          <tr>
+            <th scope="row">{{year}}</th>
+            <td>{{#if date}}{{dateShort date}}{{/if}}</td>
+            <td>{{#if raceresultEventId}}<a href="https://my.raceresult.com/{{raceresultEventId}}/" target="_blank" rel="noopener">View {{year}} results</a>{{/if}}{{#if archive}} · <a href="{{archive}}">Archive (JSON)</a>{{/if}}</td>
+          </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

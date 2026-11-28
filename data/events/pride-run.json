@@ -1,0 +1,47 @@
+{
+  "slug": "pride-run",
+  "name": "Newport Pride Run",
+  "years": {
+    "2023": {
+      "timing": {
+        "raceresultEventId": 262178
+      }
+    },
+    "2024": {
+      "timing": {
+        "raceresultEventId": 309067
+      }
+    },
+    "2025": {
+      "timing": {
+        "raceresultEventId": 322403
+      },
+      "date": "2025-09-20",
+      "registration": {
+        "url": "https://ardor.run/pride-reg"
+      },
+      "races": [
+        {
+          "id": "5k",
+          "name": "5K"
+        },
+        {
+          "id": "kids-run",
+          "name": "Kids Run"
+        }
+      ],
+      "volunteer": {
+        "url": "https://ardor.run/pride-vol"
+      }
+    }
+  },
+  "image": "/assets/images/events/pride-run.jpg",
+  "highlights": [
+    {
+      "title": "Celebrate inclusivity and diversity"
+    },
+    {
+      "title": "Support local LGBTQ+ initiatives"
+    }
+  ]
+}

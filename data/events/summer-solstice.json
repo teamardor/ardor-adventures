@@ -1,0 +1,40 @@
+{
+  "slug": "summer-solstice",
+  "name": "Wilder Summer Solstice Run",
+  "years": {
+    "2025": {
+      "timing": {
+        "raceresultEventId": 346880
+      },
+      "date": "2025-06-20",
+      "registration": {
+        "url": "https://ardor.run/solstice-reg"
+      },
+      "races": [
+        {
+          "id": "5k",
+          "name": "5K"
+        },
+        {
+          "id": "8-miles",
+          "name": "8 Miles"
+        }
+      ],
+      "volunteer": {
+        "url": "https://ardor.run/solstice-vol/"
+      }
+    }
+  },
+  "image": "/assets/images/events/wilder-summer-solstice.jpg",
+  "highlights": [
+    {
+      "title": "Scenic trail race through the Wilder trail system in Newport, Oregon."
+    },
+    {
+      "title": "Evening race followed by a lively post-race party at The Wilds Taphouse & BBQ."
+    },
+    {
+      "title": "Live band, free beer for 21+, gourmet ice pops, and a summer solstice celebration!"
+    }
+  ]
+}

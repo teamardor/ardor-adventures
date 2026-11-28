@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+{{> head}}
+</head>
+<body class="{{#if event}}event-page{{/if}} {{page.bodyClass}}"{{#if event}} data-event="{{event.slug}}" data-status="{{event.status}}"{{/if}}>
+<a class="visually-hidden-focusable skip-link" href="#main">Skip to content</a>
+{{> navbar}}
+<main id="main">
+{{{body}}}
+</main>
+{{> footer}}
+<script src="{{asset "/assets/vendor/bootstrap-5.3.3/bootstrap.bundle.min.js"}}" defer></script>
+<script src="{{asset "/assets/js/site.js"}}" defer></script>
+{{#each page.scripts}}<script src="{{asset this}}" defer></script>
+{{/each}}
+</body>
+</html>

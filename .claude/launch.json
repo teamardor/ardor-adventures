@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "site", "runtimeExecutable": "node", "runtimeArgs": ["build/serve.js", "8080"], "port": 8080, "url": "http://127.0.0.1:8080" }
+  ]
+}

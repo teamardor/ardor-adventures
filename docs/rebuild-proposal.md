@@ -1,6 +1,6 @@
 # Rebuild proposal: repo layout and `event.json`
 
-Status: **draft for approval.** No files have been moved. Baseline commit `18e1fe0`.
+Status: **approved 2026-11-27 and implemented.** See section 5 for the decisions made and [README.md](../README.md) for how to use the build. Baseline commit `18e1fe0`. Sections 1–4 are kept as written at approval time.
 
 ## 1. What the current folder looks like (inspection, 2026-11-27)
 
@@ -163,3 +163,24 @@ Design rules:
 3. **Footer links.** Proposed: add a real global `/faq/` page and make `/volunteer/` a redirect to `/get-involved/volunteer/`. The alternative is to drop both links.
 4. **Legacy trees** (`*-old`, `-new`, `-1`, root `celebration-run/`, `newport-pride-run/`, `twisted-pine-run/`, `races/`). Proposed: park them in `legacy/`, excluded from `dist/`, with redirects for any URL that still gets traffic.
 5. **Resolution Run.** Which folder is current: `resolution-run/` or `resolution-run-new/`?
+
+## 5. Decisions made (2026-11-27)
+
+1. **Layout approved** and in place. The old site is parked unchanged in `legacy/` (not deployed). It is reference material: delete it once everything is migrated.
+2. **Subpage naming: flat URLs**, not Turkey Trot's `race-info/` scheme: `/events/<slug>/schedule/`, `course-maps/`, `faq/`, `volunteer/`, `our-cause/`, `start-list/`, `results/`, `photos/`, `sponsors/`.
+   - Flat URLs are shorter, match most existing events, and match the URLs the old Turkey Trot footer already linked to.
+   - Every old `race-info/…`, `race-details/`, `race-day-guide/…`, `startlist/`, `beneficiary/` URL gets a 301 redirect, generated into `.htaccess` for every event.
+3. **Footer links:** `/faq/` is now a real page indexing each event's FAQ. `/volunteer/` and `/about-us/` redirect.
+4. **PHP retires.** The site is pure static HTML/JS. The PHP features move to the AWS API one at a time; until each is ready, its legacy PHP can stay on HostGator.
+   - Contact form (SES)
+   - SMS inbox (Twilio)
+   - Perpetua Fatass interest list and start list
+   - Newsletter signup
+   - The new contact form only appears once `site.json` `api.enabled` is `true`.
+5. **`event.json` changes from section 3:**
+   - `pages` is optional. Pages are built automatically when their data exists, and `hidePages` / `pageLabels` override that.
+   - `status` is computed from dates; `statusOverride` is for cancelled, postponed or sold out.
+   - `currentYear` defaults to the newest year.
+   - FAQ, volunteer, cause, highlights and callouts live at event level; dates, races, schedule, timing, photos and sponsors live per year.
+6. **Resolution Run:** still open. Seeded as one `resolution-run` event, flagged `needsReview`.
+7. **McKenzie River Trail Run:** in `results.json` but has no event pages. Seeded as `listed: false`, so it shows in results only. Confirm whether it should be a full event.

@@ -1,0 +1,12 @@
+{
+  "name": "ardor-adventures-site",
+  "private": true,
+  "description": "Ardor Adventures website: data-driven static build (no runtime dependencies).",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node build/build.js",
+    "check": "node build/build.js --strict",
+    "serve": "node build/serve.js 8080",
+    "dev": "node build/build.js && node build/serve.js 8080"
+  }
+}

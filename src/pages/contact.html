@@ -1,0 +1,30 @@
+<!-- {"title": "Contact | Ardor Adventures", "heading": "Contact us", "subheading": "Questions about a race, volunteering or sponsorship? We're happy to help."} -->
+{{> page-hero}}
+<section class="section">
+  <div class="container narrow">
+    <div class="row g-4">
+      <div class="col-md-6">
+        <h2 class="h4">Email</h2>
+        <p><a href="mailto:{{site.email}}">{{site.email}}</a></p>
+        <h2 class="h4 mt-4">Follow along</h2>
+        <ul class="list-unstyled">{{#each site.social}}<li><a href="{{url}}" target="_blank" rel="noopener">{{name}}</a></li>{{/each}}</ul>
+      </div>
+      <div class="col-md-6">
+        <h2 class="h4">Race questions</h2>
+        <p>Most answers are on each event's FAQ page:</p>
+        <ul>{{#each data.upcoming}}{{#if hasPage.faq}}<li><a href="{{url}}faq/">{{name}} FAQ</a></li>{{/if}}{{/each}}</ul>
+        <p><a href="/faq/">All FAQs</a></p>
+      </div>
+    </div>
+    {{#if site.api.enabled}}
+    <form class="contact-form mt-4" data-api="{{site.api.base}}/contact" novalidate>
+      <div class="mb-3"><label class="form-label" for="cName">Name</label><input class="form-control" id="cName" name="name" required autocomplete="name"></div>
+      <div class="mb-3"><label class="form-label" for="cEmail">Email</label><input class="form-control" id="cEmail" name="email" type="email" required autocomplete="email"></div>
+      <div class="mb-3"><label class="form-label" for="cMsg">Message</label><textarea class="form-control" id="cMsg" name="message" rows="5" required></textarea></div>
+      <input type="text" name="website" class="d-none" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn-navy" type="submit">Send</button>
+      <p class="form-status mt-2" role="status"></p>
+    </form>
+    {{/if}}
+  </div>
+</section>

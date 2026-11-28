@@ -1,0 +1,73 @@
+{
+  "slug": "run-love-run",
+  "name": "RUN LOVE RUN",
+  "years": {
+    "2020": {
+      "timing": {
+        "raceresultEventId": 142089
+      }
+    },
+    "2021": {
+      "timing": {
+        "raceresultEventId": 161867
+      }
+    },
+    "2022": {
+      "timing": {
+        "raceresultEventId": 187994
+      }
+    },
+    "2023": {
+      "timing": {
+        "raceresultEventId": 230662
+      }
+    },
+    "2024": {
+      "timing": {
+        "raceresultEventId": 277197
+      }
+    },
+    "2025": {
+      "timing": {
+        "raceresultEventId": 322395
+      }
+    },
+    "2026": {
+      "timing": {
+        "raceresultEventId": 359069
+      }
+    },
+    "2027": {
+      "date": "2027-02-13",
+      "registration": {
+        "url": "https://ardor.run/runlove-reg"
+      },
+      "races": [
+        {
+          "id": "30k",
+          "name": "30K"
+        },
+        {
+          "id": "15k",
+          "name": "15K"
+        },
+        {
+          "id": "8k",
+          "name": "8K"
+        }
+      ]
+    }
+  },
+  "image": "/assets/images/events/run-love-run.jpg",
+  "highlights": [
+    {
+      "title": "Custom glass-blown finisher medal"
+    },
+    {
+      "title": "Chocolate fountain at the finish line"
+    },
+    {
+      "title": "Red rose for every runner as they cross the finish line"
+    }
+  ]
+}

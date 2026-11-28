@@ -1,0 +1,11 @@
+# Store text with LF in Git (the server is Linux); Windows checkouts may still use CRLF.
+* text=auto eol=lf
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.webp binary
+*.gif binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+*.ttf binary

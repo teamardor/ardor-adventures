@@ -1,0 +1,65 @@
+{
+  "slug": "shamrock-run",
+  "name": "Newport Shamrock Run",
+  "years": {
+    "2019": {
+      "timing": {
+        "raceresultEventId": 120276
+      }
+    },
+    "2024": {
+      "timing": {
+        "raceresultEventId": 281970
+      }
+    },
+    "2025": {
+      "timing": {
+        "raceresultEventId": 322396
+      }
+    },
+    "2026": {
+      "timing": {
+        "raceresultEventId": 375269
+      },
+      "date": "2026-03-14",
+      "registration": {
+        "url": "https://ardor.run/shamrock-reg"
+      },
+      "races": [
+        {
+          "id": "half-marathon",
+          "name": "Half Marathon"
+        },
+        {
+          "id": "5k",
+          "name": "5K"
+        },
+        {
+          "id": "kids-run",
+          "name": "Kids Run"
+        }
+      ],
+      "volunteer": {
+        "url": "https://ardor.run/shamrock-vol/"
+      }
+    }
+  },
+  "image": "/assets/images/events/shamrock-run.jpg",
+  "highlights": [
+    {
+      "title": "Celebrate in style with a festive St. Patrick's Day theme."
+    },
+    {
+      "title": "Back for its 2nd year: our scenic and challenging Half Marathon."
+    },
+    {
+      "title": "Possibly green beer—stay tuned for a lucky twist at the finish!"
+    },
+    {
+      "title": "Green water at the finish line for a fun, festive flair."
+    },
+    {
+      "title": "Prize for the best-dressed participant—show off your Irish spirit!"
+    }
+  ]
+}

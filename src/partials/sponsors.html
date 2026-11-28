@@ -1,0 +1,10 @@
+{{#if y.sponsorList}}
+<section class="section sponsors-strip">
+  <div class="container text-center">
+    <h2 class="section-title">Thank you to our sponsors</h2>
+    <ul class="sponsor-logos">
+      {{#each y.sponsorList}}<li>{{#if url}}<a href="{{url}}" target="_blank" rel="noopener">{{/if}}<img src="{{logo}}" alt="{{name}}" loading="lazy">{{#if url}}</a>{{/if}}{{#if tier}}<span>{{tier}}</span>{{/if}}</li>{{/each}}
+    </ul>
+  </div>
+</section>
+{{/if}}

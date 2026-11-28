@@ -1,0 +1,43 @@
+{
+  "teamArdor": {
+    "facebookUrl": "https://www.facebook.com/groups/teamardor",
+    "runs": [
+      { "day": "Monday", "time": "17:30", "label": "Run" },
+      { "day": "Wednesday", "time": "17:30", "label": "Run" },
+      { "day": "Thursday", "time": "17:30", "label": "Run" },
+      { "day": "Saturday", "time": "09:00", "label": "Long run" },
+      { "day": "Sunday", "time": "09:00", "label": "Run, then the 10:00 AM Rogue Seals plunge" }
+    ],
+    "perks": [
+      "Earn **race credit** by volunteering at events",
+      "Redeem credit for race entries or official Ardor swag",
+      "Early access to group events and challenges",
+      "An inclusive, fun-loving running community"
+    ]
+  },
+  "rogueSeals": {
+    "when": "Every Sunday, 10:00 AM",
+    "where": "Nye Beach, Newport",
+    "photos": [
+      "/assets/images/community/rogue-seals-1.jpg",
+      "/assets/images/community/rogue-seals-2.jpg",
+      "/assets/images/community/rogue-seals-3.jpg",
+      "/assets/images/community/rogue-seals-4.jpg"
+    ]
+  },
+  "volunteerRoles": [
+    { "title": "Setup Crew", "text": "Arrive early to set up tents, water stations, and signage." },
+    { "title": "Aid Station", "text": "Pass out water and energy drinks to runners." },
+    { "title": "Cheer Squad", "text": "Encourage runners along the course with enthusiasm!" },
+    { "title": "Course Marshals", "text": "Direct runners and keep them on the correct course." },
+    { "title": "Finish Line", "text": "Hand out medals and hydrate finishers." },
+    { "title": "Photographers", "text": "Capture key race moments for social media." },
+    { "title": "Course Sweepers", "text": "Make sure every runner completes the course safely." },
+    { "title": "Teardown", "text": "Help break down the event area after the race." }
+  ],
+  "partners": {
+    "High School Teams": ["Newport HS XC Team", "Newport High Swim Team", "Newport High Band", "Newport High Cheer"],
+    "Schools": ["Sam Case Elementary", "Neskowin Valley School", "Taft High School"],
+    "Community Organizations": ["Newport Food Pantry", "Food Share of Lincoln County", "Lincoln County Animal Shelter", "My Sister's Place", "Shangri-La Newport", "South Beach Church", "Newport Pride Oregon"]
+  }
+}

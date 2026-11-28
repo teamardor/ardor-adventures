@@ -1,0 +1,6 @@
+{
+  "arctic-circle": { "name": "Arctic Circle", "logo": "/assets/images/sponsors/arctic-circle-logo.png" },
+  "oregon-coast-bank": { "name": "Oregon Coast Bank", "logo": "/assets/images/sponsors/oregon-coast-bank-logo.png" },
+  "port-of-newport": { "name": "Port of Newport", "logo": "/assets/images/sponsors/port-of-newport-logo.jpg" },
+  "city-of-newport": { "name": "City of Newport", "logo": "/assets/images/sponsors/city-of-newport-logo.jpg" }
+}

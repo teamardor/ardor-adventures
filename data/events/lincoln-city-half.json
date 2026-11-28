@@ -1,0 +1,57 @@
+{
+  "slug": "lincoln-city-half",
+  "name": "Lincoln City Half",
+  "years": {
+    "2024": {
+      "timing": {
+        "raceresultEventId": 283369
+      }
+    },
+    "2025": {
+      "timing": {
+        "raceresultEventId": 322397
+      },
+      "date": "2025-05-09",
+      "registration": {
+        "url": "https://ardor.run/lchalf-reg"
+      },
+      "races": [
+        {
+          "id": "half-marathon",
+          "name": "Half Marathon"
+        },
+        {
+          "id": "half-marathon-walk",
+          "name": "Half Marathon Walk"
+        },
+        {
+          "id": "10k",
+          "name": "10K"
+        },
+        {
+          "id": "5k",
+          "name": "5K"
+        },
+        {
+          "id": "kids-run",
+          "name": "Kids Run"
+        }
+      ],
+      "volunteer": {
+        "url": "https://ardor.run/lchalf-vol/"
+      }
+    }
+  },
+  "image": "/assets/images/events/lincoln-city-half.jpg",
+  "highlights": [
+    {
+      "title": "Starts and finishes at Taft High School's track."
+    },
+    {
+      "title": "Inclusive event for walkers and runners."
+    },
+    {
+      "title": "Scenic course with mostly flat terrain and a challenging hill at the finish."
+    }
+  ]
+}

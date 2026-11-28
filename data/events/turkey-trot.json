@@ -1,0 +1,170 @@
+{
+  "slug": "turkey-trot",
+  "name": "Newport Turkey Trot",
+  "shortName": "Turkey Trot",
+  "tagline": "A Thanksgiving morning tradition on the Newport waterfront",
+  "image": "/assets/images/events/turkey-trot.jpg",
+  "hero": "/events/turkey-trot/assets/images/hero/landing-hero.jpg",
+  "pageHeroes": {
+    "schedule": "/events/turkey-trot/assets/images/hero/schedule.jpg",
+    "course-maps": "/events/turkey-trot/assets/images/hero/course-maps.jpg",
+    "faq": "/events/turkey-trot/assets/images/hero/faq.jpg",
+    "our-cause": "/events/turkey-trot/assets/images/hero/our-cause.jpg",
+    "volunteer": "/events/turkey-trot/assets/images/hero/volunteers.jpg",
+    "sponsors": "/events/turkey-trot/assets/images/hero/sponsors.jpg"
+  },
+  "theme": { "primary": "#F4B544", "secondary": "#D9732C", "accent": "#9E3D3D", "light": "#F7F3EC" },
+  "location": {
+    "name": "Port of Newport, South Beach Marina",
+    "city": "Newport, OR",
+    "mapUrl": "https://maps.app.goo.gl/p725yd2daePoEkN3A"
+  },
+  "intro": [
+    "Every Thanksgiving morning, hundreds of runners, walkers, families, and friends gather at the South Beach Marina for one of Newport's favorite holiday traditions: a fun, flat, festive coastal run.",
+    "Whether you're chasing a holiday PR, walking with family, or soaking in the crisp ocean air, the Newport Turkey Trot offers a warm and welcoming atmosphere for all ages."
+  ],
+  "highlights": [
+    { "title": "Flat & Scenic Course", "text": "Run along the marina with postcard views of the Yaquina Bay Bridge." },
+    { "title": "Family-Friendly Fun", "text": "From kids to grandparents to strollers, everyone fits right in." },
+    { "title": "Free Race Photos", "text": "Search by bib, first name, or last name. Every photo is free." },
+    { "title": "Donuts & Hot Drinks", "text": "Celebrate with fresh donuts and warm drinks after you cross the line." },
+    { "title": "Supports Local Families", "text": "A portion of every paid registration supports Food Share of Lincoln County." },
+    { "title": "Dogs Welcome", "text": "Your four-legged turkeys can trot with you, on leash!" }
+  ],
+  "callouts": [
+    {
+      "title": "Join the Team Challenge",
+      "text": "Create or join a team and bring the energy to Thanksgiving morning, whether you're running with family, coworkers, classmates, or friends.",
+      "items": [
+        { "title": "Social Teams", "text": "Families, friends, clubs: the most popular way to trot together." },
+        { "title": "Corporate Challenge", "text": "Rally your workplace and build a healthy holiday tradition." },
+        { "title": "School Challenge", "text": "Sports teams, clubs, or full classrooms: represent your school." }
+      ],
+      "showWhen": "beforeRace"
+    }
+  ],
+  "cause": {
+    "name": "Food Share of Lincoln County",
+    "url": "https://foodsharelc.org/",
+    "donateUrl": "https://ardor.run/turkey-donate",
+    "summary": "A portion of every paid registration supports **Food Share of Lincoln County**, helping local families enjoy a brighter holiday season.",
+    "about": [
+      "The Newport Turkey Trot isn't just a Thanksgiving tradition. It's a way for our coastal community to stand together in support of our neighbors. A portion of every registration goes directly to Food Share of Lincoln County, helping provide food security for thousands of families all year long.",
+      "Food Share of Lincoln County is the central hunger-relief organization serving our region, through food pantries, community partners, home deliveries, emergency support, and hot meal sites."
+    ],
+    "stats": [
+      { "value": "5,600+", "label": "individuals served every month" },
+      { "value": "2,800+", "label": "families supported monthly" },
+      { "value": "4.3 Million", "label": "meals provided last year" },
+      { "value": "18 + 4", "label": "pantries and hot meal sites" }
+    ],
+    "donateNote": "100% of donations made through this link go directly to Food Share of Lincoln County. You can also add a donation during online registration."
+  },
+  "faq": [
+    { "section": "Race Day Basics", "items": [
+      { "q": "Where does the race take place?", "a": "The start and finish are at the **Port of Newport, South Beach Marina**, near Rogue Brewery. [Google Maps](https://maps.app.goo.gl/p725yd2daePoEkN3A)" },
+      { "q": "What time should I arrive?", "a": "Packet pickup opens at **7:30 AM**. Please arrive at least 30 minutes before your distance starts." },
+      { "q": "Where do I park?", "a": "Free parking is available throughout the South Beach Marina." }
+    ] },
+    { "section": "Registration & Check-In", "items": [
+      { "q": "Is there early check-in?", "a": "Yes! Early check-in is Wednesday from 5:30 to 7:00 PM at Arctic Circle, our Title Sponsor." },
+      { "q": "Can I register on race day?", "a": "Yes, race-day registration opens at 7:00 AM. Online registration closes Thursday at 7:00 AM at [ardor.run/turkey-reg](https://ardor.run/turkey-reg). Registering early helps reduce lines." },
+      { "q": "Are shirts included?", "a": "Shirts are optional add-ons and not included with registration. Availability may be limited on race day." },
+      { "q": "What is the refund or transfer policy?", "a": "All registrations are final. You may transfer your entry or switch distances if spots are available." }
+    ] },
+    { "section": "Course & Safety", "items": [
+      { "q": "Is the course flat?", "a": "Yes. Both distances are very flat and follow the scenic marina path. Perfect for PRs, walkers, and strollers." },
+      { "q": "Are strollers and dogs allowed?", "a": "Yes. Friendly, leashed dogs and strollers are welcome; please start toward the back." }
+    ] },
+    { "section": "Results, Awards & Photos", "items": [
+      { "q": "How does timing work?", "a": "The 5K and 10K are chip timed; the chip is built into your bib. Wear it **on the front**, visible at all times, so your time and photos are captured." },
+      { "q": "How are awards handled?", "a": "We use rolling awards: no long ceremony. As soon as category results are confirmed, winners can pick up awards at the finish area." },
+      { "q": "When will results be posted?", "a": "Results are posted live as participants cross the finish line, and you'll get a free SMS text with your result seconds after finishing." },
+      { "q": "Will there be photos?", "a": "Yes! Photos are posted by Tuesday and are searchable by bib number, first name, or last name. Every photo is free." }
+    ] }
+  ],
+  "volunteer": {
+    "intro": "The Newport Turkey Trot runs on community spirit, and volunteers are at the heart of it. Your energy helps create a safe, joyful morning for more than 350 runners, walkers, and families.",
+    "details": [
+      { "title": "Volunteer Shift", "text": "Thanksgiving morning, 7:00 to 10:30 AM at South Beach Marina. Most roles finish earlier." },
+      { "title": "Check-In With Patty", "text": "All volunteers check in with our Volunteer Coordinator, Patty, between 7:00 and 7:20 AM for a role, vest, and briefing." },
+      { "title": "Warm Drinks & Donuts", "text": "Volunteers start the morning with hot coffee, cocoa, and fresh donuts." },
+      { "title": "Age Requirements", "text": "Youth under 14 volunteer with a parent or guardian; teens 14 to 17 may volunteer independently with a signed waiver." }
+    ],
+    "roles": [
+      { "title": "Packet Pickup Crew", "text": "Help runners pick up bibs smoothly and efficiently." },
+      { "title": "Course Marshals", "text": "Stand at key turns, guide runners, cheer them on, and keep the course safe." },
+      { "title": "Kids Run Helpers", "text": "Assist with staging, guide kids on the loop, and keep the finish clear." },
+      { "title": "Finish Line Crew", "text": "Hand out medals, support runners, and keep the finish chute moving." },
+      { "title": "Parking Flow", "text": "Help families find safe, efficient parking during peak arrival." },
+      { "title": "Volunteer Captains", "text": "Experienced volunteers managing Start/Finish, Course, and Kids Run zones. Pre-assigned." }
+    ]
+  },
+  "photos": {
+    "note": "Photos are posted by Tuesday after the race to give our photographers time with their families. Search by bib number, first name, or last name."
+  },
+  "years": {
+    "2019": { "date": "2019-11-28", "timing": { "raceresultEventId": 142022 } },
+    "2020": { "date": "2020-11-26", "timing": { "raceresultEventId": 161865 } },
+    "2021": { "date": "2021-11-25", "timing": { "raceresultEventId": 185908 } },
+    "2022": { "date": "2022-11-24", "timing": { "raceresultEventId": 222569 } },
+    "2023": { "date": "2023-11-23", "timing": { "raceresultEventId": 267437 } },
+    "2024": { "date": "2024-11-28", "timing": { "raceresultEventId": 283020 }, "photos": { "provider": "runsignup", "url": "https://results.runsignup.com/Race/Photos/78304/" } },
+    "2025": { "date": "2025-11-27", "timing": { "raceresultEventId": 322405 } },
+    "2026": {
+      "date": "2026-11-26",
+      "edition": "14th Annual",
+      "registration": {
+        "provider": "runsignup",
+        "runsignupRaceId": 78304,
+        "url": "https://ardor.run/turkey-reg",
+        "closes": "2026-11-26T07:00:00-08:00",
+        "price": 50,
+        "raceDayPrice": 55,
+        "note": "Race shirts available while supplies last."
+      },
+      "races": [
+        { "id": "kids", "name": "Kids Run", "start": "08:50", "kids": true, "photoSearch": "bib-only",
+          "summary": "Fun out-and-back loop for young trotters.", "tags": ["Bib included", "Untimed", "Ages 10 & under"],
+          "course": { "summary": "A short, safe loop close to the Start/Finish area. Volunteers guide runners the entire way, and parents are welcome to jog alongside.", "facts": { "Surface": "Flat pavement", "Supervision": "Kids Run Captain + volunteers" }, "gpx": "/events/turkey-trot/assets/maps/kids-run.gpx" } },
+        { "id": "5k", "name": "5K", "start": "09:20", "distanceKm": 5,
+          "summary": "Flat, scenic coastal course, great for walkers or runners.", "tags": ["Chip timed", "Finisher medal"],
+          "course": { "summary": "A smooth, flat, family-friendly out-and-back along the marina.", "facts": { "Surface": "Flat pavement", "Elevation gain": "54 ft", "Max grade": "1.5%" }, "image": "/events/turkey-trot/assets/images/maps/5k-map.png", "gpx": "/events/turkey-trot/assets/maps/5k.gpx", "interactiveUrl": "https://ridewithgps.com/routes/49086579" } },
+        { "id": "10k", "name": "10K", "start": "09:20", "distanceKm": 10,
+          "summary": "Extended course with more shoreline views.", "tags": ["Chip timed", "Finisher medal"],
+          "course": { "summary": "Follows the 5K route and extends further south along the marina: flat pavement, open views, and an easy out-and-back.", "facts": { "Surface": "Paved marina pathways", "Elevation": "Nearly flat" }, "image": "/events/turkey-trot/assets/images/maps/10k-map.png", "gpx": "/events/turkey-trot/assets/maps/10k.gpx", "interactiveUrl": "https://ridewithgps.com/routes/49086578" } }
+      ],
+      "schedule": [
+        { "group": "Pre-Race", "items": [
+          { "time": "Wed 5:30–7:00 PM", "title": "Early Check-In", "text": "Pick up your bib and optional shirt early at Arctic Circle, our Title Sponsor.", "key": true },
+          { "time": "6:00 AM", "title": "Event Setup", "text": "Course markings, staging, audio, finish arch, and safety checks." },
+          { "time": "7:00–7:20 AM", "title": "Volunteer Check-In", "text": "All volunteers check in with Patty at the volunteer tent." },
+          { "time": "7:30 AM", "title": "Packet Pickup Opens", "text": "Bib pickup begins. Limited day-of registration if the event is not full.", "key": true },
+          { "time": "8:30 AM", "title": "Costume Contest & Team Announcements", "text": "Fun awards plus the roll call for the Largest Team competition." }
+        ] },
+        { "group": "Races", "items": [
+          { "time": "8:50 AM", "title": "Kids Run", "text": "A fun, untimed out-and-back dash for young runners and families.", "key": true },
+          { "time": "9:20 AM", "title": "5K & 10K Start", "text": "A fast, flat course along the marina. Both distances start together.", "key": true }
+        ] },
+        { "group": "Post-Race", "items": [
+          { "time": "9:40–10:30 AM", "title": "Finish Line & Rolling Awards", "text": "Donuts, hot drinks, medals, and age-group awards as runners finish." },
+          { "time": "11:30 AM", "title": "Event Wrap-Up", "text": "Load-out complete and venue closes. Happy Thanksgiving!" }
+        ] }
+      ],
+      "timing": { "raceresultEventId": 420621 },
+      "results": { "final": false },
+      "volunteer": { "url": "https://ardor.run/turkey-vol" },
+      "photos": { "provider": "runsignup", "url": "https://results.runsignup.com/Race/Photos/78304/", "expected": "2026-12-01" },
+      "sponsors": [
+        { "id": "arctic-circle", "tier": "Title Sponsor" },
+        { "id": "oregon-coast-bank", "tier": "Donut Sponsor" },
+        { "id": "port-of-newport", "tier": "Host Partner" },
+        { "id": "city-of-newport", "tier": "Event Support" }
+      ]
+    }
+  },
+  "seo": {
+    "title": "Newport Turkey Trot | Thanksgiving 5K, 10K & Kids Run | Newport, Oregon",
+    "description": "Newport's Thanksgiving morning tradition: flat 5K, 10K and Kids Run at South Beach Marina. Supports Food Share of Lincoln County."
+  }
+}

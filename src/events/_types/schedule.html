@@ -1,0 +1,16 @@
+{{> event-header}}
+<section class="section">
+  <div class="container narrow">
+    {{#if event.location.name}}<p class="lead-copy">Everything happens at <strong>{{event.location.name}}</strong>{{#if event.location.mapUrl}} (<a href="{{event.location.mapUrl}}" target="_blank" rel="noopener">map</a>){{/if}}. Arrive early and enjoy the atmosphere.</p>{{/if}}
+    <div class="schedule-key">
+      {{#each y.schedule}}{{#each items}}{{#if key}}<div class="schedule-key__item"><span>{{time}}</span>{{title}}</div>{{/if}}{{/each}}{{/each}}
+    </div>
+    {{#each y.schedule}}
+    <h2 class="schedule-group">{{group}}</h2>
+    <ol class="timeline">
+      {{#each items}}<li><span class="timeline__time">{{time}}</span><div><h3>{{title}}</h3>{{#if text}}<p>{{md text}}</p>{{/if}}</div></li>{{/each}}
+    </ol>
+    {{/each}}
+  </div>
+</section>
+{{> event-footer-cta}}

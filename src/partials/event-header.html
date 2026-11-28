@@ -1,0 +1,18 @@
+<header class="event-hero{{#if current.id}} event-hero--{{current.id}}{{/if}}" style="--hero-img:url('{{heroFor event current.id}}')">
+  <div class="container">
+    {{#unless current.isOverview}}<p class="event-hero__kicker"><a href="{{event.url}}">{{event.name}}</a></p>{{/unless}}
+    <h1 class="event-hero__title">{{#if current.isOverview}}{{event.name}}{{else}}{{current.label}}{{/if}}</h1>
+    {{#if current.isOverview}}
+      {{#if y.edition}}<p class="event-hero__edition">{{y.edition}}</p>{{/if}}
+      <p class="event-hero__meta">
+        {{#if y.date}}<span>{{date y.date}}{{#if y.endDate}} to {{date y.endDate}}{{/if}}</span>{{else}}<span>Next date coming soon</span>{{/if}}
+        {{#if event.location.name}}<span>{{event.location.name}}{{#if event.location.city}}, {{event.location.city}}{{/if}}</span>{{/if}}
+      </p>
+    {{else}}
+      {{#if y.date}}<p class="event-hero__meta"><span>{{date y.date}}</span></p>{{/if}}
+    {{/if}}
+    {{> event-cta}}
+  </div>
+</header>
+{{> event-subnav}}
+{{> event-status}}
