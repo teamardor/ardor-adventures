@@ -324,3 +324,50 @@ img { max-width: 100%; height: auto; }
 .rr-box.RRPublish div.RRSelectorParent, .rr-box.RRPublish div.RRSelectorParent > div { border-bottom: 0 !important; box-shadow: none; }
 .event-subnav .nav { scrollbar-width: none; }
 .event-subnav .nav::-webkit-scrollbar { display: none; }
+
+/* ---------- RACE|RESULT participant pop-up (lap events, splits) ----------
+   RR adds it to <body>, outside .rr-box. It sets --brandColorDark inline,
+   so !important is needed to recolour its icons. */
+.Popup-Overlay:has(.RRParticipantView) { background: rgba(0, 26, 51, .6); backdrop-filter: blur(2px); }
+.Popup-Overlay:has(.RRParticipantView) > div { background: #fff; border-radius: 1rem; overflow: hidden; box-shadow: 0 20px 60px rgba(0, 0, 0, .35); width: min(95%, 720px) !important; }
+.RRParticipantView { --brandColorDark: var(--aa-navy) !important; font-family: "Lato", system-ui, sans-serif; color: var(--aa-ink); }
+.RRParticipantView .RRTopBar { --brandColorDark: #fff; background: var(--aa-navy); border-radius: 0; height: 52px; }
+.RRParticipantView .RRTopBar .Icon { opacity: .9; }
+.RRParticipantView .RRTopBar .Icon:hover { opacity: 1; }
+.RRParticipantView .RRTopBar .Center::before { content: "Ardor Adventures"; color: rgba(255, 255, 255, .75); font: 600 .85rem "Oswald", sans-serif; text-transform: uppercase; letter-spacing: .1em; }
+.RRParticipantView .RRTopBar .Center { display: flex; align-items: center; justify-content: center; }
+
+/* Runner summary added by rr-embed.js */
+.RRParticipantView .ardor-runner { padding: 1.25rem 1.25rem 1rem; background: var(--event-light, #f4f6f9); border-bottom: 4px solid var(--event-primary, #F8B400); }
+.RRParticipantView .ardor-runner h2 { font: 600 1.6rem "Oswald", sans-serif; text-transform: uppercase; color: var(--aa-navy); margin: 0 0 .75rem; }
+.RRParticipantView .ardor-runner dl { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; }
+.RRParticipantView .ardor-runner dl > div { background: #fff; border-radius: .6rem; padding: .4rem .8rem; min-width: 4.5rem; box-shadow: 0 1px 2px rgba(0, 0, 0, .06); }
+.RRParticipantView .ardor-runner dt { font: 600 .7rem "Oswald", sans-serif; text-transform: uppercase; letter-spacing: .06em; color: var(--aa-muted); }
+.RRParticipantView .ardor-runner dd { margin: 0; font: 600 1.15rem "Oswald", sans-serif; color: var(--aa-navy); font-variant-numeric: tabular-nums; }
+
+/* Lap / split table */
+.RRParticipantView .RRBox { background: transparent; padding: 0 1.25rem 1.25rem; }
+.RRParticipantView .RRBoxHead { font: 600 1rem "Oswald", sans-serif; text-transform: uppercase; letter-spacing: .06em; color: var(--aa-muted) !important; padding: 1rem 0 .5rem; }
+.RRParticipantView .RRResults table { width: 100%; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
+.RRParticipantView .RRResults th {
+  position: sticky; top: 0; z-index: 1; background: #f5f7fa; color: var(--aa-muted);
+  font: 600 .75rem "Oswald", sans-serif; text-transform: uppercase; letter-spacing: .06em;
+  padding: .6rem .7rem !important; border-bottom: 2px solid var(--event-primary, #F8B400);
+}
+.RRParticipantView .RRResults td { padding: .45rem .7rem !important; border-bottom: 1px solid #eef1f5; }
+.RRParticipantView .RRResults tr:nth-child(even) > td { background: #fafbfc; }
+.RRParticipantView .RRResults tr.Hover:hover > td { background: var(--event-light, #f4f6f9); }
+.RRParticipantView .RRResults td:first-child { font: 600 1rem "Oswald", sans-serif; color: var(--aa-navy); width: 3.5rem; }
+.RRParticipantView .RRResults tr.ardor-fastest > td { background: #e8f6ec !important; font-weight: 700; }
+.ardor-fastest__tag { display: inline-block; margin-left: .35rem; padding: .05rem .5rem; border-radius: 2rem; background: #1d7a35; color: #fff; font: 600 .65rem "Oswald", sans-serif; text-transform: uppercase; letter-spacing: .06em; vertical-align: middle; }
+@media (max-width: 640px) {
+  .Popup-Overlay:has(.RRParticipantView) > div { width: 100% !important; border-radius: 0; }
+  .RRParticipantView .ardor-runner { padding: 1rem; }
+  .RRParticipantView .ardor-runner h2 { font-size: 1.35rem; }
+  .RRParticipantView .RRBox { padding: 0 .5rem 1rem; }
+}
+/* Let the lap-table header stick while scrolling (RR's own overflow blocks sticky).
+   Desktop only: on phones RR's sideways scrolling is kept for wide split tables. */
+@media (min-width: 641px) {
+  .RRParticipantView .RRElements, .RRParticipantView .RRResults { overflow: visible !important; }
+}

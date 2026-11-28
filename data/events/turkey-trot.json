@@ -152,7 +152,7 @@
         ] }
       ],
       "timing": { "raceresultEventId": 420621 },
-      "results": { "final": true },
+      "results": { "final": false },
       "volunteer": { "url": "https://ardor.run/turkey-vol" },
       "photos": { "provider": "runsignup", "url": "https://results.runsignup.com/Race/Photos/78304/", "expected": "2026-12-01" },
       "sponsors": [

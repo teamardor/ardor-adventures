@@ -55,6 +55,90 @@
       requestAnimationFrame(function () { pending = false; decorate(box); });
     }).observe(box, { childList: true, subtree: true });
   }
+  // ------------------------------------------------------------------
+  // Participant pop-up (lap events etc.). RR adds it to <body> as
+  // .Popup-Overlay > … > .RRParticipantView. We remember the row that was
+  // clicked so the pop-up can show who it is, and mark the fastest lap.
+  // ------------------------------------------------------------------
+  var lastRunner = null, clickId = 0;
+  document.addEventListener('click', function (e) {
+    var tr = e.target.closest && e.target.closest('.rr-box table.MainTable tr.Hover');
+    if (!tr) return;
+    var table = tr.closest('table');
+    var heads = table.tHead ? Array.prototype.map.call(table.tHead.querySelectorAll('th'), function (th) { return th.textContent.trim(); }) : [];
+    var info = [];
+    Array.prototype.forEach.call(tr.children, function (td, i) {
+      var label = heads[i], value = td.textContent.trim();
+      if (label && value && value !== '-') info.push({ label: label, value: value });
+    });
+    lastRunner = info;
+    clickId++;
+  }, true);
+
+  var TIME = /^(\d+:)?\d{1,2}:\d{2}(\.\d+)?$/;
+  function seconds(t) {
+    return t.split(':').reduce(function (acc, part) { return acc * 60 + parseFloat(part); }, 0);
+  }
+
+  function enhancePopup(view) {
+    var details = view.querySelector('.Details');
+    // 1. Runner summary at the top
+    var old = view.querySelector('.ardor-runner');
+    if (old && old.dataset.click !== String(clickId)) { old.remove(); old = null; }
+    if (details && lastRunner && !old) {
+      var name = lastRunner.filter(function (x) { return /name/i.test(x.label); })[0];
+      var box = document.createElement('div');
+      box.className = 'ardor-runner';
+      box.dataset.click = String(clickId);
+      var h = document.createElement('h2');
+      h.textContent = name ? name.value : 'Result details';
+      box.appendChild(h);
+      var dl = document.createElement('dl');
+      lastRunner.forEach(function (x) {
+        if (x === name) return;
+        var item = document.createElement('div');
+        var dt = document.createElement('dt'); dt.textContent = x.label;
+        var dd = document.createElement('dd'); dd.textContent = x.value.replace(/\.$/, '');
+        item.append(dt, dd);
+        dl.appendChild(item);
+      });
+      box.appendChild(dl);
+      details.prepend(box);
+    }
+    // 2. Fastest lap in any table with a "Lap Time" column
+    view.querySelectorAll('.RRResults table').forEach(function (table) {
+      if (table.dataset.ardorLaps) return;
+      var ths = table.querySelectorAll('th');
+      var col = -1;
+      ths.forEach(function (th, i) { if (col < 0 && /lap\s*time/i.test(th.textContent)) col = i; });
+      if (col < 0) return;
+      var best = null, bestS = Infinity, count = 0;
+      table.querySelectorAll('tbody tr, tr.Hover').forEach(function (tr) {
+        var td = tr.children[col];
+        var t = td && td.textContent.trim();
+        if (!t || !TIME.test(t)) return;
+        count++;
+        var s = seconds(t);
+        if (s > 0 && s < bestS) { bestS = s; best = tr; }
+      });
+      if (best && count > 2) {
+        best.classList.add('ardor-fastest');
+        best.children[col].insertAdjacentHTML('beforeend', ' <span class="ardor-fastest__tag">Fastest</span>');
+      }
+      table.dataset.ardorLaps = '1';
+    });
+  }
+
+  var popupPending = false;
+  new MutationObserver(function () {
+    if (popupPending) return;
+    popupPending = true;
+    requestAnimationFrame(function () {
+      popupPending = false;
+      document.querySelectorAll('.Popup-Overlay .RRParticipantView').forEach(enhancePopup);
+    });
+  }).observe(document.body, { childList: true, subtree: true });
+
   window.ArdorRR = { init: init };
   init(document.querySelectorAll('[data-rr-event]'));
 })();
