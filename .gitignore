@@ -1,29 +1,30 @@
 # ---------------------------------------------------------------
 # Ardor Adventures website: Git ignore rules
+# Patterns are path-agnostic so they also cover legacy/.
 # ---------------------------------------------------------------
 
-# --- Secrets: never commit. Keep values on the server or in GitHub Actions secrets.
+# --- Secrets: never commit. Keep values on the server, in AWS, or in GitHub Actions secrets.
 .env
 .env.*
 !.env.example
-assets/includes/smtp_config.php
-sms/config.php
-contact/contact_secrets.php
+**/smtp_config.php
+**/contact_secrets.php
+**/sms/config.php
 *credentials*.php
 *.pem
 *.key
 
-# --- Personal data and runtime logs/caches written by PHP on the server
-sms/messages.json
-events/*/safety/pfa_logs_*.json
+# --- Personal data and runtime logs/caches written on the server
+**/sms/messages.json
+**/safety/pfa_logs_*.json
 **/*_cache.json
 **/*_interest.json
 error_log
 
 # --- Composer dependencies (restore with: composer install)
-ardor-subscriber/vendor/
+**/vendor/
 
-# --- Build output and tooling (future src/ -> dist/ pipeline)
+# --- Build output and tooling
 node_modules/
 dist/
 .cache/
@@ -48,6 +49,7 @@ dist/
 # --- Editor / OS / sync junk
 _notes/
 .tmp.driveupload/
+.tmp.drivedownload/
 Thumbs.db
 desktop.ini
 .DS_Store
