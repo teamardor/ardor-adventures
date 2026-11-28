@@ -1,0 +1,58 @@
+# ---------------------------------------------------------------
+# Ardor Adventures website: Git ignore rules
+# ---------------------------------------------------------------
+
+# --- Secrets: never commit. Keep values on the server or in GitHub Actions secrets.
+.env
+.env.*
+!.env.example
+assets/includes/smtp_config.php
+sms/config.php
+contact/contact_secrets.php
+*credentials*.php
+*.pem
+*.key
+
+# --- Personal data and runtime logs/caches written by PHP on the server
+sms/messages.json
+events/*/safety/pfa_logs_*.json
+**/*_cache.json
+**/*_interest.json
+error_log
+
+# --- Composer dependencies (restore with: composer install)
+ardor-subscriber/vendor/
+
+# --- Build output and tooling (future src/ -> dist/ pipeline)
+node_modules/
+dist/
+.cache/
+*.log
+
+# --- Large or raw media: keep in S3 / SmugMug, not in Git
+*.mp4
+*.mov
+*.m4v
+*.avi
+*.zip
+*.7z
+*.psd
+*.ai
+*.tif
+*.tiff
+*.heic
+*.raw
+*.cr2
+*.nef
+
+# --- Editor / OS / sync junk
+_notes/
+.tmp.driveupload/
+Thumbs.db
+desktop.ini
+.DS_Store
+*.bak
+*.swp
+.vscode/
+.idea/
+.claude/settings.local.json
