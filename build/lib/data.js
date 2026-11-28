@@ -32,6 +32,28 @@ const PAGE_TYPES = [
   { id: 'sponsors',    label: 'Sponsors',    path: 'sponsors/',    has: (e, y) => !!y.sponsors?.length },
 ];
 
+// Winners per race from an archive: top 3 women and men (or top 3 overall when the list has
+// no gender). Kids races get a finisher count only: no podium for minors.
+function summarize(archive) {
+  return archive.races.map((race) => {
+    const placed = race.results.filter((r) => r.place);
+    const kids = /kid|youth|child/i.test(race.name);
+    const byGender = (g) => placed.filter((r) => r.gender === g)
+      .sort((a, b) => (a.genderPlace || a.place) - (b.genderPlace || b.place)).slice(0, 3)
+      .map((r, i) => ({ pos: i + 1, name: r.name, time: r.time, city: r.city }));
+    const women = byGender('F'), men = byGender('M');
+    const overall = women.length || men.length ? [] : placed.slice(0, 3).map((r, i) => ({ pos: i + 1, name: r.name, time: r.time, city: r.city }));
+    return {
+      name: race.name, finishers: race.finishers, kids,
+      groups: kids ? [] : [
+        women.length && { label: 'Women', people: women },
+        men.length && { label: 'Men', people: men },
+        overall.length && { label: 'Overall', people: overall },
+      ].filter(Boolean),
+    };
+  });
+}
+
 function computeStatus(ev, y, now) {
   if (ev.statusOverride) return ev.statusOverride;
   if (!y.date) return 'tba';
@@ -66,14 +88,28 @@ function loadEvent(file, ctx) {
   // Results: every year that has been raced and has a RACE|RESULT id or an archive file, newest first.
   // Each year gets its own page at /events/<slug>/results/<year>/. Results count as final
   // unless the year says "results": { "final": false } (provisional).
+  // A saved archive (data/results/<slug>/<year>.json, made by build/archive-results.js) adds a
+  // winners summary to that year's page and feeds the runner search.
+  const archiveFor = (k) => {
+    const f = path.join(ctx.root, 'data', 'results', ev.slug, `${k}.json`);
+    return fs.existsSync(f) ? readJson(f) : null;
+  };
   ev.resultYears = yearKeys
-    .filter((k) => (ev.years[k].timing?.raceresultEventId || ev.years[k].results?.archive) && !(ev.years[k].date > now))
+    .filter((k) => (ev.years[k].timing?.raceresultEventId || archiveFor(k)) && !(ev.years[k].date > now))
     .reverse()
-    .map((k) => ({
-      year: k, date: ev.years[k].date, ...ev.years[k].timing, archive: ev.years[k].results?.archive,
-      final: ev.years[k].results?.final !== false, url: `${ev.url}results/${k}/`,
-      eventSlug: ev.slug, eventName: ev.name, eventUrl: ev.url, image: ev.image,
-    }));
+    .map((k) => {
+      const archive = archiveFor(k);
+      const ry = {
+        year: k, date: ev.years[k].date || archive?.date || undefined, ...ev.years[k].timing,
+        final: ev.years[k].results?.final !== false, url: `${ev.url}results/${k}/`,
+        eventSlug: ev.slug, eventName: ev.name, eventUrl: ev.url, image: ev.image,
+        archive: archive ? `/data/results/${ev.slug}/${k}.json` : undefined,
+        summary: archive ? summarize(archive) : undefined,
+      };
+      // Full rows stay out of JSON.stringify (manifest, events.json); the build reads them directly
+      Object.defineProperty(ry, 'archiveData', { value: archive || undefined, enumerable: false });
+      return ry;
+    });
   ev.status = computeStatus(ev, y, now);
   const s = ev.status;
   ev.is = {
@@ -120,7 +156,11 @@ function loadAll(root) {
     content[f.replace(/\.json$/, '').replace(/-([a-z])/g, (m, c) => c.toUpperCase())] = readJson(path.join(dataDir, f));
   }
 
-  return { ...content, site, sponsors, events, listed, upcoming, recent, tba, live, resultsIndex, latestResults, today: ctx.today };
+  // Runner search coverage, shown on /results/
+  const archivedYears = events.flatMap((e) => e.resultYears.filter((r) => r.archive));
+  const runnerSearch = { years: archivedYears.length, events: new Set(archivedYears.map((r) => r.eventSlug)).size };
+
+  return { ...content, runnerSearch, site, sponsors, events, listed, upcoming, recent, tba, live, resultsIndex, latestResults, today: ctx.today };
 }
 
 module.exports = { loadAll, PAGE_TYPES, addDays };

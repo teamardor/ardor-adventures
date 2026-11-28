@@ -19,7 +19,46 @@
       rrp.ShowTimerLogo = false;
       rrp.ShowInfoText = false;
       watchTable(box);
+      prefill(box);
     });
+  }
+
+  // ?find=<name>&race=<race> (links from the runner search): pick the race, then run RR's search.
+  function prefill(box) {
+    var params = new URLSearchParams(location.search);
+    var find = params.get('find'), race = params.get('race');
+    if (!find) return;
+    var wait = function (test, ms) {
+      return new Promise(function (resolve) {
+        var t0 = Date.now();
+        (function poll() { var v = test(); if (v || Date.now() - t0 > ms) resolve(v); else setTimeout(poll, 150); })();
+      });
+    };
+    wait(function () { return box.querySelector('.ListControlSearch input') && box.querySelector('table.MainTable'); }, 15000)
+      .then(function (ready) {
+        if (!ready) return;
+        var select = box.querySelector('select#Contest');
+        if (race && select) {
+          var opt = Array.prototype.find.call(select.options, function (o) { return o.textContent.trim().toLowerCase() === race.toLowerCase(); });
+          if (opt && select.value !== opt.value) {
+            var oldTable = box.querySelector('table.MainTable');
+            select.value = opt.value;
+            select.dispatchEvent(new Event('change', { bubbles: true }));
+            return wait(function () { var t = box.querySelector('table.MainTable'); return t && t !== oldTable; }, 8000);
+          }
+        }
+      })
+      .then(function () {
+        var input = box.querySelector('.ListControlSearch input');
+        if (!input) return;
+        input.value = find;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        input.dispatchEvent(new KeyboardEvent('keyup', { key: 'Enter', keyCode: 13, bubbles: true }));
+        // after RR has redrawn; offset clears the sticky navbar + event menu
+        setTimeout(function () {
+          window.scrollTo({ top: box.getBoundingClientRect().top + window.scrollY - 130, behavior: 'smooth' });
+        }, 500);
+      });
   }
 
   // RR redraws the table when the race, list or search changes, so mark the place column

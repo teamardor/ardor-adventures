@@ -52,3 +52,22 @@ BUILD_DATE=2026-11-26 OUT_DIR=.cache/test node build/build.js
 - No secrets in `data/`: keys named like `token`/`secret`/`password`, or RACE|RESULT URLs containing API keys, stop the build. Secrets belong in the AWS API.
 - Event file name must match its `slug`; sponsors must exist in `sponsors.json`; dates are `YYYY-MM-DD`; start times `HH:MM` (24h).
 - `npm run check` fails on any internal link that doesn't resolve to a page or a redirect.
+
+## Results archive and runner search
+
+Finished results are saved from RACE|RESULT into `data/results/<slug>/<year>.json` (committed, public result fields only). Each archived year gets a winners summary on its results page and is included in **Find a runner** on `/results/`.
+
+```
+npm run archive                         # archive every year that has a key (skips years already saved as final)
+npm run archive -- turkey-trot 2026     # (re)archive one year, e.g. once provisional results are final
+```
+
+Keys go in `.secrets/raceresult.json` (git-ignored), never in `data/`:
+
+```json
+{ "keys": { "420621": "SIMPLE_API_KEY" } }
+```
+
+In RR14, for each event: make one results list with **public fields only** (place, bib, name, race, time, pace, age group, gender, city, laps/miles), then Settings → API → Simple API → add a key for that list. Any other field (phone, email, shirt size…) is dropped by the archive script anyway, but don't include them.
+
+Kids races are left out of the runner name search and get no podium in the winners summary.

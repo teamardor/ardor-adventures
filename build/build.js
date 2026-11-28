@@ -150,6 +150,24 @@ const resultsManifest = {
   events: data.resultsIndex.map((e) => ({ slug: e.slug, name: e.name, url: `${e.url}results/`, years: e.resultYears })),
 };
 write(path.join(DIST, 'data/results-manifest.json'), JSON.stringify(resultsManifest, null, 2));
+
+// Archived results: published as-is, plus one compact runner-search index across all of them.
+// Kids races stay out of the name search (privacy for minors), like bib-only kids photo search.
+const runnerIndex = { generated: new Date().toISOString(), events: [], years: 0, rows: [] };
+for (const ev of data.events) {
+  const archived = ev.resultYears.filter((r) => r.archiveData);
+  if (!archived.length) continue;
+  const ei = runnerIndex.events.push([ev.slug, ev.name]) - 1;
+  for (const ry of archived) {
+    runnerIndex.years++;
+    write(path.join(DIST, ry.archive), JSON.stringify(ry.archiveData));
+    for (const race of ry.archiveData.races) {
+      if (/kid|youth|child/i.test(race.name)) continue;
+      for (const r of race.results) runnerIndex.rows.push([r.name, ei, Number(ry.year), race.name, r.place || null, r.time || '', r.division || '']);
+    }
+  }
+}
+write(path.join(DIST, 'data/runner-index.json'), JSON.stringify(runnerIndex));
 write(path.join(DIST, 'data/events.json'), JSON.stringify(data.listed.map((e) => ({
   slug: e.slug, name: e.name, url: e.url, status: e.status, date: e.year.date || null, endDate: e.year.endDate || null,
   location: e.location?.name || null, distances: (e.year.races || []).map((r) => r.name),

@@ -13,6 +13,28 @@
 
     {{#with ry}}
     {{#unless final}}<p class="results-notice"><span class="badge text-bg-warning">Provisional</span> These results may still change. Spot a problem? <a href="/contact/">Let us know</a> and we'll fix it before they're final.</p>{{/unless}}
+
+    {{#if summary}}
+    <div class="winners">
+      {{#each summary}}
+      <article class="winners__race">
+        <header><h2>{{name}}</h2><span>{{finishers}} finishers</span></header>
+        {{#if groups}}
+        <div class="winners__groups">
+          {{#each groups}}
+          <div class="winners__group">
+            <h3>{{label}}</h3>
+            <ol>{{#each people}}<li class="pos-{{pos}}"><span class="winners__pos">{{pos}}</span><span class="winners__name">{{name}}</span><span class="winners__time">{{time}}</span></li>{{/each}}</ol>
+          </div>
+          {{/each}}
+        </div>
+        {{else}}<p class="winners__note">{{#if kids}}Every kid's a winner!{{/if}}</p>{{/if}}
+      </article>
+      {{/each}}
+    </div>
+    <h2 class="section-title h4 mt-5">Full results</h2>
+    {{/if}}
+
     <p class="results-tip">Pick a race and list, search by name or bib, and tap <strong>⋯</strong> on a row for the finisher certificate.</p>
     {{#if raceresultEventId}}
     <div class="rr-box" data-rr-event="{{raceresultEventId}}" data-rr-view="results"><p class="rr-loading">Loading results…</p></div>

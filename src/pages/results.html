@@ -1,8 +1,21 @@
-<!-- {"title": "Race Results | Ardor Adventures", "heading": "Race results", "subheading": "Every Ardor Adventures race, every year.", "description": "Race results for every Ardor Adventures event: search by event or year, then by runner name or bib."} -->
+<!-- {"title": "Race Results | Ardor Adventures", "heading": "Race results", "subheading": "Every Ardor Adventures race, every year.", "description": "Race results for every Ardor Adventures event: find a runner across every year, or browse by event.", "scripts": ["/assets/js/runner-search.js"]} -->
 {{> page-hero}}
 
 {{#if data.live}}
 <div class="status-bar status-bar--race-week"><div class="container">{{#each data.live}}<strong>{{name}}</strong>{{#if is.raceDay}} is racing today{{else}} is this week{{/if}}. {{/each}}<a href="/live/">Live results &amp; updates</a></div></div>
+{{/if}}
+
+{{#if data.runnerSearch.years}}
+<section class="section pb-0">
+  <div class="container">
+    <div class="runner-search">
+      <label for="runnerSearch" class="section-title h3 d-block mb-2">Find a runner</label>
+      <input id="runnerSearch" class="form-control form-control-lg" type="search" placeholder="Type a name, e.g. Jane Smith" autocomplete="off" spellcheck="false">
+      <p class="small mt-2 mb-0">Searches {{data.runnerSearch.years}} archived race years across {{data.runnerSearch.events}} events. More years are added as they're archived.</p>
+      <div id="runnerResults" class="runner-results" aria-live="polite" hidden></div>
+    </div>
+  </div>
+</section>
 {{/if}}
 
 <section class="section pb-0">
