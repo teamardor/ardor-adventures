@@ -181,8 +181,112 @@ img { max-width: 100%; height: auto; }
 .year-tabs a { display: inline-block; padding: .3rem .85rem; border-radius: 2rem; border: 1px solid #cfd6df; text-decoration: none; font-weight: 700; color: var(--aa-navy); }
 .year-tabs a:hover { border-color: var(--aa-navy); }
 .year-tabs a.active { background: var(--event-primary); border-color: var(--event-primary); color: var(--aa-navy-dark); }
-.results-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 1rem; }
-.results-tip { color: var(--aa-muted); max-width: 26rem; }
+.results-tip { color: var(--aa-muted); font-size: .95rem; margin-bottom: 1rem; }
+.results-notice { background: #fff8e1; border-left: 4px solid #ffc107; border-radius: .5rem; padding: .75rem 1rem; }
+
+/* =====================================================================
+   RACE|RESULT embed, brand layer.
+   RR's own style.css (scoped to .RRPublish) handles layout and behaviour
+   (mobile selector, expandable rows, favourites). Everything here repeats
+   RR's selectors with a .rr-box prefix so ours win, and only changes looks.
+   ===================================================================== */
+.rr-box.RRPublish {
+  --brandColorDark: var(--aa-navy);
+  --rr-line: #e6eaf0;
+  --rr-head: #f5f7fa;
+  font-size: 1rem;
+  background: #fff;
+  border: 1px solid var(--rr-line);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .06);
+  padding: 1rem;
+  min-height: 12rem;
+}
+
+/* Toolbar: search + favourites */
+.rr-box.RRPublish div.ListControl { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: .75rem; }
+.rr-box.RRPublish div.ListControl > div.ListControlSearch { flex: 1 1 18rem; display: flex; gap: .5rem; width: auto !important; }
+.rr-box.RRPublish div.ListControl > div.ListControlSearch > input {
+  flex: 1; width: auto !important; height: 46px; font-size: 1rem;
+  border: 1px solid #cfd6df; border-radius: 2rem; padding: 0 1rem 0 2.6rem;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%235b6776' stroke-width='2.5' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 1rem center;
+  box-shadow: none; outline: none;
+}
+.rr-box.RRPublish div.ListControl > div.ListControlSearch > input:focus { border-color: var(--aa-navy); box-shadow: 0 0 0 3px rgba(0, 51, 102, .15); }
+.rr-box.RRPublish div.ListControl > div.ListControlSearch > button.btnFavorites {
+  width: 46px !important; height: 46px; margin: 0; flex: none; border-radius: 50%;
+  border: 1px solid #cfd6df; background-color: #fff;
+}
+.rr-box.RRPublish div.ListControl > div.ListControlSearch > button.btnFavorites.checked { background-color: #fff4ba; border-color: #f0c400; }
+.rr-box.RRPublish div.ListControl > div.ListControlSearch > button.btnClearSearch { height: 46px; border-radius: 2rem; border: 1px solid #cfd6df; background: var(--aa-muted); }
+.rr-box.RRPublish div.ListControl > div.ListControlPDF { width: auto; font-weight: 700; color: var(--aa-navy); padding: .5rem .5rem .5rem 1.6rem; background-position: 0 center; }
+.rr-box.RRPublish div.ListControl > div.ListBack { width: auto; font-weight: 700; padding: .4rem .8rem; border: 1px solid #cfd6df; border-radius: 2rem; }
+
+/* Race / list selectors as rounded dropdown "pills" */
+.rr-box.RRPublish div.RRSelectorParent { margin-bottom: 1rem; }
+.rr-box.RRPublish div.RRSelectorParent > div.RRSelectorDesktop { gap: .5rem; min-width: 0; width: 100%; }
+.rr-box.RRPublish div.RRSelectorParent > div.RRSelectorDesktop > div {
+  flex: 0 1 16rem; max-width: none; padding: 0; border: 1px solid #cfd6df !important; border-radius: .6rem; background: #fff;
+}
+.rr-box.RRPublish div.RRSelectorParent > div.RRSelectorDesktop > div:hover { border-color: var(--aa-navy) !important; }
+.rr-box.RRPublish div.RRSelectorParent > div.RRSelectorDesktop > div > span {
+  top: .35rem; left: .85rem; font: 600 .7rem "Oswald", sans-serif; text-transform: uppercase; letter-spacing: .06em; color: var(--aa-muted);
+}
+.rr-box.RRPublish div.RRSelectorParent > div.RRSelectorDesktop > div > select {
+  font: 700 1rem "Lato", sans-serif; color: var(--aa-ink); padding: .8rem 2.2rem .8rem .85rem; appearance: none; -webkit-appearance: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23003366' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right .85rem center;
+}
+.rr-box.RRPublish div.RRSelectorParent > div.RRSelectorDesktop > div.hasLabel > select { padding-top: 1.4rem; padding-bottom: .45rem; }
+.rr-box.RRPublish div.RRSelectorParent > div.RRSelectorDesktop > div:not(.hasLabel)::before {
+  content: "Race"; position: absolute; top: .35rem; left: .85rem; font: 600 .7rem "Oswald", sans-serif; text-transform: uppercase; letter-spacing: .06em; color: var(--aa-muted);
+}
+.rr-box.RRPublish div.RRSelectorParent > div.RRSelectorDesktop > div:not(.hasLabel) > select { padding-top: 1.4rem; padding-bottom: .45rem; }
+.rr-box.RRPublish div.RRSelectorParent > div.RRSelectorMobile { gap: .5rem; }
+.rr-box.RRPublish div.RRSelectorParent > div.RRSelectorMobile > div { box-shadow: none; border: 1px solid #cfd6df; border-radius: .6rem; background: #fff; }
+.rr-box.RRPublish div.RRSelectorParent > div.RRSelectorMobile > div > div { font-weight: 700; color: var(--aa-ink); }
+
+/* Results table */
+.rr-box.RRPublish div.MainDiv { overflow-x: auto; }
+.rr-box.RRPublish table.MainTable { width: 100%; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
+.rr-box.RRPublish table.MainTable > thead th {
+  background: var(--rr-head); color: var(--aa-muted); font: 600 .8rem "Oswald", sans-serif; text-transform: uppercase; letter-spacing: .06em;
+  padding: .7rem .6rem !important; border-bottom: 2px solid var(--event-primary); white-space: nowrap; cursor: pointer;
+}
+.rr-box.RRPublish table.MainTable > thead th:first-child { border-top-left-radius: .5rem; }
+.rr-box.RRPublish table.MainTable > thead th:last-child { border-top-right-radius: .5rem; }
+.rr-box.RRPublish table.MainTable > tbody > tr > td { padding: .5rem .6rem !important; vertical-align: middle; }
+.rr-box.RRPublish table.MainTable > tbody > tr.LastRecordLine:not(.open) > td { border-bottom: 1px solid var(--rr-line); }
+.rr-box.RRPublish tr.Hover:hover, .rr-box.RRPublish tr.Hover.open { background-color: var(--event-light); }
+.rr-box.RRPublish table.MainTable td.listGrouping {
+  background: var(--aa-navy); color: #fff; font: 600 1rem "Oswald", sans-serif; text-transform: uppercase; letter-spacing: .06em;
+  padding: .55rem .8rem !important; border-radius: .4rem;
+}
+.rr-box.RRPublish table.MainTable > tbody > tr:has(> td.listGrouping) > td { border-bottom: 0; }
+.rr-box.RRPublish table.MainTable > tbody > tr:has(> td.listGrouping) + tr > td { padding-top: .8rem !important; }
+/* Place and name columns */
+.rr-box.RRPublish table.MainTable tr.Hover > td.rr-place-cell { font: 600 1.05rem "Oswald", sans-serif; color: var(--aa-navy); white-space: nowrap; }
+.rr-box.RRPublish table.MainTable tr.Hover a { color: var(--aa-navy); font-weight: 700; }
+/* Podium: rr-embed.js adds .rr-podium-1/2/3 to rows placed 1st-3rd */
+.rr-box.RRPublish tr.rr-podium > td.rr-place-cell span.rr-place {
+  display: inline-grid; place-items: center; min-width: 2rem; height: 2rem; border-radius: 50%; font-size: .95rem; color: #fff;
+}
+.rr-box.RRPublish tr.rr-podium-1 > td.rr-place-cell span.rr-place { background: #d4a017; }
+.rr-box.RRPublish tr.rr-podium-2 > td.rr-place-cell span.rr-place { background: #8e9aa6; }
+.rr-box.RRPublish tr.rr-podium-3 > td.rr-place-cell span.rr-place { background: #b0703c; }
+/* "..." expander and favourite star */
+.rr-box.RRPublish table.hasBrokeCols > tbody > tr.Hover > td:first-child:after { background-color: var(--rr-head); color: var(--aa-navy); border-radius: 50%; width: 24px; height: 24px; line-height: 20px; }
+.rr-box.RRPublish table.hasBrokeCols > tbody > tr.brokeCols { background-color: var(--event-light); }
+.rr-box.RRPublish table.hasBrokeCols > tbody > tr.brokeCols > td { padding: .5rem .6rem .75rem 2.6rem !important; border-bottom: 1px solid var(--rr-line); }
+.rr-box.RRPublish table.hasBrokeCols > tbody > tr.brokeCols a {
+  display: inline-block; margin-top: .25rem; padding: .3rem .9rem; border-radius: 2rem; background: var(--event-primary); color: var(--aa-navy-dark);
+  font: 600 .85rem "Oswald", sans-serif; text-transform: uppercase; letter-spacing: .04em; text-decoration: none;
+}
+.rr-box.RRPublish div.ListHeaderFooter { color: var(--aa-muted); padding: .75rem .25rem 0; }
+@media (max-width: 640px) {
+  .rr-box.RRPublish { padding: .5rem; border-radius: .5rem; }
+  .rr-box.RRPublish table.MainTable > tbody > tr > td, .rr-box.RRPublish table.MainTable > thead th { padding: .5rem .35rem !important; }
+  .rr-box.RRPublish tr.rr-podium > td.rr-place-cell span.rr-place { min-width: 1.6rem; height: 1.6rem; font-size: .85rem; }
+}
 
 /* ---------- Sponsors ---------- */
 .sponsor-logos { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2rem 3rem; }
@@ -217,3 +321,6 @@ img { max-width: 100%; height: auto; }
 .footer-title { font-size: 1rem; text-transform: uppercase; color: var(--aa-gold); letter-spacing: .08em; }
 .site-footer li { margin-bottom: .35rem; }
 .social-links a { display: inline-flex; padding: .25rem; }
+.rr-box.RRPublish div.RRSelectorParent, .rr-box.RRPublish div.RRSelectorParent > div { border-bottom: 0 !important; box-shadow: none; }
+.event-subnav .nav { scrollbar-width: none; }
+.event-subnav .nav::-webkit-scrollbar { display: none; }

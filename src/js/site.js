@@ -8,6 +8,13 @@
     onScroll();
   }
 
+  // Event sub-menu scrolls sideways on phones: bring the current page's tab into view
+  var activeTab = document.querySelector('.event-subnav .nav-link.active');
+  if (activeTab) {
+    var bar = activeTab.closest('.nav');
+    bar.scrollLeft = activeTab.offsetLeft - (bar.clientWidth - activeTab.offsetWidth) / 2;
+  }
+
   // Countdown labels: keep "N days to go" correct even if the page was built days ago
   document.querySelectorAll('[data-countdown]').forEach(function (el) {
     var p = el.dataset.countdown.split('-').map(Number);

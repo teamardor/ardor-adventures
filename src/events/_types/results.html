@@ -12,14 +12,8 @@
     {{/if}}
 
     {{#with ry}}
-    <div class="results-head">
-      <div>
-        <h2 class="section-title mb-1">{{year}} results {{#unless final}}<span class="badge text-bg-warning align-middle">Provisional</span>{{/unless}}</h2>
-        {{#if date}}<p class="text-body-secondary mb-0">{{date date}}</p>{{/if}}
-      </div>
-      <p class="results-tip mb-0">Search by name or bib, then select a runner for splits and their finisher certificate.</p>
-    </div>
-    {{#unless final}}<p class="alert alert-warning">These results are provisional. Spot a problem? <a href="/contact/">Let us know</a> and we'll fix it before they're final.</p>{{/unless}}
+    {{#unless final}}<p class="results-notice"><span class="badge text-bg-warning">Provisional</span> These results may still change. Spot a problem? <a href="/contact/">Let us know</a> and we'll fix it before they're final.</p>{{/unless}}
+    <p class="results-tip">Pick a race and list, search by name or bib, and tap <strong>⋯</strong> on a row for the finisher certificate.</p>
     {{#if raceresultEventId}}
     <div class="rr-box" data-rr-event="{{raceresultEventId}}" data-rr-view="results"><p class="rr-loading">Loading results…</p></div>
     <p class="small text-body-secondary mt-3">Results not showing? <a href="https://my.raceresult.com/{{raceresultEventId}}/" rel="noopener">View them on RACE|RESULT</a>.</p>
