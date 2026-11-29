@@ -40,5 +40,9 @@
     {
       "title": "Optional commemorative shirts available."
     }
-  ]
+  ],
+  "theme": {
+    "preset": "loyalty-days"
+  },
+  "comingSoon": true
 }

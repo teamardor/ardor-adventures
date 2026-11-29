@@ -36,5 +36,9 @@
     {
       "title": "Live band, free beer for 21+, gourmet ice pops, and a summer solstice celebration!"
     }
-  ]
+  ],
+  "theme": {
+    "preset": "solstice"
+  },
+  "comingSoon": true
 }

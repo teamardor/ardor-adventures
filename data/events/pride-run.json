@@ -33,6 +33,22 @@
       "volunteer": {
         "url": "https://ardor.run/pride-vol"
       }
+    },
+    "2027": {
+      "races": [
+        {
+          "id": "5k",
+          "name": "5K"
+        },
+        {
+          "id": "kids-run",
+          "name": "Kids Run"
+        }
+      ],
+      "registration": {
+        "url": "https://ardor.run/pride-reg",
+        "opens": "2027-02-01"
+      }
     }
   },
   "image": "/assets/images/events/pride-run.jpg",
@@ -43,5 +59,9 @@
     {
       "title": "Support local LGBTQ+ initiatives"
     }
-  ]
+  ],
+  "theme": {
+    "preset": "pride"
+  },
+  "comingSoon": true
 }

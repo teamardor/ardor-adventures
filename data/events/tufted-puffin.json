@@ -53,5 +53,9 @@
     {
       "title": "Great for personal distance records or team camaraderie"
     }
-  ]
+  ],
+  "theme": {
+    "preset": "puffin"
+  },
+  "comingSoon": true
 }

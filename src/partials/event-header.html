@@ -18,3 +18,4 @@
 </header>
 {{> event-subnav}}
 {{#unless ry}}{{> event-status}}{{/unless}}
+{{#if event.comingSoon}}<div class="wip-bar"><div class="container">{{#if event.comingSoonNote}}<strong>Website coming soon.</strong> {{md event.comingSoonNote}}{{else}}<strong>New website in progress.</strong> We're moving {{event.name}} to our new site, so some details are still on the way.{{/if}}{{#if event.hasPage.results}} <a href="{{event.url}}results/">Past results</a> are ready now.{{/if}}</div></div>{{/if}}

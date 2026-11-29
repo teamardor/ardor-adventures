@@ -16,7 +16,7 @@ const FIELDS = {
   age: ['Age', 'age'],
   gender: ['Gender', 'Sex'],
   division: ['AgeGroup', 'AG', 'Age Group', 'Division'],
-  divisionPlace: ['AgeGroupRank', 'AgeGroupPlace', 'RankAG', 'AG Place', 'Division Place'],
+  divisionPlace: ['AgeGroupRank', 'AgeGroupPlace', 'RankAG', 'AG Place', 'Division Place', 'DivisionPlace', 'DivisionRank'],
   genderPlace: ['GenderRank', 'GenderPlace', 'RankG', 'Gender Place'],
   city: ['CityState', 'City', 'City, State', 'Location'],
   team: ['Team', 'TeamName', 'Team Name'],

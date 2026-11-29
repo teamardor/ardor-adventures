@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Lato:wght@400;700&display=swap">
 <link rel="stylesheet" href="{{asset "/assets/vendor/bootstrap-5.3.3/bootstrap.min.css"}}">
 <link rel="stylesheet" href="{{asset "/assets/css/ardor.css"}}">
-{{#with event.theme}}<style>:root{ {{#if primary}}--event-primary:{{primary}};{{/if}}{{#if secondary}}--event-secondary:{{secondary}};{{/if}}{{#if accent}}--event-accent:{{accent}};{{/if}}{{#if light}}--event-light:{{light}};{{/if}} }</style>{{/with}}
+{{#if event.themeCss}}<style>:root{ {{{event.themeCss}}} }</style>{{/if}}
 {{#if page.rr}}<script src="https://my.raceresult.com/RRPublish/load.js.php?lang=en"></script>{{/if}}
 {{#if event}}<script type="application/ld+json">{{> event-jsonld}}</script>{{/if}}
 {{#if site.analyticsId}}<script async src="https://www.googletagmanager.com/gtag/js?id={{site.analyticsId}}"></script>

@@ -42,6 +42,27 @@
       "volunteer": {
         "url": "https://ardor.run/shamrock-vol/"
       }
+    },
+    "2027": {
+      "date": "2027-03-13",
+      "registration": {
+        "url": "https://ardor.run/shamrock-reg",
+        "opens": "2026-12-15"
+      },
+      "races": [
+        {
+          "id": "half-marathon",
+          "name": "Half Marathon"
+        },
+        {
+          "id": "5k",
+          "name": "5K"
+        },
+        {
+          "id": "kids-run",
+          "name": "Kids Run"
+        }
+      ]
     }
   },
   "image": "/assets/images/events/shamrock-run.jpg",
@@ -61,5 +82,10 @@
     {
       "title": "Prize for the best-dressed participant—show off your Irish spirit!"
     }
-  ]
+  ],
+  "needsReview": "2027: start times, prices, course maps and race details still to move from the old site.",
+  "theme": {
+    "preset": "st-patricks"
+  },
+  "comingSoon": true
 }

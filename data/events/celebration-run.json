@@ -72,5 +72,9 @@
     {
       "title": "Flat and fast 10K & 5K courses—perfect for a PR."
     }
-  ]
+  ],
+  "theme": {
+    "preset": "independence"
+  },
+  "comingSoon": true
 }

@@ -1,0 +1,53 @@
+{
+  "slug": "super-el-nino",
+  "name": "Super El Niño Endurance Run",
+  "shortName": "Super El Niño",
+  "tagline": "Six hours. Whatever the Pacific throws at you.",
+  "oneTime": true,
+  "location": {
+    "city": "Newport, OR"
+  },
+  "intro": [
+    "A one-time, 6-hour endurance run built around the extra rain a Super El Niño winter brings to the Oregon Coast. Run as many laps as you can in six hours, rain or shine (probably rain)."
+  ],
+  "highlights": [
+    {
+      "title": "Six hours, your pace",
+      "text": "Run, walk or both. Your total distance in six hours is your result."
+    },
+    {
+      "title": "Weather included",
+      "text": "Built for a wet El Niño winter. Rain is a feature, not a bug."
+    },
+    {
+      "title": "One time only",
+      "text": "This event is for 2027 only."
+    }
+  ],
+  "years": {
+    "2027": {
+      "date": "2027-01-30",
+      "races": [
+        {
+          "id": "6hr",
+          "name": "6 Hour",
+          "start": "10:00",
+          "summary": "As many laps as you can in six hours.",
+          "tags": [
+            "Chip timed",
+            "Lap course"
+          ]
+        }
+      ],
+      "registration": {
+        "opens": "2026-12-07"
+      }
+    }
+  },
+  "needsReview": "Location, loop course and lap distance, price, registration link, theme and image.",
+  "theme": {
+    "preset": "pacific-storm"
+  },
+  "comingSoon": true,
+  "comingSoonNote": "This is a brand-new event: course, price and registration details are on the way."
+}

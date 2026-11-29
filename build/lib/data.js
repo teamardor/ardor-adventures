@@ -3,6 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const { parseDay } = require('./helpers');
+const { resolveTheme } = require('./themes');
 
 const readJson = (file) => {
   try { return JSON.parse(fs.readFileSync(file, 'utf8')); }
@@ -30,22 +31,24 @@ const PAGE_TYPES = [
   { id: 'volunteer',   label: 'Volunteer',   path: 'volunteer/',   has: (e, y) => !!(e.volunteer || y.volunteer?.url) },
   { id: 'our-cause',   label: 'Our Cause',   path: 'our-cause/',   has: (e) => !!e.cause?.about },
   { id: 'sponsors',    label: 'Sponsors',    path: 'sponsors/',    has: (e, y) => !!y.sponsors?.length },
+  // Staff tool, not in the event menu: offline sign-out/sign-in kiosk for untimed group runs
+  { id: 'check-in',    label: 'Check-In',    path: 'check-in/',    has: (e) => !!e.checkIn, inNav: false },
 ];
 
 // Winners per race from an archive: top 3 women and men (or top 3 overall when the list has
 // no gender). Kids races get a finisher count only: no podium for minors.
 function summarize(archive) {
-  return archive.races.map((race) => {
+  // Kids races get no card at all: their times stay in the full results below.
+  return archive.races.filter((race) => !/kid|youth|child/i.test(race.name)).map((race) => {
     const placed = race.results.filter((r) => r.place);
-    const kids = /kid|youth|child/i.test(race.name);
     const byGender = (g) => placed.filter((r) => r.gender === g)
       .sort((a, b) => (a.genderPlace || a.place) - (b.genderPlace || b.place)).slice(0, 3)
       .map((r, i) => ({ pos: i + 1, name: r.name, time: r.time, city: r.city }));
     const women = byGender('F'), men = byGender('M');
     const overall = women.length || men.length ? [] : placed.slice(0, 3).map((r, i) => ({ pos: i + 1, name: r.name, time: r.time, city: r.city }));
     return {
-      name: race.name, finishers: race.finishers, kids,
-      groups: kids ? [] : [
+      name: race.name, finishers: race.finishers,
+      groups: [
         women.length && { label: 'Women', people: women },
         men.length && { label: 'Men', people: men },
         overall.length && { label: 'Overall', people: overall },
@@ -76,6 +79,12 @@ function loadEvent(file, ctx) {
   ev.year = y;
   ev.url = `/events/${ev.slug}/`;
   ev.listed = ev.listed !== false;
+
+  // Theme: preset from data/themes.json + overrides -> CSS variables (motif, readable text colours)
+  const th = resolveTheme(ev.theme, ctx.themes, ev._file);
+  if (th.errors.length) throw new Error(th.errors.join('; '));
+  ev.theme = th.theme;
+  ev.themeCss = th.css;
 
   // Sponsors: resolve ids to sponsor records
   y.sponsorList = (y.sponsors || []).map((s) => {
@@ -118,6 +127,8 @@ function loadEvent(file, ctx) {
     regOpen: (s === 'registration' || s === 'race-week') && !!y.registration?.url,
     beforeRace: ['upcoming', 'registration', 'race-week'].includes(s),
   };
+  // "Online registration opens <date>" while that date is still ahead
+  ev.regOpens = y.registration?.opens && now < y.registration.opens ? y.registration.opens : null;
   ev.daysToGo = y.date && now < y.date ? daysBetween(now, y.date) : null;
   ev.isPast = !y.date || now > (y.endDate || y.date);
   ev.recentlyFinished = !!y.date && ev.isPast && daysBetween(y.endDate || y.date, now) <= 21;
@@ -126,6 +137,13 @@ function loadEvent(file, ctx) {
   ev.pages = PAGE_TYPES.filter((p) => !hidden.has(p.id) && p.has(ev, y, s))
     .map((p) => ({ ...p, has: undefined, label: ev.pageLabels?.[p.id] || p.label, url: ev.url + p.path }));
   ev.hasPage = Object.fromEntries(ev.pages.map((p) => [p.id, true]));
+  if (ev.checkIn) {
+    const year = (y.date || '').slice(0, 4);
+    ev.checkInConfig = {
+      key: `${ev.slug}-${year}`, slug: ev.slug, name: ev.name, year, date: y.date || null,
+      routes: (y.races || []).map((r) => ({ name: r.name, checkAfterHours: ev.checkIn.checkAfterHours?.[r.id] ?? null })),
+    };
+  }
   return ev;
 }
 
@@ -133,7 +151,9 @@ function loadAll(root) {
   const dataDir = path.join(root, 'data');
   const site = readJson(path.join(dataDir, 'site.json'));
   const sponsors = readJson(path.join(dataDir, 'sponsors.json'));
-  const ctx = { root, sponsors, today: today() };
+  const themesFile = path.join(dataDir, 'themes.json');
+  const themes = fs.existsSync(themesFile) ? readJson(themesFile) : {};
+  const ctx = { root, sponsors, themes, today: today() };
   const events = fs.readdirSync(path.join(dataDir, 'events'))
     .filter((f) => f.endsWith('.json'))
     .map((f) => loadEvent(path.join(dataDir, 'events', f), ctx));
@@ -152,7 +172,7 @@ function loadAll(root) {
 
   // Any other data/*.json (staff, team-ardor, faq, ...) is available to templates as data.<name>
   const content = {};
-  for (const f of fs.readdirSync(dataDir).filter((f) => f.endsWith('.json') && !['site.json', 'sponsors.json'].includes(f))) {
+  for (const f of fs.readdirSync(dataDir).filter((f) => f.endsWith('.json') && !['site.json', 'sponsors.json', 'themes.json'].includes(f))) {
     content[f.replace(/\.json$/, '').replace(/-([a-z])/g, (m, c) => c.toUpperCase())] = readJson(path.join(dataDir, f));
   }
 

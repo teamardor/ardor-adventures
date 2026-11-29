@@ -40,6 +40,34 @@
       "volunteer": {
         "url": "https://ardor.run/lchalf-vol/"
       }
+    },
+    "2027": {
+      "races": [
+        {
+          "id": "half-marathon",
+          "name": "Half Marathon"
+        },
+        {
+          "id": "half-marathon-walk",
+          "name": "Half Marathon Walk"
+        },
+        {
+          "id": "10k",
+          "name": "10K"
+        },
+        {
+          "id": "5k",
+          "name": "5K"
+        },
+        {
+          "id": "kids-run",
+          "name": "Kids Run"
+        }
+      ],
+      "registration": {
+        "url": "https://ardor.run/lchalf-reg",
+        "opens": "2027-01-15"
+      }
     }
   },
   "image": "/assets/images/events/lincoln-city-half.jpg",
@@ -53,5 +81,9 @@
     {
       "title": "Scenic course with mostly flat terrain and a challenging hill at the finish."
     }
-  ]
+  ],
+  "theme": {
+    "preset": "coastal-kites"
+  },
+  "comingSoon": true
 }

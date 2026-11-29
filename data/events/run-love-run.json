@@ -69,5 +69,9 @@
     {
       "title": "Red rose for every runner as they cross the finish line"
     }
-  ]
+  ],
+  "theme": {
+    "preset": "valentines"
+  },
+  "comingSoon": true
 }

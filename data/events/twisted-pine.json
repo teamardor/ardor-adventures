@@ -49,6 +49,26 @@
           "name": "Half Marathon"
         }
       ]
+    },
+    "2027": {
+      "races": [
+        {
+          "id": "5k",
+          "name": "5K"
+        },
+        {
+          "id": "10k",
+          "name": "10K"
+        },
+        {
+          "id": "half-marathon",
+          "name": "Half Marathon"
+        }
+      ],
+      "registration": {
+        "url": "https://ardor.run/twisted-reg",
+        "opens": "2027-02-01"
+      }
     }
   },
   "image": "/assets/images/events/twisted-pine.jpg",
@@ -62,5 +82,9 @@
     {
       "title": "Exclusive finisher medal"
     }
-  ]
+  ],
+  "theme": {
+    "preset": "forest"
+  },
+  "comingSoon": true
 }

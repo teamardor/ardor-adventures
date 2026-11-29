@@ -5,7 +5,7 @@
     <h3 class="event-card__title"><a href="{{url}}">{{name}}</a></h3>
     {{#if year.races}}<p class="event-card__races">{{#each year.races}}{{name}}{{#unless @last}} · {{/unless}}{{/each}}</p>{{/if}}
     <p class="event-card__status status-{{status}}">
-      {{#if is.regOpen}}Registration open{{/if}}{{#if is.raceDay}}Race day!{{/if}}{{#if is.upcoming}}Coming soon{{/if}}{{#if is.postRace}}{{#if year.date}}Last run {{dateShort year.date}}{{/if}}{{/if}}{{#if is.tba}}Date TBA{{/if}}
+      {{#if regOpens}}Registration opens {{dateShort regOpens}}{{else}}{{#if is.regOpen}}Registration open{{/if}}{{#if is.raceDay}}Race day!{{/if}}{{#if is.upcoming}}Coming soon{{/if}}{{#if is.postRace}}{{#if year.date}}Last run {{dateShort year.date}}{{/if}}{{/if}}{{#if is.tba}}Date TBA{{/if}}{{/if}}
     </p>
   </div>
 </article>

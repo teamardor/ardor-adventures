@@ -1,0 +1,36 @@
+{
+  "slug": "seafood-wine-5k",
+  "name": "Seafood & Wine 5K",
+  "tagline": "Run first, then enjoy the Newport Seafood & Wine Festival weekend.",
+  "location": {
+    "city": "Newport, OR"
+  },
+  "intro": [
+    "A 5K on the same weekend as the Newport Seafood & Wine Festival. Earn your clam chowder."
+  ],
+  "years": {
+    "2027": {
+      "date": "2027-02-28",
+      "races": [
+        {
+          "id": "5k",
+          "name": "5K",
+          "start": "09:00",
+          "distanceKm": 5,
+          "tags": [
+            "Chip timed"
+          ]
+        }
+      ],
+      "registration": {
+        "opens": "2026-12-15"
+      }
+    }
+  },
+  "needsReview": "Location and course, start time (9:00 likely), price, registration link, any festival partnership wording, theme and image.",
+  "theme": {
+    "preset": "coast-vineyard"
+  },
+  "comingSoon": true,
+  "comingSoonNote": "This is a brand-new event, and \"Seafood & Wine 5K\" is a working name. The final name, course and registration details are on the way."
+}

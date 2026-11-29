@@ -1,0 +1,130 @@
+{
+  "new-years": {
+    "label": "New Year's",
+    "primary": "#D4AF37",
+    "secondary": "#0B1F3A",
+    "accent": "#00A3B4",
+    "light": "#F7F2E4",
+    "motif": "confetti"
+  },
+  "winter-trail": {
+    "label": "Winter trail",
+    "primary": "#3E7C59",
+    "secondary": "#1B3022",
+    "accent": "#FF5722",
+    "light": "#EEF3EF",
+    "motif": "topo"
+  },
+  "pacific-storm": {
+    "label": "Pacific storm",
+    "primary": "#14A3A6",
+    "secondary": "#0B2E4F",
+    "accent": "#FF6B4A",
+    "light": "#E8F4F5",
+    "motif": "rain"
+  },
+  "valentines": {
+    "label": "Valentine's",
+    "primary": "#D7263D",
+    "secondary": "#5A0B1E",
+    "accent": "#FF8FAB",
+    "light": "#FFF0F3",
+    "motif": "hearts"
+  },
+  "coast-vineyard": {
+    "label": "Coast & vineyard",
+    "primary": "#7B1E3A",
+    "secondary": "#12355B",
+    "accent": "#3BA3C4",
+    "light": "#F7EEF1",
+    "motif": "grapes"
+  },
+  "st-patricks": {
+    "label": "St. Patrick's",
+    "primary": "#1E9E4A",
+    "secondary": "#0B4D2C",
+    "accent": "#F2C14E",
+    "light": "#EEF8F1",
+    "motif": "shamrock"
+  },
+  "color-run": {
+    "label": "Color run",
+    "primary": "#7B3FA0",
+    "secondary": "#2E1A47",
+    "accent": "#F39C12",
+    "light": "#F6EFFB",
+    "motif": "splash"
+  },
+  "coastal-kites": {
+    "label": "Coastal kites",
+    "primary": "#0E7C86",
+    "secondary": "#0B3C49",
+    "accent": "#F4A259",
+    "light": "#EAF6F7",
+    "motif": "kites"
+  },
+  "loyalty-days": {
+    "label": "Loyalty Days",
+    "primary": "#B22234",
+    "secondary": "#12355B",
+    "accent": "#E9C46A",
+    "light": "#F4F7FB",
+    "motif": "stars"
+  },
+  "solstice": {
+    "label": "Summer solstice",
+    "primary": "#F6A609",
+    "secondary": "#6B3500",
+    "accent": "#E85D04",
+    "light": "#FFF7E0",
+    "motif": "sun"
+  },
+  "independence": {
+    "label": "4th of July",
+    "primary": "#C8102E",
+    "secondary": "#0A2A66",
+    "accent": "#3C6ECF",
+    "light": "#F3F6FC",
+    "motif": "stars"
+  },
+  "puffin": {
+    "label": "Tufted puffin",
+    "primary": "#F36F21",
+    "secondary": "#1B1B1B",
+    "accent": "#F7C948",
+    "light": "#FFF3EA",
+    "motif": "waves"
+  },
+  "pride": {
+    "label": "Pride",
+    "primary": "#9B2FAE",
+    "secondary": "#2B1240",
+    "accent": "#FF8C00",
+    "light": "#FBF2FF",
+    "motif": "rainbow"
+  },
+  "forest": {
+    "label": "Forest",
+    "primary": "#2F6B3A",
+    "secondary": "#1D3B22",
+    "accent": "#B5835A",
+    "light": "#EEF4EE",
+    "motif": "pines"
+  },
+  "day-of-the-dead": {
+    "label": "Day of the Dead",
+    "primary": "#F28C28",
+    "secondary": "#3B1450",
+    "accent": "#D6247C",
+    "light": "#FFF3E6",
+    "motif": "marigold"
+  },
+  "harvest": {
+    "label": "Harvest",
+    "primary": "#F4B544",
+    "secondary": "#7A3B1E",
+    "accent": "#9E3D3D",
+    "light": "#F7F3EC",
+    "motif": "leaves"
+  }
+}

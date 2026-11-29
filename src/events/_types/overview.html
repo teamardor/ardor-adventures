@@ -20,6 +20,7 @@
         <div class="race-card h-100">
           <h3>{{name}}</h3>
           {{#if start}}<p class="race-card__start">Start: <strong>{{time start}}</strong></p>{{/if}}
+          {{#if price}}<p class="race-card__price"><strong>{{money price}}</strong>{{#if priceLater}} until {{monthDay y.registration.priceIncrease}}, then {{money priceLater}}{{/if}}</p>{{/if}}
           {{#if summary}}<p>{{md summary}}</p>{{/if}}
           {{#if tags}}<ul class="tag-list">{{#each tags}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
         </div>

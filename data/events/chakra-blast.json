@@ -1,0 +1,34 @@
+{
+  "slug": "chakra-blast",
+  "name": "Chakra Blast",
+  "tagline": "Our spring color run is back after ten years.",
+  "format": "untimed",
+  "location": {
+    "city": "Newport, OR"
+  },
+  "intro": [
+    "Chakra Blast is back after ten years! An untimed spring color run on Memorial Day weekend on the Oregon Coast: walk, run or dance through a color blast at every station."
+  ],
+  "years": {
+    "2027": {
+      "races": [
+        {
+          "id": "color-run",
+          "name": "Color Run",
+          "tags": [
+            "Untimed",
+            "All ages"
+          ],
+          "start": "10:00"
+        }
+      ],
+      "date": "2027-05-29"
+    }
+  },
+  "needsReview": "Location and course, price, registration link, theme and image. Confirm color powder is allowed at the venue.",
+  "theme": {
+    "preset": "color-run"
+  },
+  "comingSoon": true,
+  "comingSoonNote": "Chakra Blast is coming back after ten years! Location, course and registration details are on the way."
+}

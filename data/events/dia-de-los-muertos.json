@@ -94,5 +94,9 @@
     {
       "title": "Relay team category—perfect for sharing the journey with friends."
     }
-  ]
+  ],
+  "theme": {
+    "preset": "day-of-the-dead"
+  },
+  "comingSoon": true
 }

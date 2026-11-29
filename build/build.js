@@ -82,7 +82,7 @@ const navFor = (url) => data.site.nav.map((item) => ({
 }));
 
 const pagesBuilt = [];
-function renderPage({ url, out, body, meta, ctx = {}, file, layoutName = 'base' }) {
+function renderPage({ url, out, body, meta, ctx = {}, file, layoutName = meta.layout || 'base' }) {
   const page = { url, canonical: data.site.url.replace(/\/$/, '') + url, ...meta };
   const context = { site: data.site, data, page, nav: navFor(url), build: { year: data.today.slice(0, 4), today: data.today }, ...ctx };
   try {
@@ -111,7 +111,7 @@ for (const ev of data.events) {
     const title = p.id === 'overview' ? (ev.seo?.title || `${ev.name} | ${data.site.name}`) : `${p.label} | ${ev.name}`;
     const description = ev.seo?.description || ev.tagline || '';
     const pageMeta = { title, description, ogImage: ev.seo?.ogImage || ev.image, ...meta };
-    const nav = ev.pages.map((x) => ({ ...x, active: x.id === p.id }));
+    const nav = ev.pages.filter((x) => x.inNav !== false).map((x) => ({ ...x, active: x.id === p.id }));
     const ctx = { event: ev, y: ev.year, eventNav: nav, current: { ...p, isOverview: p.id === 'overview' } };
     if (p.id === 'results') {
       // /results/ shows the newest year; its canonical URL is that year's own page
@@ -121,6 +121,8 @@ for (const ev of data.events) {
       pageMeta.canonical = data.site.url.replace(/\/$/, '') + ry.url;
     }
     renderPage({ url: p.url, out: `${p.url}index.html`, body, meta: pageMeta, ctx, file: rel(file) });
+    // The check-in kiosk's service worker must sit in the page's own folder to control it offline
+    if (p.id === 'check-in') write(path.join(DIST, p.url, 'sw.js'), fs.readFileSync(path.join(SRC, 'js', 'check-in-sw.js'), 'utf8'));
   }
 
   // One page per results year: /events/<slug>/results/<year>/
@@ -129,7 +131,7 @@ for (const ev of data.events) {
     const file = fs.existsSync(custom) ? custom : path.join(SRC, 'events', '_types', 'results.html');
     const { meta, body } = readTemplate(file);
     const resultsPage = ev.pages.find((x) => x.id === 'results');
-    const nav = ev.pages.map((x) => ({ ...x, active: x.id === 'results' }));
+    const nav = ev.pages.filter((x) => x.inNav !== false).map((x) => ({ ...x, active: x.id === 'results' }));
     for (const ry of ev.resultYears) {
       const pageMeta = {
         title: `${ry.year} Results | ${ev.name}`,

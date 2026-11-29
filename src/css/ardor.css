@@ -37,8 +37,8 @@ img { max-width: 100%; height: auto; }
 .btn-gold:hover, .btn-gold:focus { background: #ffc634; border-color: #ffc634; color: var(--aa-navy-dark); }
 .btn-navy { background: var(--aa-navy); border-color: var(--aa-navy); color: #fff; }
 .btn-navy:hover, .btn-navy:focus { background: var(--aa-navy-dark); color: #fff; }
-.btn-event { background: var(--event-primary); border-color: var(--event-primary); color: var(--aa-navy-dark); }
-.btn-event:hover, .btn-event:focus { filter: brightness(1.08); background: var(--event-primary); color: var(--aa-navy-dark); }
+.btn-event { background: var(--event-primary); border-color: var(--event-primary); color: var(--event-on-primary, var(--aa-navy-dark)); }
+.btn-event:hover, .btn-event:focus { filter: brightness(1.08); background: var(--event-primary); color: var(--event-on-primary, var(--aa-navy-dark)); }
 
 /* ---------- Navbar ---------- */
 .site-nav { background: var(--aa-navy); transition: box-shadow .2s; }
@@ -65,11 +65,21 @@ img { max-width: 100%; height: auto; }
 .page-hero { padding: 5rem 0 4rem; }
 .page-hero h1 { font-size: clamp(2rem, 5vw, 3.25rem); text-transform: uppercase; }
 .event-hero { padding: 6rem 0 4rem; }
+/* Event theme: the hero is tinted with the event's secondary colour and overlaid with its motif */
+.event-hero {
+  background-image: var(--event-motif-hero, linear-gradient(transparent, transparent)),
+    linear-gradient(rgba(var(--event-secondary-rgb, 0, 26, 51), .6), rgba(0, 26, 51, .8)),
+    var(--hero-img, url('/assets/images/brand/yaquina-head-hero.webp'));
+  background-size: 72px 72px, cover, cover;
+  background-repeat: repeat, no-repeat, no-repeat;
+  background-position: center;
+  border-bottom: 5px solid var(--event-primary);
+}
 .event-hero--overview { padding: 8rem 0 5rem; }
 .event-hero__title { font-size: clamp(2.25rem, 6vw, 4rem); text-transform: uppercase; margin-bottom: .5rem; }
 .event-hero__kicker { margin-bottom: .25rem; font-family: "Oswald", sans-serif; text-transform: uppercase; letter-spacing: .08em; }
-.event-hero__kicker a { color: var(--event-primary); text-decoration: none; }
-.event-hero__edition { color: var(--event-primary); font-family: "Oswald", sans-serif; text-transform: uppercase; letter-spacing: .1em; margin-bottom: .25rem; }
+.event-hero__kicker a { color: var(--event-on-dark, var(--event-primary)); text-decoration: none; }
+.event-hero__edition { color: var(--event-on-dark, var(--event-primary)); font-family: "Oswald", sans-serif; text-transform: uppercase; letter-spacing: .1em; margin-bottom: .25rem; }
 .event-hero__meta { font-size: 1.15rem; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
 .event-cta { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin-top: 1.5rem; }
 .event-cta__note { opacity: .9; }
@@ -83,7 +93,12 @@ img { max-width: 100%; height: auto; }
 .event-subnav .nav-link.active { border-bottom-color: var(--event-primary); color: var(--aa-navy); font-weight: 600; }
 
 .status-bar { padding: .75rem 0; font-weight: 600; }
-.status-bar--race-week { background: var(--event-primary); color: var(--aa-navy-dark); }
+.status-bar--race-week { background: var(--event-primary); color: var(--event-on-primary, var(--aa-navy-dark)); }
+.status-bar--race-week a { color: inherit; }
+.wip-bar { padding: .7rem 0; background: var(--event-light) var(--event-motif-tint, none); border-bottom: 1px solid rgba(0, 0, 0, .06); font-size: .95rem; }
+.wip-bar strong { color: var(--aa-navy); }
+.wip-bar a { color: var(--aa-navy); font-weight: 700; }
+.event-cta__opens { display: inline-block; background: rgba(255, 255, 255, .15); border: 1px solid rgba(255, 255, 255, .35); border-radius: 2rem; padding: .45rem 1rem; font-weight: 700; }
 .status-bar--post { background: var(--event-light); }
 .status-bar--alert { background: #b3261e; color: #fff; }
 .status-bar a { color: inherit; }
@@ -93,7 +108,7 @@ img { max-width: 100%; height: auto; }
 .section--tint { background: var(--event-light); }
 .section--dark { background: var(--aa-navy); color: #fff; }
 .section--dark a:not(.btn) { color: var(--aa-gold); }
-.section--band { background: var(--event-light); border-top: 4px solid var(--event-primary); }
+.section--band { background: var(--event-light) var(--event-motif-tint, none); border-top: 4px solid var(--event-primary); }
 .section-title { font-size: clamp(1.6rem, 3vw, 2.25rem); margin-bottom: 1.25rem; text-transform: uppercase; }
 .cause-note { border-left: 4px solid var(--event-primary); padding-left: 1rem; }
 
@@ -103,6 +118,7 @@ img { max-width: 100%; height: auto; }
 .feature h3, .race-card h3 { font-size: 1.3rem; }
 .race-card { border-top: 5px solid var(--event-primary); }
 .race-card__start { font-size: 1.05rem; }
+.race-card__price { margin-top: -.5rem; color: var(--aa-ink); }
 .tag-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
 .tag-list li { background: var(--event-light); border-radius: 2rem; padding: .2rem .7rem; font-size: .85rem; }
 

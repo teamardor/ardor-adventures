@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{page.title}}</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#003366">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="/assets/images/brand/aa-logo.png">
+<link rel="stylesheet" href="{{asset "/assets/css/check-in.css"}}">
+</head>
+<body>
+{{{body}}}
+{{#each page.scripts}}<script src="{{asset this}}" defer></script>
+{{/each}}
+</body>
+</html>

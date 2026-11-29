@@ -28,5 +28,10 @@
     "name": "Wilder Newport",
     "logo": "/assets/images/sponsors/wilder.png",
     "url": "https://www.wildernewport.com"
+  },
+  "south-beach-state-park": {
+    "name": "South Beach State Park",
+    "logo": "/assets/images/sponsors/odpr.png",
+    "url": "https://stateparks.oregon.gov"
   }
 }

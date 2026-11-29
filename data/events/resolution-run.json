@@ -5,54 +5,159 @@
   "tagline": "Start the new year with a coastal run and an optional Pacific plunge",
   "image": "/assets/images/events/resolution-run.jpg",
   "hero": "/events/resolution-run/assets/images/hero.jpg",
-  "theme": { "primary": "#00BCD4", "secondary": "#003366", "accent": "#FF6F00", "light": "#EEF9FB" },
+  "theme": {
+    "preset": "new-years"
+  },
   "location": {
     "name": "South Beach State Park Day Use Area",
     "city": "Newport, OR",
-    "mapUrl": "https://maps.app.goo.gl/f4kcn8rNvf2ZXCmn7"
+    "mapUrl": "https://maps.app.goo.gl/f4kcn8rNvf2ZXCmn7",
+    "address": "5580 SW Coast Hwy, Newport, OR 97366"
   },
   "intro": [
-    "Kick off the new year with an unforgettable adventure! Choose a Half Marathon, 10K, or 5K at South Beach State Park, then finish strong with an optional plunge into the Pacific Ocean.",
-    "Packet pickup typically opens at 8:00 AM and races begin around 9:00 AM. **Final start times are confirmed race week based on ocean conditions**, and all updates are shared by email and posted here."
+    "Kick off 2027 on the Oregon Coast the rugged way. Choose a Half Marathon, 10K or 5K at South Beach State Park, then finish strong with the Resolution Plunge into the Pacific.",
+    "The Half Marathon mixes pavement with a challenging stretch through the Wilder Trail system. The 10K and 5K are flat, fast road out-and-backs, perfect for a New Year's PR or your first race of the year. We finish at the Pacific shoreline in most years (Plan A); when wind or surf say no, as in 2026, we move the finish and plunge to the old boat ramp at the Port of Newport's South Beach Marina (Plan B). We announce which plan during race week."
   ],
   "highlights": [
-    { "title": "Three distances", "text": "Half Marathon on road and coastal trail, or a mostly paved, flat 10K or 5K." },
-    { "title": "Optional ocean plunge", "text": "It's cold, it's wild, and it's totally optional, but you won't want to miss it." },
-    { "title": "Beach finish", "text": "Every race finishes with about 300 feet on the sand. Pace accordingly!" },
-    { "title": "Warm up after", "text": "Heated changing tents, warming stations, and hot coffee and cocoa at the finish." },
-    { "title": "Walkers welcome", "text": "Walkers are welcome in all distances; dogs on leash too." },
-    { "title": "Free photos", "text": "Free high-resolution race photos, usually within 48 hours." }
+    {
+      "title": "Three distances",
+      "text": "Half Marathon on road and coastal trail, or a mostly paved, flat 10K or 5K."
+    },
+    {
+      "title": "Optional ocean plunge",
+      "text": "Cross the finish line and keep going, straight into the water. It's optional, but most runners do it."
+    },
+    {
+      "title": "Finish at the Pacific",
+      "text": "Plan A finishes at the shoreline after about 300 feet of sand. If wind or surf make that unsafe, Plan B finishes at South Beach Marina."
+    },
+    {
+      "title": "Warm up after",
+      "text": "Heated changing tents, warming stations, and hot coffee and cocoa at the finish."
+    },
+    {
+      "title": "Walkers welcome",
+      "text": "Walkers are welcome in all distances; dogs on leash too."
+    },
+    {
+      "title": "Free photos",
+      "text": "Free high-resolution race photos, usually within 48 hours."
+    }
   ],
   "callouts": [
     {
       "title": "Dive into the new year",
-      "text": "Brave the chill and take the plunge into the Pacific at the finish. Bring warm clothes, dry shoes, and your boldest friends.",
+      "text": "There's no group plunge: you take yours the moment you cross the finish line. It's optional, but most runners go in. Bring warm clothes, dry shoes and your boldest friends.",
       "items": [
-        { "title": "Hot drinks", "text": "Coffee and cocoa, courtesy of the event team." },
-        { "title": "Heated tents", "text": "Heated changing tents and warming stations right by the finish." },
-        { "title": "Share it", "text": "Tag your plunge photos with **#NewportResolutionRun**." }
+        {
+          "title": "Hot drinks",
+          "text": "Coffee and cocoa, courtesy of the event team."
+        },
+        {
+          "title": "Heated tents",
+          "text": "Heated changing tents and warming stations right by the finish."
+        },
+        {
+          "title": "Share it",
+          "text": "Tag your plunge photos with **#NewportResolutionRun**."
+        }
       ]
     }
   ],
-  "courseIntro": "All races start and finish at South Beach State Park. The 5K is a flat, fast out-and-back; the 10K adds a boardwalk segment and a pass beneath the Yaquina Bay Bridge; the Half Marathon mixes pavement with coastal trail. Every course finishes with about 300 feet on the beach.",
+  "courseIntro": "All races start at South Beach State Park. The 5K and 10K are flat, fast road out-and-backs; the Half Marathon mixes pavement with the Wilder Trail system. **Plan A** finishes at the Pacific shoreline after about 300 feet of sand; if ocean conditions are unsafe, **Plan B** finishes at South Beach Marina's old boat ramp. We confirm which plan during race week.",
   "faq": [
-    { "section": "Race Day", "items": [
-      { "q": "Can I pick up someone else's packet?", "a": "Yes! Bring a copy of their confirmation email or a photo of their ID (a phone photo is fine)." },
-      { "q": "What if the weather is bad?", "a": "We run rain or shine. Start times may flex slightly for safety, especially due to ocean conditions, but the event goes on." },
-      { "q": "Where do I park?", "a": "At South Beach State Park. A valid Oregon State Parks permit is required: use an annual pass or buy a daily permit on site. Volunteers will direct you." },
-      { "q": "Where are the restrooms?", "a": "Real restrooms are at the start/finish (South Beach State Park Day Use lot) and along the course, provided by the Port of Newport." }
-    ] },
-    { "section": "The Courses", "items": [
-      { "q": "Can I walk?", "a": "Absolutely. Walkers are welcome in all distances. Please start toward the back and be mindful of the course cutoff." },
-      { "q": "Are strollers or dogs allowed?", "a": "Jogging strollers are allowed in the 5K and 10K. Dogs are welcome on leash in all distances." },
-      { "q": "Is there sand running?", "a": "Yes: all races finish with about 300 feet on the beach." },
-      { "q": "What's the terrain like?", "a": "The Half Marathon includes road and trail sections. The 10K and 5K are mostly paved and flat." }
-    ] },
-    { "section": "Photos", "items": [
-      { "q": "Are the photos free?", "a": "Yes, all high-resolution photos are free to download." },
-      { "q": "When will photos be available?", "a": "Usually within 48 hours after the event." },
-      { "q": "Can I share them?", "a": "Absolutely! Tag us on Facebook or Instagram with #NewportResolutionRun." }
-    ] }
+    {
+      "section": "Registration",
+      "items": [
+        {
+          "q": "How much is it?",
+          "a": "5K $55, 10K $60, Half Marathon $85. 5K and 10K prices go up $5 after December 15, 2026."
+        },
+        {
+          "q": "Can I get a refund?",
+          "a": "There are no refunds. Cancel 30 or more days before race day for a 50% credit toward a future Ardor Adventures event. No credit within 30 days of race day."
+        },
+        {
+          "q": "Can I transfer my entry?",
+          "a": "Yes, until December 21, 2026, for a $10 transfer fee."
+        },
+        {
+          "q": "Is there a medal and shirt?",
+          "a": "Every finisher gets a medal. Race shirts are an optional $15 add-on; order by **December 14, 2026** to get one."
+        }
+      ]
+    },
+    {
+      "section": "Race Day",
+      "items": [
+        {
+          "q": "Where is the finish and the plunge?",
+          "a": "**Plan A** (most years): the finish line is at the Pacific shoreline, and you plunge straight into the ocean after you cross it. **Plan B** (if wind or surf make the ocean unsafe, as in 2026): the finish and plunge move to the old boat ramp at the Port of Newport's South Beach Marina. We announce the plan during race week by email and on this page."
+        },
+        {
+          "q": "Is the plunge a group plunge?",
+          "a": "No. You take your plunge the moment you cross the finish line. It's optional, but most runners do it."
+        },
+        {
+          "q": "Is there packet pickup before race day?",
+          "a": "We're deciding: possibly an early pickup on Wednesday, December 30, or race-day pickup only. We'll post it here and email registered runners. Race-day pickup opens at 8:00 AM."
+        },
+        {
+          "q": "Can I pick up someone else's packet?",
+          "a": "Yes! Bring a copy of their confirmation email or a photo of their ID (a phone photo is fine)."
+        },
+        {
+          "q": "What if the weather is bad?",
+          "a": "We run rain or shine. Start times may flex slightly for safety, especially due to ocean conditions, but the event goes on."
+        },
+        {
+          "q": "Where do I park?",
+          "a": "At South Beach State Park. A valid Oregon State Parks permit is required: use an annual pass or buy a daily permit on site. Volunteers will direct you."
+        },
+        {
+          "q": "Where are the restrooms?",
+          "a": "Real restrooms are at the start/finish (South Beach State Park Day Use lot) and along the course, provided by the Port of Newport."
+        }
+      ]
+    },
+    {
+      "section": "The Courses",
+      "items": [
+        {
+          "q": "Can I walk?",
+          "a": "Absolutely. Walkers are welcome in all distances. Please start toward the back and be mindful of the course cutoff."
+        },
+        {
+          "q": "Are strollers or dogs allowed?",
+          "a": "Jogging strollers are allowed in the 5K and 10K. Dogs are welcome on leash in all distances."
+        },
+        {
+          "q": "Is there sand running?",
+          "a": "With the Plan A shoreline finish, yes: about 300 feet of sand as you approach the finish line. The Plan B marina finish has no sand."
+        },
+        {
+          "q": "What's the terrain like?",
+          "a": "The Half Marathon includes road and trail sections. The 10K and 5K are mostly paved and flat."
+        }
+      ]
+    },
+    {
+      "section": "Photos",
+      "items": [
+        {
+          "q": "Are the photos free?",
+          "a": "Yes, all high-resolution photos are free to download."
+        },
+        {
+          "q": "When will photos be available?",
+          "a": "Usually within 48 hours after the event."
+        },
+        {
+          "q": "Can I share them?",
+          "a": "Absolutely! Tag us on Facebook or Instagram with #NewportResolutionRun."
+        }
+      ]
+    }
   ],
   "photos": {
     "note": "Free high-resolution photos, usually posted within 48 hours. More highlights on our [Facebook page](https://www.facebook.com/NewportResolutionRun)."
@@ -67,44 +172,228 @@
     "/events/resolution-run/assets/images/carousel/9.jpg",
     "/events/resolution-run/assets/images/carousel/10.jpg"
   ],
-  "needsReview": "2027: confirm courses are unchanged, start times, early pickup (Friday is Jan 1), pricing tiers, shirt deadline, sponsors. 2026 schedule is kept in years.2026 to copy from.",
+  "needsReview": "2027: early packet pickup (Wednesday Dec 30, or race-day only).",
   "years": {
-    "2019": { "timing": { "raceresultEventId": 114522 } },
-    "2020": { "timing": { "raceresultEventId": 142026 } },
-    "2022": { "timing": { "raceresultEventId": 187484 } },
-    "2023": { "timing": { "raceresultEventId": 222571 } },
-    "2025": { "timing": { "raceresultEventId": 308394 } },
+    "2019": {
+      "timing": {
+        "raceresultEventId": 114522
+      }
+    },
+    "2020": {
+      "timing": {
+        "raceresultEventId": 142026
+      }
+    },
+    "2022": {
+      "timing": {
+        "raceresultEventId": 187484
+      }
+    },
+    "2023": {
+      "timing": {
+        "raceresultEventId": 222571
+      }
+    },
+    "2025": {
+      "timing": {
+        "raceresultEventId": 308394
+      }
+    },
     "2026": {
       "date": "2026-01-03",
-      "timing": { "raceresultEventId": 351392 },
-      "photos": { "url": "https://ardor.run/pics" },
+      "timing": {
+        "raceresultEventId": 351392
+      },
+      "photos": {
+        "url": "https://ardor.run/pics"
+      },
       "schedule": [
-        { "group": "Packet Pickup", "items": [
-          { "time": "Fri 4:00–6:30 PM", "title": "Early Packet Pickup", "text": "At [The Wilds Taphouse & BBQ](https://goo.gl/maps/4oV4VbVuR5M2). Grab your bib and shirt early.", "key": true },
-          { "time": "8:00 AM", "title": "Race-Day Pickup & Registration", "text": "South Beach State Park Day Use Area. Online registration closes at 7:00 AM; cash, credit and debit accepted on site.", "key": true }
-        ] },
-        { "group": "Race Starts", "items": [
-          { "time": "9:00 AM", "title": "Half Marathon", "text": "The longest course kicks off the day.", "key": true },
-          { "time": "9:20 AM", "title": "10K", "text": "Coastal views and bridge vibes." },
-          { "time": "9:30 AM", "title": "5K", "text": "A fast and festive 5K to launch your new year." }
-        ] }
+        {
+          "group": "Packet Pickup",
+          "items": [
+            {
+              "time": "Fri 4:00–6:30 PM",
+              "title": "Early Packet Pickup",
+              "text": "At [The Wilds Taphouse & BBQ](https://goo.gl/maps/4oV4VbVuR5M2). Grab your bib and shirt early.",
+              "key": true
+            },
+            {
+              "time": "8:00 AM",
+              "title": "Race-Day Pickup & Registration",
+              "text": "South Beach State Park Day Use Area. Online registration closes at 7:00 AM; cash, credit and debit accepted on site.",
+              "key": true
+            }
+          ]
+        },
+        {
+          "group": "Race Starts",
+          "items": [
+            {
+              "time": "9:00 AM",
+              "title": "Half Marathon",
+              "text": "The longest course kicks off the day.",
+              "key": true
+            },
+            {
+              "time": "9:20 AM",
+              "title": "10K",
+              "text": "Coastal views and bridge vibes."
+            },
+            {
+              "time": "9:30 AM",
+              "title": "5K",
+              "text": "A fast and festive 5K to launch your new year."
+            }
+          ]
+        }
       ],
-      "sponsors": ["oregon-state-parks", "port-of-newport", "wilder"]
+      "sponsors": [
+        "oregon-state-parks",
+        "port-of-newport",
+        "wilder"
+      ]
     },
     "2027": {
       "date": "2027-01-02",
-      "registration": { "url": "https://ardor.run/resolution-reg" },
+      "registration": {
+        "provider": "runsignup",
+        "url": "https://ardor.run/resolution-reg",
+        "priceIncrease": "2026-12-15",
+        "note": "Finisher medal included. Race shirt is an optional $15 add-on until December 14, 2026.",
+        "shirtDeadline": "2026-12-14"
+      },
       "timing": {},
       "races": [
-        { "id": "half", "name": "Half Marathon", "distanceKm": 21.1,
-          "summary": "Road and coastal trail with some elevation: a true New Year's challenge.", "tags": ["Chip timed", "Road + trail"],
-          "course": { "summary": "Blends paved sections with coastal trails, elevation changes, and epic Oregon views.", "facts": { "Distance": "13.1 miles", "Elevation gain": "~300 ft", "Aid stations": "Start, mile 1.6, mile 11.4" }, "image": "/events/resolution-run/assets/images/routes/half-route-map.jpg", "gpx": "/events/resolution-run/assets/maps/half.gpx", "geojson": "/events/resolution-run/assets/maps/half.geojson" } },
-        { "id": "10k", "name": "10K", "distanceKm": 10,
-          "summary": "Coastal scenery, a boardwalk segment, and a pass beneath the Yaquina Bay Bridge.", "tags": ["Chip timed", "Mostly paved"],
-          "course": { "summary": "Coastal scenery, a boardwalk segment, and a pass beneath the Yaquina Bay Bridge.", "facts": { "Distance": "6.2 miles", "Elevation gain": "110 ft", "Aid stations": "Start, mile 1.6, mile 4.4" }, "image": "/events/resolution-run/assets/images/routes/10k-route-map.jpg", "gpx": "/events/resolution-run/assets/maps/10k.gpx", "geojson": "/events/resolution-run/assets/maps/10k.geojson" } },
-        { "id": "5k", "name": "5K", "distanceKm": 5,
-          "summary": "Flat and fast out-and-back through South Beach State Park.", "tags": ["Chip timed", "Flat"],
-          "course": { "summary": "A flat, fast out-and-back through South Beach State Park, perfect for first-timers or PR-chasers.", "facts": { "Distance": "3.1 miles", "Elevation": "Flat", "Restrooms": "Start & finish" }, "image": "/events/resolution-run/assets/images/routes/5k-route-map.jpg", "gpx": "/events/resolution-run/assets/maps/5k.gpx", "geojson": "/events/resolution-run/assets/maps/5k.geojson" } }
+        {
+          "id": "half",
+          "name": "Half Marathon",
+          "distanceKm": 21.1,
+          "summary": "Road and the Wilder Trail system: a true New Year's challenge. 2:45 cutoff for full course support.",
+          "tags": [
+            "Chip timed",
+            "Road + trail"
+          ],
+          "course": {
+            "summary": "Blends paved sections with coastal trails, elevation changes, and epic Oregon views.",
+            "facts": {
+              "Distance": "13.1 miles",
+              "Elevation gain": "~300 ft",
+              "Aid stations": "Start, mile 1.6, mile 11.4",
+              "Cutoff": "2:45 for full course support"
+            },
+            "image": "/events/resolution-run/assets/images/routes/half-route-map.jpg",
+            "gpx": "/events/resolution-run/assets/maps/half.gpx",
+            "geojson": "/events/resolution-run/assets/maps/half.geojson"
+          },
+          "start": "09:00",
+          "price": 85
+        },
+        {
+          "id": "10k",
+          "name": "10K",
+          "distanceKm": 10,
+          "summary": "Coastal scenery, a boardwalk segment, and a pass beneath the Yaquina Bay Bridge.",
+          "tags": [
+            "Chip timed",
+            "Mostly paved"
+          ],
+          "course": {
+            "summary": "Coastal scenery, a boardwalk segment, and a pass beneath the Yaquina Bay Bridge.",
+            "facts": {
+              "Distance": "6.2 miles",
+              "Elevation gain": "110 ft",
+              "Aid stations": "Start, mile 1.6, mile 4.4"
+            },
+            "image": "/events/resolution-run/assets/images/routes/10k-route-map.jpg",
+            "gpx": "/events/resolution-run/assets/maps/10k.gpx",
+            "geojson": "/events/resolution-run/assets/maps/10k.geojson"
+          },
+          "start": "09:20",
+          "price": 60,
+          "priceLater": 65
+        },
+        {
+          "id": "5k",
+          "name": "5K",
+          "distanceKm": 5,
+          "summary": "Flat and fast out-and-back through South Beach State Park.",
+          "tags": [
+            "Chip timed",
+            "Flat",
+            "Walkers welcome"
+          ],
+          "course": {
+            "summary": "A flat, fast out-and-back through South Beach State Park, perfect for first-timers or PR-chasers.",
+            "facts": {
+              "Distance": "3.1 miles",
+              "Elevation": "Flat",
+              "Restrooms": "Start & finish"
+            },
+            "image": "/events/resolution-run/assets/images/routes/5k-route-map.jpg",
+            "gpx": "/events/resolution-run/assets/maps/5k.gpx",
+            "geojson": "/events/resolution-run/assets/maps/5k.geojson"
+          },
+          "start": "09:30",
+          "price": 55,
+          "priceLater": 60
+        }
+      ],
+      "schedule": [
+        {
+          "group": "Packet Pickup",
+          "items": [
+            {
+              "time": "TBD",
+              "title": "Early Packet Pickup",
+              "text": "Possibly Wednesday, December 30, or race-day pickup only. We'll post it here."
+            },
+            {
+              "time": "8:00 AM",
+              "title": "Race-Day Pickup & Registration",
+              "text": "South Beach State Park Day Use Area.",
+              "key": true
+            }
+          ]
+        },
+        {
+          "group": "Race Starts",
+          "items": [
+            {
+              "time": "9:00 AM",
+              "title": "Half Marathon",
+              "text": "2:45 cutoff for full course support. We'll still cheer you across the finish.",
+              "key": true
+            },
+            {
+              "time": "9:20 AM",
+              "title": "10K",
+              "text": "Flat, fast road out-and-back.",
+              "key": true
+            },
+            {
+              "time": "9:30 AM",
+              "title": "5K",
+              "text": "Flat, fast road out-and-back. Walkers welcome.",
+              "key": true
+            }
+          ]
+        },
+        {
+          "group": "At the Finish",
+          "items": [
+            {
+              "time": "As you finish",
+              "title": "The Resolution Plunge",
+              "text": "Cross the finish line and plunge. Optional, but most runners do. **Plan A:** the Pacific shoreline. **Plan B:** the old boat ramp at South Beach Marina if ocean conditions are unsafe."
+            }
+          ]
+        }
+      ],
+      "sponsors": [
+        "city-of-newport",
+        "port-of-newport",
+        "south-beach-state-park",
+        "wilder"
       ]
     }
   },

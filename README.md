@@ -39,6 +39,12 @@ The status changes the hero buttons (Register → Live → Results/Photos), bann
 
 **Results stay on this site.** Every year with a `timing.raceresultEventId` gets its own page at `/events/<slug>/results/<year>/` with the RACE|RESULT results embedded, plus year tabs. `/results/` lists the newest results first and has a search box (e.g. "shamrock 2024"). Results count as final unless that year has `"results": { "final": false }`, which shows a "Provisional" badge. A year whose race date is still ahead is left out automatically.
 
+**Themes.** Each event names a preset from `data/themes.json`: `"theme": { "preset": "valentines" }`. A preset is four colours plus a small repeating motif (hearts, shamrocks, confetti…) on the hero and banner strips. Override any colour in the event file, e.g. `"theme": { "preset": "valentines", "primary": "#C2185B" }`. The build picks readable button text itself and stops if a colour can't be made readable.
+
+**Coming-soon banner.** `"comingSoon": true` shows a "New website in progress" strip on every page of that event, linking to past results. Add `"comingSoonNote": "…"` to replace the wording (used for brand-new events). Remove `comingSoon` once the event's pages are finished.
+
+**Registration opening date.** `"registration": { "opens": "2027-01-15" }` in a year shows "Online registration opens …" on the event and its card until that date. Add the `url` and the race `date` before then, so the Register button appears on opening day.
+
 Text fields accept light formatting: `**bold**`, `*italic*`, `[link text](https://…)`, blank line = new paragraph, lines starting `- ` = list.
 
 Test what a page will look like on another day:
@@ -70,4 +76,14 @@ Keys go in `.secrets/raceresult.json` (git-ignored), never in `data/`:
 
 In RR14, for each event: make one results list with **public fields only** (place, bib, name, race, time, pace, age group, gender, city, laps/miles), then Settings → API → Simple API → add a key for that list. Any other field (phone, email, shirt size…) is dropped by the archive script anyway, but don't include them.
 
-Kids races are left out of the runner name search and get no podium in the winners summary.
+Kids races are left out of the runner name search and get no winners card (their times stay in the full results).
+
+## Trail check-in kiosk (untimed group runs)
+
+Add `"checkIn": { "checkAfterHours": { "<race id>": 5 } }` to an event and the build makes `/events/<slug>/check-in/`: a sign-out / sign-in kiosk for one tablet. It is not in the event menu or the sitemap.
+
+- **The day before, online:** open the page on the tablet, set a staff PIN, load the roster CSV (RunSignup export: First Name, Last Name, optional Bib and Event columns). Then turn on airplane mode and reload once to confirm it opens offline.
+- **On the day:** runners find their name, pick their route, sign out; sign back in when they return. People not on the list can add themselves. **Staff → On the trail** lists who is still out, longest first, and flags anyone out longer than their route's "check on" hours.
+- **Afterwards:** Staff → Setup & export → export both CSVs, then "Start a new day" to clear.
+
+All data stays in that tablet's browser storage. Nothing is sent anywhere, so export before clearing the browser or switching tablets.
