@@ -90,17 +90,4 @@
     if (q) { input.value = q; apply(); }
   });
 
-  // Contact form (only rendered when the AWS API is enabled in data/site.json)
-  document.querySelectorAll('form[data-api]').forEach(function (form) {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!form.checkValidity()) { form.classList.add('was-validated'); return; }
-      var status = form.querySelector('.form-status');
-      var body = Object.fromEntries(new FormData(form));
-      status.textContent = 'Sending…';
-      fetch(form.dataset.api, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); form.reset(); status.textContent = 'Thanks! We will get back to you soon.'; })
-        .catch(function () { status.textContent = 'Sorry, that did not send. Please email us instead.'; });
-    });
-  });
 })();
