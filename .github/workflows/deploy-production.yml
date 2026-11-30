@@ -1,0 +1,127 @@
+# Publish the site to ardoradventures.com (HostGator public_html, SFTP over SSH).
+# Manual only: Actions > "Publish to production" > Run workflow, and type "publish".
+#
+# Safety:
+#   - never deletes anything on the server (old pages, PHP tools and other folders stay put)
+#   - first saves a copy of every live file it is about to replace to
+#     ~/site-backups/before-publish-<date>.tar.gz (outside the website; restore via cPanel File Manager > Extract)
+#   - refuses any folder other than a public_html folder
+#
+# Uses the same secrets as staging (STAGING_SSH_KEY, STAGING_SSH_PASSPHRASE, STAGING_HOST, STAGING_USER,
+# MAPBOX_PUBLIC_TOKEN) and variables STAGING_PORT plus:
+#   PRODUCTION_PATH   e.g. /home2/<cpanel-user>/public_html
+
+name: Publish to production
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type "publish" to update the live site'
+        required: true
+
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: ${{ github.event.inputs.confirm == 'publish' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: Build (production, fail on broken links)
+        env:
+          SITE_ENV: production
+          MAPBOX_PUBLIC_TOKEN: ${{ secrets.MAPBOX_PUBLIC_TOKEN }}
+        run: node build/build.js --strict
+
+      - name: Install lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Set up SSH key
+        env:
+          SSH_KEY: ${{ secrets.STAGING_SSH_KEY }}
+          SSH_PASSPHRASE: ${{ secrets.STAGING_SSH_PASSPHRASE }}
+          HOST: ${{ secrets.STAGING_HOST }}
+          PORT: ${{ vars.STAGING_PORT }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          if ! ssh-keygen -y -P "" -f ~/.ssh/deploy_key >/dev/null 2>&1; then
+            ssh-keygen -p -P "$SSH_PASSPHRASE" -N "" -f ~/.ssh/deploy_key >/dev/null 2>&1 \
+              || { echo "::error::STAGING_SSH_PASSPHRASE does not unlock STAGING_SSH_KEY"; exit 1; }
+          fi
+          ssh-keyscan -p "${PORT:-2222}" "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Safety check on the upload folder
+        env:
+          REMOTE: ${{ vars.PRODUCTION_PATH }}
+        run: |
+          case "$REMOTE" in
+            /home*/*/public_html) echo "Publishing to $REMOTE" ;;
+            *) echo "::error::PRODUCTION_PATH must be the public_html folder (e.g. /home2/<user>/public_html), got: $REMOTE"; exit 1 ;;
+          esac
+
+      - name: Back up the live files this publish replaces
+        env:
+          HOST: ${{ secrets.STAGING_HOST }}
+          USER: ${{ secrets.STAGING_USER }}
+          PORT: ${{ vars.STAGING_PORT }}
+          REMOTE: ${{ vars.PRODUCTION_PATH }}
+        run: |
+          SFTP="sftp -i $HOME/.ssh/deploy_key -P ${PORT:-2222} -o BatchMode=yes -o ConnectTimeout=20 -o UserKnownHostsFile=$HOME/.ssh/known_hosts"
+          stamp=$(date -u +%Y%m%d-%H%M%S)
+          mkdir -p before
+          # fetch each file that exists in the new build, if the live site has it ("-get": skip files that don't exist yet)
+          (cd dist && find . -type f | sed 's#^\./##') | while IFS= read -r f; do
+            mkdir -p "before/$(dirname "$f")"
+            printf -- '-get "%s/%s" "before/%s"\n' "$REMOTE" "$f" "$f"
+          done > get.batch
+          $SFTP -b get.batch "$USER@$HOST" > /dev/null 2>&1 || true
+          find before -type d -empty -delete
+          # the PHP handler line must match the server's, or the PHP still in use would stop working
+          if [ -f before/.htaccess ]; then
+            live=$(grep -m1 'AddHandler' before/.htaccess | tr -d '\r' | xargs)
+            ours=$(grep -m1 'AddHandler' dist/.htaccess | xargs)
+            if [ -n "$live" ] && [ "$live" != "$ours" ]; then
+              echo "::error::The live .htaccess PHP handler differs from the build's (live: $live). Update build/build.js to match, then publish again. Nothing was uploaded."
+              exit 1
+            fi
+          fi
+          n=$(find before -type f | wc -l)
+          echo "Backed up $n live files that will be replaced"
+          tar -czf "before-publish-$stamp.tar.gz" -C before .
+          printf -- '-mkdir site-backups\nput "before-publish-%s.tar.gz" "site-backups/before-publish-%s.tar.gz"\n' "$stamp" "$stamp" \
+            | $SFTP -b - "$USER@$HOST"
+          echo "::notice::Backup saved on the server: ~/site-backups/before-publish-$stamp.tar.gz ($n files)"
+
+      - name: Publish (upload new and changed files; deletes nothing)
+        env:
+          HOST: ${{ secrets.STAGING_HOST }}
+          USER: ${{ secrets.STAGING_USER }}
+          PORT: ${{ vars.STAGING_PORT }}
+          REMOTE: ${{ vars.PRODUCTION_PATH }}
+        run: |
+          lftp -e "set sftp:connect-program 'ssh -a -x -i ~/.ssh/deploy_key -o UserKnownHostsFile=~/.ssh/known_hosts'; \
+            set net:max-retries 3; set net:timeout 30; \
+            mirror --reverse --parallel=4 dist/ '$REMOTE'; quit" \
+            -u "$USER," -p "${PORT:-2222}" "sftp://$HOST"
+
+      - name: Check the live site
+        run: |
+          for p in / /events/ /results/ /contact/ /events/resolution-run/; do
+            code=$(curl -sL -o /dev/null -w "%{http_code}" "https://www.ardoradventures.com$p")
+            echo "$code $p"
+            [ "$code" = 200 ] || echo "::warning::https://www.ardoradventures.com$p returned $code"
+          done
+
+      - name: Clean up key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
