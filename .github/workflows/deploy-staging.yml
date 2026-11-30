@@ -94,7 +94,13 @@ jobs:
                 -o UserKnownHostsFile=~/.ssh/known_hosts "$USER@$HOST" "test -d '$REMOTE' && echo FOLDER_OK || echo FOLDER_MISSING" 2>&1); then
             case "$out" in
               *FOLDER_OK*) echo "SSH works and the staging folder exists" ;;
-              *) echo "::error::SSH works, but the folder in STAGING_PATH was not found on the server"; exit 1 ;;
+              *) echo "::error::SSH works, but the folder in STAGING_PATH was not found on the server"
+                 # list folders with staging in the name, so the right path is easy to copy
+                 ssh -i ~/.ssh/staging_key -p "${PORT:-2222}" -o BatchMode=yes -o ConnectTimeout=20 -o PubkeyAcceptedAlgorithms=+ssh-rsa \
+                   -o UserKnownHostsFile=~/.ssh/known_hosts "$USER@$HOST" \
+                   'echo "home folder: $HOME"; ls -d "$HOME"/*staging* "$HOME"/public_html/*staging* 2>/dev/null | sed "s/^/found: /"' 2>&1 \
+                   | head -6 | while IFS= read -r line; do echo "::warning::$line"; done
+                 exit 1 ;;
             esac
           else
             echo "::error::SSH login failed: $(echo "$out" | tail -3 | tr '\n' ' ')"
