@@ -707,3 +707,4 @@ img { max-width: 100%; height: auto; }
 .hub-card__body { padding: 1rem 1.2rem 1.25rem; border-top: 4px solid var(--aa-gold); }
 .hub-card__body strong { display: block; font: 600 1.35rem "Oswald", sans-serif; text-transform: uppercase; color: var(--aa-navy); }
 .hub-card__body span { color: var(--aa-ink); }
+.staging-strip { background: repeating-linear-gradient(45deg, #F8B400 0 12px, #f2c14e 12px 24px); color: #001a33; text-align: center; font: 600 .8rem "Oswald", sans-serif; letter-spacing: .1em; text-transform: uppercase; padding: .2rem; }

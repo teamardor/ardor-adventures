@@ -3,7 +3,7 @@
 <title>{{#if page.title}}{{page.title}}{{else}}{{site.name}} | {{site.tagline}}{{/if}}</title>
 <meta name="description" content="{{#if page.description}}{{page.description}}{{else}}{{site.tagline}}, based in {{site.location}}.{{/if}}">
 <link rel="canonical" href="{{page.canonical}}">
-{{#if page.noindex}}<meta name="robots" content="noindex">{{/if}}
+{{#if site.staging}}<meta name="robots" content="noindex, nofollow">{{else}}{{#if page.noindex}}<meta name="robots" content="noindex">{{/if}}{{/if}}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{{site.name}}">
 <meta property="og:title" content="{{#if page.title}}{{page.title}}{{else}}{{site.name}}{{/if}}">

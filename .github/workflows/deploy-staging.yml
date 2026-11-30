@@ -1,0 +1,86 @@
+# Build the site in staging mode and upload it to the staging folder on HostGator (SFTP over SSH).
+# Runs on every push to main, or by hand from the Actions tab ("Run workflow").
+#
+# Repository secrets (Settings > Secrets and variables > Actions > Secrets):
+#   STAGING_SSH_KEY        private SSH key whose public half is authorized in cPanel > SSH Access
+#   STAGING_HOST           SSH host, e.g. the server name from cPanel (or ardoradventures.com)
+#   STAGING_USER           cPanel username
+#   MAPBOX_PUBLIC_TOKEN    Mapbox public token (pk...) for the course maps
+# Repository variables (same page > Variables):
+#   STAGING_URL            https://staging.ardoradventures.com
+#   STAGING_PATH           folder to upload into, e.g. /home/<cpanel-user>/staging.ardoradventures.com
+#   STAGING_PORT           SSH port (HostGator shared hosting: 2222)
+#   STAGING_HTPASSWD       optional: full path of the cPanel Directory Privacy password file for the staging folder
+
+name: Deploy to staging
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: staging
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    # skipped until the staging settings exist (see docs/staging.md)
+    if: ${{ vars.STAGING_PATH != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build (staging mode, fail on broken links)
+        env:
+          SITE_ENV: staging
+          SITE_URL: ${{ vars.STAGING_URL }}
+          STAGING_HTPASSWD: ${{ vars.STAGING_HTPASSWD }}
+          MAPBOX_PUBLIC_TOKEN: ${{ secrets.MAPBOX_PUBLIC_TOKEN }}
+        run: node build/build.js --strict
+
+      - name: Install lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Set up SSH key
+        env:
+          SSH_KEY: ${{ secrets.STAGING_SSH_KEY }}
+          HOST: ${{ secrets.STAGING_HOST }}
+          PORT: ${{ vars.STAGING_PORT }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/staging_key && chmod 600 ~/.ssh/staging_key
+          ssh-keyscan -p "${PORT:-2222}" "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Safety check on the upload folder
+        env:
+          REMOTE: ${{ vars.STAGING_PATH }}
+        run: |
+          # mirror --delete removes anything not in the build: never point it at the live site or the home folder
+          case "$REMOTE" in
+            */*staging*) echo "Uploading to $REMOTE" ;;
+            *) echo "STAGING_PATH must be the staging folder (its name must contain staging), got: $REMOTE"; exit 1 ;;
+          esac
+
+      - name: Upload to staging (removes files that are no longer in the build)
+        env:
+          HOST: ${{ secrets.STAGING_HOST }}
+          USER: ${{ secrets.STAGING_USER }}
+          PORT: ${{ vars.STAGING_PORT }}
+          REMOTE: ${{ vars.STAGING_PATH }}
+        run: |
+          lftp -e "set sftp:connect-program 'ssh -a -x -i ~/.ssh/staging_key -o UserKnownHostsFile=~/.ssh/known_hosts'; \
+            set net:max-retries 3; set net:timeout 30; \
+            mirror --reverse --delete --parallel=4 \
+              --exclude-glob .well-known/ --exclude-glob cgi-bin/ --exclude-glob .htpasswds/ \
+              dist/ '$REMOTE'; quit" \
+            -u "$USER," -p "${PORT:-2222}" "sftp://$HOST"
+
+      - name: Clean up key
+        if: always()
+        run: rm -f ~/.ssh/staging_key

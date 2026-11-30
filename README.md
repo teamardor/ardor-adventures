@@ -24,6 +24,7 @@ Use `127.0.0.1`, not `localhost`: RACE|RESULT's embed script treats `localhost` 
 | `src/partials/`, `src/layouts/` | Navbar, footer, head, event header… | Site-wide layout |
 | `src/css/ardor.css`, `src/js/` | Styles and scripts | |
 | `static/` | Images, GPX, vendor files; copied as-is to the same URL | Adding images |
+| `docs/staging.md` | How the staging site is set up and deployed | Setting up staging |
 | `legacy/` | The old site, untouched, for reference. **Kept on this computer only**: not in Git or on GitHub, because it contains old API keys. Not deployed. | Never; delete once migrated |
 | `dist/` | Build output = what gets uploaded. Git-ignored. | Never by hand |
 

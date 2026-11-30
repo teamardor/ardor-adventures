@@ -233,10 +233,18 @@ const htaccess = [
   'AddType application/geo+json .geojson',
   '',
 ].join('\n');
-write(path.join(DIST, '.htaccess'), htaccess);
+write(path.join(DIST, '.htaccess'), data.site.staging
+  ? htaccess + '\n# Staging: keep search engines out\n<IfModule mod_headers.c>\n  Header set X-Robots-Tag "noindex, nofollow"\n</IfModule>\n'
+    + (process.env.STAGING_HTPASSWD
+      // cPanel "Directory Privacy" password file, so every upload keeps staging password-protected
+      ? `\n# Staging: password protection\nAuthType Basic\nAuthName "Ardor staging"\nAuthUserFile "${process.env.STAGING_HTPASSWD}"\nRequire valid-user\n`
+      : '')
+  : htaccess);
 const base = data.site.url.replace(/\/$/, '');
 write(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pagesBuilt.filter((u) => !u.endsWith('.html')).sort().map((u) => `  <url><loc>${base}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
-write(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${base}/sitemap.xml\n`);
+write(path.join(DIST, 'robots.txt'), data.site.staging
+  ? 'User-agent: *\nDisallow: /\n'   // staging is never indexed
+  : `User-agent: *\nAllow: /\nSitemap: ${base}/sitemap.xml\n`);
 
 // ---------------------------------------------------------------- 8. link check
 const redirectSources = new Set(redirects.map((r) => r.from.replace(/\/?$/, '/')));

@@ -7,7 +7,7 @@
 | Role | `ArdorContactFormRole` (SES SendEmail for ardoradventures.com + its logs only) |
 | `CONTACT_TO` | the info@ inbox |
 | `CONTACT_FROM` | `Ardor Adventures website <no-reply@ardoradventures.com>` |
-| `ALLOWED_ORIGINS` | https://ardoradventures.com, https://www.ardoradventures.com, http://127.0.0.1:8080 |
+| `ALLOWED_ORIGINS` | https://ardoradventures.com, https://www.ardoradventures.com, https://staging.ardoradventures.com, http://127.0.0.1:8080 |
 
 Spam protection: hidden trap field (silently ignored), minimum 3 s on the page, length limits, only the allowed websites. Reply-To is the visitor's address.
 

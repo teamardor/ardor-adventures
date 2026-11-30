@@ -252,6 +252,11 @@ function loadEvent(file, ctx) {
 function loadAll(root) {
   const dataDir = path.join(root, 'data');
   const site = readJson(path.join(dataDir, 'site.json'));
+  // SITE_ENV=staging builds a private preview: own address, no indexing, no analytics, a staging strip
+  site.env = process.env.SITE_ENV || 'production';
+  site.staging = site.env === 'staging';
+  if (process.env.SITE_URL) site.url = process.env.SITE_URL.replace(/\/$/, '');
+  if (site.staging) site.analyticsId = null;
   // Mapbox public token: kept out of Git. From the MAPBOX_PUBLIC_TOKEN environment variable (GitHub Actions secret)
   // or .secrets/mapbox.json on this computer. Without it, course pages fall back to the elevation profile + GPX.
   const mbFile = path.join(root, '.secrets', 'mapbox.json');

@@ -5,6 +5,7 @@
 </head>
 <body class="{{#if event}}event-page{{/if}} {{page.bodyClass}}"{{#if event}} data-event="{{event.slug}}" data-status="{{event.status}}"{{/if}}>
 <a class="visually-hidden-focusable skip-link" href="#main">Skip to content</a>
+{{#if site.staging}}<div class="staging-strip">Staging preview: not the live site</div>{{/if}}
 {{> navbar}}
 <main id="main">
 {{{body}}}
