@@ -88,6 +88,13 @@ jobs:
             esac
           else
             echo "::error::SSH login failed: $(echo "$out" | tail -3 | tr '\n' ' ')"
+            # how the server answered the key (fingerprints shortened; no secrets in these lines)
+            v=$(ssh -v -i ~/.ssh/staging_key -p "${PORT:-2222}" -o BatchMode=yes -o ConnectTimeout=20 -o PubkeyAcceptedAlgorithms=+ssh-rsa \
+                  -o UserKnownHostsFile=~/.ssh/known_hosts "$USER@$HOST" true 2>&1 \
+                | grep -E "Remote protocol version|Offering public key|Server accepts key|no mutual signature|Authentications that can continue|key_load|invalid format" \
+                | sed -E 's/SHA256:[A-Za-z0-9+/=]+/SHA256:.../' | paste -sd ';' -)
+            echo "::error::SSH details: $v"
+            echo "::notice::Key in GitHub: $(ssh-keygen -lf ~/.ssh/staging_key 2>&1 | awk '{print $1, $2, $4}'). Compare with cPanel > SSH Access > Manage SSH Keys > Public Keys > github-staging > View/Download."
             exit 1
           fi
 
