@@ -169,26 +169,6 @@
       "to": "/events/"
     },
     {
-      "from": "/results/live/",
-      "to": "/live/"
-    },
-    {
-      "from": "/celebration-run/",
-      "to": "/events/celebration-run/"
-    },
-    {
-      "from": "/newport-pride-run/",
-      "to": "/events/pride-run/"
-    },
-    {
-      "from": "/twisted-pine-run/",
-      "to": "/events/twisted-pine/"
-    },
-    {
-      "from": "/races/perpetua-fatass/",
-      "to": "/events/perpetua-fatass/"
-    },
-    {
       "from": "/races/ldr/",
       "to": "/events/loyalty-days/"
     },
@@ -217,5 +197,99 @@
     "version": "3.9.4"
   },
   "photoApi": "https://u6vbjhwx96.execute-api.us-west-2.amazonaws.com",
-  "contactApi": "https://u6vbjhwx96.execute-api.us-west-2.amazonaws.com/contact"
+  "contactApi": "https://u6vbjhwx96.execute-api.us-west-2.amazonaws.com/contact",
+  "redirectPrefixes": [
+    {
+      "from": "/events/turkey-trot-old/",
+      "to": "/events/turkey-trot/"
+    },
+    {
+      "from": "/events/perpetua-fatass-old/",
+      "to": "/events/perpetua-fatass/"
+    },
+    {
+      "from": "/events/lincoln-city-half-old/",
+      "to": "/events/lincoln-city-half/"
+    },
+    {
+      "from": "/events/run-love-run-old/",
+      "to": "/events/run-love-run/"
+    },
+    {
+      "from": "/events/shamrock-run-old/",
+      "to": "/events/shamrock-run/"
+    },
+    {
+      "from": "/events/resolution-run-new/",
+      "to": "/events/resolution-run/"
+    },
+    {
+      "from": "/events/pride-run-1/",
+      "to": "/events/pride-run/"
+    },
+    {
+      "from": "/celebration-run/",
+      "to": "/events/celebration-run/"
+    },
+    {
+      "from": "/newport-pride-run/",
+      "to": "/events/pride-run/"
+    },
+    {
+      "from": "/twisted-pine-run/",
+      "to": "/events/twisted-pine/"
+    },
+    {
+      "from": "/races/perpetua-fatass/",
+      "to": "/events/perpetua-fatass/"
+    },
+    {
+      "from": "/races/",
+      "to": "/events/"
+    },
+    {
+      "from": "/results/live/",
+      "to": "/live/"
+    },
+    {
+      "from": "/results/kiosk/",
+      "to": "/results/"
+    },
+    {
+      "from": "/certificates/",
+      "to": "/results/"
+    },
+    {
+      "from": "/adventures/",
+      "to": "/events/"
+    },
+    {
+      "from": "/comingup.html",
+      "to": "/events/"
+    },
+    {
+      "from": "/rr.html",
+      "to": "/results/"
+    },
+    {
+      "from": "/index-good.html",
+      "to": "/"
+    },
+    {
+      "from": "/event.php",
+      "to": "/events/"
+    },
+    {
+      "from": "/contact/thank-you.html",
+      "to": "/contact/"
+    },
+    {
+      "from": "/contact/contact.php",
+      "to": "/contact/"
+    },
+    {
+      "from": "/results/view-old.html",
+      "to": "/results/"
+    }
+  ]
 }

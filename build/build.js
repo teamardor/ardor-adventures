@@ -218,7 +218,7 @@ const htaccess = [
   '# New site pages (index.html) win over old index.php files in the same folder',
   'DirectoryIndex index.html index.php',
   '# Never serve debug pages, config/secret files or dotfiles from the old site',
-  '<FilesMatch "^(info|check-dotenv|index-old|config|contact_secrets.*)\\.php$|^\\.(env|git)|\\.(bak|sql|log|ini)$">',
+  '<FilesMatch "^(info|check-dotenv|index-old|config|contact_secrets.*)\\.php$|^\\.(env|git)|\\.(bak|sql|log|ini)$|^messages\\.json$|_(cache|interest)\\.json$|^pfa_logs_">',
   '  Require all denied',
   '</FilesMatch>',
   'ErrorDocument 404 /404.html',
@@ -230,6 +230,10 @@ const htaccess = [
   '</IfModule>',
   '<IfModule mod_alias.c>',
   ...redirects.map((r) => `RedirectMatch 301 ^${r.from.replace(/[.+?()[\]^$]/g, '\\$&').replace(/\/$/, '')}/?$ ${r.to}`),
+  // old-site folders: everything inside them goes to the new page (first match wins, so specific ones come first)
+  ...(data.site.redirectPrefixes || []).map((r) => `RedirectMatch 301 ^${r.from.replace(/[.+?()[\]^$]/g, '\\$&').replace(/\/$/, '')}(/.*)?$ ${r.to}`),
+  // old loose pages inside an event folder (results.html, index-post.html, ...) go to that event's page
+  'RedirectMatch 301 ^/events/([a-z0-9-]+)/[^/]+\\.(html|php)$ /events/$1/',
   '</IfModule>',
   '<IfModule mod_expires.c>',
   'ExpiresActive On',
