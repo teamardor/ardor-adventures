@@ -237,7 +237,8 @@ write(path.join(DIST, '.htaccess'), data.site.staging
   ? htaccess + '\n# Staging: keep search engines out\n<IfModule mod_headers.c>\n  Header set X-Robots-Tag "noindex, nofollow"\n</IfModule>\n'
     + (process.env.STAGING_HTPASSWD
       // cPanel "Directory Privacy" password file, so every upload keeps staging password-protected
-      ? `\n# Staging: password protection\nAuthType Basic\nAuthName "Ardor staging"\nAuthUserFile "${process.env.STAGING_HTPASSWD}"\nRequire valid-user\n`
+      // only over HTTPS: plain http is redirected first, so the password is never sent unencrypted
+      ? `\n# Staging: password protection (HTTPS only; http is redirected above)\n<If "%{HTTPS} == 'on'">\n  AuthType Basic\n  AuthName "Ardor staging"\n  AuthUserFile "${process.env.STAGING_HTPASSWD}"\n  Require valid-user\n</If>\n`
       : '')
   : htaccess);
 const base = data.site.url.replace(/\/$/, '');
