@@ -286,7 +286,41 @@ function loadAll(root) {
   const archivedYears = events.flatMap((e) => e.resultYears.filter((r) => r.archive));
   const runnerSearch = { years: archivedYears.length, events: new Set(archivedYears.map((r) => r.eventSlug)).size };
 
-  return { ...content, runnerSearch, site, sponsors, events, listed, upcoming, recent, tba, live, resultsIndex, latestResults, today: ctx.today };
+  // ---------------------------------------------------------------- navigation menu
+  // Every listed event, by season. An event without this year's date is placed by its most recent date.
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const SEASONS = [['Winter', [12, 1, 2]], ['Spring', [3, 4, 5]], ['Summer', [6, 7, 8]], ['Fall', [9, 10, 11]]];
+  const lastDate = (e) => e.year.date || Object.keys(e.years).sort().reverse().map((k) => e.years[k].date).find(Boolean) || null;
+  const menuItem = (e) => {
+    const d = lastDate(e);
+    const status = e.is.raceDay ? 'Race day' : e.is.raceWeek ? 'Race week' : e.regOpens ? `Opens ${MONTHS[+e.regOpens.slice(5, 7) - 1]} ${+e.regOpens.slice(8, 10)}`
+      : e.is.regOpen ? 'Registration open' : e.year.date && !e.isPast ? 'Coming soon' : 'Date TBA';
+    return {
+      name: e.name, shortName: e.shortName || e.name, url: e.url, color: e.theme?.primary || '#F8B400',
+      month: d ? MONTHS[+d.slice(5, 7) - 1] : '', day: e.year.date && !e.isPast ? String(+e.year.date.slice(8, 10)) : '',
+      status, open: !!e.is.regOpen, register: e.is.regOpen ? e.year.registration.url : null,
+      sort: d ? d.slice(5) : '99',
+    };
+  };
+  const menu = {
+    upcoming: upcoming.slice(0, 6).map(menuItem),
+    seasons: SEASONS.map(([label, months]) => ({
+      label,
+      events: listed.filter((e) => { const d = lastDate(e); return d && months.includes(+d.slice(5, 7)); })
+        .map(menuItem).sort((a, b) => (a.sort < b.sort ? -1 : 1)),
+    })).filter((x) => x.events.length),
+    live: live.map((e) => ({ name: e.shortName || e.name, raceDay: !!e.is.raceDay })),
+  };
+  const openNow = upcoming.filter((e) => e.is.regOpen);
+  // Register button: straight to the race when only one is open, otherwise the events page
+  menu.register = openNow.length === 1 ? { url: openNow[0].year.registration.url, external: true, label: 'Register' }
+    : { url: '/events/', external: false, label: 'Register' };
+  menu.next = upcoming[0] ? menuItem(upcoming[0]) : null;
+  if (menu.next) menu.next.date = upcoming[0].year.date;
+  const undated = listed.filter((e) => !lastDate(e));
+  if (undated.length) menu.seasons.push({ label: 'Dates coming', events: undated.map(menuItem) });
+
+  return { ...content, runnerSearch, site, sponsors, events, listed, upcoming, recent, tba, live, resultsIndex, latestResults, menu, today: ctx.today };
 }
 
 module.exports = { loadAll, PAGE_TYPES, addDays };

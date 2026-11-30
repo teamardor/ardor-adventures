@@ -8,11 +8,50 @@
     onScroll();
   }
 
-  // Event sub-menu scrolls sideways on phones: bring the current page's tab into view
+  // Main menu on desktop: dropdowns open on hover (with a short delay so passing over doesn't flicker),
+  // still open with a click or the keyboard; clicking the top item itself (e.g. "Events") goes to its page.
+  var desktop = window.matchMedia('(min-width: 992px)');
+  var hoverable = window.matchMedia('(hover: hover)');
+  if (window.bootstrap && nav) {
+    nav.querySelectorAll('.navbar-nav > .dropdown').forEach(function (item) {
+      var toggle = item.querySelector('.dropdown-toggle');
+      var dd = bootstrap.Dropdown.getOrCreateInstance(toggle);
+      var openT, closeT;
+      item.addEventListener('mouseenter', function () {
+        if (!desktop.matches || !hoverable.matches) return;
+        clearTimeout(closeT); openT = setTimeout(function () { dd.show(); }, 90);
+      });
+      item.addEventListener('mouseleave', function () {
+        if (!desktop.matches || !hoverable.matches) return;
+        clearTimeout(openT); closeT = setTimeout(function () { dd.hide(); toggle.blur(); }, 220);
+      });
+      toggle.addEventListener('click', function (e) {
+        // mouse click on desktop: the menu is already open from hovering, so follow the link
+        if (desktop.matches && hoverable.matches && e.detail > 0 && toggle.getAttribute('href') && toggle.getAttribute('href') !== '#') {
+          e.preventDefault(); e.stopPropagation(); window.location.href = toggle.getAttribute('href');
+        }
+      }, true);
+    });
+  }
+
+  // Phone menu: close the slide-in panel when a link inside it is followed
+  var panel = document.getElementById('siteMenu');
+  if (panel && window.bootstrap) {
+    panel.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href]');
+      if (a && !a.classList.contains('dropdown-toggle') && !desktop.matches) bootstrap.Offcanvas.getOrCreateInstance(panel).hide();
+    });
+  }
+
+  // Event sub-menu scrolls sideways on phones: bring the current page's tab into view,
+  // and fade the right edge until the end is reached
   var activeTab = document.querySelector('.event-subnav .nav-link.active');
   if (activeTab) {
     var bar = activeTab.closest('.nav');
     bar.scrollLeft = activeTab.offsetLeft - (bar.clientWidth - activeTab.offsetWidth) / 2;
+    var sub = bar.closest('.event-subnav');
+    var atEnd = function () { sub.classList.toggle('is-scrolled-end', bar.scrollLeft + bar.clientWidth >= bar.scrollWidth - 4); };
+    bar.addEventListener('scroll', atEnd, { passive: true }); atEnd();
   }
 
   // Countdown labels: keep "N days to go" correct even if the page was built days ago

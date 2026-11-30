@@ -37,44 +37,51 @@
       "url": "/results/"
     },
     {
-      "label": "Live",
-      "url": "/live/"
-    },
-    {
       "label": "Community",
       "url": "/community/",
       "children": [
         {
           "label": "Team Ardor",
-          "url": "/community/team-ardor/"
+          "url": "/community/team-ardor/",
+          "text": "Run and race together"
         },
         {
           "label": "Rogue Seals",
-          "url": "/community/rogue-seals/"
-        }
-      ]
-    },
-    {
-      "label": "Get Involved",
-      "url": "/get-involved/",
-      "children": [
-        {
-          "label": "Volunteer",
-          "url": "/get-involved/volunteer/"
+          "url": "/community/rogue-seals/",
+          "text": "Cold plunges and coastside adventure"
         },
         {
-          "label": "Support Us",
-          "url": "/get-involved/support-us/"
+          "label": "Volunteer",
+          "url": "/get-involved/volunteer/",
+          "text": "Help on race day"
+        },
+        {
+          "label": "Support us",
+          "url": "/get-involved/support-us/",
+          "text": "Sponsor or donate"
         }
       ]
     },
     {
       "label": "About",
-      "url": "/about/"
-    },
-    {
-      "label": "Contact",
-      "url": "/contact/"
+      "url": "/about/",
+      "children": [
+        {
+          "label": "About us",
+          "url": "/about/",
+          "text": "Who we are"
+        },
+        {
+          "label": "FAQ",
+          "url": "/faq/",
+          "text": "Answers for runners"
+        },
+        {
+          "label": "Contact",
+          "url": "/contact/",
+          "text": "Get in touch"
+        }
+      ]
     }
   ],
   "footer": [

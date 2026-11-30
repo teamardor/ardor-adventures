@@ -3,35 +3,80 @@
     <a class="navbar-brand d-flex align-items-center gap-2" href="/">
       <img src="/assets/images/brand/logo-simple-white.png" alt="{{site.name}}" height="40">
     </a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteNav" aria-controls="siteNav" aria-expanded="false" aria-label="Toggle navigation">
+    {{#if data.menu.live}}<a class="live-pill d-lg-none ms-auto me-2" href="/live/"><span class="live-dot" aria-hidden="true"></span>Live</a>{{/if}}
+    <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#siteMenu" aria-controls="siteMenu" aria-label="Open menu">
       <span class="navbar-toggler-icon"></span>
     </button>
-    <div class="collapse navbar-collapse" id="siteNav">
-      <ul class="navbar-nav ms-auto">
-        {{#each nav}}
-        {{#if eventsMenu}}
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle{{#if active}} active{{/if}}" href="{{url}}" role="button" data-bs-toggle="dropdown" aria-expanded="false"{{#if active}} aria-current="page"{{/if}}>{{label}}</a>
-          <ul class="dropdown-menu dropdown-menu-events">
-            <li><h6 class="dropdown-header">Coming up</h6></li>
-            {{#each data.upcoming}}<li><a class="dropdown-item d-flex justify-content-between gap-3" href="{{url}}"><span>{{name}}</span><small class="text-body-secondary">{{monthDay year.date}}</small></a></li>
-            {{/each}}
-            <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item fw-bold" href="/events/">All events</a></li>
-          </ul>
-        </li>
-        {{else}}{{#if children}}
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle{{#if active}} active{{/if}}" href="{{url}}" role="button" data-bs-toggle="dropdown" aria-expanded="false">{{label}}</a>
-          <ul class="dropdown-menu">
-            {{#each children}}<li><a class="dropdown-item" href="{{url}}">{{label}}</a></li>{{/each}}
-          </ul>
-        </li>
-        {{else}}
-        <li class="nav-item"><a class="nav-link{{#if active}} active{{/if}}" href="{{url}}"{{#if active}} aria-current="page"{{/if}}>{{label}}</a></li>
-        {{/if}}{{/if}}
-        {{/each}}
-      </ul>
+
+    <div class="offcanvas offcanvas-end site-menu" tabindex="-1" id="siteMenu" aria-labelledby="siteMenuLabel">
+      <div class="offcanvas-header">
+        <img src="/assets/images/brand/logo-simple-white.png" alt="" height="34">
+        <span id="siteMenuLabel" class="visually-hidden">Menu</span>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close menu"></button>
+      </div>
+      <div class="offcanvas-body">
+        {{#with data.menu.next}}
+        <a class="next-race d-lg-none" href="{{url}}" style="--c:{{color}}">
+          <span class="next-race__eyebrow">Next race</span>
+          <strong>{{name}}</strong>
+          <span>{{dateShort date}} · {{status}}</span>
+        </a>
+        {{#if register}}<a class="btn btn-register w-100 mt-2 d-lg-none" href="{{register}}" target="_blank" rel="noopener">Register for {{shortName}}</a>{{/if}}
+        {{/with}}
+
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          {{#each nav}}
+          {{#if eventsMenu}}
+          <li class="nav-item dropdown dropdown-mega">
+            <a class="nav-link dropdown-toggle{{#if active}} active{{/if}}" href="{{url}}" role="button" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false"{{#if active}} aria-current="page"{{/if}}>{{label}}</a>
+            <div class="dropdown-menu mega">
+              <div class="mega__grid">
+                <section class="mega__col mega__col--next" aria-label="Coming up">
+                  <h2 class="mega__title">Coming up</h2>
+                  <ul class="mega__next">
+                    {{#each data.menu.upcoming}}
+                    <li style="--c:{{color}}">
+                      <a class="mega__race" href="{{url}}">
+                        <span class="mega__date"><small>{{month}}</small>{{day}}</span>
+                        <span class="mega__race-text"><strong>{{name}}</strong><span class="mega__status{{#if open}} is-open{{/if}}">{{status}}</span></span>
+                      </a>
+                      {{#if register}}<a class="mega__register" href="{{register}}" target="_blank" rel="noopener" aria-label="Register for {{name}}">Register</a>{{/if}}
+                    </li>
+                    {{/each}}
+                  </ul>
+                </section>
+                <section class="mega__col mega__col--seasons" aria-label="All events by season">
+                  <h2 class="mega__title">All events</h2>
+                  <div class="mega__seasons">
+                    {{#each data.menu.seasons}}
+                    <div class="mega__season">
+                      <h3>{{label}}</h3>
+                      <ul>{{#each events}}<li><a href="{{url}}" style="--c:{{color}}"><span class="mega__dot" aria-hidden="true"></span>{{shortName}}<small>{{month}}</small></a></li>{{/each}}</ul>
+                    </div>
+                    {{/each}}
+                  </div>
+                </section>
+              </div>
+              <div class="mega__links">
+                <a href="/events/">Full calendar</a><a href="/results/">Results</a><a href="/results/#runnerSearch">Find a runner</a><a href="/live/">Race day live</a>
+              </div>
+            </div>
+          </li>
+          {{else}}{{#if children}}
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle{{#if active}} active{{/if}}" href="{{url}}" role="button" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">{{label}}</a>
+            <ul class="dropdown-menu site-dropdown">
+              {{#each children}}<li><a class="dropdown-item" href="{{url}}"><strong>{{label}}</strong>{{#if text}}<small>{{text}}</small>{{/if}}</a></li>{{/each}}
+            </ul>
+          </li>
+          {{else}}
+          <li class="nav-item"><a class="nav-link{{#if active}} active{{/if}}" href="{{url}}"{{#if active}} aria-current="page"{{/if}}>{{label}}</a></li>
+          {{/if}}{{/if}}
+          {{/each}}
+          {{#if data.menu.live}}<li class="nav-item d-none d-lg-block"><a class="live-pill" href="/live/"><span class="live-dot" aria-hidden="true"></span>Live</a></li>{{/if}}
+          <li class="nav-item nav-item--register{{#if data.menu.next.register}} d-none d-lg-block{{/if}}"><a class="btn btn-register" href="{{data.menu.register.url}}"{{#if data.menu.register.external}} target="_blank" rel="noopener"{{/if}}>{{data.menu.register.label}}</a></li>
+        </ul>
+      </div>
     </div>
   </div>
 </nav>
