@@ -121,7 +121,21 @@ function loadEvent(file, ctx) {
     race.course.dataUrl = `/data/courses/${ev.slug}/${race.id}.json`;
     const LABEL = { start: 'Start', finish: 'Finish', aid: 'Aid station', turnaround: 'Turnaround', restroom: 'Restrooms', plunge: 'Plunge', parking: 'Parking', water: 'Water', view: 'Viewpoint' };
     const mileOf = (pt) => pt.mile ?? (pt.at === 'finish' ? c.distanceMi : pt.at === 'start' ? 0 : null);
-    race.course.keyPoints = (race.course.points || []).map((pt) => ({ ...pt, name: pt.name || LABEL[pt.type] || pt.type,
+    // where a point is: its own lng/lat, or interpolated on the route at its mile
+    const posAt = (mi) => {
+      const k = c.coords; let i = 1;
+      while (i < k.length - 1 && k[i][2] < mi) i++;
+      const a = k[i - 1], b = k[i], t = Math.max(0, Math.min(1, (mi - a[2]) / ((b[2] - a[2]) || 1)));
+      return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+    };
+    const DIRECTIONS = new Set(['start', 'finish', 'parking', 'plunge', 'restroom']);
+    const dirUrl = (pt) => {
+      if (!DIRECTIONS.has(pt.type)) return null;
+      const m = mileOf(pt);
+      const ll = pt.lng != null ? [pt.lng, pt.lat] : m != null ? posAt(m) : null;
+      return ll ? `https://www.google.com/maps/dir/?api=1&destination=${ll[1].toFixed(6)},${ll[0].toFixed(6)}` : null;
+    };
+    race.course.keyPoints = (race.course.points || []).map((pt) => ({ ...pt, name: pt.name || LABEL[pt.type] || pt.type, dirUrl: dirUrl(pt),
       mileLabel: pt.plan === 'B' ? 'Plan B' : mileOf(pt) == null ? '' : String(Math.round(mileOf(pt) * 100) / 100), sortKey: pt.plan === 'B' ? 1e9 : mileOf(pt) ?? 1e8 }))
       .sort((a, b) => a.sortKey - b.sortKey);
     mapRaces.push({ id: race.id, name: race.course.mapName || race.name, dataUrl: race.course.dataUrl, gpx: race.course.gpx || race.course.route,

@@ -21,6 +21,8 @@
     water: '<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z" fill="none" stroke="currentColor" stroke-width="2"/>',
     view: '<circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/>',
   };
+  // points people drive or walk to get a Google Maps directions link
+  var DIRECTIONS = { start: 1, finish: 1, parking: 1, plunge: 1, restroom: 1, water: 0, aid: 0 };
   var TYPE_LABEL = { start: 'Start', finish: 'Finish', aid: 'Aid station', turnaround: 'Turnaround', restroom: 'Restrooms', plunge: 'Plunge', parking: 'Parking', water: 'Water', view: 'Viewpoint' };
 
   var state = { race: null, data: {}, map: null, mapReady: false, is3d: false, fly: null, markers: [], cursorMi: null };
@@ -203,7 +205,8 @@
       map.addControl(geo, 'top-right');
       geo.on('geolocate', function (e) { whereAmI([e.coords.longitude, e.coords.latitude]); });
       map.addControl(new window.mapboxgl.ScaleControl({ unit: 'imperial' }), 'bottom-left');
-      map.on('load', function () {
+      // Route layers are added on every style load: the first one, and again after switching Outdoors <-> Satellite
+      map.on('style.load', function () {
         map.addSource('dem', { type: 'raster-dem', url: 'mapbox://mapbox.mapbox-terrain-dem-v1', tileSize: 512, maxzoom: 14 });
         map.addSource('route', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
         map.addSource('miles', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
@@ -214,6 +217,10 @@
         map.addLayer({ id: 'mile-dots', type: 'circle', source: 'miles', paint: { 'circle-radius': 9, 'circle-color': '#001a33', 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 2 } });
         map.addLayer({ id: 'mile-labels', type: 'symbol', source: 'miles', layout: { 'text-field': ['get', 'mile'], 'text-size': 11, 'text-font': ['DIN Pro Bold', 'Arial Unicode MS Bold'], 'text-allow-overlap': true }, paint: { 'text-color': '#ffffff' } });
         map.addLayer({ id: 'cursor', type: 'circle', source: 'cursor', paint: { 'circle-radius': 8, 'circle-color': cfg.cursorColor || '#F8B400', 'circle-stroke-color': '#001a33', 'circle-stroke-width': 3 } });
+        if (state.is3d) map.setTerrain({ source: 'dem', exaggeration: 1.5 });
+        if (state.mapReady && data()) { drawRoute(false); if (state.cursorMi != null) setMapCursor(state.cursorMi); }
+      });
+      map.on('load', function () {
         state.mapReady = true;
         mapEl.classList.remove('is-starting');
         if (data()) drawRoute(true);
@@ -247,6 +254,10 @@
       html.append(el('strong', null, pt.name || TYPE_LABEL[pt.type]));
       var mi = pointMile(pt); if (mi != null && pt.plan !== 'B') html.append(el('span', null, 'Mile ' + fmtMi(mi)));
       if (pt.note) html.append(el('p', null, pt.note));
+      if (DIRECTIONS[pt.type]) {
+        var a = el('a', { href: 'https://www.google.com/maps/dir/?api=1&destination=' + ll[1].toFixed(6) + ',' + ll[0].toFixed(6), target: '_blank', rel: 'noopener' }, 'Directions (Google Maps)');
+        a.className = 'cmap__dir'; html.append(a);
+      }
       var popup = new window.mapboxgl.Popup({ offset: 16, closeButton: false }).setDOMContent(html);
       state.markers.push(new window.mapboxgl.Marker({ element: node }).setLngLat(ll).setPopup(popup).addTo(map));
     });
@@ -274,6 +285,17 @@
     out.textContent = metres < 120 ? 'You are at about mile ' + fmtMi(mi) + ' of the ' + race().name + '. ' + fmtMi(data().distanceMi - mi) + ' miles to go.' : 'You are about ' + (metres / 1609.344).toFixed(1) + ' miles from the ' + race().name + ' course.';
     setCursor(mi, 'profile');
   }
+
+  // ---------------------------------------------------------------- Outdoors / Satellite
+  var SATELLITE = 'mapbox://styles/mapbox/satellite-streets-v12';
+  var btnSat = $('[data-cmap-sat]');
+  if (btnSat) btnSat.addEventListener('click', function () {
+    if (!state.mapReady) return;
+    state.satellite = !state.satellite;
+    btnSat.setAttribute('aria-pressed', String(state.satellite));
+    btnSat.textContent = state.satellite ? 'Map view' : 'Satellite';
+    state.map.setStyle(state.satellite ? SATELLITE : cfg.style);
+  });
 
   // ---------------------------------------------------------------- 2D / 3D
   var btn3d = $('[data-cmap-3d]');

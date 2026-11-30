@@ -523,3 +523,6 @@ img { max-width: 100%; height: auto; }
 .race-card__link::after { content: " \2192"; }
 @media (max-width: 575.98px) { .plan-cards { grid-template-columns: 1fr; } .glance__list { gap: .5rem 1.25rem; } }
 .highlights-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+.cmap__dir { display: inline-block; margin-top: .4rem; font-size: .85rem; font-weight: 700; }
+.key-points__dir { white-space: nowrap; font-weight: 700; }
+.key-points__dir::after { content: " \2197"; }

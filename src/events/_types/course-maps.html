@@ -12,6 +12,7 @@
           {{#each event.courseMap.races}}<button type="button" class="cmap__tab" role="tab" data-cmap-race="{{id}}" aria-selected="false">{{name}}</button>{{/each}}
         </div>
         <div class="cmap__actions">
+          <button type="button" class="btn btn-sm btn-outline-dark" data-cmap-sat aria-pressed="false">Satellite</button>
           <button type="button" class="btn btn-sm btn-outline-dark" data-cmap-3d aria-pressed="false">3D terrain</button>
           <button type="button" class="btn btn-sm btn-event" data-cmap-fly aria-pressed="false">Fly the course</button>
         </div>
@@ -64,7 +65,7 @@
           <h3 class="h5">Key points</h3>
           <table class="table table-sm key-points">
             <thead><tr><th scope="col">Mile</th><th scope="col">What</th><th scope="col">Notes</th></tr></thead>
-            <tbody>{{#each course.keyPoints}}<tr><td>{{mileLabel}}</td><td>{{name}}</td><td>{{note}}</td></tr>{{/each}}</tbody>
+            <tbody>{{#each course.keyPoints}}<tr><td>{{mileLabel}}</td><td>{{name}}</td><td>{{note}}{{#if dirUrl}} <a class="key-points__dir" href="{{dirUrl}}" target="_blank" rel="noopener">Directions</a>{{/if}}</td></tr>{{/each}}</tbody>
           </table>
           {{else}}
           {{#if course.image}}<img class="course__map" src="{{course.image}}" alt="{{name}} course map" loading="lazy">{{else}}<div class="course__map course__map--empty">Map coming soon</div>{{/if}}
