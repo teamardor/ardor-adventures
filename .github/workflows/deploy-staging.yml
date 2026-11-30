@@ -102,8 +102,8 @@ jobs:
             v=$(ssh -v -i ~/.ssh/staging_key -p "${PORT:-2222}" -o BatchMode=yes -o ConnectTimeout=20 -o PubkeyAcceptedAlgorithms=+ssh-rsa \
                   -o UserKnownHostsFile=~/.ssh/known_hosts "$USER@$HOST" true 2>&1 \
                 | grep -E "Remote protocol|identity file|Will attempt|Offering|Server accepts|mutual signature|Authentications that can continue|Next authentication|send_pubkey|Authenticated|Connection closed|Received disconnect|key_load|invalid format|denied" \
-                | sed -E 's/SHA256:[A-Za-z0-9+/=]+/SHA256:.../' | paste -sd ';' -)
-            echo "::error::SSH details: $v"
+                | tr -d '\r' | sed -E 's/SHA256:[A-Za-z0-9+/=]+/SHA256:.../' | grep -v "identity file" | head -8)
+            printf '%s\n' "$v" | while IFS= read -r line; do echo "::warning::SSH: $line"; done
             echo "::notice::Key in GitHub: $(ssh-keygen -lf ~/.ssh/staging_key 2>&1 | awk '{print $1, $2, $4}'). Compare with cPanel > SSH Access > Manage SSH Keys > Public Keys > github-staging > View/Download."
             exit 1
           fi
