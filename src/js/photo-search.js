@@ -117,7 +117,13 @@
 
   // ------------------------------------------------------------ browse by location (only when switched on)
   Array.prototype.forEach.call(root.querySelectorAll('[data-ps-location]'), function (b) {
-    b.addEventListener('click', function () { clear(); input.value = ''; say(''); load('location=' + encodeURIComponent(b.dataset.psLocation), niceLoc(b.dataset.psLocation)); });
+    b.addEventListener('click', function () {
+      var name = (b.querySelector('strong') || b).textContent.replace(/ photos$/i, '');
+      clear(); input.value = ''; say('');
+      banner.hidden = false; banner.textContent = '';
+      banner.append(el('strong', 'ps-banner__name', name), el('span', 'ps-banner__meta', 'All photos from this spot'));
+      load('location=' + encodeURIComponent(b.dataset.psLocation), name);
+    });
   });
 
   // ------------------------------------------------------------ face search (only when switched on; needs consent)

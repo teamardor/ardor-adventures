@@ -428,6 +428,10 @@
             "note": "Untimed, so no bib search needed: see every Kids Run photo."
           },
           {
+            "id": "Pre-Race",
+            "label": "Pre-race"
+          },
+          {
             "id": "Start-Line",
             "label": "Start"
           },
@@ -438,10 +442,18 @@
           {
             "id": "Finish-Line",
             "label": "Finish"
+          },
+          {
+            "id": "Post-Race",
+            "label": "Post-race"
+          },
+          {
+            "id": "Champs",
+            "label": "Champions"
           }
         ],
         "faceSearch": false,
-        "browseLocations": false
+        "browseLocations": true
       },
       "sponsors": [
         {

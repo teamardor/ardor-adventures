@@ -45,8 +45,40 @@
       "photos": {
         "provider": "ardor",
         "eventId": 375269,
-        "locations": [],
-        "faceSearch": false
+        "locations": [
+          {
+            "id": "Kids-Run",
+            "label": "Kids Run",
+            "featured": true,
+            "note": "Untimed, so no bib search needed: see every Kids Run photo."
+          },
+          {
+            "id": "Pre-Race",
+            "label": "Pre-race"
+          },
+          {
+            "id": "Start-Line",
+            "label": "Start"
+          },
+          {
+            "id": "On-Course",
+            "label": "On course"
+          },
+          {
+            "id": "Finish-Line",
+            "label": "Finish"
+          },
+          {
+            "id": "Post-Race",
+            "label": "Post-race"
+          },
+          {
+            "id": "Champs",
+            "label": "Champions"
+          }
+        ],
+        "faceSearch": false,
+        "browseLocations": true
       }
     },
     "2027": {

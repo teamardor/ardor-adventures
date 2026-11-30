@@ -97,8 +97,34 @@
       "photos": {
         "provider": "ardor",
         "eventId": 359069,
-        "locations": [],
-        "faceSearch": false
+        "locations": [
+          {
+            "id": "Pre-Race",
+            "label": "Pre-race"
+          },
+          {
+            "id": "Start-Line",
+            "label": "Start"
+          },
+          {
+            "id": "On-Course",
+            "label": "On course"
+          },
+          {
+            "id": "Finish-Line",
+            "label": "Finish"
+          },
+          {
+            "id": "Post-Race",
+            "label": "Post-race"
+          },
+          {
+            "id": "Champs",
+            "label": "Champions"
+          }
+        ],
+        "faceSearch": false,
+        "browseLocations": true
       }
     },
     "2027": {
