@@ -708,3 +708,18 @@ img { max-width: 100%; height: auto; }
 .hub-card__body strong { display: block; font: 600 1.35rem "Oswald", sans-serif; text-transform: uppercase; color: var(--aa-navy); }
 .hub-card__body span { color: var(--aa-ink); }
 .staging-strip { background: repeating-linear-gradient(45deg, #F8B400 0 12px, #f2c14e 12px 24px); color: #001a33; text-align: center; font: 600 .8rem "Oswald", sans-serif; letter-spacing: .1em; text-transform: uppercase; padding: .2rem; }
+
+/* ---------- Team scoring (events with "teams", e.g. Run Love Run) ---------- */
+.team-chips { list-style: none; padding: 0; margin: 1rem 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.team-chips li { background: var(--event-light); border: 1px solid color-mix(in srgb, var(--event-primary) 35%, transparent); border-radius: 999px; padding: .35rem .85rem; font-weight: 600; font-size: .95rem; }
+.team-calc { background: #fff; border-radius: var(--radius); box-shadow: 0 10px 30px rgba(0, 26, 51, .1); border-top: 5px solid var(--event-primary); padding: clamp(1.25rem, 3vw, 2rem); }
+.team-calc h3 { font-size: 1.4rem; }
+.team-calc__row { border: 0; border-bottom: 1px solid var(--aa-line, #e3e8ee); padding: 0 0 .9rem; margin: 0 0 .9rem; }
+.team-calc__fields { display: grid; grid-template-columns: 1fr 1fr auto; gap: .75rem; align-items: end; }
+.team-calc__row legend { float: none; width: auto;  font: 600 .8rem "Oswald", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--event-secondary); margin-bottom: .3rem; }
+.team-calc__row label { display: flex; flex-direction: column; font-size: .85rem; font-weight: 600; gap: .25rem; }
+.team-calc__row select, .team-calc__row input { font: inherit; font-weight: 400; padding: .5rem .6rem; border: 1px solid #c9d2dc; border-radius: .5rem; min-width: 0; }
+.team-calc__row output { font: 600 1.25rem "Oswald", sans-serif; min-width: 5.5rem; text-align: right; padding-bottom: .4rem; }
+.team-calc__total { display: flex; justify-content: space-between; align-items: baseline; margin: 0; font: 600 1.1rem "Oswald", sans-serif; text-transform: uppercase; letter-spacing: .06em; }
+.team-calc__total output { font-size: 2rem; color: var(--event-secondary); }
+@media (max-width: 575px) { .team-calc__fields { grid-template-columns: 1fr 1fr; } .team-calc__fields output { grid-column: 1 / -1; text-align: left; } }

@@ -1,6 +1,237 @@
 {
   "slug": "run-love-run",
-  "name": "RUN LOVE RUN",
+  "name": "Run Love Run",
+  "shortName": "Run Love Run",
+  "tagline": "Valentine's weekend on the Oregon Coast",
+  "image": "/assets/images/events/run-love-run.jpg",
+  "hero": "/events/run-love-run/assets/images/hero.jpg",
+  "theme": {
+    "preset": "valentines"
+  },
+  "location": {
+    "name": "South Beach Marina",
+    "city": "Newport, OR",
+    "address": "2320 SE Marine Science Dr, Newport, OR 97365",
+    "mapUrl": "https://maps.app.goo.gl/UBuugP8bBxVNBoGg8"
+  },
+  "intro": [
+    "Kick off Valentine's weekend doing something you love. Run Love Run returns to South Beach for a **30K, 15K or 8K** on the trails and paths around Newport, with a chocolate fountain at the finish and a red rose for every runner.",
+    "It isn't just for couples. Run with your sweetheart, your best friend or your family, or come celebrate your own love of running. Red, pink, hearts and matching outfits are all encouraged."
+  ],
+  "introImage": "/events/run-love-run/assets/images/highlight-1.jpg",
+  "introImageAlt": "Two runners smiling together at the Run Love Run finish",
+  "highlights": [
+    {
+      "title": "Hand-blown glass finisher medal",
+      "text": "A custom medal made by a local glass artist for every finisher."
+    },
+    {
+      "title": "A red rose at the finish",
+      "text": "Handed to you as you cross the line."
+    },
+    {
+      "title": "Chocolate fountain",
+      "text": "Our signature finish-line celebration, with treats."
+    },
+    {
+      "title": "Free race photos",
+      "text": "Professional photos are included for every runner."
+    },
+    {
+      "title": "Chip timing and live results",
+      "text": "Professional timing for all three distances."
+    }
+  ],
+  "teams": {
+    "eyebrow": "Team up",
+    "title": "Sweethearts, BFFs and families",
+    "text": "Run as a team with someone you love. Teammates don't have to run the same distance: a 30K and an 8K count together.",
+    "categories": [
+      {
+        "icon": "💕",
+        "name": "Sweetheart"
+      },
+      {
+        "icon": "👯",
+        "name": "BFF"
+      },
+      {
+        "icon": "👩‍👧",
+        "name": "Mother/Daughter"
+      },
+      {
+        "icon": "👩‍👦",
+        "name": "Mother/Son"
+      },
+      {
+        "icon": "👨‍👧",
+        "name": "Father/Daughter"
+      },
+      {
+        "icon": "👨‍👦",
+        "name": "Father/Son"
+      }
+    ],
+    "rule": "A category needs at least five registered teams by the close of registration to qualify for team awards.",
+    "image": "/events/run-love-run/assets/images/highlight-2.jpg",
+    "imageAlt": "Two teammates running arm in arm toward the finish",
+    "calcLabels": [
+      "Teammate 1",
+      "Teammate 2"
+    ]
+  },
+  "callouts": [
+    {
+      "title": "Awards and extras",
+      "items": [
+        {
+          "title": "Overall awards",
+          "text": "Top 3 men and women in each distance."
+        },
+        {
+          "title": "Age groups",
+          "text": "Awards in 10-year age groups for every distance."
+        },
+        {
+          "title": "Dress the part",
+          "text": "Red, pink, hearts or matching outfits: have fun with it."
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "auto": "since"
+    },
+    {
+      "auto": "finishers"
+    },
+    {
+      "value": "3",
+      "label": "distances"
+    },
+    {
+      "value": "1,791 ft",
+      "label": "of climbing in the 30K"
+    },
+    {
+      "value": "1",
+      "label": "chocolate fountain"
+    }
+  ],
+  "checklist": {
+    "title": "Plan your race morning",
+    "items": [
+      "Packet pickup opens at **7:00 AM** at South Beach Marina: leave time before your start",
+      "**Shoes with grip**: all three courses use trails",
+      "**Layers** for a February morning on the coast",
+      "Something **red or pink** (optional, but encouraged)",
+      "A **change of clothes** for the awards at 11:30"
+    ]
+  },
+  "gettingThere": {
+    "text": "Packet pickup, the start and the finish are at South Beach Marina in Newport, on the south side of the Yaquina Bay Bridge."
+  },
+  "gallery": [
+    "/events/run-love-run/assets/images/gallery/1.jpg",
+    "/events/run-love-run/assets/images/gallery/2.jpg",
+    "/events/run-love-run/assets/images/gallery/3.jpg",
+    "/events/run-love-run/assets/images/gallery/4.jpg",
+    "/events/run-love-run/assets/images/gallery/5.jpg",
+    "/events/run-love-run/assets/images/gallery/6.jpg"
+  ],
+  "volunteer": {
+    "intro": "Be part of Run Love Run without racing: keep runners fueled and on course, and celebrate them at the finish.",
+    "details": [
+      {
+        "title": "What you get",
+        "text": "A race shirt, refreshments and the best spot to cheer."
+      },
+      {
+        "title": "Groups welcome",
+        "text": "Local groups and schools can volunteer together and may be eligible for fundraising opportunities."
+      }
+    ],
+    "roles": [
+      {
+        "title": "Aid station crew",
+        "text": "Keep runners hydrated and fueled, and cheer them on."
+      },
+      {
+        "title": "Course marshals",
+        "text": "Keep runners on track and offer encouragement along the trails."
+      },
+      {
+        "title": "Packet pickup",
+        "text": "Hand out bibs and welcome runners on race morning."
+      },
+      {
+        "title": "Finish line team",
+        "text": "Hand out medals and roses as runners cross the line."
+      }
+    ]
+  },
+  "faq": [
+    {
+      "section": "Registration",
+      "items": [
+        {
+          "q": "How much is it?",
+          "a": "From December 1: 30K $85, 15K $70, 8K $65 (the early prices through November 30 were $75, $60 and $55). UltraSignup adds taxes and fees at checkout."
+        },
+        {
+          "q": "When does registration close?",
+          "a": "Online registration on UltraSignup stays open until 11:59 PM on Saturday, February 13."
+        }
+      ]
+    },
+    {
+      "section": "Teams",
+      "items": [
+        {
+          "q": "Do teammates have to run the same distance?",
+          "a": "No. Scores are based on each runner's time compared to the winner of their own distance, so any two distances can team up."
+        },
+        {
+          "q": "Which team categories are there?",
+          "a": "Sweetheart, BFF, Mother/Daughter, Mother/Son, Father/Daughter and Father/Son."
+        },
+        {
+          "q": "How is the team score worked out?",
+          "a": "Each teammate's performance percentage is the winning time for their distance divided by their own time, times 100. The team score is the two percentages added together; the highest score wins."
+        },
+        {
+          "q": "What if only a few teams sign up in my category?",
+          "a": "A category needs at least five registered teams by the close of registration to qualify for team awards."
+        }
+      ]
+    },
+    {
+      "section": "Race day",
+      "items": [
+        {
+          "q": "What time do the races start?",
+          "a": "30K at 8:00 AM, 15K at 8:45 AM and 8K at 9:00 AM. Packet pickup opens at 7:00 AM and awards start at 11:30 AM."
+        },
+        {
+          "q": "What does every finisher get?",
+          "a": "A hand-blown glass medal, a red rose, the chocolate fountain and free professional race photos."
+        },
+        {
+          "q": "Where can I follow updates?",
+          "a": "On the [Run Love Run Facebook group](https://www.facebook.com/groups/runloverun.newport)."
+        }
+      ]
+    }
+  ],
+  "seo": {
+    "title": "Run Love Run | 30K, 15K & 8K in Newport, Oregon | February 13, 2027",
+    "description": "Valentine's weekend trail run at South Beach in Newport, Oregon: 30K, 15K or 8K, team divisions, glass finisher medals, roses and a chocolate fountain."
+  },
+  "photos": {
+    "archiveUrl": "https://photos.ardoradventures.com/Run-Love-Run/"
+  },
+  "needsReview": "Volunteer link (UltraSignup volunteer page dtid 69435, from the registration page) and parking details. Refund/transfer policy is not stated on UltraSignup.",
   "years": {
     "2017": {
       "photos": {
@@ -130,12 +361,20 @@
     "2027": {
       "date": "2027-02-13",
       "registration": {
-        "url": "https://ardor.run/runlove-reg"
+        "url": "https://ardor.run/runlove-reg",
+        "priceIncrease": "2026-11-30"
+      },
+      "volunteer": {
+        "url": "https://ultrasignup.com/volunteer.aspx?dtid=69435"
       },
       "races": [
         {
           "id": "30k",
           "name": "30K",
+          "summary": "The big one: single-track trails, logging roads and big views.",
+          "start": "08:00",
+          "price": 75,
+          "priceLater": 85,
           "course": {
             "gpx": "/events/run-love-run/assets/maps/30k.gpx",
             "image": "/events/run-love-run/assets/images/routes/30k-route-map.jpg",
@@ -189,6 +428,10 @@
         {
           "id": "15k",
           "name": "15K",
+          "summary": "A scenic course that branches onto its own paths and climbs.",
+          "start": "08:45",
+          "price": 60,
+          "priceLater": 70,
           "course": {
             "gpx": "/events/run-love-run/assets/maps/15k.gpx",
             "image": "/events/run-love-run/assets/images/routes/15k-route-map.png",
@@ -226,6 +469,10 @@
         {
           "id": "8k",
           "name": "8K",
+          "summary": "Under the Yaquina Bay Bridge, through South Beach State Park and along scenic trails.",
+          "start": "09:00",
+          "price": 55,
+          "priceLater": 65,
           "course": {
             "gpx": "/events/run-love-run/assets/maps/8k.gpx",
             "image": "/events/run-love-run/assets/images/routes/8k-elevation.jpg",
@@ -260,27 +507,38 @@
             }
           }
         }
+      ],
+      "schedule": [
+        {
+          "group": "Race day: Saturday, February 13",
+          "items": [
+            {
+              "time": "7:00 AM",
+              "title": "Packet pickup",
+              "text": "At South Beach Marina.",
+              "key": true
+            },
+            {
+              "time": "8:00 AM",
+              "title": "30K start"
+            },
+            {
+              "time": "8:45 AM",
+              "title": "15K start"
+            },
+            {
+              "time": "9:00 AM",
+              "title": "8K start"
+            },
+            {
+              "time": "11:30 AM",
+              "title": "Awards ceremony",
+              "text": "Overall, age group and team awards.",
+              "key": true
+            }
+          ]
+        }
       ]
     }
-  },
-  "image": "/assets/images/events/run-love-run.jpg",
-  "highlights": [
-    {
-      "title": "Custom glass-blown finisher medal"
-    },
-    {
-      "title": "Chocolate fountain at the finish line"
-    },
-    {
-      "title": "Red rose for every runner as they cross the finish line"
-    }
-  ],
-  "theme": {
-    "preset": "valentines"
-  },
-  "comingSoon": true,
-  "needsReview": "Course maps: need the 8K, 15K and 30K GPX files (old site embeds plotaroute routes 2513218, 1006154, 2512499), the start/finish location, and road vs trail sections.",
-  "photos": {
-    "archiveUrl": "https://photos.ardoradventures.com/Run-Love-Run/"
   }
 }

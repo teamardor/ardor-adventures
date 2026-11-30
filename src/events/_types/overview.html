@@ -53,6 +53,75 @@
 </section>
 {{/if}}
 
+{{#if event.teams}}
+<section class="section teams" id="teams">
+  <div class="container">
+    <div class="row g-4 g-lg-5 align-items-center">
+      <div class="col-lg-6">
+        {{#if event.teams.image}}<img class="split-photo" src="{{event.teams.image}}" alt="{{#if event.teams.imageAlt}}{{event.teams.imageAlt}}{{else}}Teammates running together{{/if}}" loading="lazy">{{/if}}
+      </div>
+      <div class="col-lg-6">
+        <p class="eyebrow">{{#if event.teams.eyebrow}}{{event.teams.eyebrow}}{{else}}Team up{{/if}}</p>
+        <h2 class="section-title">{{event.teams.title}}</h2>
+        {{#if event.teams.text}}<p class="lead-copy">{{md event.teams.text}}</p>{{/if}}
+        <ul class="team-chips">{{#each event.teams.categories}}<li><span aria-hidden="true">{{icon}}</span> {{name}}</li>{{/each}}</ul>
+        {{#if event.teams.rule}}<p class="small text-muted mb-0">{{md event.teams.rule}}</p>{{/if}}
+      </div>
+    </div>
+
+    {{#if event.teamScoring}}
+    <div class="team-calc mt-5" data-winners='{{event.teamScoring.json}}'>
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-5">
+          <h3>How team scoring works</h3>
+          <p>Each teammate scores a <strong>performance percentage</strong>: the winning time for their distance divided by their own time. Add the two together for the team score. Highest score wins, so a 30K runner and an 8K runner can compete as one team.</p>
+          <p class="small text-muted">Try it with the {{event.teamScoring.year}} winning times ({{#each event.teamScoring.winners}}{{name}} {{time}}{{#unless @last}}, {{/unless}}{{/each}}). On race day we use that day's winners.</p>
+        </div>
+        <div class="col-lg-7">
+          <form class="team-calc__form" onsubmit="return false">
+            {{#each event.teams.calcLabels}}
+            <fieldset class="team-calc__row">
+              <legend>{{this}}</legend>
+              <div class="team-calc__fields">
+                <label>Distance <select data-dist>{{#each ../event.teamScoring.winners}}<option value="{{@index}}">{{name}}</option>{{/each}}</select></label>
+                <label>Finish time <input data-time inputmode="numeric" placeholder="h:mm:ss" autocomplete="off"></label>
+                <output data-pct aria-live="polite">–</output>
+              </div>
+            </fieldset>
+            {{/each}}
+            <p class="team-calc__total">Team score <output data-total aria-live="polite">–</output></p>
+          </form>
+        </div>
+      </div>
+    </div>
+    <script>
+    (() => {
+      const box = document.querySelector('.team-calc'); if (!box) return;
+      const winners = JSON.parse(box.dataset.winners);
+      const secs = (v) => { const p = v.trim().split(':').map(Number); if (!v.trim() || p.some((n) => isNaN(n))) return null; return p.reduce((s, n) => s * 60 + n, 0) || null; };
+      const rows = [...box.querySelectorAll('.team-calc__row')];
+      // sensible starting example: a longer and a shorter distance
+      rows.forEach((row, i) => { const sel = row.querySelector('[data-dist]'); sel.value = String(i === 0 ? winners.length - 1 : 0); });
+      const update = () => {
+        let total = 0, all = true;
+        for (const row of rows) {
+          const w = winners[row.querySelector('[data-dist]').value];
+          const t = secs(row.querySelector('[data-time]').value);
+          const out = row.querySelector('[data-pct]');
+          if (!t) { out.textContent = '–'; all = false; continue; }
+          const pct = Math.min(100, (w.secs / t) * 100);
+          out.textContent = pct.toFixed(2) + '%'; total += pct;
+        }
+        box.querySelector('[data-total]').textContent = all ? total.toFixed(2) : '–';
+      };
+      box.addEventListener('input', update); box.addEventListener('change', update);
+    })();
+    </script>
+    {{/if}}
+  </div>
+</section>
+{{/if}}
+
 {{#each event.callouts}}{{#if ../event.is.beforeRace}}
 {{#if image}}
 <section class="section feature-split">

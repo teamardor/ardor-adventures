@@ -198,13 +198,28 @@ function loadEvent(file, ctx) {
   // "By the numbers": { "auto": "since" | "finishers" } items are worked out from the data;
   // anything else ({ "value": "3", "label": "distances" }) is shown as written.
   if (Array.isArray(ev.numbers)) {
-    const yearsHeld = Object.keys(ev.years).filter((k) => ev.years[k].date || ev.years[k].timing?.raceresultEventId).sort();
+    // every year on record is an edition (photos-only years count too); cancelled years are removed from the data
+    const yearsHeld = Object.keys(ev.years).filter((k) => !ev.years[k].cancelled).sort();
     const latest = ev.resultYears.find((r) => r.archiveData);
     ev.numbers = ev.numbers.map((n) => {
       if (n.auto === 'since' && yearsHeld.length) return { value: yearsHeld[0], label: 'first edition' };
       if (n.auto === 'finishers' && latest) return { value: latest.archiveData.races.reduce((t, r) => t + (r.finishers || 0), 0).toLocaleString('en-US'), label: `finishers in ${latest.year}` };
       return n.auto ? null : n;
     }).filter(Boolean);
+  }
+  // Price tiers: once registration.priceIncrease has passed, the later price becomes the price
+  if (y.registration?.priceIncrease && now > y.registration.priceIncrease) {
+    for (const race of y.races || []) if (race.priceLater != null) { race.price = race.priceLater; delete race.priceLater; }
+  }
+  // Team scoring (e.g. Run Love Run): each distance's overall winning time from the latest results,
+  // so the calculator can show how a team score works with real numbers
+  if (ev.teams) {
+    const latest = ev.resultYears.find((r) => r.archiveData);
+    const secs = (t) => String(t).split(':').reduce((s, p) => s * 60 + Number(p), 0);
+    const winners = (latest?.archiveData?.races || [])
+      .filter((r) => r.results?.[0]?.time)
+      .map((r) => ({ name: r.name, time: r.results[0].time.replace(/^0(\d):/, '$1:'), secs: secs(r.results[0].time) }));
+    ev.teamScoring = winners.length ? { year: latest.year, winners, json: JSON.stringify(winners.map(({ name, secs: s }) => ({ name, secs: s }))) } : null;
   }
   // At-a-glance strip under the hero
   const starts = (y.races || []).map((r) => r.start).filter(Boolean).sort();
