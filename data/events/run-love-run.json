@@ -45,15 +45,130 @@
       "races": [
         {
           "id": "30k",
-          "name": "30K"
+          "name": "30K",
+          "course": {
+            "gpx": "/events/run-love-run/assets/maps/30k.gpx",
+            "image": "/events/run-love-run/assets/images/routes/30k-route-map.jpg",
+            "summary": "The ultimate challenge: single-track trails, logging roads and big views.",
+            "points": [
+              {
+                "type": "start",
+                "mile": 0,
+                "name": "Start"
+              },
+              {
+                "type": "aid",
+                "mile": 1,
+                "name": "Aid station",
+                "note": "Water, Tailwind, GU gels, snacks"
+              },
+              {
+                "type": "aid",
+                "mile": 4,
+                "name": "Aid station"
+              },
+              {
+                "type": "aid",
+                "mile": 7,
+                "name": "Aid station"
+              },
+              {
+                "type": "aid",
+                "mile": 12.8,
+                "name": "Aid station",
+                "note": "Fruit, PB&J and ultra favorites"
+              },
+              {
+                "type": "aid",
+                "mile": 16.5,
+                "name": "Aid station"
+              },
+              {
+                "type": "finish",
+                "at": "finish",
+                "name": "Finish",
+                "note": "Custom glass-blown finisher medal and a red rose for every finisher."
+              }
+            ],
+            "facts": {
+              "Aid stations": "Miles 1, 4, 7, 12.8 and 16.5",
+              "Stocked with": "Water, Tailwind, GU gels, fruit, PB&J"
+            }
+          }
         },
         {
           "id": "15k",
-          "name": "15K"
+          "name": "15K",
+          "course": {
+            "gpx": "/events/run-love-run/assets/maps/15k.gpx",
+            "image": "/events/run-love-run/assets/images/routes/15k-route-map.png",
+            "summary": "A scenic course that branches onto its own paths for new challenges.",
+            "points": [
+              {
+                "type": "start",
+                "mile": 0,
+                "name": "Start"
+              },
+              {
+                "type": "aid",
+                "mile": 2.2,
+                "name": "Aid station",
+                "note": "Water, Tailwind, GU gels"
+              },
+              {
+                "type": "aid",
+                "mile": 7,
+                "name": "Aid station",
+                "note": "Water, Tailwind, GU gels"
+              },
+              {
+                "type": "finish",
+                "at": "finish",
+                "name": "Finish",
+                "note": "Custom glass-blown finisher medal and a red rose for every finisher."
+              }
+            ],
+            "facts": {
+              "Aid stations": "Mile 2.2 and mile 7"
+            }
+          }
         },
         {
           "id": "8k",
-          "name": "8K"
+          "name": "8K",
+          "course": {
+            "gpx": "/events/run-love-run/assets/maps/8k.gpx",
+            "image": "/events/run-love-run/assets/images/routes/8k-elevation.jpg",
+            "summary": "Under the iconic Yaquina Bay Bridge, through South Beach State Park and along scenic trails.",
+            "points": [
+              {
+                "type": "start",
+                "mile": 0,
+                "name": "Start"
+              },
+              {
+                "type": "aid",
+                "mile": 1,
+                "name": "Aid station",
+                "note": "Water, Tailwind, snacks"
+              },
+              {
+                "type": "aid",
+                "mile": 4,
+                "name": "Aid station",
+                "note": "Water, Tailwind, snacks"
+              },
+              {
+                "type": "finish",
+                "at": "finish",
+                "name": "Finish",
+                "note": "Custom glass-blown finisher medal and a red rose for every finisher."
+              }
+            ],
+            "facts": {
+              "Aid stations": "Mile 1 and mile 4"
+            }
+          }
         }
       ]
     }
@@ -73,5 +188,6 @@
   "theme": {
     "preset": "valentines"
   },
-  "comingSoon": true
+  "comingSoon": true,
+  "needsReview": "Course maps: need the 8K, 15K and 30K GPX files (old site embeds plotaroute routes 2513218, 1006154, 2512499), the start/finish location, and road vs trail sections."
 }

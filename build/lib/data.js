@@ -111,6 +111,8 @@ function loadEvent(file, ctx) {
   // plus a small config for the interactive map (the full line/profile is fetched by the browser).
   const mapRaces = [];
   for (const race of y.races || []) {
+    // a GPX named in the data but not yet in static/ gets no download link
+    if (race.course?.gpx && !fs.existsSync(path.join(ctx.root, 'static', race.course.gpx))) race.course.gpxMissing = true;
     const f = path.join(ctx.root, 'data', 'courses', ev.slug, `${race.id}.json`);
     if (!race.course || !fs.existsSync(f)) continue;
     const c = readJson(f);
@@ -122,8 +124,18 @@ function loadEvent(file, ctx) {
     race.course.keyPoints = (race.course.points || []).map((pt) => ({ ...pt, name: pt.name || LABEL[pt.type] || pt.type,
       mileLabel: pt.plan === 'B' ? 'Plan B' : mileOf(pt) == null ? '' : String(Math.round(mileOf(pt) * 100) / 100), sortKey: pt.plan === 'B' ? 1e9 : mileOf(pt) ?? 1e8 }))
       .sort((a, b) => a.sortKey - b.sortKey);
-    mapRaces.push({ id: race.id, name: race.name, dataUrl: race.course.dataUrl, gpx: race.course.gpx || race.course.route,
+    mapRaces.push({ id: race.id, name: race.course.mapName || race.name, dataUrl: race.course.dataUrl, gpx: race.course.gpx || race.course.route,
       surfaces: race.course.surfaces || [], points: race.course.points || [], start: race.start || null });
+    for (const v of race.course.variants || []) {
+      const id = `${race.id}-${v.id}`;
+      const vf = path.join(ctx.root, 'data', 'courses', ev.slug, `${id}.json`);
+      if (!fs.existsSync(vf)) continue;
+      const vc = readJson(vf);
+      v.mapId = id;
+      v.stats = { distance: `${vc.distanceMi.toFixed(2)} mi`, gain: ft(vc.gainFt), loss: ft(vc.lossFt), high: ft(vc.maxFt), steepest: `${vc.maxGradePct}%` };
+      mapRaces.push({ id, name: v.name, dataUrl: `/data/courses/${ev.slug}/${id}.json`, gpx: v.gpx || v.route,
+        surfaces: v.surfaces || race.course.surfaces || [], points: v.points || race.course.points || [], start: race.start || null });
+    }
   }
   const fp = ev.finishPlan ? { ...ev.finishPlan, currentLabel: ev.finishPlan.current ? ev.finishPlan.labels?.[ev.finishPlan.current] : null } : null;
   ev.courseMap = mapRaces.length ? { slug: ev.slug, races: mapRaces, finishPlan: fp } : null;
@@ -169,6 +181,24 @@ function loadEvent(file, ctx) {
       routes: (y.races || []).map((r) => ({ name: r.name, checkAfterHours: ev.checkIn.checkAfterHours?.[r.id] ?? null })),
     };
   }
+  // "By the numbers": { "auto": "since" | "finishers" } items are worked out from the data;
+  // anything else ({ "value": "3", "label": "distances" }) is shown as written.
+  if (Array.isArray(ev.numbers)) {
+    const yearsHeld = Object.keys(ev.years).filter((k) => ev.years[k].date || ev.years[k].timing?.raceresultEventId).sort();
+    const latest = ev.resultYears.find((r) => r.archiveData);
+    ev.numbers = ev.numbers.map((n) => {
+      if (n.auto === 'since' && yearsHeld.length) return { value: yearsHeld[0], label: 'first edition' };
+      if (n.auto === 'finishers' && latest) return { value: latest.archiveData.races.reduce((t, r) => t + (r.finishers || 0), 0).toLocaleString('en-US'), label: `finishers in ${latest.year}` };
+      return n.auto ? null : n;
+    }).filter(Boolean);
+  }
+  // At-a-glance strip under the hero
+  const starts = (y.races || []).map((r) => r.start).filter(Boolean).sort();
+  const prices = (y.races || []).map((r) => r.price).filter((n) => n != null);
+  ev.glance = { firstStart: starts[0] || null, priceFrom: prices.length ? Math.min(...prices) : (y.registration?.price ?? null) };
+  if (ev.finishPlan) ev.finishPlan.currentIsB = ev.finishPlan.current === 'B';
+  // Race cards: link each race to its tab on the course map
+  for (const race of y.races || []) if (race.course?.dataUrl) race.courseLink = `${ev.url}course-maps/#map-${race.id}`;
   return ev;
 }
 

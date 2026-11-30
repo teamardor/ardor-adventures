@@ -1,11 +1,27 @@
 {{> event-header}}
 
+{{#if y.date}}
+<div class="glance">
+  <div class="container">
+    <dl class="glance__list">
+      <div><dt>Date</dt><dd>{{dateShort y.date}}{{#if y.endDate}} to {{dateShort y.endDate}}{{/if}}</dd></div>
+      {{#if event.glance.firstStart}}<div><dt>First start</dt><dd>{{time event.glance.firstStart}}</dd></div>{{/if}}
+      {{#if event.location.name}}<div><dt>Where</dt><dd>{{#if event.location.mapUrl}}<a href="{{event.location.mapUrl}}" target="_blank" rel="noopener">{{event.location.name}}</a>{{else}}{{event.location.name}}{{/if}}</dd></div>{{/if}}
+      {{#if y.races}}<div><dt>Distances</dt><dd>{{#each y.races}}{{name}}{{#unless @last}} · {{/unless}}{{/each}}</dd></div>{{/if}}
+      {{#if event.glance.priceFrom}}<div><dt>Entry</dt><dd>from {{money event.glance.priceFrom}}</dd></div>{{else}}{{#if y.registration.note}}<div><dt>Entry</dt><dd>{{y.registration.note}}</dd></div>{{/if}}{{/if}}
+    </dl>
+  </div>
+</div>
+{{/if}}
+
 {{#if event.intro}}
 <section class="section">
-  <div class="container narrow">
+  <div class="container{{#unless event.introImage}} narrow{{/unless}}">
+    {{#if event.introImage}}<div class="row g-4 g-lg-5 align-items-center"><div class="col-lg-6">{{/if}}
     <h2 class="section-title">{{#if event.tagline}}{{event.tagline}}{{else}}About the race{{/if}}</h2>
     <div class="lead-copy">{{mdBlock event.intro}}</div>
     {{#if event.cause.summary}}<p class="cause-note">{{md event.cause.summary}}{{#if event.cause.about}} <a href="{{event.url}}our-cause/">Learn more</a>{{/if}}</p>{{/if}}
+    {{#if event.introImage}}</div><div class="col-lg-6"><img class="split-photo" src="{{event.introImage}}" alt="{{#if event.introImageAlt}}{{event.introImageAlt}}{{else}}{{event.shortName}}{{/if}}" loading="lazy"></div></div>{{/if}}
   </div>
 </section>
 {{/if}}
@@ -21,8 +37,10 @@
           <h3>{{name}}</h3>
           {{#if start}}<p class="race-card__start">Start: <strong>{{time start}}</strong></p>{{/if}}
           {{#if price}}<p class="race-card__price"><strong>{{money price}}</strong>{{#if priceLater}} until {{monthDay y.registration.priceIncrease}}, then {{money priceLater}}{{/if}}</p>{{/if}}
+          {{#if course.stats}}<p class="race-card__stats"><span>{{course.stats.distance}}</span><span>{{course.stats.gain}} climb</span></p>{{/if}}
           {{#if summary}}<p>{{md summary}}</p>{{/if}}
           {{#if tags}}<ul class="tag-list">{{#each tags}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
+          {{#if courseLink}}<a class="race-card__link" href="{{courseLink}}">View the course map</a>{{/if}}
         </div>
       </div>
       {{/each}}
@@ -35,20 +53,29 @@
 </section>
 {{/if}}
 
-{{#if event.highlights}}
-<section class="section">
+{{#each event.callouts}}{{#if ../event.is.beforeRace}}
+{{#if image}}
+<section class="section feature-split">
   <div class="container">
-    <h2 class="section-title text-center">Why runners love it</h2>
-    <div class="row g-4">
-      {{#each event.highlights}}
-      <div class="col-sm-6 col-lg-4"><div class="feature h-100"><h3>{{title}}</h3>{{#if text}}<p>{{md text}}</p>{{/if}}</div></div>
-      {{/each}}
+    <div class="row g-4 g-lg-5 align-items-center">
+      <div class="col-lg-6"><img class="split-photo" src="{{image}}" alt="{{#if imageAlt}}{{imageAlt}}{{else}}{{title}}{{/if}}" loading="lazy"></div>
+      <div class="col-lg-6">
+        {{#if eyebrow}}<p class="eyebrow">{{eyebrow}}</p>{{/if}}
+        <h2 class="section-title">{{title}}</h2>
+        {{#if text}}<p class="lead-copy">{{md text}}</p>{{/if}}
+        {{#if plans}}{{#with ../event.finishPlan}}
+        <div class="plan-cards">
+          <div class="plan-card{{#if current}}{{#unless currentIsB}} is-on{{/unless}}{{/if}}"><span class="plan-card__tag">Plan A</span><strong>{{labels.A}}</strong>{{#if textA}}<span>{{textA}}</span>{{/if}}</div>
+          <div class="plan-card{{#if currentIsB}} is-on{{/if}}"><span class="plan-card__tag">Plan B</span><strong>{{labels.B}}</strong>{{#if textB}}<span>{{textB}}</span>{{/if}}</div>
+        </div>
+        <p class="plan-status">{{#if current}}<strong>Race-day call: Plan {{current}}.</strong>{{else}}We make the call during race week and post it here and by email.{{/if}}</p>
+        {{/with}}{{/if}}
+        {{#if items}}<ul class="ticks">{{#each items}}<li><strong>{{title}}</strong>{{#if text}} {{md text}}{{/if}}</li>{{/each}}</ul>{{/if}}
+      </div>
     </div>
   </div>
 </section>
-{{/if}}
-
-{{#each event.callouts}}{{#if ../event.is.beforeRace}}
+{{else}}
 <section class="section section--tint">
   <div class="container">
     <h2 class="section-title text-center">{{title}}</h2>
@@ -56,7 +83,56 @@
     {{#if items}}<div class="row g-4 mt-1">{{#each items}}<div class="col-md-4"><div class="feature h-100"><h3>{{title}}</h3><p>{{md text}}</p></div></div>{{/each}}</div>{{/if}}
   </div>
 </section>
+{{/if}}
 {{/if}}{{/each}}
+
+{{#if event.numbers}}
+<section class="numbers">
+  <div class="container">
+    <ul class="numbers__list">
+      {{#each event.numbers}}<li><strong{{#if small}} class="is-year"{{/if}}>{{value}}</strong><span>{{label}}</span></li>{{/each}}
+    </ul>
+  </div>
+</section>
+{{/if}}
+
+{{#if event.highlights}}
+<section class="section">
+  <div class="container">
+    <h2 class="section-title text-center">Why runners love it</h2>
+    <div class="highlights-grid">
+      {{#each event.highlights}}<div class="feature"><h3>{{title}}</h3>{{#if text}}<p>{{md text}}</p>{{/if}}</div>{{/each}}
+    </div>
+  </div>
+</section>
+{{/if}}
+
+{{#if event.is.beforeRace}}{{#if event.checklist}}
+<section class="section section--tint">
+  <div class="container">
+    <h2 class="section-title text-center">{{#if event.checklist.title}}{{event.checklist.title}}{{else}}Plan your race morning{{/if}}</h2>
+    <div class="row g-4">
+      <div class="{{#if event.gettingThere}}col-lg-7{{else}}col-12{{/if}}">
+        <div class="feature h-100">
+          <h3>What to bring</h3>
+          <ul class="ticks ticks--boxes">{{#each event.checklist.items}}<li>{{md this}}</li>{{/each}}</ul>
+        </div>
+      </div>
+      {{#if event.gettingThere}}
+      <div class="col-lg-5">
+        <div class="feature h-100">
+          <h3>Getting there</h3>
+          {{#if event.location.name}}<p class="mb-1"><strong>{{event.location.name}}</strong></p>{{/if}}
+          {{#if event.location.address}}<p>{{event.location.address}}</p>{{/if}}
+          {{#if event.gettingThere.text}}<div>{{mdBlock event.gettingThere.text}}</div>{{/if}}
+          {{#if event.location.mapUrl}}<a class="btn btn-outline-dark btn-sm" href="{{event.location.mapUrl}}" target="_blank" rel="noopener">Open in Google Maps</a>{{/if}}
+        </div>
+      </div>
+      {{/if}}
+    </div>
+  </div>
+</section>
+{{/if}}{{/if}}
 
 {{#if event.gallery}}
 <section class="section">

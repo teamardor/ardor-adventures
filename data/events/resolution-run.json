@@ -24,41 +24,37 @@
       "text": "Half Marathon on road and coastal trail, or a mostly paved, flat 10K or 5K."
     },
     {
-      "title": "Optional ocean plunge",
-      "text": "Cross the finish line and keep going, straight into the water. It's optional, but most runners do it."
-    },
-    {
-      "title": "Finish at the Pacific",
-      "text": "Plan A finishes at the shoreline after about 300 feet of sand. If wind or surf make that unsafe, Plan B finishes at South Beach Marina."
-    },
-    {
-      "title": "Warm up after",
-      "text": "Heated changing tents, warming stations, and hot coffee and cocoa at the finish."
-    },
-    {
       "title": "Walkers welcome",
       "text": "Walkers are welcome in all distances; dogs on leash too."
     },
     {
       "title": "Free photos",
       "text": "Free high-resolution race photos, usually within 48 hours."
+    },
+    {
+      "title": "Start the year with your people",
+      "text": "A small, friendly field where you will recognize faces at the finish, then share stories over hot cocoa."
     }
   ],
   "callouts": [
     {
-      "title": "Dive into the new year",
-      "text": "There's no group plunge: you take yours the moment you cross the finish line. It's optional, but most runners go in. Bring warm clothes, dry shoes and your boldest friends.",
+      "eyebrow": "The Resolution Plunge",
+      "title": "Finish line, then straight into the Pacific",
+      "text": "There's no group plunge and no waiting around: you take yours the moment you cross the finish line. It's optional, but most runners go in, and nobody forgets their first one.",
+      "image": "/events/resolution-run/assets/images/carousel/13.jpg",
+      "imageAlt": "Two runners sprinting into the surf after finishing",
+      "plans": true,
       "items": [
         {
-          "title": "Hot drinks",
+          "title": "Warm up fast.",
+          "text": "Heated changing tents and warming stations are right by the finish."
+        },
+        {
+          "title": "Hot drinks.",
           "text": "Coffee and cocoa, courtesy of the event team."
         },
         {
-          "title": "Heated tents",
-          "text": "Heated changing tents and warming stations right by the finish."
-        },
-        {
-          "title": "Share it",
+          "title": "Share it.",
           "text": "Tag your plunge photos with **#NewportResolutionRun**."
         }
       ]
@@ -163,7 +159,7 @@
     "note": "Free high-resolution photos, usually posted within 48 hours. More highlights on our [Facebook page](https://www.facebook.com/NewportResolutionRun)."
   },
   "gallery": [
-    "/events/resolution-run/assets/images/carousel/1.jpg",
+    "/events/resolution-run/assets/images/carousel/11.jpg",
     "/events/resolution-run/assets/images/carousel/2.jpg",
     "/events/resolution-run/assets/images/carousel/5.jpg",
     "/events/resolution-run/assets/images/carousel/6.jpg",
@@ -549,6 +545,44 @@
     "labels": {
       "A": "Pacific shoreline",
       "B": "South Beach Marina old boat ramp"
+    },
+    "textA": "Most years. About 300 feet of sand to the finish line at the water.",
+    "textB": "If wind or surf make the ocean unsafe, as in 2026. No sand."
+  },
+  "introImage": "/events/resolution-run/assets/images/carousel/1.jpg",
+  "introImageAlt": "Four runners holding hands as they run out of the Pacific surf",
+  "numbers": [
+    {
+      "auto": "since"
+    },
+    {
+      "auto": "finishers"
+    },
+    {
+      "value": "3",
+      "label": "distances"
+    },
+    {
+      "value": "1,001 ft",
+      "label": "of climbing in the Half"
+    },
+    {
+      "value": "1",
+      "label": "cold Pacific plunge"
     }
+  ],
+  "checklist": {
+    "title": "Plan your race morning",
+    "items": [
+      "An **Oregon State Parks parking permit** (annual pass, or buy a day permit on site)",
+      "A **towel** and a full set of **dry clothes** for after the plunge",
+      "**Warm layers**: hat, gloves and a jacket for the start and the walk back",
+      "**Sandals or water shoes** if you plan to plunge",
+      "A **bag for wet clothes**",
+      "Arrive by **8:15 AM** for race-day pickup; the Half starts at 9:00"
+    ]
+  },
+  "gettingThere": {
+    "text": "Park at South Beach State Park; volunteers will direct you. A valid **Oregon State Parks permit** is required. Restrooms are in the Day Use lot at the start and finish."
   }
 }

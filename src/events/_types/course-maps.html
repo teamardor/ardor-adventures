@@ -49,10 +49,14 @@
             {{/with}}
             {{#each course.facts}}<dt>{{@key}}</dt><dd>{{this}}</dd>{{/each}}
           </dl>
+          {{#each course.variants}}{{#if stats}}
+          <div class="course__variant"><strong>{{name}}</strong>{{#if summary}}<br>{{md summary}}{{/if}}<br><span>{{stats.distance}} · {{stats.gain}} climb · high point {{stats.high}}</span>
+            <a href="#map-{{mapId}}" data-cmap-jump="{{mapId}}">View on the map</a>{{#if gpx}} · <a href="{{gpx}}" download>GPX</a>{{/if}}</div>
+          {{/if}}{{/each}}
           <div class="d-flex flex-wrap gap-2">
             {{#if course.dataUrl}}<a class="btn btn-event" href="#map-{{id}}" data-cmap-jump="{{id}}">View on the map</a>{{/if}}
             {{#if course.interactiveUrl}}<a class="btn btn-event" href="{{course.interactiveUrl}}" target="_blank" rel="noopener">Interactive map</a>{{/if}}
-            {{#if course.gpx}}<a class="btn btn-outline-dark" href="{{course.gpx}}" download>Download GPX</a>{{/if}}
+            {{#if course.gpx}}{{#unless course.gpxMissing}}<a class="btn btn-outline-dark" href="{{course.gpx}}" download>Download GPX</a>{{/unless}}{{/if}}
           </div>
         </div>
         <div class="col-lg-7 order-lg-1">

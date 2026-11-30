@@ -23,7 +23,39 @@
           "tags": [
             "Untimed",
             "Self-supported"
-          ]
+          ],
+          "course": {
+            "gpx": "/events/perpetua-fatass/assets/maps/9-mile.gpx",
+            "surfaces": [
+              {
+                "from": 0,
+                "to": 40,
+                "type": "trail"
+              }
+            ],
+            "summary": "Climb from Yachats to the Cape Perpetua Lookout, take in the view, then retrace your steps to the Commons.",
+            "points": [
+              {
+                "type": "start",
+                "mile": 0,
+                "name": "Yachats Commons",
+                "note": "441 Hwy 101 N. Sign out at the tablet before you leave."
+              },
+              {
+                "type": "view",
+                "lng": -124.0979049,
+                "lat": 44.2867119,
+                "name": "Cape Perpetua Lookout",
+                "note": "Turnaround. On a clear day you can see 37 miles out to sea."
+              },
+              {
+                "type": "finish",
+                "at": "finish",
+                "name": "Back at the Commons",
+                "note": "Sign back in at the tablet, then potluck."
+              }
+            ]
+          }
         },
         {
           "id": "20k",
@@ -32,7 +64,39 @@
           "tags": [
             "Untimed",
             "Self-supported"
-          ]
+          ],
+          "course": {
+            "gpx": "/events/perpetua-fatass/assets/maps/20k.gpx",
+            "surfaces": [
+              {
+                "from": 0,
+                "to": 40,
+                "type": "trail"
+              }
+            ],
+            "summary": "Past the Lookout and down to the Cape Perpetua Visitor Center, then back to Yachats.",
+            "points": [
+              {
+                "type": "start",
+                "mile": 0,
+                "name": "Yachats Commons",
+                "note": "441 Hwy 101 N. Sign out at the tablet before you leave."
+              },
+              {
+                "type": "water",
+                "lng": -124.108484,
+                "lat": 44.281053,
+                "name": "Cape Perpetua Visitor Center (turnaround)",
+                "note": "Water available (not an aid station)."
+              },
+              {
+                "type": "finish",
+                "at": "finish",
+                "name": "Back at the Commons",
+                "note": "Sign back in at the tablet, then potluck."
+              }
+            ]
+          }
         },
         {
           "id": "30k",
@@ -41,7 +105,48 @@
           "tags": [
             "Untimed",
             "Choose at the Cape"
-          ]
+          ],
+          "course": {
+            "gpx": "/events/perpetua-fatass/assets/maps/30k-classic.gpx",
+            "surfaces": [
+              {
+                "from": 0,
+                "to": 40,
+                "type": "trail"
+              }
+            ],
+            "mapName": "30K-ish: Classic",
+            "summary": "Decide at the Visitor Center. **Classic 30K:** Cooks Ridge, Gwynn Creek and the Oregon Coast Trail back to Yachats.",
+            "points": [
+              {
+                "type": "start",
+                "mile": 0,
+                "name": "Yachats Commons",
+                "note": "441 Hwy 101 N. Sign out at the tablet before you leave."
+              },
+              {
+                "type": "water",
+                "lng": -124.108484,
+                "lat": 44.281053,
+                "name": "Cape Perpetua Visitor Center: decision point",
+                "note": "Water available. Choose the Classic 30K or the 20-mile Cummins Creek option."
+              },
+              {
+                "type": "finish",
+                "at": "finish",
+                "name": "Back at the Commons",
+                "note": "Sign back in at the tablet, then potluck."
+              }
+            ],
+            "variants": [
+              {
+                "id": "20-mile",
+                "name": "30K-ish: 20-mile option",
+                "gpx": "/events/perpetua-fatass/assets/maps/30k-20-mile.gpx",
+                "summary": "Feeling good? Cummins Creek loop instead of Gwynn Creek."
+              }
+            ]
+          }
         },
         {
           "id": "50k",
@@ -50,7 +155,39 @@
           "tags": [
             "Untimed",
             "Self-supported"
-          ]
+          ],
+          "course": {
+            "gpx": "/events/perpetua-fatass/assets/maps/50k.gpx",
+            "surfaces": [
+              {
+                "from": 0,
+                "to": 40,
+                "type": "trail"
+              }
+            ],
+            "summary": "The full tour: Cooks Ridge, Cummins Peak Road, Cummins Ridge, a short stretch of Highway 101 and the Oregon Coast Trail.",
+            "points": [
+              {
+                "type": "start",
+                "mile": 0,
+                "name": "Yachats Commons",
+                "note": "441 Hwy 101 N. Sign out at the tablet before you leave."
+              },
+              {
+                "type": "water",
+                "lng": -124.108484,
+                "lat": 44.281053,
+                "name": "Cape Perpetua Visitor Center",
+                "note": "Water available (not an aid station)."
+              },
+              {
+                "type": "finish",
+                "at": "finish",
+                "name": "Back at the Commons",
+                "note": "Sign back in at the tablet, then potluck."
+              }
+            ]
+          }
         }
       ],
       "edition": "13th Annual",
@@ -159,7 +296,7 @@
       ]
     }
   ],
-  "needsReview": "Course maps, GPX files and route notes still to move from the old site. Confirm the check-in \"check on\" hours (9 Miler 4, 20K 5, 30K-ish 7, 50K 10).",
+  "needsReview": "Course maps use routes extracted from the old GPS Visualizer pages (simplified, ~100-300 points): replace with the original GPX files when available. Confirm the two on-course water spots, any road/Highway 101 sections, and the check-in \"check on\" hours (9 Miler 4, 20K 5, 30K-ish 7, 50K 10).",
   "checkIn": {
     "checkAfterHours": {
       "9-miles": 4,
@@ -170,5 +307,6 @@
   },
   "theme": {
     "preset": "winter-trail"
-  }
+  },
+  "courseIntro": "Every route starts and finishes at **Yachats Commons**. Cell service around the Cape is unreliable: **download the GPX before you come** and load it into your watch or phone app. These maps are for planning; it is a self-supported run and you are responsible for your own navigation."
 }

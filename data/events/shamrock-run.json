@@ -52,11 +52,100 @@
       "races": [
         {
           "id": "half-marathon",
-          "name": "Half Marathon"
+          "name": "Half Marathon",
+          "course": {
+            "gpx": "/events/shamrock-run/assets/maps/half.gpx",
+            "summary": "A 13.2-mile mixed-surface challenge: road to start, the Wilder forest trail system in the middle, road to finish. **Trail shoes recommended.**",
+            "surfaces": [
+              {
+                "from": 0,
+                "to": 1.75,
+                "type": "road"
+              },
+              {
+                "from": 1.75,
+                "to": 11.45,
+                "type": "trail"
+              },
+              {
+                "from": 11.45,
+                "to": 13.4,
+                "type": "road"
+              }
+            ],
+            "points": [
+              {
+                "type": "start",
+                "mile": 0,
+                "name": "Race Village: start",
+                "note": "Under the Yaquina Bay Bridge at South Beach Marina (free parking). Bib pickup, gear check, toilets."
+              },
+              {
+                "type": "aid",
+                "mile": 2.2,
+                "name": "Aid station",
+                "note": "Water, Tailwind, gels. Again at mile 10.9."
+              },
+              {
+                "type": "aid",
+                "mile": 5.7,
+                "name": "Aid station",
+                "note": "Water, Tailwind, gels. Again at mile 7.2."
+              },
+              {
+                "type": "aid",
+                "mile": 7.2,
+                "name": "Aid station",
+                "note": "Water, Tailwind, gels."
+              },
+              {
+                "type": "aid",
+                "mile": 10.9,
+                "name": "Aid station",
+                "note": "Water, Tailwind, gels."
+              },
+              {
+                "type": "finish",
+                "at": "finish",
+                "name": "Race Village: finish"
+              }
+            ],
+            "facts": {
+              "Surface": "Road, then Wilder trails (miles 1.75 to 11.45), then road",
+              "Aid stations": "Miles 2.2, 5.7, 7.2 and 10.9"
+            }
+          }
         },
         {
           "id": "5k",
-          "name": "5K"
+          "name": "5K",
+          "course": {
+            "gpx": "/events/shamrock-run/assets/maps/5k.gpx",
+            "summary": "Fast, flat and fully paved. Stroller friendly!",
+            "surfaces": [
+              {
+                "from": 0,
+                "to": 4,
+                "type": "road"
+              }
+            ],
+            "points": [
+              {
+                "type": "start",
+                "mile": 0,
+                "name": "Race Village: start",
+                "note": "Under the Yaquina Bay Bridge at South Beach Marina. Bib pickup, gear check, toilets."
+              },
+              {
+                "type": "finish",
+                "at": "finish",
+                "name": "Race Village: finish"
+              }
+            ],
+            "facts": {
+              "Surface": "Paved road"
+            }
+          }
         },
         {
           "id": "kids-run",
@@ -87,5 +176,6 @@
   "theme": {
     "preset": "st-patricks"
   },
-  "comingSoon": true
+  "comingSoon": true,
+  "courseIntro": "Every race starts and finishes at the **Race Village under the Yaquina Bay Bridge** at South Beach Marina, with free parking at the marina. The Half Marathon spends most of its miles on the Wilder trail system; the 5K is fast, flat and paved."
 }

@@ -118,9 +118,13 @@ async function buildCourse(ev, race, src) {
     const years = Object.keys(ev.years || {}).sort();
     const y = ev.years[years[years.length - 1]] || {};
     for (const race of y.races || []) {
-      const src = race.course?.route || race.course?.gpx;
-      if (!src) continue;
-      try { await buildCourse(ev, race, src); } catch (e) { failed++; console.error(`  ERROR ${e.message}`); }
+      // a race's main route, plus any route options ("variants", e.g. a long and a short way)
+      const entries = [{ race, src: race.course?.route || race.course?.gpx }]
+        .concat((race.course?.variants || []).map((v) => ({ race: { id: `${race.id}-${v.id}`, name: v.name }, src: v.route || v.gpx })));
+      for (const { race: r, src } of entries) {
+        if (!src) continue;
+        try { await buildCourse(ev, r, src); } catch (e) { failed++; console.error(`  ERROR ${e.message}`); }
+      }
     }
   }
   saveCache();

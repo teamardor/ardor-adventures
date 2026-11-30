@@ -488,3 +488,38 @@ img { max-width: 100%; height: auto; }
   .cmap__actions { width: 100%; }
   .cmap__actions .btn { flex: 1; }
 }
+.course__variant { margin: 0 0 1rem; padding: .6rem .85rem; border-left: 4px solid var(--event-primary); background: var(--event-light); border-radius: 0 .5rem .5rem 0; }
+.course__variant span { color: var(--aa-muted); font-size: .9rem; }
+
+/* ---------- Event overview: at a glance, split features, numbers, checklists ---------- */
+.glance { background: var(--aa-navy-dark); color: #fff; border-bottom: 1px solid rgba(255, 255, 255, .08); }
+.glance__list { display: flex; flex-wrap: wrap; gap: .5rem 2.25rem; margin: 0; padding: .9rem 0; }
+.glance__list dt { font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; opacity: .7; font-weight: 400; }
+.glance__list dd { margin: 0; font: 600 1.05rem "Oswald", sans-serif; letter-spacing: .02em; }
+.glance__list a { color: #fff; text-decoration-color: var(--event-primary); }
+.split-photo { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius); box-shadow: 0 10px 30px rgba(0, 26, 51, .18); }
+.eyebrow { font: 600 .85rem "Oswald", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--event-secondary); margin-bottom: .35rem; }
+.feature-split { background: linear-gradient(180deg, #fff, var(--event-light)); }
+.plan-cards { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin: 1.25rem 0 .5rem; }
+.plan-card { background: #fff; border: 2px solid #dfe5ec; border-radius: .75rem; padding: .85rem 1rem; display: flex; flex-direction: column; gap: .15rem; }
+.plan-card strong { color: var(--aa-navy); line-height: 1.25; }
+.plan-card span:last-child:not(.plan-card__tag) { font-size: .9rem; color: var(--aa-muted); }
+.plan-card__tag { align-self: flex-start; font: 600 .75rem "Oswald", sans-serif; letter-spacing: .08em; text-transform: uppercase; background: var(--event-light); color: var(--event-secondary); border-radius: 2rem; padding: .1rem .55rem; }
+.plan-card.is-on { border-color: var(--event-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--event-primary) 25%, transparent); }
+.plan-card.is-on .plan-card__tag { background: var(--event-primary); color: var(--event-on-primary, var(--aa-navy-dark)); }
+.plan-status { font-size: .95rem; margin-bottom: 1rem; }
+.ticks { list-style: none; padding: 0; margin: 0; display: grid; gap: .55rem; }
+.ticks li { position: relative; padding-left: 1.75rem; }
+.ticks li::before { content: "\2713"; position: absolute; left: 0; top: .15rem; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--event-primary); color: var(--event-on-primary, var(--aa-navy-dark)); font-size: .75rem; font-weight: 700; line-height: 1.25rem; text-align: center; }
+.ticks--boxes li::before { border-radius: .3rem; }
+.numbers { background: var(--aa-navy) var(--event-motif-hero, none); color: #fff; padding: 2.5rem 0; border-top: 4px solid var(--event-primary); }
+.numbers__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1.5rem; text-align: center; }
+.numbers__list strong { display: block; font: 700 clamp(2rem, 5vw, 2.9rem) / 1 "Oswald", sans-serif; color: var(--event-on-dark, var(--event-primary)); }
+.numbers__list span { display: block; margin-top: .4rem; font-size: .9rem; text-transform: uppercase; letter-spacing: .06em; opacity: .85; }
+.race-card__stats { display: flex; flex-wrap: wrap; gap: .4rem; margin: -.25rem 0 .75rem; }
+.race-card__stats span { background: var(--aa-navy); color: #fff; border-radius: .35rem; padding: .1rem .5rem; font-size: .82rem; font-weight: 700; }
+.race-card { display: flex; flex-direction: column; }
+.race-card__link { margin-top: auto; padding-top: .9rem; font-weight: 700; color: var(--aa-navy); }
+.race-card__link::after { content: " \2192"; }
+@media (max-width: 575.98px) { .plan-cards { grid-template-columns: 1fr; } .glance__list { gap: .5rem 1.25rem; } }
+.highlights-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
