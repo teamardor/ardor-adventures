@@ -63,5 +63,8 @@
   "theme": {
     "preset": "pride"
   },
-  "comingSoon": true
+  "comingSoon": true,
+  "photos": {
+    "archiveUrl": "https://photos.ardoradventures.com/Newport-Pride-Run"
+  }
 }

@@ -2,9 +2,27 @@
   "slug": "celebration-run",
   "name": "Newport Celebration Run",
   "years": {
+    "2016": {
+      "photos": {
+        "galleries": [
+          {
+            "label": "Photos",
+            "url": "https://photos.ardoradventures.com/Newport-Celebration-Run/2016/"
+          }
+        ]
+      }
+    },
     "2019": {
       "timing": {
         "raceresultEventId": 121003
+      },
+      "photos": {
+        "galleries": [
+          {
+            "label": "Photos",
+            "url": "https://photos.ardoradventures.com/Newport-Celebration-Run/2019"
+          }
+        ]
       }
     },
     "2022": {
@@ -76,5 +94,8 @@
   "theme": {
     "preset": "independence"
   },
-  "comingSoon": true
+  "comingSoon": true,
+  "photos": {
+    "archiveUrl": "https://photos.ardoradventures.com/Newport-Celebration-Run/"
+  }
 }

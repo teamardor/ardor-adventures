@@ -2,11 +2,46 @@
   "slug": "perpetua-fatass",
   "name": "Perpetua Fatass",
   "years": {
+    "2022": {
+      "photos": {
+        "galleries": [
+          {
+            "label": "Photos",
+            "url": "https://photos.ardoradventures.com/PFA/2022"
+          }
+        ]
+      }
+    },
+    "2024": {
+      "photos": {
+        "galleries": [
+          {
+            "label": "Photos",
+            "url": "https://photos.ardoradventures.com/PFA/2024"
+          }
+        ]
+      }
+    },
+    "2025": {
+      "photos": {
+        "galleries": [
+          {
+            "label": "Photos",
+            "url": "https://photos.ardoradventures.com/PFA/2025"
+          }
+        ]
+      }
+    },
     "2026": {
       "date": "2026-01-10",
       "edition": "12th Annual",
       "photos": {
-        "url": "https://photos.ardoradventures.com/PFA/2026"
+        "galleries": [
+          {
+            "label": "Photos",
+            "url": "https://photos.ardoradventures.com/PFA/2026"
+          }
+        ]
       }
     },
     "2027": {
@@ -308,5 +343,8 @@
   "theme": {
     "preset": "winter-trail"
   },
-  "courseIntro": "Every route starts and finishes at **Yachats Commons**. Cell service around the Cape is unreliable: **download the GPX before you come** and load it into your watch or phone app. These maps are for planning; it is a self-supported run and you are responsible for your own navigation."
+  "courseIntro": "Every route starts and finishes at **Yachats Commons**. Cell service around the Cape is unreliable: **download the GPX before you come** and load it into your watch or phone app. These maps are for planning; it is a self-supported run and you are responsible for your own navigation.",
+  "photos": {
+    "archiveUrl": "https://photos.ardoradventures.com/PFA"
+  }
 }

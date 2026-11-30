@@ -2,14 +2,58 @@
   "slug": "twisted-pine",
   "name": "Twisted Pine Run",
   "years": {
+    "2016": {
+      "photos": {
+        "galleries": [
+          {
+            "label": "Photos",
+            "url": "https://photos.ardoradventures.com/Twisted-Pine-Run/2016"
+          }
+        ]
+      }
+    },
+    "2017": {
+      "photos": {
+        "galleries": [
+          {
+            "label": "Gallery 1",
+            "url": "https://photos.ardoradventures.com/Twisted-Pine-Run/2017-1/"
+          },
+          {
+            "label": "Gallery 2",
+            "url": "https://photos.ardoradventures.com/Twisted-Pine-Run/2017-2/"
+          }
+        ]
+      }
+    },
     "2019": {
       "timing": {
         "raceresultEventId": 131450
+      },
+      "photos": {
+        "galleries": [
+          {
+            "label": "Photos",
+            "url": "https://photos.ardoradventures.com/Twisted-Pine-Run/2019/"
+          },
+          {
+            "label": "Finish line",
+            "url": "https://photos.ardoradventures.com/Twisted-Pine-Run/2019-Finish-Line-Photos/"
+          }
+        ]
       }
     },
     "2021": {
       "timing": {
         "raceresultEventId": 179786
+      },
+      "photos": {
+        "galleries": [
+          {
+            "label": "Photos",
+            "url": "https://photos.ardoradventures.com/Twisted-Pine-Run/2021/"
+          }
+        ]
       }
     },
     "2022": {
@@ -86,5 +130,8 @@
   "theme": {
     "preset": "forest"
   },
-  "comingSoon": true
+  "comingSoon": true,
+  "photos": {
+    "archiveUrl": "https://photos.ardoradventures.com/Twisted-Pine-Run/"
+  }
 }

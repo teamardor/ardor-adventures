@@ -526,3 +526,8 @@ img { max-width: 100%; height: auto; }
 .cmap__dir { display: inline-block; margin-top: .4rem; font-size: .85rem; font-weight: 700; }
 .key-points__dir { white-space: nowrap; font-weight: 700; }
 .key-points__dir::after { content: " \2197"; }
+.photo-archive { display: grid; gap: .5rem; }
+.photo-archive__year { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; padding: .6rem .9rem; background: #fff; border-radius: .6rem; box-shadow: 0 1px 2px rgba(0, 0, 0, .06); }
+.photo-archive__year strong { font: 600 1.15rem "Oswald", sans-serif; color: var(--aa-navy); min-width: 3.5rem; }
+.photo-archive__year a { font-weight: 700; }
+.photo-archive__year a::after { content: " \2197"; }

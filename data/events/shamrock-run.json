@@ -41,6 +41,12 @@
       ],
       "volunteer": {
         "url": "https://ardor.run/shamrock-vol/"
+      },
+      "photos": {
+        "provider": "ardor",
+        "eventId": 375269,
+        "locations": [],
+        "faceSearch": false
       }
     },
     "2027": {

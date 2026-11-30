@@ -2,9 +2,55 @@
   "slug": "run-love-run",
   "name": "RUN LOVE RUN",
   "years": {
+    "2017": {
+      "photos": {
+        "galleries": [
+          {
+            "label": "Photos",
+            "url": "https://photos.ardoradventures.com/Run-Love-Run/2017"
+          }
+        ]
+      }
+    },
+    "2018": {
+      "photos": {
+        "galleries": [
+          {
+            "label": "Photos",
+            "url": "https://photos.ardoradventures.com/Run-Love-Run/2018-1"
+          }
+        ]
+      }
+    },
+    "2019": {
+      "photos": {
+        "galleries": [
+          {
+            "label": "Photos",
+            "url": "https://photos.ardoradventures.com/Run-Love-Run/Run-Love-Run-2019/"
+          },
+          {
+            "label": "Photos by Bill Hopkins",
+            "url": "https://photos.ardoradventures.com/Run-Love-Run/2019-Bill-Hopkins/"
+          }
+        ]
+      }
+    },
     "2020": {
       "timing": {
         "raceresultEventId": 142089
+      },
+      "photos": {
+        "galleries": [
+          {
+            "label": "Photos by Kerry Terrel",
+            "url": "https://photos.ardoradventures.com/Run-Love-Run/2020-Photos-by-Kerry-Terrel/"
+          },
+          {
+            "label": "Photos by Bill Hopkins",
+            "url": "https://photos.ardoradventures.com/Run-Love-Run/2020-Photos-by-Bill-Hopkins/"
+          }
+        ]
       }
     },
     "2021": {
@@ -15,6 +61,18 @@
     "2022": {
       "timing": {
         "raceresultEventId": 187994
+      },
+      "photos": {
+        "galleries": [
+          {
+            "label": "Gallery 1",
+            "url": "https://photos.ardoradventures.com/Run-Love-Run/2022-1/"
+          },
+          {
+            "label": "Gallery 2",
+            "url": "https://photos.ardoradventures.com/Run-Love-Run/2022-2/"
+          }
+        ]
       }
     },
     "2023": {
@@ -35,6 +93,12 @@
     "2026": {
       "timing": {
         "raceresultEventId": 359069
+      },
+      "photos": {
+        "provider": "ardor",
+        "eventId": 359069,
+        "locations": [],
+        "faceSearch": false
       }
     },
     "2027": {
@@ -189,5 +253,8 @@
     "preset": "valentines"
   },
   "comingSoon": true,
-  "needsReview": "Course maps: need the 8K, 15K and 30K GPX files (old site embeds plotaroute routes 2513218, 1006154, 2512499), the start/finish location, and road vs trail sections."
+  "needsReview": "Course maps: need the 8K, 15K and 30K GPX files (old site embeds plotaroute routes 2513218, 1006154, 2512499), the start/finish location, and road vs trail sections.",
+  "photos": {
+    "archiveUrl": "https://photos.ardoradventures.com/Run-Love-Run/"
+  }
 }

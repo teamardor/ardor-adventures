@@ -2,39 +2,105 @@
   "slug": "dia-de-los-muertos",
   "name": "Dia de los Muertos Endurance Run",
   "years": {
+    "2018": {
+      "photos": {
+        "galleries": [
+          {
+            "label": "Photos",
+            "url": "https://photos.ardoradventures.com/Dia-de-los-Muertos-Endurance-Run/2018"
+          }
+        ]
+      }
+    },
     "2019": {
       "timing": {
         "raceresultEventId": 140730
+      },
+      "photos": {
+        "galleries": [
+          {
+            "label": "Photos",
+            "url": "https://photos.ardoradventures.com/Dia-de-los-Muertos-Endurance-Run/2019"
+          }
+        ]
       }
     },
     "2020": {
       "timing": {
         "raceresultEventId": 161059
+      },
+      "photos": {
+        "galleries": [
+          {
+            "label": "Photos",
+            "url": "https://photos.ardoradventures.com/Dia-de-los-Muertos-Endurance-Run/2020"
+          }
+        ]
       }
     },
     "2021": {
       "timing": {
         "raceresultEventId": 182968
+      },
+      "photos": {
+        "galleries": [
+          {
+            "label": "Photos",
+            "url": "https://photos.ardoradventures.com/Dia-de-los-Muertos-Endurance-Run/2021"
+          }
+        ]
       }
     },
     "2022": {
       "timing": {
         "raceresultEventId": 217067
+      },
+      "photos": {
+        "galleries": [
+          {
+            "label": "Photos",
+            "url": "https://photos.ardoradventures.com/Dia-de-los-Muertos-Endurance-Run/2022"
+          }
+        ]
       }
     },
     "2023": {
       "timing": {
         "raceresultEventId": 262179
+      },
+      "photos": {
+        "galleries": [
+          {
+            "label": "Photos",
+            "url": "https://photos.ardoradventures.com/Dia-de-los-Muertos-Endurance-Run/2023-1"
+          }
+        ]
       }
     },
     "2024": {
       "timing": {
         "raceresultEventId": 276964
+      },
+      "photos": {
+        "galleries": [
+          {
+            "label": "Photos",
+            "url": "https://photos.ardoradventures.com/Dia-de-los-Muertos-Endurance-Run/2024-1"
+          }
+        ]
       }
     },
     "2025": {
       "timing": {
         "raceresultEventId": 322404
+      },
+      "photos": {
+        "galleries": [
+          {
+            "label": "Photos",
+            "url": "https://photos.ardoradventures.com/Dia-de-los-Muertos-Endurance-Run/2025-1"
+          }
+        ]
       }
     },
     "2026": {
@@ -98,5 +164,8 @@
   "theme": {
     "preset": "day-of-the-dead"
   },
-  "comingSoon": true
+  "comingSoon": true,
+  "photos": {
+    "archiveUrl": "https://photos.ardoradventures.com/Dia-de-los-Muertos-Endurance-Run/"
+  }
 }

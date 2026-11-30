@@ -27,7 +27,7 @@ const PAGE_TYPES = [
   { id: 'faq',         label: 'FAQ',         path: 'faq/',         has: (e) => !!e.faq?.length },
   { id: 'start-list',  label: 'Start List',  path: 'start-list/',  has: (e, y, s) => !!y.timing?.raceresultEventId && ['registration', 'race-week', 'race-day'].includes(s) },
   { id: 'results',     label: 'Results',     path: 'results/',     has: (e) => e.resultYears.length > 0 },
-  { id: 'photos',      label: 'Photos',      path: 'photos/',      has: (e) => Object.values(e.years).some((y) => y.photos) },
+  { id: 'photos',      label: 'Photos',      path: 'photos/',      has: (e) => !!e.photos?.archiveUrl || Object.values(e.years).some((y) => y.photos) },
   { id: 'volunteer',   label: 'Volunteer',   path: 'volunteer/',   has: (e, y) => !e.retired && !!(e.volunteer || y.volunteer?.url) },
   { id: 'our-cause',   label: 'Our Cause',   path: 'our-cause/',   has: (e) => !!e.cause?.about },
   { id: 'sponsors',    label: 'Sponsors',    path: 'sponsors/',    has: (e, y) => !!y.sponsors?.length },
@@ -233,7 +233,12 @@ function loadEvent(file, ctx) {
       config: { api: ctx.site.photoApi.replace(/\/$/, ''), eventId: ph.eventId || ev.years[ardorYear].timing?.raceresultEventId, pending, runners },
     };
   }
-  ev.photoArchive = photoYears.filter((k) => k !== ardorYear && ev.years[k].photos.url).map((k) => ({ year: k, url: ev.years[k].photos.url }));
+  // Earlier years: one or more galleries per year ({ galleries: [{ label, url }] } or a single { url })
+  ev.photoArchive = photoYears.filter((k) => k !== ardorYear).map((k) => {
+    const ph = ev.years[k].photos;
+    const galleries = ph.galleries || (ph.url ? [{ label: 'Photos', url: ph.url }] : []);
+    return galleries.length ? { year: k, galleries } : null;
+  }).filter(Boolean);
   if (!ev.photoArchive.length) ev.photoArchive = null;
   // Race cards: link each race to its tab on the course map
   for (const race of y.races || []) if (race.course?.dataUrl) race.courseLink = `${ev.url}course-maps/#map-${race.id}`;

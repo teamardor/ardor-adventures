@@ -223,7 +223,8 @@
     ]
   },
   "photos": {
-    "note": "Photos are usually posted by the Tuesday after the race, so our photographers get Thanksgiving with their families too. Search by bib number or name."
+    "note": "Photos are usually posted by the Tuesday after the race, so our photographers get Thanksgiving with their families too. Search by bib number or name.",
+    "archiveUrl": "https://photos.ardoradventures.com/Newport-Turkey-Trot"
   },
   "years": {
     "2019": {
@@ -254,10 +255,6 @@
       "date": "2024-11-28",
       "timing": {
         "raceresultEventId": 283020
-      },
-      "photos": {
-        "provider": "runsignup",
-        "url": "https://results.runsignup.com/Race/Photos/78304/"
       }
     },
     "2025": {
