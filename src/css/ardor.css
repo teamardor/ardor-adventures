@@ -193,6 +193,7 @@ img { max-width: 100%; height: auto; }
 /* Event results pages */
 .year-tabs { display: flex; align-items: center; gap: .75rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
 .year-tabs__label { font: 600 .9rem "Oswald", sans-serif; text-transform: uppercase; color: var(--aa-muted); }
+.year-history { margin: -.75rem 0 1.5rem; font-size: .92rem; color: var(--aa-muted); }
 .year-tabs ul { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: 0; }
 .year-tabs a { display: inline-block; padding: .3rem .85rem; border-radius: 2rem; border: 1px solid #cfd6df; text-decoration: none; font-weight: 700; color: var(--aa-navy); }
 .year-tabs a:hover { border-color: var(--aa-navy); }

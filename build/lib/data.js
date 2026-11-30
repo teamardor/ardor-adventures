@@ -180,6 +180,8 @@ function loadEvent(file, ctx) {
   if (fp) { fp.currentIsA = fp.current === 'A'; fp.currentIsB = fp.current === 'B'; }
   ev.courseMap = mapRaces.length ? { slug: ev.slug, races: mapRaces, finishPlan: fp, hasPlans } : null;
 
+  // Years the event didn't happen: { "cancelled": true, "cancelledReason": "COVID-19" } (shown on the results page)
+  ev.cancelledYears = yearKeys.filter((k) => ev.years[k].cancelled).map((k) => ({ year: k, reason: ev.years[k].cancelledReason || null }));
   ev.resultYears = yearKeys
     .filter((k) => (ev.years[k].timing?.raceresultEventId || archiveFor(k)) && !(ev.years[k].date > now))
     .reverse()
@@ -221,10 +223,14 @@ function loadEvent(file, ctx) {
       routes: (y.races || []).map((r) => ({ name: r.name, checkAfterHours: ev.checkIn.checkAfterHours?.[r.id] ?? null })),
     };
   }
+  // Past editions with no results online yet (e.g. before RACE|RESULT): "2013 to 2018" on the results page
+  const shown = new Set(ev.resultYears.map((r) => r.year));
+  const noResults = yearKeys.filter((k) => !ev.years[k].cancelled && !shown.has(k) && !(ev.years[k].date > now) && k < now.slice(0, 4));
+  ev.resultsPendingYears = noResults.length ? (noResults.length === 1 ? noResults[0] : `${noResults[0]} to ${noResults[noResults.length - 1]}`) : null;
   // "By the numbers": { "auto": "since" | "finishers" } items are worked out from the data;
   // anything else ({ "value": "3", "label": "distances" }) is shown as written.
   if (Array.isArray(ev.numbers)) {
-    // every year on record is an edition (photos-only years count too); cancelled years are removed from the data
+    // every year on record is an edition (photos-only years count too), except cancelled ones
     const yearsHeld = Object.keys(ev.years).filter((k) => !ev.years[k].cancelled).sort();
     const latest = ev.resultYears.find((r) => r.archiveData);
     ev.numbers = ev.numbers.map((n) => {

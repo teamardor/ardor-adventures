@@ -170,6 +170,12 @@
   ],
   "needsReview": "2027 course map: confirm the Half trail section (mapped as miles 3.17 to 10.02; the old site called it a 5.5-mile stretch) and the Plan B marina finish location (currently approximate).",
   "years": {
+    "2013": {},
+    "2014": {},
+    "2015": {},
+    "2016": {},
+    "2017": {},
+    "2018": {},
     "2019": {
       "timing": {
         "raceresultEventId": 114522
@@ -180,6 +186,10 @@
         "raceresultEventId": 142026
       }
     },
+    "2021": {
+      "cancelled": true,
+      "cancelledReason": "COVID-19"
+    },
     "2022": {
       "timing": {
         "raceresultEventId": 187484
@@ -189,6 +199,10 @@
       "timing": {
         "raceresultEventId": 222571
       }
+    },
+    "2024": {
+      "cancelled": true,
+      "cancelledReason": "a winter storm caused major damage and power outages across Newport"
     },
     "2025": {
       "timing": {
@@ -250,6 +264,7 @@
       ]
     },
     "2027": {
+      "edition": "13th Annual",
       "date": "2027-01-02",
       "registration": {
         "provider": "runsignup",
@@ -346,13 +361,13 @@
               {
                 "type": "finish",
                 "at": "finish",
-                "name": "Finish & plunge (Plan A)",
+                "name": "Finish & Pacific Ocean Plunge (Plan A)",
                 "note": "About 300 feet of sand to the finish line at the shoreline, then plunge straight in."
               },
               {
                 "type": "plunge",
                 "plan": "B",
-                "name": "Plan B finish & plunge",
+                "name": "Finish & South Beach Marina Plunge (Plan B)",
                 "lng": -124.05343,
                 "lat": 44.61963,
                 "note": "Old boat ramp at South Beach Marina, used if wind or surf make the ocean unsafe (as in 2026)."
@@ -434,13 +449,13 @@
               {
                 "type": "finish",
                 "at": "finish",
-                "name": "Finish & plunge (Plan A)",
+                "name": "Finish & Pacific Ocean Plunge (Plan A)",
                 "note": "About 300 feet of sand to the finish line at the shoreline, then plunge straight in."
               },
               {
                 "type": "plunge",
                 "plan": "B",
-                "name": "Plan B finish & plunge",
+                "name": "Finish & South Beach Marina Plunge (Plan B)",
                 "lng": -124.05343,
                 "lat": 44.61963,
                 "note": "Old boat ramp at South Beach Marina, used if wind or surf make the ocean unsafe (as in 2026)."
@@ -501,13 +516,13 @@
               {
                 "type": "finish",
                 "at": "finish",
-                "name": "Finish & plunge (Plan A)",
+                "name": "Finish & Pacific Ocean Plunge (Plan A)",
                 "note": "About 300 feet of sand to the finish line at the shoreline, then plunge straight in."
               },
               {
                 "type": "plunge",
                 "plan": "B",
-                "name": "Plan B finish & plunge",
+                "name": "Finish & South Beach Marina Plunge (Plan B)",
                 "lng": -124.05343,
                 "lat": 44.61963,
                 "note": "Old boat ramp at South Beach Marina, used if wind or surf make the ocean unsafe (as in 2026)."
@@ -584,8 +599,8 @@
     "current": null,
     "note": "**Plan A** finishes at the Pacific shoreline. **Plan B**, used if wind or surf make the ocean unsafe, moves the finish and plunge to the old boat ramp at South Beach Marina. Switch between them on the map; we confirm the plan during race week.",
     "labels": {
-      "A": "Pacific shoreline",
-      "B": "South Beach Marina old boat ramp"
+      "A": "Pacific Ocean Plunge",
+      "B": "South Beach Marina Plunge"
     },
     "textA": "Most years. About 300 feet of sand to the finish line at the water.",
     "textB": "If wind or surf make the ocean unsafe, as in 2026. No sand."

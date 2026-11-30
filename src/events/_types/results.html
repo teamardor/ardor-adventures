@@ -10,6 +10,7 @@
       </ul>
     </nav>
     {{/if}}
+    {{#if event.cancelledYears}}<p class="year-history">{{#each event.cancelledYears}}<span>No race in {{year}}{{#if reason}}: {{reason}}{{/if}}.</span> {{/each}}{{#if event.resultsPendingYears}}<span>Results from {{event.resultsPendingYears}} are coming soon.</span>{{/if}}</p>{{else}}{{#if event.resultsPendingYears}}<p class="year-history">Results from {{event.resultsPendingYears}} are coming soon.</p>{{/if}}{{/if}}
 
     {{#with ry}}
     {{#unless final}}<p class="results-notice"><span class="badge text-bg-warning">Provisional</span> These results may still change. Spot a problem? <a href="/contact/">Let us know</a> and we'll fix it before they're final.</p>{{/unless}}
