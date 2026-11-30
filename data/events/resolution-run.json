@@ -96,7 +96,7 @@
         },
         {
           "q": "Is there packet pickup before race day?",
-          "a": "We're deciding: possibly an early pickup on Wednesday, December 30, or race-day pickup only. We'll post it here and email registered runners. Race-day pickup opens at 8:00 AM."
+          "a": "Not this year: packet pickup is on race day only. It opens at 8:00 AM at the South Beach State Park Day Use Area, so arrive by 8:15 AM if you're running the Half."
         },
         {
           "q": "Can I pick up someone else's packet?",
@@ -168,7 +168,7 @@
     "/events/resolution-run/assets/images/carousel/9.jpg",
     "/events/resolution-run/assets/images/carousel/10.jpg"
   ],
-  "needsReview": "2027: early packet pickup (Wednesday Dec 30, or race-day only). Course map: confirm the Half trail section (mapped as miles 3.17 to 10.02; the old site called it a 5.5-mile stretch) and the Plan B marina finish location (currently approximate).",
+  "needsReview": "2027 course map: confirm the Half trail section (mapped as miles 3.17 to 10.02; the old site called it a 5.5-mile stretch) and the Plan B marina finish location (currently approximate).",
   "years": {
     "2019": {
       "timing": {
@@ -518,14 +518,9 @@
           "group": "Packet Pickup",
           "items": [
             {
-              "time": "TBD",
-              "title": "Early Packet Pickup",
-              "text": "Possibly Wednesday, December 30, or race-day pickup only. We'll post it here."
-            },
-            {
               "time": "8:00 AM",
               "title": "Race-Day Pickup & Registration",
-              "text": "South Beach State Park Day Use Area.",
+              "text": "South Beach State Park Day Use Area. There is no early pickup this year.",
               "key": true
             }
           ]
