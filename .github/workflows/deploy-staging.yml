@@ -90,27 +90,28 @@ jobs:
           [ -n "$USER" ] || echo "::error::STAGING_USER secret is empty"
           grep -q -- '-----BEGIN' ~/.ssh/staging_key || echo "::error::STAGING_SSH_KEY does not look like a private key (should start with -----BEGIN)"
           [ -s ~/.ssh/known_hosts ] || echo "::error::could not reach $HOST on port ${PORT:-2222} (wrong host or SSH port, or SSH not enabled)"
-          if out=$(ssh -i ~/.ssh/staging_key -p "${PORT:-2222}" -o BatchMode=yes -o ConnectTimeout=20 \
-                -o UserKnownHostsFile=~/.ssh/known_hosts "$USER@$HOST" "test -d '$REMOTE' && echo FOLDER_OK || echo FOLDER_MISSING" 2>&1); then
-            case "$out" in
-              *FOLDER_OK*) echo "SSH works and the staging folder exists" ;;
-              *) echo "::error::SSH works, but the folder in STAGING_PATH was not found on the server"
-                 # list folders with staging in the name, so the right path is easy to copy
-                 ssh -i ~/.ssh/staging_key -p "${PORT:-2222}" -o BatchMode=yes -o ConnectTimeout=20 -o PubkeyAcceptedAlgorithms=+ssh-rsa \
-                   -o UserKnownHostsFile=~/.ssh/known_hosts "$USER@$HOST" \
-                   'echo "home folder: $HOME"; ls -d "$HOME"/*staging* "$HOME"/public_html/*staging* 2>/dev/null | sed "s/^/found: /"' 2>&1 \
-                   | head -6 | while IFS= read -r line; do echo "::warning::$line"; done
-                 exit 1 ;;
-            esac
-          else
-            echo "::error::SSH login failed: $(echo "$out" | tail -3 | tr '\n' ' ')"
+          # SFTP only: HostGator accounts may have no shell access, and the upload needs only SFTP
+          SFTP="sftp -i $HOME/.ssh/staging_key -P ${PORT:-2222} -o BatchMode=yes -o ConnectTimeout=20 -o PubkeyAcceptedAlgorithms=+ssh-rsa -o UserKnownHostsFile=$HOME/.ssh/known_hosts"
+          if ! out=$(printf 'pwd\n' | $SFTP -b - "$USER@$HOST" 2>&1); then
+            echo "::error::SFTP login failed: $(echo "$out" | tr -d '\r' | tail -3 | tr '\n' ' ')"
             # how the server answered the key (fingerprints shortened; no secrets in these lines)
-            v=$(ssh -v -i ~/.ssh/staging_key -p "${PORT:-2222}" -o BatchMode=yes -o ConnectTimeout=20 -o PubkeyAcceptedAlgorithms=+ssh-rsa \
-                  -o UserKnownHostsFile=~/.ssh/known_hosts "$USER@$HOST" true 2>&1 \
-                | grep -E "Remote protocol|identity file|Will attempt|Offering|Server accepts|mutual signature|Authentications that can continue|Next authentication|send_pubkey|Authenticated|Connection closed|Received disconnect|key_load|invalid format|denied" \
-                | tr -d '\r' | sed -E 's/SHA256:[A-Za-z0-9+/=]+/SHA256:.../' | grep -v "identity file" | head -8)
-            printf '%s\n' "$v" | while IFS= read -r line; do echo "::warning::SSH: $line"; done
-            echo "::notice::Key in GitHub: $(ssh-keygen -lf ~/.ssh/staging_key 2>&1 | awk '{print $1, $2, $4}'). Compare with cPanel > SSH Access > Manage SSH Keys > Public Keys > github-staging > View/Download."
+            ssh -v -i ~/.ssh/staging_key -p "${PORT:-2222}" -o BatchMode=yes -o ConnectTimeout=20 -o PubkeyAcceptedAlgorithms=+ssh-rsa \
+                -o UserKnownHostsFile=~/.ssh/known_hosts "$USER@$HOST" true 2>&1 \
+              | grep -E "Remote protocol|Offering|Server accepts|mutual signature|Authentications that can continue|Authenticated|Received disconnect|denied" \
+              | tr -d '\r' | sed -E 's/SHA256:[A-Za-z0-9+/=]+/SHA256:.../' | head -8 \
+              | while IFS= read -r line; do echo "::warning::SSH: $line"; done
+            echo "::notice::Key in GitHub: $(ssh-keygen -lf ~/.ssh/staging_key 2>&1 | awk '{print $1, $2}'). Compare with cPanel > SSH Access > Manage SSH Keys > Public Keys > github-staging."
+            exit 1
+          fi
+          home=$(echo "$out" | tr -d '\r' | sed -n 's/^Remote working directory: //p')
+          echo "SFTP login works (home folder: $home)"
+          if printf 'cd "%s"\n' "$REMOTE" | $SFTP -b - "$USER@$HOST" >/dev/null 2>&1; then
+            echo "The staging folder exists: $REMOTE"
+          else
+            echo "::error::SFTP works, but the folder in STAGING_PATH was not found on the server (home folder: $home)"
+            # list folders with staging in the name, so the right path is easy to copy
+            printf 'ls -1\nls -1 public_html\n' | $SFTP -b - "$USER@$HOST" 2>/dev/null | tr -d '\r' | grep -i staging | grep -v '^sftp>' \
+              | head -5 | while IFS= read -r f; do case "$f" in /*) d="$f";; *) d="$home/$f";; esac; echo "::warning::found: $d"; done
             exit 1
           fi
 
