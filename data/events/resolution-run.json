@@ -168,7 +168,7 @@
     "/events/resolution-run/assets/images/carousel/9.jpg",
     "/events/resolution-run/assets/images/carousel/10.jpg"
   ],
-  "needsReview": "2027: early packet pickup (Wednesday Dec 30, or race-day only). Course map: confirm the Half trail section (mapped as miles 3.17 to 10.02), aid station miles, turnaround spots, and the Plan B marina finish location (currently approximate).",
+  "needsReview": "2027: early packet pickup (Wednesday Dec 30, or race-day only). Course map: confirm the Half trail section (mapped as miles 3.17 to 10.02; the old site called it a 5.5-mile stretch) and the Plan B marina finish location (currently approximate).",
   "years": {
     "2019": {
       "timing": {
@@ -273,7 +273,8 @@
             "summary": "Blends paved sections with coastal trails, elevation changes, and epic Oregon views.",
             "facts": {
               "Surface": "Road, then Wilder trails, then road",
-              "Aid stations": "Start, mile 1.6, mile 11.4",
+              "Aid stations": "Miles 2.1, 3.8, 8.1 and 10.9",
+              "Restrooms": "Start, miles 1.6 and 11.4, finish",
               "Cutoff": "2:45 for full course support"
             },
             "image": "/events/resolution-run/assets/images/routes/half-route-map.jpg",
@@ -309,15 +310,38 @@
                 "note": "South Beach State Park Day Use Area."
               },
               {
-                "type": "aid",
+                "type": "restroom",
                 "mile": 1.6,
-                "name": "Aid station",
-                "note": "Also at mile 11.4 on the way back."
+                "name": "Restrooms"
               },
               {
                 "type": "aid",
+                "mile": 2.1,
+                "name": "Aid station",
+                "note": "Water, Tailwind and GU."
+              },
+              {
+                "type": "aid",
+                "mile": 3.8,
+                "name": "Aid station",
+                "note": "Water, Tailwind and GU."
+              },
+              {
+                "type": "aid",
+                "mile": 8.1,
+                "name": "Aid station",
+                "note": "Water, Tailwind and GU."
+              },
+              {
+                "type": "aid",
+                "mile": 10.9,
+                "name": "Aid station",
+                "note": "Water, Tailwind and GU."
+              },
+              {
+                "type": "restroom",
                 "mile": 11.4,
-                "name": "Aid station"
+                "name": "Restrooms"
               },
               {
                 "type": "finish",
@@ -351,7 +375,8 @@
             "summary": "Coastal scenery, a boardwalk segment, and a pass beneath the Yaquina Bay Bridge.",
             "facts": {
               "Surface": "Paved, boardwalk, sand finish",
-              "Aid stations": "Start, mile 1.6, mile 4.4"
+              "Aid stations": "Miles 2.1 and 3.9",
+              "Restrooms": "Start, miles 1.6 and 4.4, finish"
             },
             "image": "/events/resolution-run/assets/images/routes/10k-route-map.jpg",
             "gpx": "/events/resolution-run/assets/maps/10k.gpx",
@@ -376,9 +401,15 @@
                 "note": "South Beach State Park Day Use Area."
               },
               {
-                "type": "aid",
+                "type": "restroom",
                 "mile": 1.6,
-                "name": "Aid station"
+                "name": "Restrooms"
+              },
+              {
+                "type": "aid",
+                "mile": 2.1,
+                "name": "Aid station",
+                "note": "Water, Tailwind and GU."
               },
               {
                 "type": "turnaround",
@@ -388,8 +419,14 @@
               },
               {
                 "type": "aid",
+                "mile": 3.9,
+                "name": "Aid station",
+                "note": "Water, Tailwind and GU."
+              },
+              {
+                "type": "restroom",
                 "mile": 4.4,
-                "name": "Aid station"
+                "name": "Restrooms"
               },
               {
                 "type": "finish",
