@@ -290,6 +290,62 @@
     {
       "from": "/results/view-old.html",
       "to": "/results/"
+    },
+    {
+      "from": "/newport-turkey-trot/",
+      "to": "/events/turkey-trot/"
+    },
+    {
+      "from": "/resolutionrun/",
+      "to": "/events/resolution-run/"
+    },
+    {
+      "from": "/run-love-run/",
+      "to": "/events/run-love-run/"
+    },
+    {
+      "from": "/ddlmer/",
+      "to": "/events/dia-de-los-muertos/"
+    },
+    {
+      "from": "/live-results/",
+      "to": "/live/"
+    },
+    {
+      "from": "/leaderboard.html",
+      "to": "/live/"
+    },
+    {
+      "from": "/lead.html",
+      "to": "/live/"
+    },
+    {
+      "from": "/participant-stats.html",
+      "to": "/results/"
+    },
+    {
+      "from": "/participant-stats1.html",
+      "to": "/results/"
+    },
+    {
+      "from": "/participant-stats-working.html",
+      "to": "/results/"
+    },
+    {
+      "from": "/announcements/",
+      "to": "/"
+    },
+    {
+      "from": "/default.html",
+      "to": "/"
+    },
+    {
+      "from": "/index-old.html",
+      "to": "/"
+    },
+    {
+      "from": "/navbar.html",
+      "to": "/"
     }
   ]
 }
