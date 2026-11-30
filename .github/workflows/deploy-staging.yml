@@ -67,6 +67,30 @@ jobs:
             *) echo "STAGING_PATH must be the staging folder (its name must contain staging), got: $REMOTE"; exit 1 ;;
           esac
 
+      - name: Check the SSH connection
+        env:
+          HOST: ${{ secrets.STAGING_HOST }}
+          USER: ${{ secrets.STAGING_USER }}
+          PORT: ${{ vars.STAGING_PORT }}
+          REMOTE: ${{ vars.STAGING_PATH }}
+        run: |
+          # explains failures as annotations (readable without opening the log); never prints secret values
+          [ -n "$HOST" ] || echo "::error::STAGING_HOST secret is empty"
+          [ -n "$USER" ] || echo "::error::STAGING_USER secret is empty"
+          grep -q -- '-----BEGIN' ~/.ssh/staging_key || echo "::error::STAGING_SSH_KEY does not look like a private key (should start with -----BEGIN)"
+          grep -q 'ENCRYPTED' ~/.ssh/staging_key && echo "::error::STAGING_SSH_KEY has a passphrase; generate the key with an empty password"
+          [ -s ~/.ssh/known_hosts ] || echo "::error::could not reach $HOST on port ${PORT:-2222} (wrong host or SSH port, or SSH not enabled)"
+          if out=$(ssh -i ~/.ssh/staging_key -p "${PORT:-2222}" -o BatchMode=yes -o ConnectTimeout=20 \
+                -o UserKnownHostsFile=~/.ssh/known_hosts "$USER@$HOST" "test -d '$REMOTE' && echo FOLDER_OK || echo FOLDER_MISSING" 2>&1); then
+            case "$out" in
+              *FOLDER_OK*) echo "SSH works and the staging folder exists" ;;
+              *) echo "::error::SSH works, but the folder in STAGING_PATH was not found on the server"; exit 1 ;;
+            esac
+          else
+            echo "::error::SSH login failed: $(echo "$out" | tail -3 | tr '\n' ' ')"
+            exit 1
+          fi
+
       - name: Upload to staging (removes files that are no longer in the build)
         env:
           HOST: ${{ secrets.STAGING_HOST }}
