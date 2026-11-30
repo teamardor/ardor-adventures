@@ -207,6 +207,7 @@
       map.addControl(new window.mapboxgl.ScaleControl({ unit: 'imperial' }), 'bottom-left');
       // Route layers are added on every style load: the first one, and again after switching Outdoors <-> Satellite
       map.on('style.load', function () {
+        if (!state.satellite) applyArdorStyle(map);
         map.addSource('dem', { type: 'raster-dem', url: 'mapbox://mapbox.mapbox-terrain-dem-v1', tileSize: 512, maxzoom: 14 });
         map.addSource('route', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
         map.addSource('miles', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
@@ -284,6 +285,54 @@
     out.hidden = false;
     out.textContent = metres < 120 ? 'You are at about mile ' + fmtMi(mi) + ' of the ' + race().name + '. ' + fmtMi(data().distanceMi - mi) + ' miles to go.' : 'You are about ' + (metres / 1609.344).toFixed(1) + ' miles from the ' + race().name + ' course.';
     setCursor(mi, 'profile');
+  }
+
+  // ---------------------------------------------------------------- Ardor map style
+  // Brand colours painted over Mapbox Outdoors (kept in code, so no Mapbox Studio account is needed).
+  // Each rule: layer id pattern -> paint properties. Layers that don't exist are skipped.
+  var NAVY = '#003366', SAND = '#F3EFE6', WATER = '#9EC4DB', GOLD = '#F2C14E', GOLD_CASE = '#C99A2E';
+  var ARDOR_STYLE = [
+    [/^land$/, { 'background-color': SAND }],
+    [/^landcover$/, { 'fill-color': ['match', ['get', 'class'], 'wood', 'rgba(150,185,130,0.8)', 'scrub', 'rgba(170,200,150,0.6)', 'grass', 'rgba(185,210,165,0.6)', 'crop', 'rgba(215,215,170,0.6)', 'snow', '#FFFFFF', 'rgba(175,205,155,0.7)'] }],
+    [/^national-park$/, { 'fill-color': '#C7DBB5' }],
+    [/^national-park_tint-band$/, { 'line-color': '#B2CC9C' }],
+    [/^landuse$/, { 'fill-opacity': 0.55 }],
+    [/^(water|water-shadow)$/, { 'fill-color': WATER }],
+    [/^water-depth$/, { 'fill-opacity': 0.25 }],
+    [/^(waterway|waterway-shadow)$/, { 'line-color': WATER }],
+    [/^wetland$/, { 'fill-color': '#CBDACB' }],
+    [/^hillshade$/, { 'fill-color': ['interpolate', ['linear'], ['zoom'], 14, ['match', ['get', 'class'], 'shadow', 'rgba(20,45,70,0.09)', 'rgba(255,255,255,0.14)'], 16, ['match', ['get', 'class'], 'shadow', 'rgba(20,45,70,0)', 'rgba(255,255,255,0)']] }],
+    [/^contour-line$/, { 'line-color': '#B8A98A', 'line-opacity': 0.45 }],
+    [/^(building|building-underground)$/, { 'fill-color': '#E2DCCF', 'fill-outline-color': '#D2CBBC' }],
+    [/^(road|bridge|tunnel)-(minor|street|street-low|minor-link|pedestrian|construction)$/, { 'line-color': '#FFFFFF' }],
+    [/^(road|bridge|tunnel)-(minor|street|minor-link|pedestrian)-case$/, { 'line-color': '#DCD4C3' }],
+    [/^(road|bridge|tunnel)-(secondary-tertiary|primary|major-link)(-2)?$/, { 'line-color': '#FFF4D6' }],
+    [/^(road|bridge|tunnel)-(secondary-tertiary|primary|major-link)(-2)?-case$/, { 'line-color': '#D9CCAA' }],
+    [/^(road|bridge|tunnel)-motorway-trunk(-2)?$/, { 'line-color': GOLD }],
+    [/^(road|bridge|tunnel)-motorway-trunk(-2)?-case$/, { 'line-color': GOLD_CASE }],
+    [/^(road|bridge|tunnel)-path(-trail|-cycleway-piste)?$|^(road|bridge|tunnel)-steps$/, { 'line-color': '#8A6A3E' }],
+    [/^(road|bridge|tunnel)-(path|steps)-bg$/, { 'line-color': '#F3EFE6', 'line-opacity': 0.8 }],
+    [/^(settlement|state|country).*-label$/, { 'text-color': NAVY, 'text-halo-color': '#FFFFFF' }],
+    [/^(road|path-pedestrian)-label$/, { 'text-color': '#33475B', 'text-halo-color': '#FFFFFF' }],
+    [/^(water|waterway)-(line|point)?-?label$|^waterway-label$/, { 'text-color': '#2A5C80', 'text-halo-color': 'rgba(255,255,255,.7)' }],
+    [/^natural-(line|point)-label$/, { 'text-color': '#4E5D3A', 'text-halo-color': '#FFFFFF' }],
+    [/^poi-label$/, { 'text-color': '#3B5168', 'icon-opacity': 0.75 }],
+    [/^contour-label$/, { 'text-color': '#8F8168' }],
+  ];
+  var ARDOR_HIDE = /^(transit-label|road-oneway-arrow-.*|tunnel-oneway-arrow-.*|bridge-oneway-arrow-.*|building-number-label|block-number-label)$/;
+  function applyArdorStyle(map) {
+    if (cfg.brandStyle === false) return;
+    (map.getStyle().layers || []).forEach(function (layer) {
+      if (/^(route|mile|cursor)/.test(layer.id)) return;
+      if (ARDOR_HIDE.test(layer.id)) { map.setLayoutProperty(layer.id, 'visibility', 'none'); return; }
+      ARDOR_STYLE.forEach(function (rule) {
+        if (!rule[0].test(layer.id)) return;
+        Object.keys(rule[1]).forEach(function (prop) {
+          if (prop.split('-')[0] !== layer.type && !(layer.type === 'symbol' && /^(text|icon)-/.test(prop))) return;
+          try { map.setPaintProperty(layer.id, prop, rule[1][prop]); } catch (e) { /* property not valid for this layer */ }
+        });
+      });
+    });
   }
 
   // ---------------------------------------------------------------- Outdoors / Satellite

@@ -97,6 +97,8 @@ Each race's `course` in the event file can point at a route and describe it:
 
 Surface types: `road`, `trail`, `gravel`, `sand`, `boardwalk`. Point types: `start`, `finish`, `aid`, `turnaround`, `restroom`, `water`, `plunge`, `parking`, `view`. Place a point by `mile` (or `"at": "start"`/`"finish"`), or by `lng`/`lat` for spots off the route.
 
+The base map is Mapbox Outdoors repainted in Ardor colours (sand land, coastal-blue water, sage forest, Highway 101 in gold, navy labels): see `ARDOR_STYLE` in `src/js/course-map.js`. Set `"brandStyle": false` in the map config to see plain Outdoors. A Satellite button switches to aerial photos.
+
 Then run `npm run courses` once (it needs the internet). It measures each route, looks up elevation from the USGS, and saves `data/courses/<slug>/<race>.json` (commit it). Distance, climb, high point and steepest stretch on the page all come from that file, so don't type them into `facts`. Re-run it whenever a GPX changes; unchanged routes are skipped.
 
 An event-level `"finishPlan": { "current": null, "note": "…", "labels": { "A": "…", "B": "…" } }` shows a finish note above the map; set `"current": "B"` in race week to announce Plan B.
