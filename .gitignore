@@ -61,3 +61,6 @@ desktop.ini
 
 # Local API keys (RACE|RESULT simple API etc.)
 .secrets/
+
+# --- The old site: reference copy on this computer only. It holds old API keys, so it is never committed or pushed.
+legacy/
