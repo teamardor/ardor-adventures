@@ -18,7 +18,7 @@ You do steps 1–4 once (about 15 minutes). Passwords and keys stay with you: th
    (File Manager → show hidden files → `.htpasswds` to confirm). The build re-adds the protection on every upload.
 
 ## 3. Create a deploy key (cPanel → SSH Access)
-1. cPanel → **SSH Access** → **Manage SSH Keys** → **Generate a New Key**: name `github-staging`, choose a key password **left empty** (GitHub can't type one), type RSA 4096.
+1. cPanel → **SSH Access** → **Manage SSH Keys** → **Generate a New Key**: name `github-staging`, type RSA. HostGator requires a key password: note it, it goes into GitHub as `STAGING_SSH_PASSPHRASE` (the deploy unlocks its own temporary copy of the key).
 2. Back in Manage SSH Keys, find `github-staging` under Public Keys → **Manage** → **Authorize**.
 3. Under Private Keys → `github-staging` → **View/Download** → copy the whole private key text (from `-----BEGIN` to `END ... KEY-----`). You paste it into GitHub in the next step; don't save it anywhere else.
 4. SSH must be enabled for your HostGator account; on shared plans the SSH port is **2222**. If SSH Access isn't in cPanel, ask HostGator support to enable SSH.
@@ -32,7 +32,8 @@ github.com/teamardor/ardor-adventures → **Settings** → **Secrets and variabl
 |---|---|
 | `STAGING_SSH_KEY` | the private key from step 3 |
 | `STAGING_HOST` | your server's host name (cPanel home page → "Server Information", or `ardoradventures.com`) |
-| `STAGING_USER` | your cPanel username |
+| `STAGING_USER` | your cPanel username (cPanel home page → "Current User"; not the Directory Privacy user) |
+| `STAGING_SSH_PASSPHRASE` | the key password from step 3 |
 | `MAPBOX_PUBLIC_TOKEN` | the Mapbox `pk.` token (in `.secrets/mapbox.json` on the workstation) |
 
 **Variables** tab → New repository variable:

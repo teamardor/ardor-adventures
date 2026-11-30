@@ -4,7 +4,8 @@
 # Repository secrets (Settings > Secrets and variables > Actions > Secrets):
 #   STAGING_SSH_KEY        private SSH key whose public half is authorized in cPanel > SSH Access
 #   STAGING_HOST           SSH host, e.g. the server name from cPanel (or ardoradventures.com)
-#   STAGING_USER           cPanel username
+#   STAGING_USER           cPanel username (not the Directory Privacy user)
+#   STAGING_SSH_PASSPHRASE the key password, if the key has one (HostGator requires one)
 #   MAPBOX_PUBLIC_TOKEN    Mapbox public token (pk...) for the course maps
 # Repository variables (same page > Variables):
 #   STAGING_URL            https://staging.ardoradventures.com
@@ -50,11 +51,21 @@ jobs:
       - name: Set up SSH key
         env:
           SSH_KEY: ${{ secrets.STAGING_SSH_KEY }}
+          SSH_PASSPHRASE: ${{ secrets.STAGING_SSH_PASSPHRASE }}
           HOST: ${{ secrets.STAGING_HOST }}
           PORT: ${{ vars.STAGING_PORT }}
         run: |
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
           printf '%s\n' "$SSH_KEY" > ~/.ssh/staging_key && chmod 600 ~/.ssh/staging_key
+          # a password-protected key can't be used unattended: unlock this temporary copy (deleted at the end of the run)
+          if ! ssh-keygen -y -P "" -f ~/.ssh/staging_key >/dev/null 2>&1; then
+            if [ -z "$SSH_PASSPHRASE" ]; then
+              echo "::error::STAGING_SSH_KEY has a key password: add it as the secret STAGING_SSH_PASSPHRASE"; exit 1
+            fi
+            ssh-keygen -p -P "$SSH_PASSPHRASE" -N "" -f ~/.ssh/staging_key >/dev/null 2>&1 \
+              || { echo "::error::STAGING_SSH_PASSPHRASE does not unlock STAGING_SSH_KEY (check the key password)"; exit 1; }
+            echo "Key unlocked for this run"
+          fi
           ssh-keyscan -p "${PORT:-2222}" "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
 
       - name: Safety check on the upload folder
@@ -78,7 +89,6 @@ jobs:
           [ -n "$HOST" ] || echo "::error::STAGING_HOST secret is empty"
           [ -n "$USER" ] || echo "::error::STAGING_USER secret is empty"
           grep -q -- '-----BEGIN' ~/.ssh/staging_key || echo "::error::STAGING_SSH_KEY does not look like a private key (should start with -----BEGIN)"
-          grep -q 'ENCRYPTED' ~/.ssh/staging_key && echo "::error::STAGING_SSH_KEY has a passphrase; generate the key with an empty password"
           [ -s ~/.ssh/known_hosts ] || echo "::error::could not reach $HOST on port ${PORT:-2222} (wrong host or SSH port, or SSH not enabled)"
           if out=$(ssh -i ~/.ssh/staging_key -p "${PORT:-2222}" -o BatchMode=yes -o ConnectTimeout=20 \
                 -o UserKnownHostsFile=~/.ssh/known_hosts "$USER@$HOST" "test -d '$REMOTE' && echo FOLDER_OK || echo FOLDER_MISSING" 2>&1); then
