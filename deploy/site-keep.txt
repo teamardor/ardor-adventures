@@ -1,0 +1,3 @@
+# Entries in public_html that a reset must leave in place (one per line).
+# .well-known, cgi-bin and .htpasswds are always kept. Everything else in public_html is moved
+# to ~/old-site-<date>/ by a reset (nothing is deleted). Run the "preview" mode to see the list first.

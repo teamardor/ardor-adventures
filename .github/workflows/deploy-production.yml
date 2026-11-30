@@ -1,15 +1,13 @@
-# Publish the site to ardoradventures.com (HostGator public_html, SFTP over SSH).
-# Manual only: Actions > "Publish to production" > Run workflow, choose a mode, type "publish".
+# Publish the site to ardoradventures.com (HostGator public_html over SFTP). Manual only:
+# Actions > "Publish to production" > Run workflow > choose a mode (type "publish" for anything but preview).
 #
-# Modes
-#   update    upload new and changed files; deletes nothing. First saves every live file it replaces to
-#             ~/site-backups/before-publish-<date>.tar.gz
-#   reset     clean slate: uploads the new site to ~/new-site-<date>/ (no downtime), then MOVES the old site's
-#             files out of public_html into ~/old-site-<date>/ and moves the new site in (a few seconds).
-#             Only entries listed in deploy/old-site-entries.txt, or replaced by the new build, are moved;
-#             anything else (e.g. another domain's folder) stays and is reported. Nothing is deleted.
-#   rollback  undo a reset: give the <date> of the reset; moves the new site out to ~/rolled-back-<now>/
-#             and the archived old site back in.
+#   preview   changes nothing: lists what a reset would archive and keep (see the log of the "Run" step)
+#   update    everyday publishing: uploads new/changed files, deletes nothing; first saves every live file it
+#             replaces to ~/site-backups/before-publish-<stamp>.tar.gz
+#   reset     clean slate: uploads the new site to ~/new-site-<stamp>/, then moves EVERYTHING in public_html
+#             except deploy/site-keep.txt (+ .well-known, cgi-bin) to ~/old-site-<stamp>/ and moves the new site in
+#   rollback  undo a reset (give its stamp): puts back exactly what that reset moved
+# Logic lives in deploy/publish.sh. Nothing is ever deleted.
 #
 # Secrets (shared with staging): STAGING_SSH_KEY, STAGING_SSH_PASSPHRASE, STAGING_HOST, STAGING_USER, MAPBOX_PUBLIC_TOKEN
 # Variables: STAGING_PORT, PRODUCTION_PATH (e.g. /home2/<cpanel-user>/public_html)
@@ -20,16 +18,16 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'update, reset (clean slate, old site archived) or rollback (undo a reset)'
+        description: 'preview (no changes), update, reset (clean slate) or rollback (undo a reset)'
         type: choice
-        options: [update, reset, rollback]
-        default: update
+        options: [preview, update, reset, rollback]
+        default: preview
       rollback_stamp:
-        description: 'rollback only: the date-time of the reset to undo, e.g. 20261201-180000'
+        description: 'rollback only: the stamp of the reset to undo, e.g. 20261130-115734'
         required: false
       confirm:
-        description: 'Type "publish" to change the live site'
-        required: true
+        description: 'Type "publish" to change the live site (not needed for preview)'
+        required: false
 
 concurrency:
   group: production
@@ -37,9 +35,9 @@ concurrency:
 
 jobs:
   publish:
-    if: ${{ github.event.inputs.confirm == 'publish' }}
+    if: ${{ github.event.inputs.mode == 'preview' || github.event.inputs.confirm == 'publish' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     env:
       MODE: ${{ github.event.inputs.mode }}
       HOST: ${{ secrets.STAGING_HOST }}
@@ -54,7 +52,6 @@ jobs:
           node-version: 24
 
       - name: Build (production, fail on broken links)
-        if: env.MODE != 'rollback'
         env:
           SITE_ENV: production
           MAPBOX_PUBLIC_TOKEN: ${{ secrets.MAPBOX_PUBLIC_TOKEN }}
@@ -75,7 +72,6 @@ jobs:
               || { echo "::error::STAGING_SSH_PASSPHRASE does not unlock STAGING_SSH_KEY"; exit 1; }
           fi
           ssh-keyscan -p "${PORT:-2222}" "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
-          echo "SFTP=sftp -i $HOME/.ssh/deploy_key -P ${PORT:-2222} -o BatchMode=yes -o ConnectTimeout=20 -o UserKnownHostsFile=$HOME/.ssh/known_hosts" >> "$GITHUB_ENV"
           echo "STAMP=$(TZ=America/Los_Angeles date +%Y%m%d-%H%M%S)" >> "$GITHUB_ENV"
 
       - name: Safety checks
@@ -85,102 +81,30 @@ jobs:
             *) echo "::error::PRODUCTION_PATH must be the public_html folder (e.g. /home2/<user>/public_html), got: $REMOTE"; exit 1 ;;
           esac
           echo "HOMEDIR=$(dirname "$REMOTE")" >> "$GITHUB_ENV"
-          if [ "$MODE" != rollback ]; then
-            # the PHP handler line must match the server's, or any PHP left on the server would stop working
-            printf -- '-get "%s/.htaccess" live.htaccess\n' "$REMOTE" | $SFTP -b - "$USER@$HOST" >/dev/null 2>&1 || true
-            if [ -f live.htaccess ]; then
-              live=$(grep -m1 'AddHandler' live.htaccess | tr -d '\r' | xargs)
-              ours=$(grep -m1 'AddHandler' dist/.htaccess | xargs)
-              if [ -n "$live" ] && [ "$live" != "$ours" ]; then
-                echo "::error::The live .htaccess PHP handler differs from the build's (live: $live). Update build/build.js to match. Nothing was changed."
-                exit 1
-              fi
+
+      - name: Check the PHP handler matches the server's
+        if: env.MODE == 'update'
+        run: |
+          # an update keeps old PHP on the server, so its handler line must keep working
+          sftp -i ~/.ssh/deploy_key -P "${PORT:-2222}" -o BatchMode=yes -o UserKnownHostsFile=~/.ssh/known_hosts \
+            "$USER@$HOST:$REMOTE/.htaccess" live.htaccess >/dev/null 2>&1 || true
+          if [ -f live.htaccess ]; then
+            live=$(grep -m1 'AddHandler' live.htaccess | tr -d '\r' | xargs || true)
+            ours=$(grep -m1 'AddHandler' dist/.htaccess | xargs)
+            if [ -n "$live" ] && [ "$live" != "$ours" ]; then
+              echo "::error::The live .htaccess PHP handler differs from the build's (live: $live). Nothing was changed."; exit 1
             fi
           fi
 
-      # ---------------- update ----------------
-      - name: "Update: back up the live files this publish replaces"
-        if: env.MODE == 'update'
-        run: |
-          mkdir -p before
-          (cd dist && find . -type f | sed 's#^\./##') | while IFS= read -r f; do
-            mkdir -p "before/$(dirname "$f")"
-            printf -- '-get "%s/%s" "before/%s"\n' "$REMOTE" "$f" "$f"
-          done > get.batch
-          $SFTP -b get.batch "$USER@$HOST" > /dev/null 2>&1 || true
-          find before -type d -empty -delete
-          n=$(find before -type f | wc -l)
-          tar -czf "before-publish-$STAMP.tar.gz" -C before .
-          printf -- '-mkdir "%s/site-backups"\nput "before-publish-%s.tar.gz" "%s/site-backups/before-publish-%s.tar.gz"\n' "$HOMEDIR" "$STAMP" "$HOMEDIR" "$STAMP" \
-            | $SFTP -b - "$USER@$HOST"
-          echo "::notice::Backup of the $n replaced files: ~/site-backups/before-publish-$STAMP.tar.gz"
-
-      - name: "Update: upload new and changed files (deletes nothing)"
-        if: env.MODE == 'update'
-        run: |
-          lftp -e "set sftp:connect-program 'ssh -a -x -i ~/.ssh/deploy_key -o UserKnownHostsFile=~/.ssh/known_hosts'; \
-            set net:max-retries 3; set net:timeout 30; \
-            mirror --reverse --parallel=4 dist/ '$REMOTE'; quit" \
-            -u "$USER," -p "${PORT:-2222}" "sftp://$HOST"
-
-      # ---------------- reset ----------------
-      - name: "Reset: upload the new site next to the live one (no downtime)"
-        if: env.MODE == 'reset'
-        run: |
-          lftp -e "set sftp:connect-program 'ssh -a -x -i ~/.ssh/deploy_key -o UserKnownHostsFile=~/.ssh/known_hosts'; \
-            set net:max-retries 3; set net:timeout 30; \
-            mirror --reverse --parallel=4 dist/ '$HOMEDIR/new-site-$STAMP'; quit" \
-            -u "$USER," -p "${PORT:-2222}" "sftp://$HOST"
-
-      - name: "Reset: swap the old site out and the new site in"
-        if: env.MODE == 'reset'
-        run: |
-          printf -- 'ls -1a "%s"\n' "$REMOTE" | $SFTP -b - "$USER@$HOST" | tr -d '\r' | grep -v '^sftp>' \
-            | sed 's#.*/##' | grep -vxE '\.|\.\.|' | sort -u > live.txt
-          (cd dist && ls -1A) | sort -u > new.txt
-          grep -vE '^(#|$)' deploy/old-site-entries.txt | sort -u > known.txt
-          keep='^(\.well-known|cgi-bin|\.htpasswds)$'
-          # move: known old entries + anything the new build replaces; never the protected ones
-          sort -u known.txt new.txt | comm -12 - live.txt | grep -vE "$keep" > move.txt || true
-          comm -23 live.txt move.txt | grep -vE "$keep" > left.txt || true
-          echo "Moving $(wc -l < move.txt) entries out; leaving $(wc -l < left.txt) unrecognized entries in place"
-          {
-            printf 'mkdir "%s/old-site-%s"\n' "$HOMEDIR" "$STAMP"
-            while IFS= read -r e; do printf 'rename "%s/%s" "%s/old-site-%s/%s"\n' "$REMOTE" "$e" "$HOMEDIR" "$STAMP" "$e"; done < move.txt
-            while IFS= read -r e; do printf 'rename "%s/new-site-%s/%s" "%s/%s"\n' "$HOMEDIR" "$STAMP" "$e" "$REMOTE" "$e"; done < new.txt
-            printf -- '-rmdir "%s/new-site-%s"\n' "$HOMEDIR" "$STAMP"
-          } > swap.batch
-          $SFTP -b swap.batch "$USER@$HOST" || { echo "::error::The swap stopped part-way. Run this workflow in rollback mode with stamp $STAMP to restore the old site."; exit 1; }
-          echo "::notice::Old site archived to ~/old-site-$STAMP (undo: rollback mode, stamp $STAMP)"
-          if [ -s left.txt ]; then echo "::warning::Left in place (not recognized as old-site files): $(paste -sd ' ' left.txt)"; fi
-
-      # ---------------- rollback ----------------
-      - name: "Rollback: put the archived old site back"
-        if: env.MODE == 'rollback'
+      - name: Run (${{ github.event.inputs.mode }})
         env:
-          OLD_STAMP: ${{ github.event.inputs.rollback_stamp }}
-        run: |
-          [ -n "$OLD_STAMP" ] || { echo "::error::Give the reset's date-time (rollback_stamp)"; exit 1; }
-          OLD="$HOMEDIR/old-site-$OLD_STAMP"
-          printf -- 'ls -1a "%s"\n' "$OLD" | $SFTP -b - "$USER@$HOST" | tr -d '\r' | grep -v '^sftp>' \
-            | sed 's#.*/##' | grep -vxE '\.|\.\.|' | sort -u > old.txt || true
-          [ -s old.txt ] || { echo "::error::Archive $OLD not found or empty"; exit 1; }
-          printf -- 'ls -1a "%s"\n' "$REMOTE" | $SFTP -b - "$USER@$HOST" | tr -d '\r' | grep -v '^sftp>' \
-            | sed 's#.*/##' | grep -vxE '\.|\.\.|' | sort -u > live.txt
-          node build/build.js >/dev/null 2>&1 && (cd dist && ls -1A) | sort -u > new.txt
-          # move out: whatever the new site put there, and anything that would clash with the archive
-          sort -u new.txt old.txt | comm -12 - live.txt | grep -vE '^(\.well-known|cgi-bin|\.htpasswds)$' > out.txt || true
-          {
-            printf 'mkdir "%s/rolled-back-%s"\n' "$HOMEDIR" "$STAMP"
-            while IFS= read -r e; do printf 'rename "%s/%s" "%s/rolled-back-%s/%s"\n' "$REMOTE" "$e" "$HOMEDIR" "$STAMP" "$e"; done < out.txt
-            while IFS= read -r e; do printf 'rename "%s/%s" "%s/%s"\n' "$OLD" "$e" "$REMOTE" "$e"; done < old.txt
-          } > back.batch
-          $SFTP -b back.batch "$USER@$HOST"
-          echo "::notice::Old site restored from ~/old-site-$OLD_STAMP; the new site is in ~/rolled-back-$STAMP"
+          ROLLBACK_STAMP: ${{ github.event.inputs.rollback_stamp }}
+        run: bash deploy/publish.sh "$MODE" "$ROLLBACK_STAMP"
 
       - name: Check the live site
+        if: env.MODE != 'preview'
         run: |
-          for p in / /events/ /results/ /contact/ /events/resolution-run/; do
+          for p in / /events/ /results/ /contact/ /events/resolution-run/ /sitemap.xml; do
             code=$(curl -sL -o /dev/null -w "%{http_code}" "https://www.ardoradventures.com$p")
             echo "$code $p"
             [ "$code" = 200 ] || echo "::warning::https://www.ardoradventures.com$p returned $code"
