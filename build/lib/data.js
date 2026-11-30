@@ -229,7 +229,11 @@ function loadEvent(file, ctx) {
     ev.photoSearch = {
       year: ardorYear, pending, credit: ph.credit || null,
       faceSearch: !!ph.faceSearch, faceUntil: ph.faceSearchUntil || null,
-      locations: (ph.locations || []).map((l) => (typeof l === 'string' ? { id: l, label: l.replace(/[-_]+/g, ' ') } : l)),
+      // Browse by location: ids must match the location names the photo service tags photos with (e.g. "Finish-Line").
+      // Shown only when "browseLocations": true. "featured" spots (e.g. the untimed Kids Run) get a big button.
+      browse: !!ph.browseLocations,
+      locations: (ph.locations || []).map((l) => (typeof l === 'string' ? { id: l, label: l.replace(/[-_]+/g, ' ') } : l)).filter((l) => !l.featured),
+      featured: (ph.locations || []).filter((l) => typeof l === 'object' && l.featured),
       config: { api: ctx.site.photoApi.replace(/\/$/, ''), eventId: ph.eventId || ev.years[ardorYear].timing?.raceresultEventId, pending, runners },
     };
   }

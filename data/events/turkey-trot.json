@@ -420,8 +420,28 @@
         "provider": "ardor",
         "eventId": 420621,
         "expected": "2026-12-01",
-        "locations": [],
-        "faceSearch": false
+        "locations": [
+          {
+            "id": "Kids-Run",
+            "label": "Kids Run",
+            "featured": true,
+            "note": "Untimed, so no bib search needed: see every Kids Run photo."
+          },
+          {
+            "id": "Start-Line",
+            "label": "Start"
+          },
+          {
+            "id": "On-Course",
+            "label": "On course"
+          },
+          {
+            "id": "Finish-Line",
+            "label": "Finish"
+          }
+        ],
+        "faceSearch": false,
+        "browseLocations": false
       },
       "sponsors": [
         {

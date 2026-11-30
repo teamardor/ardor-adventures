@@ -49,3 +49,9 @@
 .ps-viewer__prev { left: 1rem; }
 .ps-viewer__next { right: 1rem; }
 @media (max-width: 575.98px) { .ps-viewer__nav { display: none; } .ps-go { width: 100%; } }
+.ps-featured { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+.ps-feature { display: flex; flex-direction: column; align-items: flex-start; text-align: left; border: 2px solid var(--ps-accent); background: rgba(255, 255, 255, .06); color: #fff; border-radius: .7rem; padding: .7rem 1.1rem; cursor: pointer; }
+.ps-feature:hover { background: rgba(255, 255, 255, .14); }
+.ps-feature strong { font: 600 1.15rem "Oswald", sans-serif; text-transform: uppercase; letter-spacing: .03em; }
+.ps-feature strong::after { content: " \2192"; }
+.ps-feature span { font-size: .85rem; opacity: .85; }
