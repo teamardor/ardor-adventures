@@ -1,0 +1,14 @@
+<section class="cta-band">
+  <div class="container">
+    <div class="cta-band__inner">
+      <div>
+        <h2>{{#if page.ctaTitle}}{{page.ctaTitle}}{{else}}Your next adventure starts here{{/if}}</h2>
+        <p>{{#if page.ctaText}}{{page.ctaText}}{{else}}Pick a race, bring a friend, and see you at the start line.{{/if}}</p>
+      </div>
+      <div class="cta-band__actions">
+        <a class="btn btn-register btn-lg" href="{{#if page.ctaUrl}}{{page.ctaUrl}}{{else}}/events/{{/if}}">{{#if page.ctaLabel}}{{page.ctaLabel}}{{else}}Find your next race{{/if}}</a>
+        <a class="btn btn-outline-light btn-lg" href="/contact/">Contact us</a>
+      </div>
+    </div>
+  </div>
+</section>

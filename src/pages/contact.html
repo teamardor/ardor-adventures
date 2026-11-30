@@ -1,30 +1,69 @@
-<!-- {"title": "Contact | Ardor Adventures", "heading": "Contact us", "subheading": "Questions about a race, volunteering or sponsorship? We're happy to help."} -->
+<!-- {"title": "Contact | Ardor Adventures", "heading": "Contact us", "eyebrow": "We're here to help", "subheading": "Questions about a race, volunteering, sponsorship or photos? Send us a note and we'll get back to you.", "hero": "/events/resolution-run/assets/images/carousel/6.jpg", "scripts": ["/assets/js/contact.js"]} -->
 {{> page-hero}}
+
 <section class="section">
-  <div class="container narrow">
-    <div class="row g-4">
-      <div class="col-md-6">
-        <h2 class="h4">Email</h2>
-        <p><a href="mailto:{{site.email}}">{{site.email}}</a></p>
-        <h2 class="h4 mt-4">Follow along</h2>
-        <ul class="list-unstyled">{{#each site.social}}<li><a href="{{url}}" target="_blank" rel="noopener">{{name}}</a></li>{{/each}}</ul>
+  <div class="container">
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-7">
+        <div class="form-card">
+          <h2 class="section-title h3">Send us a message</h2>
+          <form data-contact-form data-api="{{site.contactApi}}" novalidate>
+            <div class="row g-3">
+              <div class="col-sm-6"><label class="form-label" for="cName">Your name</label><input class="form-control" id="cName" name="name" required maxlength="100" autocomplete="name"></div>
+              <div class="col-sm-6"><label class="form-label" for="cEmail">Your email</label><input class="form-control" id="cEmail" name="email" type="email" required maxlength="200" autocomplete="email"></div>
+              <div class="col-sm-6">
+                <label class="form-label" for="cTopic">What's it about?</label>
+                <select class="form-select" id="cTopic" name="topic">
+                  <option value="race">A race</option>
+                  <option value="registration">Registration or my entry</option>
+                  <option value="volunteer">Volunteering</option>
+                  <option value="sponsor">Sponsorship</option>
+                  <option value="photos">Photos (including take-down requests)</option>
+                  <option value="results">Results &amp; timing</option>
+                  <option value="other">Something else</option>
+                </select>
+              </div>
+              <div class="col-sm-6 contact-event">
+                <label class="form-label" for="cEvent">Which event? <span class="text-body-secondary">(optional)</span></label>
+                <select class="form-select" id="cEvent" name="event">
+                  <option value="">Not about a specific event</option>
+                  {{#each data.listed}}<option value="{{slug}}">{{name}}</option>{{/each}}
+                </select>
+              </div>
+              <div class="col-12"><label class="form-label" for="cMsg">Message</label><textarea class="form-control" id="cMsg" name="message" rows="6" required minlength="5" maxlength="5000"></textarea></div>
+            </div>
+            <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="d-flex flex-wrap align-items-center gap-3 mt-3">
+              <button class="btn btn-event btn-lg" type="submit">Send message</button>
+              <p class="form-status mb-0" role="status" aria-live="polite"></p>
+            </div>
+            <p class="small text-body-secondary mt-3 mb-0">We use your email only to reply to you.</p>
+          </form>
+          <div class="contact-done" hidden tabindex="-1">
+            <h2 class="section-title h3">Thanks, message sent!</h2>
+            <p class="lead-copy">We usually reply within a day or two. During race week it can take a little longer.</p>
+            <a class="btn btn-outline-dark" href="/events/">Back to our events</a>
+          </div>
+        </div>
       </div>
-      <div class="col-md-6">
-        <h2 class="h4">Race questions</h2>
-        <p>Most answers are on each event's FAQ page:</p>
-        <ul>{{#each data.upcoming}}{{#if hasPage.faq}}<li><a href="{{url}}faq/">{{name}} FAQ</a></li>{{/if}}{{/each}}</ul>
-        <p><a href="/faq/">All FAQs</a></p>
+      <div class="col-lg-5">
+        <div class="feature mb-4">
+          <h2 class="h4">Quick answers</h2>
+          <p>Most race questions (start times, parking, packet pickup, refunds) are answered on each event's FAQ.</p>
+          <ul class="link-list link-list--compact">{{#each data.upcoming}}{{#if hasPage.faq}}<li><a href="{{url}}faq/">{{name}}</a></li>{{/if}}{{/each}}</ul>
+          <a class="fw-bold" href="/faq/">All FAQs →</a>
+        </div>
+        <div class="feature mb-4">
+          <h2 class="h4">Looking for your results or photos?</h2>
+          <p class="mb-2"><a href="/results/#runnerSearch">Find a runner</a> searches every archived race. Photos are on each event's Photos page, searchable by bib.</p>
+        </div>
+        <div class="feature">
+          <h2 class="h4">Follow along</h2>
+          <p>Race updates, photos and community runs.</p>
+          <div class="social-row">{{#each site.social}}<a href="{{url}}" target="_blank" rel="noopener" aria-label="{{name}}">{{icon icon}}<span>{{name}}</span></a>{{/each}}</div>
+          <p class="small text-body-secondary mt-3 mb-0">Ardor Adventures · Newport, Oregon</p>
+        </div>
       </div>
     </div>
-    {{#if site.api.enabled}}
-    <form class="contact-form mt-4" data-api="{{site.api.base}}/contact" novalidate>
-      <div class="mb-3"><label class="form-label" for="cName">Name</label><input class="form-control" id="cName" name="name" required autocomplete="name"></div>
-      <div class="mb-3"><label class="form-label" for="cEmail">Email</label><input class="form-control" id="cEmail" name="email" type="email" required autocomplete="email"></div>
-      <div class="mb-3"><label class="form-label" for="cMsg">Message</label><textarea class="form-control" id="cMsg" name="message" rows="5" required></textarea></div>
-      <input type="text" name="website" class="d-none" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn btn-navy" type="submit">Send</button>
-      <p class="form-status mt-2" role="status"></p>
-    </form>
-    {{/if}}
   </div>
 </section>

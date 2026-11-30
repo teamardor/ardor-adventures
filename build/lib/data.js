@@ -320,7 +320,7 @@ function loadAll(root) {
   const undated = listed.filter((e) => !lastDate(e));
   if (undated.length) menu.seasons.push({ label: 'Dates coming', events: undated.map(menuItem) });
 
-  return { ...content, runnerSearch, site, sponsors, events, listed, upcoming, recent, tba, live, resultsIndex, latestResults, menu, today: ctx.today };
+  return { ...content, runnerSearch, site, sponsors, events, listed, upcoming, recent, tba, live, resultsIndex, latestResults, menu, volunteerOpen: upcoming.filter((e) => e.year.volunteer?.url), today: ctx.today };
 }
 
 module.exports = { loadAll, PAGE_TYPES, addDays };

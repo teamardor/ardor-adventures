@@ -1,36 +1,61 @@
-<!-- {"title": "Volunteer | Ardor Adventures", "heading": "Volunteer with us", "subheading": "Support athletes, build community, and make a difference."} -->
+<!-- {"title": "Volunteer | Ardor Adventures", "heading": "Volunteer with us", "eyebrow": "Get involved", "subheading": "Support athletes, build community, and earn race credit or donations for your group.", "hero": "/assets/images/events/turkey-trot.jpg", "ctaTitle": "Bring your team", "ctaText": "School teams, clubs and nonprofits can volunteer as a group and earn a donation for their cause.", "ctaLabel": "Plan a group volunteer day", "ctaUrl": "/contact/?topic=volunteer"} -->
 {{> page-hero}}
+
 <section class="section">
   <div class="container">
-    <div class="row g-4">
-      <div class="col-md-4"><div class="feature h-100"><h2 class="h4">Support local events</h2><p>Help us host unforgettable race days while lifting up the Oregon Coast community.</p></div></div>
-      <div class="col-md-4"><div class="feature h-100"><h2 class="h4">Raise funds for your group</h2><p>Volunteer on behalf of a school team or nonprofit and we send donations their way.</p></div></div>
-      <div class="col-md-4"><div class="feature h-100"><h2 class="h4">Earn race credit</h2><p>Individual volunteers earn credit for future races or official Ardor Adventures swag.</p></div></div>
+    <h2 class="section-title text-center">Why volunteer?</h2>
+    <div class="highlights-grid">
+      <div class="feature"><h3>Earn race credit</h3><p>Individual volunteers earn credit for future race entries or official Ardor Adventures swag.</p></div>
+      <div class="feature"><h3>Raise funds for your group</h3><p>Volunteer on behalf of a school team or nonprofit and we send a donation their way.</p></div>
+      <div class="feature"><h3>Be part of race day</h3><p>See the start, the finish and everything in between, and cheer every runner home.</p></div>
     </div>
   </div>
 </section>
+
 <section class="section section--tint">
   <div class="container">
-    <h2 class="section-title">Upcoming volunteer opportunities</h2>
-    <div class="row g-3">
-      {{#each data.upcoming}}{{#if year.volunteer.url}}
-      <div class="col-md-6 col-lg-4"><div class="feature h-100 d-flex flex-column">
-        <h3 class="h5">{{name}}</h3><p>{{date year.date}}</p>
-        <div class="mt-auto d-flex gap-2">
-          <a class="btn btn-navy btn-sm" href="{{year.volunteer.url}}" target="_blank" rel="noopener">Sign up</a>
-          {{#if hasPage.volunteer}}<a class="btn btn-outline-dark btn-sm" href="{{url}}volunteer/">Details</a>{{/if}}
-        </div>
-      </div></div>
-      {{/if}}{{/each}}
-    </div>
-    <p class="mt-3">Don't see a sign-up link yet? <a href="mailto:{{site.email}}?subject=Volunteering">Email us</a> and we'll match you with a role.</p>
+    <h2 class="section-title text-center">How it works</h2>
+    <ol class="steps">
+      <li><strong>Pick a race</strong><span>Choose an upcoming event below and open its volunteer sign-up.</span></li>
+      <li><strong>Choose a role</strong><span>Setup, aid stations, course marshals, the finish line and more. No experience needed.</span></li>
+      <li><strong>Show up and have fun</strong><span>Check in on race morning; we'll brief you and give you everything you need.</span></li>
+      <li><strong>Get your credit</strong><span>Your race credit (or your group's donation) follows after the event.</span></li>
+    </ol>
   </div>
 </section>
+
 <section class="section">
   <div class="container">
-    <h2 class="section-title">Volunteer roles</h2>
+    <h2 class="section-title">Upcoming volunteer sign-ups</h2>
+    {{#if data.volunteerOpen}}
     <div class="row g-3">
-      {{#each data.community.volunteerRoles}}<div class="col-sm-6 col-lg-3"><div class="feature h-100"><h3 class="h5">{{title}}</h3><p class="mb-0">{{text}}</p></div></div>{{/each}}
+      {{#each data.volunteerOpen}}
+      <div class="col-md-6 col-lg-4">
+        <div class="signup-card" style="--c:{{theme.primary}}">
+          <span class="signup-card__date">{{dateShort year.date}}</span>
+          <h3>{{name}}</h3>
+          <div class="d-flex flex-wrap gap-2 mt-auto">
+            <a class="btn btn-event btn-sm" href="{{year.volunteer.url}}" target="_blank" rel="noopener">Sign up</a>
+            {{#if hasPage.volunteer}}<a class="btn btn-outline-dark btn-sm" href="{{url}}volunteer/">Details</a>{{/if}}
+          </div>
+        </div>
+      </div>
+      {{/each}}
+    </div>
+    <p class="mt-3">Don't see your race yet? <a href="/contact/?topic=volunteer">Send us a message</a> and we'll match you with a role.</p>
+    {{else}}
+    <div class="feature"><p class="mb-0">Volunteer sign-ups for our next races open soon. <a href="/contact/?topic=volunteer">Send us a message</a> and we'll let you know as soon as they do.</p></div>
+    {{/if}}
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="container">
+    <h2 class="section-title text-center">Volunteer roles</h2>
+    <div class="role-grid">
+      {{#each data.community.volunteerRoles}}<div class="role-card"><h3>{{title}}</h3><p>{{text}}</p></div>{{/each}}
     </div>
   </div>
 </section>
+
+{{> cta-band}}

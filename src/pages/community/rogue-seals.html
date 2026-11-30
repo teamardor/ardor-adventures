@@ -1,17 +1,58 @@
-<!-- {"title": "Rogue Seals | Ardor Adventures", "heading": "Rogue Seals", "subheading": "Cold plunges, community, and coastside adventure.", "hero": "/assets/images/community/rogue-seals-1.jpg"} -->
+<!-- {"title": "Rogue Seals | Ardor Adventures", "heading": "Rogue Seals", "eyebrow": "Every Sunday at Nye Beach", "subheading": "Cold plunges, community, and coastside adventure.", "hero": "/assets/images/community/rogue-seals-1.jpg", "ctaTitle": "See you Sunday", "ctaText": "No cost, no membership. Bring a towel and a friend.", "ctaLabel": "Run first with Team Ardor", "ctaUrl": "/community/team-ardor/"} -->
 {{> page-hero}}
+
 <section class="section">
-  <div class="container narrow">
-    <p class="eyebrow">{{data.community.rogueSeals.when}} · {{data.community.rogueSeals.where}} · Rain or shine</p>
-    <h2 class="section-title">Run. Regroup. Plunge.</h2>
-    <p class="lead-copy">We meet every Sunday at 10:00 AM at Nye Beach for a cold-water dip in the Pacific. No cost, no membership: bring a towel, your sense of adventure, and maybe a warm drink for afterward.</p>
-    <p>Want to run first? Join <a href="/community/team-ardor/">Team Ardor</a> at 9:00 AM. The crew loops back to Nye Beach by 9:50 to join the Seals. Everyone is welcome, whether you run, dip, or just show up for the good vibes.</p>
-  </div>
-</section>
-<section class="section section--tint">
   <div class="container">
-    <div class="row g-3">
-      {{#each data.community.rogueSeals.photos}}<div class="col-6 col-lg-3"><img class="rounded-3 w-100 photo-tile" src="{{this}}" alt="Rogue Seals plunge at Nye Beach" loading="lazy"></div>{{/each}}
+    <div class="row g-4 g-lg-5 align-items-center">
+      <div class="col-lg-7">
+        <p class="eyebrow">Run. Regroup. Plunge.</p>
+        <h2 class="section-title">A Sunday dip in the Pacific</h2>
+        <p class="lead-copy">We meet every Sunday at 10:00 AM at Nye Beach for a cold-water dip in the Pacific. No cost and no membership: bring a towel, your sense of adventure, and maybe a warm drink for afterward.</p>
+        <p>Want to run first? Join <a href="/community/team-ardor/">Team Ardor</a> at 9:00 AM. The crew loops back to Nye Beach by 9:50 to join the Seals. Everyone is welcome, whether you run, dip, or just show up for the good vibes.</p>
+      </div>
+      <div class="col-lg-5">
+        <div class="fact-card">
+          <div><span>When</span><strong>{{data.community.rogueSeals.when}}</strong></div>
+          <div><span>Where</span><strong>{{data.community.rogueSeals.where}}</strong></div>
+          <div><span>Cost</span><strong>Free, rain or shine</strong></div>
+          <div><span>Run first</span><strong>Team Ardor, 9:00 AM</strong></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
+
+<section class="section section--tint">
+  <div class="container">
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-6">
+        <h2 class="section-title h3">What to bring</h2>
+        <ul class="ticks">
+          <li>A towel and a full change of warm, dry clothes</li>
+          <li>Sandals or water shoes for the walk across the sand</li>
+          <li>A hat and something warm to drink afterward</li>
+          <li>A friend: it's more fun (and safer) together</li>
+        </ul>
+      </div>
+      <div class="col-lg-6">
+        <h2 class="section-title h3">Plunge safely</h2>
+        <ul class="ticks">
+          <li>Go in together and stay close to the group</li>
+          <li>A quick dip is plenty: in and out in a minute or two</li>
+          <li>Never turn your back on the ocean, and skip it when the surf is big</li>
+          <li>Warm up gradually afterward; check with your doctor if you have a heart condition</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="photo-strip">
+      {{#each data.community.rogueSeals.photos}}<img src="{{this}}" alt="Rogue Seals plunging at Nye Beach" loading="lazy">{{/each}}
+    </div>
+  </div>
+</section>
+
+{{> cta-band}}

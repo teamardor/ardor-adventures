@@ -1,6 +1,8 @@
 <header class="page-hero" style="--hero-img:url('{{#if page.hero}}{{page.hero}}{{else}}/assets/images/brand/yaquina-head-hero.webp{{/if}}')">
   <div class="container">
+    {{#if page.eyebrow}}<p class="page-hero__eyebrow">{{page.eyebrow}}</p>{{/if}}
     <h1>{{page.heading}}</h1>
     {{#if page.subheading}}<p class="lead">{{page.subheading}}</p>{{/if}}
+    {{#if page.heroButtons}}<div class="d-flex flex-wrap gap-2 mt-3">{{#each page.heroButtons}}<a class="btn {{#if @first}}btn-register{{else}}btn-outline-light{{/if}} btn-lg" href="{{url}}">{{label}}</a>{{/each}}</div>{{/if}}
   </div>
 </header>

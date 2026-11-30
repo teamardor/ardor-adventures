@@ -30,14 +30,14 @@
           <h2 class="h4">Your privacy</h2>
           <p>Photos are found by <strong>bib number</strong>.{{#if event.photoSearch.faceSearch}} Face search is optional, needs your consent, and your selfie is not stored.{{/if}}</p>
           {{#each y.races}}{{#if kids}}<p><strong>{{name}}:</strong> photos of children can only be found by bib number, never by face.</p>{{/if}}{{/each}}
-          <p class="mb-0">Want a photo of you or your child taken down? Email <a href="mailto:{{site.email}}?subject={{event.shortName}}%20photo%20removal">{{site.email}}</a> with the link and we'll remove it.</p>
+          <p class="mb-0">Want a photo of you or your child taken down? <a href="/contact/?topic=photos&amp;event={{event.slug}}">Send us the link</a> and we'll remove it.</p>
         </div>
       </div>
     </div>
 
     {{else}}
     {{#if event.photos.note}}<div class="lead-copy narrow">{{mdBlock event.photos.note}}</div>{{/if}}
-    <p class="narrow">Our race photos are in galleries on <a href="https://photos.ardoradventures.com/" target="_blank" rel="noopener">photos.ardoradventures.com</a>. Want a photo taken down? Email <a href="mailto:{{site.email}}">{{site.email}}</a> with the link.</p>
+    <p class="narrow">Our race photos are in galleries on <a href="https://photos.ardoradventures.com/" target="_blank" rel="noopener">photos.ardoradventures.com</a>. Want a photo taken down? <a href="/contact/?topic=photos&amp;event={{event.slug}}">Send us the link</a>.</p>
     {{/if}}
     {{#if event.photoArchive}}
     <h2 class="section-title h4 mt-5">Earlier years</h2>

@@ -1,28 +1,48 @@
-<!-- {"title": "Team Ardor | Ardor Adventures", "heading": "Team Ardor", "subheading": "Run together. Race together. Make a difference together."} -->
+<!-- {"title": "Team Ardor | Ardor Adventures", "heading": "Team Ardor", "eyebrow": "Our running community", "subheading": "Run together. Race together. Make a difference together.", "hero": "/events/resolution-run/assets/images/carousel/3.jpg", "ctaTitle": "Come run with us", "ctaText": "No sign-up, no fees: just show up to a group run. New faces are always welcome.", "ctaLabel": "Join the Facebook group", "ctaUrl": "https://www.facebook.com/groups/teamardor"} -->
 {{> page-hero}}
+
 <section class="section">
-  <div class="container narrow">
-    <h2 class="section-title">What is Team Ardor?</h2>
-    <p class="lead-copy">Team Ardor is our community running group: a welcoming crew of runners of all paces who train, support local races, and give back together.</p>
-    <p>We meet several times a week for group runs and build community by volunteering at Ardor Adventures events, often supporting local nonprofits and charity partners.</p>
-    <a class="btn btn-navy" href="{{data.community.teamArdor.facebookUrl}}" target="_blank" rel="noopener">Join our Facebook group</a>
-  </div>
-</section>
-<section class="section section--tint">
-  <div class="container narrow">
-    <h2 class="section-title">Weekly runs</h2>
-    <ul class="timeline">
-      {{#each data.community.teamArdor.runs}}<li><span class="timeline__time">{{day}}</span><div><h3>{{time time}} {{label}}</h3></div></li>{{/each}}
-    </ul>
-  </div>
-</section>
-<section class="section">
-  <div class="container narrow">
-    <h2 class="section-title">Perks of being on the team</h2>
-    <ul class="check-list">{{#each data.community.teamArdor.perks}}<li>{{md this}}</li>{{/each}}</ul>
-    <div class="d-flex flex-wrap gap-2 mt-4">
-      <a class="btn btn-navy" href="/get-involved/volunteer/">Volunteer &amp; earn credit</a>
-      <a class="btn btn-outline-dark" href="/community/rogue-seals/">Meet the Rogue Seals</a>
+  <div class="container">
+    <div class="row g-4 g-lg-5 align-items-center">
+      <div class="col-lg-6">
+        <p class="eyebrow">What is Team Ardor?</p>
+        <h2 class="section-title">A crew for every pace</h2>
+        <p class="lead-copy">Team Ardor is our community running group: a welcoming crew of runners of all paces who train together, support local races and give back.</p>
+        <p>We meet several times a week for group runs, and we build community by volunteering at Ardor Adventures events, often alongside local nonprofits and charity partners.</p>
+        <a class="btn btn-event" href="{{data.community.teamArdor.facebookUrl}}" target="_blank" rel="noopener">Join our Facebook group</a>
+      </div>
+      <div class="col-lg-6"><img class="split-photo" src="/events/resolution-run/assets/images/carousel/3.jpg" alt="Two runners on a forest path" loading="lazy"></div>
     </div>
   </div>
 </section>
+
+<section class="section section--tint">
+  <div class="container">
+    <h2 class="section-title text-center">Weekly group runs</h2>
+    <div class="day-cards">
+      {{#each data.community.teamArdor.runs}}
+      <div class="day-card"><span class="day-card__day">{{day}}</span><strong>{{time time}}</strong><span>{{label}}</span></div>
+      {{/each}}
+    </div>
+    <p class="text-center mt-3 text-body-secondary">Meeting spots and any changes are posted in the <a href="{{data.community.teamArdor.facebookUrl}}" target="_blank" rel="noopener">Facebook group</a>.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row g-4 g-lg-5 align-items-center">
+      <div class="col-lg-6 order-lg-2">
+        <p class="eyebrow">Why join</p>
+        <h2 class="section-title">Perks of being on the team</h2>
+        <ul class="ticks">{{#each data.community.teamArdor.perks}}<li>{{md this}}</li>{{/each}}</ul>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <a class="btn btn-navy" href="/get-involved/volunteer/">Volunteer &amp; earn credit</a>
+          <a class="btn btn-outline-dark" href="/community/rogue-seals/">Meet the Rogue Seals</a>
+        </div>
+      </div>
+      <div class="col-lg-6 order-lg-1"><img class="split-photo" src="/assets/images/community/rogue-seals-2.jpg" alt="Rogue Seals at Nye Beach" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+{{> cta-band}}

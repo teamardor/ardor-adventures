@@ -1,0 +1,34 @@
+[
+  {
+    "section": "Registration",
+    "items": [
+      { "q": "How do I register?", "a": "Every event page has a **Register** button once registration opens, and the gold **Register** button at the top of the site takes you straight there. We register through RunSignup and UltraSignup." },
+      { "q": "Can I get a refund or transfer my entry?", "a": "Policies differ by event, so check the event's FAQ or its registration page for refund, credit and transfer rules." },
+      { "q": "When does registration open?", "a": "Each event shows its opening date on its page and in the Events menu (for example \"Opens Dec 15\")." }
+    ]
+  },
+  {
+    "section": "Race day",
+    "items": [
+      { "q": "Can I walk?", "a": "Walkers are welcome at most of our events. Each event page and FAQ lists any cutoffs." },
+      { "q": "Where do I pick up my bib?", "a": "Packet pickup times and places are on each event's **Schedule** page. Some events also offer early pickup before race day." },
+      { "q": "What if the weather is bad?", "a": "This is the Oregon Coast: we run rain or shine. If conditions are unsafe we adjust courses or start times and post updates on the event page and on **Race day live**." }
+    ]
+  },
+  {
+    "section": "Results & photos",
+    "items": [
+      { "q": "Where are my results?", "a": "On our [Results page](/results/). Search for your name with **Find a runner** to see every race you've run with us." },
+      { "q": "How do I find my photos?", "a": "Open the event's **Photos** page and search by your bib number or name. Kids Run photos can be browsed with the Kids Run button." },
+      { "q": "Can I have a photo taken down?", "a": "Of course. Send us the link through the [contact form](/contact/?topic=photos) and we'll remove it." }
+    ]
+  },
+  {
+    "section": "Volunteering & race credit",
+    "items": [
+      { "q": "How do I volunteer?", "a": "See [Volunteer](/get-involved/volunteer/) for upcoming sign-ups and roles." },
+      { "q": "What is race credit?", "a": "Individual volunteers earn credit they can use for race entries or official Ardor Adventures swag." },
+      { "q": "Can my school team or nonprofit volunteer as a group?", "a": "Yes. Groups volunteer on behalf of their organization and we donate to their fundraising goals. [Get in touch](/contact/?topic=volunteer) to plan it." }
+    ]
+  }
+]

@@ -1,12 +1,36 @@
-<!-- {"title": "FAQ | Ardor Adventures", "heading": "Frequently asked questions", "subheading": "Every event has its own FAQ with race-specific details."} -->
+<!-- {"title": "FAQ | Ardor Adventures", "heading": "Frequently asked questions", "eyebrow": "Answers for runners", "subheading": "General questions are here. Each race also has its own FAQ with start times, parking and course details.", "hero": "/events/resolution-run/assets/images/carousel/2.jpg"} -->
 {{> page-hero}}
+
 <section class="section">
-  <div class="container narrow">
-    <ul class="link-list">
-      {{#each data.listed}}{{#if hasPage.faq}}<li><a href="{{url}}faq/">{{name}}</a></li>{{/if}}{{/each}}
-    </ul>
-    <h2 class="h4 mt-5">Volunteering &amp; race credit</h2>
-    <p>See <a href="/get-involved/volunteer/">Volunteer</a> for how race credit and group fundraising work.</p>
-    <p>Can't find your answer? <a href="/contact/">Contact us</a>.</p>
+  <div class="container">
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-8">
+        {{#each data.faq}}
+        <section class="faq-group">
+          <h2 class="section-title h3">{{section}}</h2>
+          {{#each items}}<details class="faq__item"><summary>{{q}}</summary><div class="faq__answer">{{mdBlock a}}</div></details>{{/each}}
+        </section>
+        {{/each}}
+      </div>
+      <div class="col-lg-4">
+        <div class="feature sticky-lg-top faq-aside">
+          <h2 class="h4">Still have a question?</h2>
+          <p>Send us a message and we'll get back to you.</p>
+          <a class="btn btn-event" href="/contact/">Contact us</a>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
+
+<section class="section section--tint">
+  <div class="container">
+    <h2 class="section-title text-center">Race FAQs</h2>
+    <div class="event-faq-grid">
+      {{#each data.listed}}{{#if hasPage.faq}}<a class="event-faq-card" href="{{url}}faq/" style="--c:{{theme.primary}}"><strong>{{name}}</strong><span>{{#if year.date}}{{dateShort year.date}}{{else}}Date coming soon{{/if}}</span></a>{{/if}}{{/each}}
+    </div>
+    <p class="text-center mt-3 text-body-secondary">More event FAQs are added as each event's new page is finished.</p>
+  </div>
+</section>
+
+{{> cta-band}}
