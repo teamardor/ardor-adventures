@@ -211,6 +211,30 @@ function loadEvent(file, ctx) {
   const prices = (y.races || []).map((r) => r.price).filter((n) => n != null);
   ev.glance = { firstStart: starts[0] || null, priceFrom: prices.length ? Math.min(...prices) : (y.registration?.price ?? null) };
   if (ev.finishPlan) ev.finishPlan.currentIsB = ev.finishPlan.current === 'B';
+  // Photos hosted by the Ardor photo service (AWS): "photos": { "provider": "ardor", "eventId": <RACE|RESULT id>, ... }
+  // The runner list for name -> bib comes from that year's results archive (public result fields only).
+  const photoYears = Object.keys(ev.years).filter((k) => ev.years[k].photos).sort().reverse();
+  const ardorYear = photoYears.find((k) => ev.years[k].photos.provider === 'ardor');
+  if (ardorYear && ctx.site?.photoApi) {
+    const ph = ev.years[ardorYear].photos;
+    const ry = ev.resultYears.find((r) => r.year === ardorYear);
+    const kidsRaces = new Set((ev.years[ardorYear].races || []).filter((r) => r.kids).map((r) => r.name));
+    const runners = [];
+    for (const race of ry?.archiveData?.races || []) {
+      const kids = kidsRaces.has(race.name) || /kid|youth|child/i.test(race.name);
+      // children: bib only, so their names are never put in the page
+      for (const r of race.results) if (r.bib) runners.push([r.bib, kids ? '' : r.name, race.name, kids ? '' : r.time || '', kids ? '' : r.place || '', kids ? 1 : 0]);
+    }
+    const pending = ph.expected && now < ph.expected ? `Photos will be ready by ${new Date(ph.expected + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}.` : '';
+    ev.photoSearch = {
+      year: ardorYear, pending, credit: ph.credit || null,
+      faceSearch: !!ph.faceSearch, faceUntil: ph.faceSearchUntil || null,
+      locations: (ph.locations || []).map((l) => (typeof l === 'string' ? { id: l, label: l.replace(/[-_]+/g, ' ') } : l)),
+      config: { api: ctx.site.photoApi.replace(/\/$/, ''), eventId: ph.eventId || ev.years[ardorYear].timing?.raceresultEventId, pending, runners },
+    };
+  }
+  ev.photoArchive = photoYears.filter((k) => k !== ardorYear && ev.years[k].photos.url).map((k) => ({ year: k, url: ev.years[k].photos.url }));
+  if (!ev.photoArchive.length) ev.photoArchive = null;
   // Race cards: link each race to its tab on the course map
   for (const race of y.races || []) if (race.course?.dataUrl) race.courseLink = `${ev.url}course-maps/#map-${race.id}`;
   return ev;
@@ -226,7 +250,7 @@ function loadAll(root) {
   const sponsors = readJson(path.join(dataDir, 'sponsors.json'));
   const themesFile = path.join(dataDir, 'themes.json');
   const themes = fs.existsSync(themesFile) ? readJson(themesFile) : {};
-  const ctx = { root, sponsors, themes, today: today() };
+  const ctx = { root, sponsors, themes, site, today: today() };
   const events = fs.readdirSync(path.join(dataDir, 'events'))
     .filter((f) => f.endsWith('.json'))
     .map((f) => loadEvent(path.join(dataDir, 'events', f), ctx));

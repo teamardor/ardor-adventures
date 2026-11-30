@@ -1,0 +1,34 @@
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">ARDOR<small>ADVENTURES</small></a>
+    <nav><a href="{{event.url}}">{{event.shortName}}</a><a href="/results/">Results</a></nav>
+  </div>
+</header>
+<section class="hero">
+  <div class="wrap">
+    <p>{{event.name}}{{#if y.date}} · {{dateShort y.date}}{{/if}}</p>
+    <h1>{{event.photoSearch.year}} Race Photos</h1>
+  </div>
+</section>
+<main>
+  <div class="wrap">
+    {{> photo-search}}
+    <div class="cards">
+      <div class="card">
+        <h2>About the photos</h2>
+        {{#if event.photos.note}}<p>{{md event.photos.note}}</p>{{/if}}
+        <ul class="ticks">
+          <li>Tap any photo to see it full size, then save or share it.</li>
+          <li>Not finding yourself? Try your last name, or check back: photos are tagged in batches.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Your privacy</h2>
+        <p>Photos are found by <strong>bib number</strong>.{{#if event.photoSearch.faceSearch}} Face search is optional, needs your consent, and your selfie is not stored.{{/if}}</p>
+        {{#each y.races}}{{#if kids}}<p><strong>{{name}}:</strong> photos of children can only be found by bib number, never by face.</p>{{/if}}{{/each}}
+        <p>Want a photo of you or your child taken down? Email <a href="mailto:{{site.email}}">{{site.email}}</a> with the link and we'll remove it.</p>
+      </div>
+    </div>
+  </div>
+</main>
+<footer><div class="wrap">© {{build.year}} Ardor Adventures · Newport, Oregon · <a href="mailto:{{site.email}}">{{site.email}}</a></div></footer>

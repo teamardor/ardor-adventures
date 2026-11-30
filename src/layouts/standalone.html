@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{page.title}}</title>
+<meta name="description" content="{{page.description}}">
+<meta name="theme-color" content="#003366">
+<link rel="icon" href="data:image/svg+xml,{{{faviconData}}}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Lato:wght@400;700&display=swap">
+<style>
+:root { --aa-navy: #003366; --aa-navy-dark: #001a33; --aa-gold: #F8B400; --aa-ink: #1d2530; --aa-muted: #5b6675; }
+{{#if event.themeCss}}:root { {{{event.themeCss}}} }{{/if}}
+* { box-sizing: border-box; }
+body { margin: 0; font: 17px/1.55 "Lato", system-ui, sans-serif; color: var(--aa-ink); background: #f6f7f9; }
+a { color: var(--aa-navy); }
+h1, h2, h3 { font-family: "Oswald", sans-serif; text-transform: uppercase; color: var(--aa-navy); line-height: 1.15; }
+.wrap { max-width: 1140px; margin: 0 auto; padding: 0 1.25rem; }
+.top { background: var(--aa-navy-dark); color: #fff; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: .8rem; padding-bottom: .8rem; }
+.brand { color: #fff; text-decoration: none; font: 700 1.35rem "Oswald", sans-serif; letter-spacing: .06em; }
+.brand small { display: block; font: 400 .6rem "Lato", sans-serif; letter-spacing: .5em; }
+.top nav a { color: #fff; text-decoration: none; margin-left: 1rem; font: 600 .95rem "Oswald", sans-serif; text-transform: uppercase; }
+.hero { background: var(--aa-navy) var(--event-motif-hero, none); color: #fff; padding: 2.5rem 0 1.5rem; border-bottom: 5px solid var(--event-primary, var(--aa-gold)); }
+.hero p { margin: 0; color: var(--event-on-dark, var(--aa-gold)); font: 600 .95rem "Oswald", sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+.hero h1 { color: #fff; font-size: clamp(2rem, 6vw, 3.2rem); margin: .2rem 0 0; }
+main { padding: 2rem 0 3rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 2.5rem; }
+.card { background: #fff; border-radius: .8rem; padding: 1.25rem 1.4rem; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
+.card h2 { font-size: 1.25rem; margin-top: 0; }
+.ticks { list-style: none; padding: 0; margin: 0; }
+.ticks li { position: relative; padding-left: 1.6rem; margin-bottom: .45rem; }
+.ticks li::before { content: "\2713"; position: absolute; left: 0; color: var(--aa-navy); font-weight: 700; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+footer { background: var(--aa-navy-dark); color: rgba(255, 255, 255, .8); padding: 1.25rem 0; font-size: .9rem; }
+footer a { color: #fff; }
+{{{inlineCss}}}
+</style>
+</head>
+<body>
+{{{body}}}
+<script>{{{inlineJs}}}</script>
+</body>
+</html>

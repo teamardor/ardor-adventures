@@ -18,6 +18,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Lato:wght@400;700&display=swap">
 <link rel="stylesheet" href="{{asset "/assets/vendor/bootstrap-5.3.3/bootstrap.min.css"}}">
 <link rel="stylesheet" href="{{asset "/assets/css/ardor.css"}}">
+{{#each page.styles}}<link rel="stylesheet" href="{{asset this}}">
+{{/each}}
 {{#if event.themeCss}}<style>:root{ {{{event.themeCss}}} }</style>{{/if}}
 {{#if page.rr}}<script src="https://my.raceresult.com/RRPublish/load.js.php?lang=en"></script>{{/if}}
 {{#if event}}<script type="application/ld+json">{{> event-jsonld}}</script>{{/if}}

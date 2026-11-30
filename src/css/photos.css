@@ -1,0 +1,51 @@
+/* Race photo search (photo-search.js). Used on the site and inlined into the standalone export. */
+.ps [hidden], .ps-viewer [hidden] { display: none !important; }
+.ps { --ps-navy: #003366; --ps-dark: #001a33; --ps-accent: var(--event-primary, #F8B400); --ps-on-accent: var(--event-on-primary, #001a33); --ps-muted: #5b6675; }
+.ps-search { background: var(--ps-dark); color: #fff; border-radius: 1rem; padding: clamp(1.25rem, 4vw, 2.25rem); background-image: var(--event-motif-hero, none); box-shadow: 0 10px 30px rgba(0, 26, 51, .18); }
+.ps-title { font: 700 clamp(1.6rem, 4vw, 2.3rem) / 1.1 "Oswald", "Arial Narrow", sans-serif; text-transform: uppercase; margin: 0 0 .4rem; color: #fff; }
+.ps-lead { margin: 0 0 1rem; opacity: .9; }
+.ps-form { display: flex; gap: .5rem; flex-wrap: wrap; }
+.ps-input { flex: 1 1 260px; min-width: 0; font-size: 1.15rem; padding: .85rem 1rem; border: 2px solid transparent; border-radius: .6rem; color: #1d2530; }
+.ps-input:focus { outline: 3px solid var(--ps-accent); outline-offset: 1px; }
+.ps-go { flex: 0 0 auto; border: 0; border-radius: .6rem; padding: .85rem 1.4rem; background: var(--ps-accent); color: var(--ps-on-accent); font: 600 1.05rem "Oswald", sans-serif; text-transform: uppercase; letter-spacing: .04em; cursor: pointer; }
+.ps-go:hover { filter: brightness(1.07); }
+.ps-locations { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin-top: 1rem; font-size: .9rem; }
+.ps-chip { border: 1px solid rgba(255, 255, 255, .35); background: rgba(255, 255, 255, .08); color: #fff; border-radius: 2rem; padding: .3rem .85rem; cursor: pointer; }
+.ps-chip:hover { background: rgba(255, 255, 255, .18); }
+.ps-status { margin: 1.25rem 0 .75rem; font-weight: 700; color: var(--ps-navy); }
+.ps-status.is-warn { color: #7a4b00; }
+.ps-status.is-error { color: #b42318; }
+.ps-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .5rem; margin-bottom: 1rem; }
+.ps-pick { text-align: left; border: 2px solid #dde3ea; background: #fff; border-radius: .6rem; padding: .6rem .8rem; cursor: pointer; }
+.ps-pick:hover { border-color: var(--ps-navy); }
+.ps-pick strong { display: block; color: var(--ps-navy); }
+.ps-pick span { font-size: .85rem; color: var(--ps-muted); }
+.ps-banner { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; padding: .75rem 1rem; margin: 1rem 0; border-left: 5px solid var(--ps-accent); background: #fff; border-radius: 0 .6rem .6rem 0; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
+.ps-banner__name { font: 700 1.4rem "Oswald", sans-serif; text-transform: uppercase; color: var(--ps-navy); }
+.ps-banner__meta { color: var(--ps-muted); }
+.ps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: .75rem; }
+.ps-photo { margin: 0; position: relative; }
+.ps-photo__btn { display: block; width: 100%; padding: 0; border: 0; background: #e6ebf0; border-radius: .6rem; overflow: hidden; cursor: zoom-in; }
+.ps-photo img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; transition: transform .2s; }
+.ps-photo__btn:hover img { transform: scale(1.03); }
+.ps-photo figcaption { position: absolute; left: .5rem; bottom: .5rem; background: rgba(0, 26, 51, .8); color: #fff; font-size: .75rem; font-weight: 700; padding: .15rem .5rem; border-radius: .3rem; pointer-events: none; }
+.ps-spinner { display: none; width: 2.5rem; height: 2.5rem; margin: 2rem auto; border: 4px solid #dde3ea; border-top-color: var(--ps-navy); border-radius: 50%; animation: ps-spin .8s linear infinite; }
+.ps.is-busy .ps-spinner { display: block; }
+@keyframes ps-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ps-spinner { animation-duration: 2s; } .ps-photo img { transition: none; } }
+.ps-face { margin-top: 2rem; padding: 1.25rem; border: 2px dashed #c8d1db; border-radius: .8rem; background: #fff; }
+.ps-face h3 { font-size: 1.2rem; }
+.ps-consent-row { display: flex; gap: .5rem; align-items: flex-start; margin: .5rem 0 1rem; }
+.ps-selfie-btn { display: inline-block; padding: .6rem 1.1rem; border-radius: .6rem; background: var(--ps-navy); color: #fff; font-weight: 700; cursor: pointer; }
+.ps-selfie-btn.is-disabled { opacity: .45; cursor: not-allowed; }
+.ps-viewer { position: fixed; inset: 0; z-index: 2000; display: none; align-items: center; justify-content: center; background: rgba(0, 10, 20, .94); }
+.ps-viewer.is-open { display: flex; }
+.ps-viewer__img { max-width: 94vw; max-height: calc(100vh - 7rem); object-fit: contain; border-radius: .3rem; }
+.ps-viewer__bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 1rem; padding: .75rem 1rem; color: #fff; background: linear-gradient(transparent, rgba(0, 0, 0, .6)); }
+.ps-viewer__count { margin-right: auto; font-size: .9rem; }
+.ps-viewer__dl { color: #fff; font-weight: 700; }
+.ps-viewer__close { border: 0; background: rgba(255, 255, 255, .15); color: #fff; width: 2.5rem; height: 2.5rem; border-radius: 50%; font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.ps-viewer__nav { position: absolute; top: 50%; transform: translateY(-50%); border: 0; background: rgba(255, 255, 255, .12); color: #fff; width: 3rem; height: 4rem; font-size: 2.4rem; cursor: pointer; border-radius: .4rem; }
+.ps-viewer__prev { left: 1rem; }
+.ps-viewer__next { right: 1rem; }
+@media (max-width: 575.98px) { .ps-viewer__nav { display: none; } .ps-go { width: 100%; } }

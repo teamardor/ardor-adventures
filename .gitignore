@@ -64,3 +64,6 @@ desktop.ini
 
 # --- The old site: reference copy on this computer only. It holds old API keys, so it is never committed or pushed.
 legacy/
+
+# Generated pages for uploading to the current live site (made by the build)
+export/

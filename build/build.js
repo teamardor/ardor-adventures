@@ -147,6 +147,30 @@ for (const ev of data.events) {
   }
 }
 
+// ---------------------------------------------------------------- 5b. standalone photo pages
+// Self-contained HTML (styles and script inlined) for events whose photos are on the Ardor photo service,
+// so the page can be uploaded to the current live site before the new site launches: export/events/<slug>/photos/index.html
+{
+  const EXPORT = path.join(ROOT, 'export');
+  const tpl = fs.readFileSync(path.join(SRC, 'standalone', 'photos.html'), 'utf8');
+  const inlineCss = fs.readFileSync(path.join(SRC, 'css', 'photos.css'), 'utf8');
+  const inlineJs = fs.readFileSync(path.join(SRC, 'js', 'photo-search.js'), 'utf8').replace(/<\//g, '<\\/');
+  const faviconData = encodeURIComponent(fs.readFileSync(path.join(ROOT, 'static', 'assets', 'images', 'brand', 'favicon.svg'), 'utf8'));
+  for (const ev of data.events.filter((e) => e.photoSearch)) {
+    const ctx = { site: data.site, data, event: ev, y: ev.year, build: { year: data.today.slice(0, 4), today: data.today },
+      page: { title: `${ev.photoSearch.year} Race Photos | ${ev.name}`, description: `Find your ${ev.name} ${ev.photoSearch.year} race photos by bib number or name.` },
+      inlineCss, inlineJs, faviconData };
+    try {
+      const body = engine.render(tpl, ctx, 'standalone/photos.html');
+      const html = engine.render(layout('standalone'), { ...ctx, body }, 'layouts/standalone');
+      const out = path.join(EXPORT, 'events', ev.slug, 'photos', 'index.html');
+      fs.mkdirSync(path.dirname(out), { recursive: true });
+      fs.writeFileSync(out, html);
+      console.log(`  standalone photo page: export/events/${ev.slug}/photos/index.html`);
+    } catch (e) { console.error(`  ERROR standalone photos ${ev.slug}: ${e.message}`); process.exitCode = 1; }
+  }
+}
+
 // ---------------------------------------------------------------- 6. machine-readable data
 const resultsManifest = {
   generated: new Date().toISOString(),

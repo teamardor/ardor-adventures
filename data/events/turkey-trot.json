@@ -223,7 +223,7 @@
     ]
   },
   "photos": {
-    "note": "Photos are posted by Tuesday after the race to give our photographers time with their families. Search by bib number, first name, or last name."
+    "note": "Photos are usually posted by the Tuesday after the race, so our photographers get Thanksgiving with their families too. Search by bib number or name."
   },
   "years": {
     "2019": {
@@ -420,9 +420,11 @@
         "url": "https://ardor.run/turkey-vol"
       },
       "photos": {
-        "provider": "runsignup",
-        "url": "https://results.runsignup.com/Race/Photos/78304/",
-        "expected": "2026-12-01"
+        "provider": "ardor",
+        "eventId": 420621,
+        "expected": "2026-12-01",
+        "locations": [],
+        "faceSearch": false
       },
       "sponsors": [
         {

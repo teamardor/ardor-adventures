@@ -1,18 +1,45 @@
+<!-- {"scripts": ["/assets/js/photo-search.js"], "styles": ["/assets/css/photos.css"]} -->
 {{> event-header}}
+
+{{#if event.photoSearch}}
 <section class="section">
-  <div class="container narrow">
-    {{#if event.photos.note}}<p class="lead-copy">{{md event.photos.note}}</p>{{/if}}
-    <div class="row g-3">
-      {{#each event.years}}{{#if photos}}
-      <div class="col-sm-6">
-        <div class="feature h-100">
-          <h2 class="h4">{{@key}} photos</h2>
-          {{#if photos.url}}<a class="btn btn-event" href="{{photos.url}}" target="_blank" rel="noopener">Browse &amp; search photos</a>{{/if}}
-          {{#if photos.expected}}<p class="small mt-2 mb-0">Expected by {{date photos.expected}}.</p>{{/if}}
-        </div>
-      </div>
-      {{/if}}{{/each}}
-    </div>
-    {{#each y.races}}{{#if kids}}<p class="privacy-note mt-4"><strong>Privacy:</strong> {{name}} photos can be searched by bib number only.</p>{{/if}}{{/each}}
+  <div class="container">
+    {{> photo-search}}
   </div>
 </section>
+{{/if}}
+
+<section class="section section--tint">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <div class="feature h-100">
+          <h2 class="h4">About the photos</h2>
+          {{#if event.photos.note}}<div>{{mdBlock event.photos.note}}</div>{{/if}}
+          {{#with event.photoSearch}}{{#if credit}}<p><strong>Photos by</strong> {{md credit}}.</p>{{/if}}{{/with}}
+          <ul class="ticks">
+            <li>Tap any photo to see it full size, then save or share it.</li>
+            <li>Not finding yourself? Try your last name, or check back: photos are tagged in batches.</li>
+            {{#if event.photoSearch}}<li>Search by bib works best when your bib was pinned on the front and visible.</li>{{/if}}
+          </ul>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="feature h-100">
+          <h2 class="h4">Your privacy</h2>
+          <p>Photos are found by <strong>bib number</strong>.{{#if event.photoSearch.faceSearch}} Face search is optional, needs your consent, and your selfie is not stored.{{/if}}</p>
+          {{#each y.races}}{{#if kids}}<p><strong>{{name}}:</strong> photos of children can only be found by bib number, never by face.</p>{{/if}}{{/each}}
+          <p class="mb-0">Want a photo of you or your child taken down? Email <a href="mailto:{{site.email}}?subject={{event.shortName}}%20photo%20removal">{{site.email}}</a> with the link and we'll remove it.</p>
+        </div>
+      </div>
+    </div>
+
+    {{#if event.photoArchive}}
+    <h2 class="section-title h4 mt-5">Earlier years</h2>
+    <div class="year-chips">
+      {{#each event.photoArchive}}<a class="btn btn-outline-dark btn-sm" href="{{url}}" target="_blank" rel="noopener">{{year}} photos</a> {{/each}}
+    </div>
+    {{/if}}
+  </div>
+</section>
+{{> event-footer-cta}}

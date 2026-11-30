@@ -1,0 +1,30 @@
+<div class="ps" data-photo-search>
+  <script type="application/json" data-ps-config>{{{json event.photoSearch.config}}}</script>
+  <div class="ps-search">
+    <h2 class="ps-title">Find your {{event.photoSearch.year}} photos</h2>
+    <p class="ps-lead">Search by <strong>bib number</strong> or <strong>name</strong>.{{#if event.photoSearch.pending}} {{event.photoSearch.pending}}{{/if}}</p>
+    <form class="ps-form" role="search">
+      <label class="visually-hidden" for="psInput">Bib number or name</label>
+      <input id="psInput" class="ps-input" type="search" inputmode="search" placeholder="Bib number or name, e.g. 208 or Jane Smith" autocomplete="off" spellcheck="false">
+      <button class="ps-go" type="submit">Find photos</button>
+    </form>
+    {{#if event.photoSearch.locations}}
+    <div class="ps-locations"><span>Or browse:</span>{{#each event.photoSearch.locations}}<button type="button" class="ps-chip" data-ps-location="{{id}}">{{label}}</button>{{/each}}</div>
+    {{/if}}
+  </div>
+
+  <p class="ps-status" role="status" aria-live="polite" hidden></p>
+  <div class="ps-picker" hidden></div>
+  <div class="ps-banner" hidden></div>
+  <div class="ps-grid"></div>
+  <div class="ps-spinner" aria-hidden="true"></div>
+
+  {{#if event.photoSearch.faceSearch}}
+  <div class="ps-face">
+    <h3>No bib in your photos? Search by face</h3>
+    <p>Upload a clear selfie and we'll look for you in this race's photos. <strong>Your selfie is used only for this search and is not stored.</strong> Race photos are matched by face only until {{date event.photoSearch.faceUntil}}; after that only bib search is available.</p>
+    <label class="ps-consent-row"><input type="checkbox" class="ps-consent"> I agree to have my photo compared with this race's photos to find me.</label>
+    <label class="ps-selfie-btn is-disabled">Choose a selfie<input type="file" class="ps-selfie-input" accept="image/*" capture="user" hidden disabled></label>
+  </div>
+  {{/if}}
+</div>
