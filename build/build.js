@@ -233,7 +233,8 @@ const htaccess = [
   // old-site folders: everything inside them goes to the new page (first match wins, so specific ones come first)
   ...(data.site.redirectPrefixes || []).map((r) => `RedirectMatch 301 ^${r.from.replace(/[.+?()[\]^$]/g, '\\$&').replace(/\/$/, '')}(/.*)?$ ${r.to}`),
   // old loose pages inside an event folder (results.html, index-post.html, ...) go to that event's page
-  'RedirectMatch 301 ^/events/([a-z0-9-]+)/[^/]+\\.(html|php)$ /events/$1/',
+  // (never index.html: Apache requests it internally to show the folder, which would loop)
+  'RedirectMatch 301 ^/events/([a-z0-9-]+)/(?!index\\.html$)[^/]+\\.(html|php)$ /events/$1/',
   '</IfModule>',
   '<IfModule mod_expires.c>',
   'ExpiresActive On',
