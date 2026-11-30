@@ -23,6 +23,8 @@ error_log
 
 # --- Composer dependencies (restore with: composer install)
 **/vendor/
+# ...but the site's own front-end libraries (Bootstrap) are part of the site
+!static/assets/vendor/
 
 # --- Build output and tooling
 node_modules/

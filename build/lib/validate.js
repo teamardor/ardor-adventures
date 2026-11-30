@@ -15,7 +15,11 @@ function validate(data) {
   const scanSecrets = (obj, where) => {
     JSON.stringify(obj, (k, v) => {
       // Mapbox public tokens (pk.) are designed to be in web pages; secret ones (sk.) never are
-      if (k === 'publicToken' && typeof v === 'string') { if (!/^pk\./.test(v)) errors.push(`${where}: publicToken must be a Mapbox public token (pk.); never use a secret sk. token`); return v; }
+      if (k === 'publicToken') {
+        if (v == null || v === '') return v;   // no token configured: maps fall back, nothing secret here
+        if (typeof v !== 'string' || !/^pk\./.test(v)) errors.push(`${where}: publicToken must be a Mapbox public token (pk.); never use a secret sk. token`);
+        return v;
+      }
       if (k && SECRET_KEY.test(k)) errors.push(`${where}: key "${k}" looks like a secret; secrets belong in the AWS API, not in data/`);
       if (typeof v === 'string' && RR_KEYED_URL.test(v)) errors.push(`${where}: RACE|RESULT URL with an API key; store only raceresultEventId`);
       return v;
