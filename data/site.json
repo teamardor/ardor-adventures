@@ -204,5 +204,9 @@
   ],
   "linkCheckIgnore": [
     "/legacy/"
-  ]
+  ],
+  "mapbox": {
+    "style": "mapbox://styles/mapbox/outdoors-v12",
+    "version": "3.9.4"
+  }
 }

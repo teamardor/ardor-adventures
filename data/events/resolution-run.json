@@ -172,7 +172,7 @@
     "/events/resolution-run/assets/images/carousel/9.jpg",
     "/events/resolution-run/assets/images/carousel/10.jpg"
   ],
-  "needsReview": "2027: early packet pickup (Wednesday Dec 30, or race-day only).",
+  "needsReview": "2027: early packet pickup (Wednesday Dec 30, or race-day only). Course map: confirm the Half trail section (mapped as miles 3.17 to 10.02), aid station miles, turnaround spots, and the Plan B marina finish location (currently approximate).",
   "years": {
     "2019": {
       "timing": {
@@ -276,14 +276,68 @@
           "course": {
             "summary": "Blends paved sections with coastal trails, elevation changes, and epic Oregon views.",
             "facts": {
-              "Distance": "13.1 miles",
-              "Elevation gain": "~300 ft",
+              "Surface": "Road, then Wilder trails, then road",
               "Aid stations": "Start, mile 1.6, mile 11.4",
               "Cutoff": "2:45 for full course support"
             },
             "image": "/events/resolution-run/assets/images/routes/half-route-map.jpg",
             "gpx": "/events/resolution-run/assets/maps/half.gpx",
-            "geojson": "/events/resolution-run/assets/maps/half.geojson"
+            "geojson": "/events/resolution-run/assets/maps/half.geojson",
+            "surfaces": [
+              {
+                "from": 0,
+                "to": 3.17,
+                "type": "road"
+              },
+              {
+                "from": 3.17,
+                "to": 10.02,
+                "type": "trail"
+              },
+              {
+                "from": 10.02,
+                "to": 13.11,
+                "type": "road"
+              },
+              {
+                "from": 13.11,
+                "to": 13.2,
+                "type": "sand"
+              }
+            ],
+            "points": [
+              {
+                "type": "start",
+                "mile": 0,
+                "name": "Start",
+                "note": "South Beach State Park Day Use Area."
+              },
+              {
+                "type": "aid",
+                "mile": 1.6,
+                "name": "Aid station",
+                "note": "Also at mile 11.4 on the way back."
+              },
+              {
+                "type": "aid",
+                "mile": 11.4,
+                "name": "Aid station"
+              },
+              {
+                "type": "finish",
+                "at": "finish",
+                "name": "Finish & plunge (Plan A)",
+                "note": "About 300 feet of sand to the finish line at the shoreline, then plunge straight in."
+              },
+              {
+                "type": "plunge",
+                "plan": "B",
+                "name": "Plan B finish & plunge",
+                "lng": -124.05343,
+                "lat": 44.61963,
+                "note": "Old boat ramp at South Beach Marina, used if wind or surf make the ocean unsafe (as in 2026)."
+              }
+            ]
           },
           "start": "09:00",
           "price": 85
@@ -300,13 +354,62 @@
           "course": {
             "summary": "Coastal scenery, a boardwalk segment, and a pass beneath the Yaquina Bay Bridge.",
             "facts": {
-              "Distance": "6.2 miles",
-              "Elevation gain": "110 ft",
+              "Surface": "Paved, boardwalk, sand finish",
               "Aid stations": "Start, mile 1.6, mile 4.4"
             },
             "image": "/events/resolution-run/assets/images/routes/10k-route-map.jpg",
             "gpx": "/events/resolution-run/assets/maps/10k.gpx",
-            "geojson": "/events/resolution-run/assets/maps/10k.geojson"
+            "geojson": "/events/resolution-run/assets/maps/10k.geojson",
+            "surfaces": [
+              {
+                "from": 0,
+                "to": 6.15,
+                "type": "road"
+              },
+              {
+                "from": 6.15,
+                "to": 6.3,
+                "type": "sand"
+              }
+            ],
+            "points": [
+              {
+                "type": "start",
+                "mile": 0,
+                "name": "Start",
+                "note": "South Beach State Park Day Use Area."
+              },
+              {
+                "type": "aid",
+                "mile": 1.6,
+                "name": "Aid station"
+              },
+              {
+                "type": "turnaround",
+                "mile": 3.1,
+                "name": "Turnaround",
+                "note": "Near Idaho Point."
+              },
+              {
+                "type": "aid",
+                "mile": 4.4,
+                "name": "Aid station"
+              },
+              {
+                "type": "finish",
+                "at": "finish",
+                "name": "Finish & plunge (Plan A)",
+                "note": "About 300 feet of sand to the finish line at the shoreline, then plunge straight in."
+              },
+              {
+                "type": "plunge",
+                "plan": "B",
+                "name": "Plan B finish & plunge",
+                "lng": -124.05343,
+                "lat": 44.61963,
+                "note": "Old boat ramp at South Beach Marina, used if wind or surf make the ocean unsafe (as in 2026)."
+              }
+            ]
           },
           "start": "09:20",
           "price": 60,
@@ -325,13 +428,52 @@
           "course": {
             "summary": "A flat, fast out-and-back through South Beach State Park, perfect for first-timers or PR-chasers.",
             "facts": {
-              "Distance": "3.1 miles",
-              "Elevation": "Flat",
+              "Surface": "Paved, sand finish",
               "Restrooms": "Start & finish"
             },
             "image": "/events/resolution-run/assets/images/routes/5k-route-map.jpg",
             "gpx": "/events/resolution-run/assets/maps/5k.gpx",
-            "geojson": "/events/resolution-run/assets/maps/5k.geojson"
+            "geojson": "/events/resolution-run/assets/maps/5k.geojson",
+            "surfaces": [
+              {
+                "from": 0,
+                "to": 3.04,
+                "type": "road"
+              },
+              {
+                "from": 3.04,
+                "to": 3.2,
+                "type": "sand"
+              }
+            ],
+            "points": [
+              {
+                "type": "start",
+                "mile": 0,
+                "name": "Start",
+                "note": "South Beach State Park Day Use Area."
+              },
+              {
+                "type": "turnaround",
+                "mile": 1.55,
+                "name": "Turnaround",
+                "note": "Just before the Yaquina Bay Bridge."
+              },
+              {
+                "type": "finish",
+                "at": "finish",
+                "name": "Finish & plunge (Plan A)",
+                "note": "About 300 feet of sand to the finish line at the shoreline, then plunge straight in."
+              },
+              {
+                "type": "plunge",
+                "plan": "B",
+                "name": "Plan B finish & plunge",
+                "lng": -124.05343,
+                "lat": 44.61963,
+                "note": "Old boat ramp at South Beach Marina, used if wind or surf make the ocean unsafe (as in 2026)."
+              }
+            ]
           },
           "start": "09:30",
           "price": 55,
@@ -400,5 +542,13 @@
   "seo": {
     "title": "Newport Resolution Run & Plunge | Half Marathon, 10K & 5K | January 2, 2027",
     "description": "Start the new year at South Beach State Park in Newport, Oregon: Half Marathon, 10K or 5K, then an optional plunge into the Pacific."
+  },
+  "finishPlan": {
+    "current": null,
+    "note": "**Plan A** (shown on the map) finishes at the Pacific shoreline. **Plan B**, used if wind or surf make the ocean unsafe, moves the finish and plunge to the old boat ramp at South Beach Marina. We confirm the plan during race week.",
+    "labels": {
+      "A": "Pacific shoreline",
+      "B": "South Beach Marina old boat ramp"
+    }
   }
 }

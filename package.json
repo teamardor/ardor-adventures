@@ -10,6 +10,7 @@
     "check": "node build/build.js --strict",
     "serve": "node build/serve.js 8080",
     "dev": "node build/build.js && node build/serve.js 8080",
-    "archive": "node build/archive-results.js"
+    "archive": "node build/archive-results.js",
+    "courses": "node build/course-data.js"
   }
 }

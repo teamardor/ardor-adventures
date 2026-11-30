@@ -48,6 +48,7 @@ fs.mkdirSync(DIST, { recursive: true });
 copyDir(path.join(ROOT, 'static'), DIST);
 copyDir(path.join(SRC, 'css'), path.join(DIST, 'assets/css'));
 copyDir(path.join(SRC, 'js'), path.join(DIST, 'assets/js'));
+if (fs.existsSync(path.join(ROOT, 'data', 'courses'))) copyDir(path.join(ROOT, 'data', 'courses'), path.join(DIST, 'data/courses'));
 
 // Cache-busting: {{asset "/assets/css/ardor.css"}} -> /assets/css/ardor.css?v=<hash>
 const hashCache = new Map();
@@ -110,7 +111,7 @@ for (const ev of data.events) {
     const { meta, body } = readTemplate(file);
     const title = p.id === 'overview' ? (ev.seo?.title || `${ev.name} | ${data.site.name}`) : `${p.label} | ${ev.name}`;
     const description = ev.seo?.description || ev.tagline || '';
-    const pageMeta = { title, description, ogImage: ev.seo?.ogImage || ev.image, ...meta };
+    const pageMeta = { title, description, ogImage: ev.seo?.ogImage || ev.image, ...(ev.hidden ? { noindex: true } : {}), ...meta };
     const nav = ev.pages.filter((x) => x.inNav !== false).map((x) => ({ ...x, active: x.id === p.id }));
     const ctx = { event: ev, y: ev.year, eventNav: nav, current: { ...p, isOverview: p.id === 'overview' } };
     if (p.id === 'results') {
@@ -136,7 +137,7 @@ for (const ev of data.events) {
       const pageMeta = {
         title: `${ry.year} Results | ${ev.name}`,
         description: `${ry.year} ${ev.name} race results${ry.date ? ` (${ry.date})` : ''}, timed by Ardor Adventures.`,
-        ogImage: ev.image, ...meta,
+        ogImage: ev.image, ...(ev.hidden ? { noindex: true } : {}), ...meta,
       };
       renderPage({
         url: ry.url, out: `${ry.url}index.html`, body, meta: pageMeta, file: rel(file),

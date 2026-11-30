@@ -32,5 +32,6 @@
     "preset": "coast-vineyard"
   },
   "comingSoon": true,
-  "comingSoonNote": "This is a brand-new event, and \"Seafood & Wine 5K\" is a working name. The final name, course and registration details are on the way."
+  "comingSoonNote": "This is a brand-new event, and \"Seafood & Wine 5K\" is a working name. The final name, course and registration details are on the way.",
+  "listed": false
 }

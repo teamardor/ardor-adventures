@@ -49,5 +49,6 @@
     "preset": "pacific-storm"
   },
   "comingSoon": true,
-  "comingSoonNote": "This is a brand-new event: course, price and registration details are on the way."
+  "comingSoonNote": "This is a brand-new event: course, price and registration details are on the way.",
+  "listed": false
 }

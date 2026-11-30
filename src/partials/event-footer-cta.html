@@ -9,6 +9,10 @@
     {{else}}{{#if event.is.raceDay}}
       <h2 class="section-title">It's race day!</h2>
       <a class="btn btn-event btn-lg" href="/live/">Live results &amp; updates</a>
+    {{else}}{{#if event.retired}}
+      <h2 class="section-title">Thanks for the memories</h2>
+      <p>{{event.name}} is no longer on our calendar. Find your next adventure below.</p>
+      <a class="btn btn-outline-dark" href="/events/">See all events</a>
     {{else}}{{#if event.oneTime}}
       <h2 class="section-title">Thanks for running!</h2>
       <p>{{event.name}} was a one-time event. Find your next adventure below.</p>
@@ -17,6 +21,6 @@
       <h2 class="section-title">See you next year!</h2>
       <p>Dates for the next {{event.name}} are posted here first.</p>
       <a class="btn btn-outline-dark" href="/events/">See all events</a>
-    {{/if}}{{/if}}{{/if}}
+    {{/if}}{{/if}}{{/if}}{{/if}}
   </div>
 </section>

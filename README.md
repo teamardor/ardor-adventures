@@ -78,6 +78,31 @@ In RR14, for each event: make one results list with **public fields only** (plac
 
 Kids races are left out of the runner name search and get no winners card (their times stay in the full results).
 
+## Course maps
+
+Each race's `course` in the event file can point at a route and describe it:
+
+```json
+"course": {
+  "gpx": "/events/resolution-run/assets/maps/half.gpx",
+  "surfaces": [ { "from": 0, "to": 3.17, "type": "road" }, { "from": 3.17, "to": 10.02, "type": "trail" } ],
+  "points": [
+    { "type": "aid", "mile": 1.6, "note": "Water and electrolytes" },
+    { "type": "finish", "at": "finish" },
+    { "type": "plunge", "plan": "B", "name": "Plan B finish", "lng": -124.05, "lat": 44.62 }
+  ],
+  "facts": { "Cutoff": "2:45" }
+}
+```
+
+Surface types: `road`, `trail`, `gravel`, `sand`, `boardwalk`. Point types: `start`, `finish`, `aid`, `turnaround`, `restroom`, `water`, `plunge`, `parking`, `view`. Place a point by `mile` (or `"at": "start"`/`"finish"`), or by `lng`/`lat` for spots off the route.
+
+Then run `npm run courses` once (it needs the internet). It measures each route, looks up elevation from the USGS, and saves `data/courses/<slug>/<race>.json` (commit it). Distance, climb, high point and steepest stretch on the page all come from that file, so don't type them into `facts`. Re-run it whenever a GPX changes; unchanged routes are skipped.
+
+An event-level `"finishPlan": { "current": null, "note": "…", "labels": { "A": "…", "B": "…" } }` shows a finish note above the map; set `"current": "B"` in race week to announce Plan B.
+
+The Mapbox **public** token lives in `data/site.json` → `mapbox.publicToken` (must start with `pk.`). In your Mapbox account, restrict it to ardoradventures.com, the staging address and 127.0.0.1.
+
 ## Trail check-in kiosk (untimed group runs)
 
 Add `"checkIn": { "checkAfterHours": { "<race id>": 5 } }` to an event and the build makes `/events/<slug>/check-in/`: a sign-out / sign-in kiosk for one tablet. It is not in the event menu or the sitemap.

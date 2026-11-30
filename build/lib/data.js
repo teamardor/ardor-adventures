@@ -28,7 +28,7 @@ const PAGE_TYPES = [
   { id: 'start-list',  label: 'Start List',  path: 'start-list/',  has: (e, y, s) => !!y.timing?.raceresultEventId && ['registration', 'race-week', 'race-day'].includes(s) },
   { id: 'results',     label: 'Results',     path: 'results/',     has: (e) => e.resultYears.length > 0 },
   { id: 'photos',      label: 'Photos',      path: 'photos/',      has: (e) => Object.values(e.years).some((y) => y.photos) },
-  { id: 'volunteer',   label: 'Volunteer',   path: 'volunteer/',   has: (e, y) => !!(e.volunteer || y.volunteer?.url) },
+  { id: 'volunteer',   label: 'Volunteer',   path: 'volunteer/',   has: (e, y) => !e.retired && !!(e.volunteer || y.volunteer?.url) },
   { id: 'our-cause',   label: 'Our Cause',   path: 'our-cause/',   has: (e) => !!e.cause?.about },
   { id: 'sponsors',    label: 'Sponsors',    path: 'sponsors/',    has: (e, y) => !!y.sponsors?.length },
   // Staff tool, not in the event menu: offline sign-out/sign-in kiosk for untimed group runs
@@ -78,7 +78,11 @@ function loadEvent(file, ctx) {
   const y = ev.years[ev.currentYear] || {};
   ev.year = y;
   ev.url = `/events/${ev.slug}/`;
-  ev.listed = ev.listed !== false;
+  // "retired": true = no longer held: off every event list, but its pages and results stay up.
+  // "listed": false = hidden while details are worked out: off every list and out of search engines.
+  ev.retired = !!ev.retired;
+  ev.listed = ev.listed !== false && !ev.retired;
+  ev.hidden = !ev.listed && !ev.retired;
 
   // Theme: preset from data/themes.json + overrides -> CSS variables (motif, readable text colours)
   const th = resolveTheme(ev.theme, ctx.themes, ev._file);
@@ -103,6 +107,27 @@ function loadEvent(file, ctx) {
     const f = path.join(ctx.root, 'data', 'results', ev.slug, `${k}.json`);
     return fs.existsSync(f) ? readJson(f) : null;
   };
+  // Course maps: data/courses/<slug>/<race>.json (made by `npm run courses`) -> stats on each race,
+  // plus a small config for the interactive map (the full line/profile is fetched by the browser).
+  const mapRaces = [];
+  for (const race of y.races || []) {
+    const f = path.join(ctx.root, 'data', 'courses', ev.slug, `${race.id}.json`);
+    if (!race.course || !fs.existsSync(f)) continue;
+    const c = readJson(f);
+    const ft = (n) => `${Number(n).toLocaleString('en-US')} ft`;
+    race.course.stats = { distance: `${c.distanceMi.toFixed(2)} mi`, gain: ft(c.gainFt), loss: ft(c.lossFt), high: ft(c.maxFt), steepest: `${c.maxGradePct}%` };
+    race.course.dataUrl = `/data/courses/${ev.slug}/${race.id}.json`;
+    const LABEL = { start: 'Start', finish: 'Finish', aid: 'Aid station', turnaround: 'Turnaround', restroom: 'Restrooms', plunge: 'Plunge', parking: 'Parking', water: 'Water', view: 'Viewpoint' };
+    const mileOf = (pt) => pt.mile ?? (pt.at === 'finish' ? c.distanceMi : pt.at === 'start' ? 0 : null);
+    race.course.keyPoints = (race.course.points || []).map((pt) => ({ ...pt, name: pt.name || LABEL[pt.type] || pt.type,
+      mileLabel: pt.plan === 'B' ? 'Plan B' : mileOf(pt) == null ? '' : String(Math.round(mileOf(pt) * 100) / 100), sortKey: pt.plan === 'B' ? 1e9 : mileOf(pt) ?? 1e8 }))
+      .sort((a, b) => a.sortKey - b.sortKey);
+    mapRaces.push({ id: race.id, name: race.name, dataUrl: race.course.dataUrl, gpx: race.course.gpx || race.course.route,
+      surfaces: race.course.surfaces || [], points: race.course.points || [], start: race.start || null });
+  }
+  const fp = ev.finishPlan ? { ...ev.finishPlan, currentLabel: ev.finishPlan.current ? ev.finishPlan.labels?.[ev.finishPlan.current] : null } : null;
+  ev.courseMap = mapRaces.length ? { slug: ev.slug, races: mapRaces, finishPlan: fp } : null;
+
   ev.resultYears = yearKeys
     .filter((k) => (ev.years[k].timing?.raceresultEventId || archiveFor(k)) && !(ev.years[k].date > now))
     .reverse()
