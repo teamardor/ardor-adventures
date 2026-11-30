@@ -136,9 +136,13 @@
       if (!consent.checked || !selfie.files[0]) return;
       clear(); busy(true); say('Looking for your face in this race’s photos…');
       shrink(selfie.files[0]).then(function (b64) {
-        return fetch(cfg.api + '/selfie', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ image: b64, event: String(cfg.eventId) }) });
+        return fetch(cfg.api + '/selfie', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ image: b64, event: String(cfg.eventId), consent: true }) });
       }).then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
-        .then(function (d) { busy(false); selfie.value = ''; render(d.photos || [], 'your photo'); })
+        .then(function (d) {
+          busy(false); selfie.value = '';
+          if (d.reason === 'no_face') return say("We couldn't find a face in that photo. Try a clear, well-lit selfie facing the camera.", 'warn');
+          render(d.photos || [], 'your face');
+        })
         .catch(function () { busy(false); selfie.value = ''; say('Face search could not run. Try a clearer, well-lit photo, or search by bib.', 'error'); });
     });
   }

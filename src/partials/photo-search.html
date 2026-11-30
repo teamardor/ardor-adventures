@@ -23,7 +23,7 @@
   {{#if event.photoSearch.faceSearch}}
   <div class="ps-face">
     <h3>No bib in your photos? Search by face</h3>
-    <p>Upload a clear selfie and we'll look for you in this race's photos. <strong>Your selfie is used only for this search and is not stored.</strong> Race photos are matched by face only until {{date event.photoSearch.faceUntil}}; after that only bib search is available.</p>
+    <p>Upload a clear selfie and we'll look for you in this race's photos only. <strong>Your selfie is used for this one search and is never stored.</strong> Children's faces are not searchable.{{#if event.photoSearch.faceUntil}} Face search for this race ends {{date event.photoSearch.faceUntil}}.{{/if}}</p>
     <label class="ps-consent-row"><input type="checkbox" class="ps-consent"> I agree to have my photo compared with this race's photos to find me.</label>
     <label class="ps-selfie-btn is-disabled">Choose a selfie<input type="file" class="ps-selfie-input" accept="image/*" capture="user" hidden disabled></label>
   </div>
