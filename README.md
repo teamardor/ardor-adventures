@@ -101,7 +101,7 @@ Then run `npm run courses` once (it needs the internet). It measures each route,
 
 An event-level `"finishPlan": { "current": null, "note": "…", "labels": { "A": "…", "B": "…" } }` shows a finish note above the map; set `"current": "B"` in race week to announce Plan B.
 
-The Mapbox **public** token lives in `data/site.json` → `mapbox.publicToken` (must start with `pk.`). In your Mapbox account, restrict it to ardoradventures.com, the staging address and 127.0.0.1.
+The Mapbox **public** token (starts with `pk.`) is kept out of Git: on this computer it is in `.secrets/mapbox.json` as `{ "publicToken": "pk..." }`; for automatic deploys it is the `MAPBOX_PUBLIC_TOKEN` repository secret. In your Mapbox account, restrict it to ardoradventures.com, the staging address and 127.0.0.1. Without it, course pages still show the elevation profile, key points and GPX.
 
 ## Trail check-in kiosk (untimed group runs)
 

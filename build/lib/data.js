@@ -205,6 +205,10 @@ function loadEvent(file, ctx) {
 function loadAll(root) {
   const dataDir = path.join(root, 'data');
   const site = readJson(path.join(dataDir, 'site.json'));
+  // Mapbox public token: kept out of Git. From the MAPBOX_PUBLIC_TOKEN environment variable (GitHub Actions secret)
+  // or .secrets/mapbox.json on this computer. Without it, course pages fall back to the elevation profile + GPX.
+  const mbFile = path.join(root, '.secrets', 'mapbox.json');
+  site.mapbox = { ...(site.mapbox || {}), publicToken: process.env.MAPBOX_PUBLIC_TOKEN || (fs.existsSync(mbFile) ? readJson(mbFile).publicToken : null) };
   const sponsors = readJson(path.join(dataDir, 'sponsors.json'));
   const themesFile = path.join(dataDir, 'themes.json');
   const themes = fs.existsSync(themesFile) ? readJson(themesFile) : {};
