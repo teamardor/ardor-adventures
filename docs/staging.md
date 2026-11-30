@@ -14,7 +14,7 @@ You do steps 1–4 once (about 15 minutes). Passwords and keys stay with you: th
 ## 2. Password-protect it (optional, recommended)
 1. cPanel → **Directory Privacy** → open the staging folder → tick **Password protect this directory**, name it "Ardor staging", save, then create a user and password.
 2. Note the password file path. cPanel keeps it at
-   `/home/<cpanel-user>/.htpasswds/staging.ardoradventures.com/passwd`
+   `/home/<cpanel-user>/.htpasswds/staging.ardoradventures.com/passwd` (on some HostGator servers the home folder is `/home2/` or `/home3/`: use the "Home Directory" shown on the cPanel home page)
    (File Manager → show hidden files → `.htpasswds` to confirm). The build re-adds the protection on every upload.
 
 ## 3. Create a deploy key (cPanel → SSH Access)
