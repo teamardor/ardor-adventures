@@ -17,11 +17,20 @@
           <button type="button" class="btn btn-sm btn-event" data-cmap-fly aria-pressed="false">Fly the course</button>
         </div>
       </div>
-      {{#if event.courseMap.finishPlan}}{{#with event.courseMap.finishPlan}}
+      {{#if event.courseMap.hasPlans}}{{#with event.courseMap.finishPlan}}
+      <div class="cmap__plans">
+        <div class="cmap__plan-switch" role="group" aria-label="Choose the finish plan">
+          <button type="button" class="cmap__plan-btn" data-cmap-plan="A" aria-pressed="false"><span class="cmap__plan-tag">Plan A</span><span class="cmap__plan-name">{{labels.A}}</span>{{#if currentIsA}}<span class="cmap__plan-badge">Race day</span>{{/if}}</button>
+          <button type="button" class="cmap__plan-btn" data-cmap-plan="B" aria-pressed="false"><span class="cmap__plan-tag">Plan B</span><span class="cmap__plan-name">{{labels.B}}</span>{{#if currentIsB}}<span class="cmap__plan-badge">Race day</span>{{/if}}</button>
+        </div>
+        <p class="cmap__plan-note" data-cmap-plan-note="A" hidden>{{#if textA}}{{textA}} {{/if}}{{#if current}}{{#if currentIsA}}<strong>This is the race-day course.</strong>{{else}}<strong>Not in use this year:</strong> we're running Plan B.{{/if}}{{else}}We confirm the plan during race week.{{/if}}</p>
+        <p class="cmap__plan-note" data-cmap-plan-note="B" hidden>{{#if textB}}{{textB}} {{/if}}{{#if current}}{{#if currentIsB}}<strong>This is the race-day course.</strong>{{else}}<strong>Not in use this year:</strong> we're running Plan A.{{/if}}{{else}}We confirm the plan during race week.{{/if}}</p>
+      </div>
+      {{/with}}{{else}}{{#if event.courseMap.finishPlan}}{{#with event.courseMap.finishPlan}}
       <p class="cmap__plan">{{#if current}}<strong>Race-day finish: Plan {{current}}{{#if currentLabel}}, {{currentLabel}}{{/if}}.</strong>{{else}}<strong>Finish:</strong> {{md note}}{{/if}}</p>
-      {{/with}}{{/if}}
+      {{/with}}{{/if}}{{/if}}
       <div class="cmap__stage">
-        <div class="cmap__map"><div class="cmap__canvas" aria-label="Interactive course map"></div><p class="cmap__fallback">The interactive map couldn't load. Use the elevation profile below, or download the GPX.</p></div>
+        <div class="cmap__map"><div class="cmap__canvas" aria-label="Interactive course map"></div><div class="cmap__pending" hidden><strong>Plan B course map coming soon.</strong><span>The pins show where the Plan B finish and plunge are.</span></div><p class="cmap__fallback">The interactive map couldn't load. Use the elevation profile below, or download the GPX.</p></div>
       </div>
       <div class="cmap__stats" aria-live="polite"></div>
       <div class="cmap__profile-wrap">
@@ -62,7 +71,7 @@
         </div>
         <div class="col-lg-7 order-lg-1">
           {{#if course.keyPoints}}
-          <h3 class="h5">Key points</h3>
+          <h3 class="h5">Key points{{#if course.planB}} (Plan A){{/if}}</h3>
           <table class="table table-sm key-points">
             <thead><tr><th scope="col">Mile</th><th scope="col">What</th><th scope="col">Notes</th></tr></thead>
             <tbody>{{#each course.keyPoints}}<tr><td>{{mileLabel}}</td><td>{{name}}</td><td>{{note}}{{#if dirUrl}} <a class="key-points__dir" href="{{dirUrl}}" target="_blank" rel="noopener">Directions</a>{{/if}}</td></tr>{{/each}}</tbody>
@@ -70,6 +79,25 @@
           {{else}}
           {{#if course.image}}<img class="course__map" src="{{course.image}}" alt="{{name}} course map" loading="lazy">{{else}}<div class="course__map course__map--empty">Map coming soon</div>{{/if}}
           {{/if}}
+          {{#if course.planB}}{{#with course.planB}}
+          <div class="course__planb">
+            <h3 class="h5">Plan B course</h3>
+            {{#if summary}}<p>{{md summary}}</p>{{/if}}
+            {{#if pending}}<p class="course__planb-pending">Plan B course map coming soon.</p>{{else}}
+            {{#with stats}}<p class="course__planb-stats">{{distance}} · {{gain}} climb · high point {{high}}</p>{{/with}}
+            <div class="d-flex flex-wrap gap-2 mb-3">
+              <a class="btn btn-sm btn-event" href="#map-{{../id}}-planb" data-cmap-jump="{{../id}}-planb">View Plan B on the map</a>
+              {{#if gpx}}{{#unless gpxMissing}}<a class="btn btn-sm btn-outline-dark" href="{{gpx}}" download>Plan B GPX</a>{{/unless}}{{/if}}
+            </div>
+            {{/if}}
+            {{#if keyPoints}}
+            <table class="table table-sm key-points">
+              <thead><tr><th scope="col">Mile</th><th scope="col">What</th><th scope="col">Notes</th></tr></thead>
+              <tbody>{{#each keyPoints}}<tr><td>{{mileLabel}}</td><td>{{name}}</td><td>{{note}}{{#if dirUrl}} <a class="key-points__dir" href="{{dirUrl}}" target="_blank" rel="noopener">Directions</a>{{/if}}</td></tr>{{/each}}</tbody>
+            </table>
+            {{/if}}
+          </div>
+          {{/with}}{{/if}}
         </div>
       </div>
     </article>

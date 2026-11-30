@@ -120,26 +120,50 @@ function loadEvent(file, ctx) {
     race.course.stats = { distance: `${c.distanceMi.toFixed(2)} mi`, gain: ft(c.gainFt), loss: ft(c.lossFt), high: ft(c.maxFt), steepest: `${c.maxGradePct}%` };
     race.course.dataUrl = `/data/courses/${ev.slug}/${race.id}.json`;
     const LABEL = { start: 'Start', finish: 'Finish', aid: 'Aid station', turnaround: 'Turnaround', restroom: 'Restrooms', plunge: 'Plunge', parking: 'Parking', water: 'Water', view: 'Viewpoint' };
-    const mileOf = (pt) => pt.mile ?? (pt.at === 'finish' ? c.distanceMi : pt.at === 'start' ? 0 : null);
-    // where a point is: its own lng/lat, or interpolated on the route at its mile
-    const posAt = (mi) => {
-      const k = c.coords; let i = 1;
-      while (i < k.length - 1 && k[i][2] < mi) i++;
-      const a = k[i - 1], b = k[i], t = Math.max(0, Math.min(1, (mi - a[2]) / ((b[2] - a[2]) || 1)));
-      return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-    };
     const DIRECTIONS = new Set(['start', 'finish', 'parking', 'plunge', 'restroom']);
-    const dirUrl = (pt) => {
-      if (!DIRECTIONS.has(pt.type)) return null;
-      const m = mileOf(pt);
-      const ll = pt.lng != null ? [pt.lng, pt.lat] : m != null ? posAt(m) : null;
-      return ll ? `https://www.google.com/maps/dir/?api=1&destination=${ll[1].toFixed(6)},${ll[0].toFixed(6)}` : null;
+    // Key points table rows for one route (cd = its course data, or null while the route isn't mapped yet)
+    const keyPointsFor = (points, cd, { planLabels } = {}) => {
+      const mileOf = (pt) => pt.mile ?? (!cd ? null : pt.at === 'finish' ? cd.distanceMi : pt.at === 'start' ? 0 : null);
+      // where a point is: its own lng/lat, or interpolated on the route at its mile
+      const posAt = (mi) => {
+        const k = cd.coords; let i = 1;
+        while (i < k.length - 1 && k[i][2] < mi) i++;
+        const a = k[i - 1], b = k[i], t = Math.max(0, Math.min(1, (mi - a[2]) / ((b[2] - a[2]) || 1)));
+        return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+      };
+      const dirUrl = (pt) => {
+        if (!DIRECTIONS.has(pt.type)) return null;
+        const m = mileOf(pt);
+        const ll = pt.lng != null ? [pt.lng, pt.lat] : m != null && cd ? posAt(m) : null;
+        return ll ? `https://www.google.com/maps/dir/?api=1&destination=${ll[1].toFixed(6)},${ll[0].toFixed(6)}` : null;
+      };
+      const isB = (pt) => planLabels && pt.plan === 'B';
+      return points.map((pt) => ({ ...pt, name: pt.name || LABEL[pt.type] || pt.type, dirUrl: dirUrl(pt),
+        mileLabel: isB(pt) ? 'Plan B' : mileOf(pt) == null ? '' : String(Math.round(mileOf(pt) * 100) / 100), sortKey: isB(pt) ? 1e9 : mileOf(pt) ?? 1e8 }))
+        .sort((a, b) => a.sortKey - b.sortKey);
     };
-    race.course.keyPoints = (race.course.points || []).map((pt) => ({ ...pt, name: pt.name || LABEL[pt.type] || pt.type, dirUrl: dirUrl(pt),
-      mileLabel: pt.plan === 'B' ? 'Plan B' : mileOf(pt) == null ? '' : String(Math.round(mileOf(pt) * 100) / 100), sortKey: pt.plan === 'B' ? 1e9 : mileOf(pt) ?? 1e8 }))
-      .sort((a, b) => a.sortKey - b.sortKey);
+    // Plan A / Plan B: a race with "course.planB" gets its own bad-weather route. Plan A's map and table
+    // then leave out the Plan B pins, which move to the Plan B route instead.
+    const pb = race.course.planB;
+    const pointsA = (race.course.points || []).filter((pt) => !(pb && pt.plan === 'B'));
+    race.course.keyPoints = keyPointsFor(pointsA, c, { planLabels: !pb });
+    let planB = null;
+    if (pb) {
+      const id = `${race.id}-planb`;
+      const bf = path.join(ctx.root, 'data', 'courses', ev.slug, `${id}.json`);
+      const bc = fs.existsSync(bf) ? readJson(bf) : null;
+      // without its own list, Plan B shows the Plan B pins (finish, plunge) from the main list
+      const pointsB = (pb.points || (race.course.points || []).filter((pt) => pt.plan === 'B' || pt.type === 'start')).map(({ plan, ...pt }) => pt);
+      pb.keyPoints = keyPointsFor(pointsB, bc);
+      pb.pending = !bc;
+      if (bc) pb.stats = { distance: `${bc.distanceMi.toFixed(2)} mi`, gain: ft(bc.gainFt), loss: ft(bc.lossFt), high: ft(bc.maxFt), steepest: `${bc.maxGradePct}%` };
+      const gpx = pb.gpx || pb.route;
+      if (gpx && !fs.existsSync(path.join(ctx.root, 'static', gpx))) pb.gpxMissing = true;
+      planB = { id, dataUrl: bc ? `/data/courses/${ev.slug}/${id}.json` : null, gpx: gpx || null, summary: pb.summary || null,
+        surfaces: pb.surfaces || [], points: pointsB };
+    }
     mapRaces.push({ id: race.id, name: race.course.mapName || race.name, dataUrl: race.course.dataUrl, gpx: race.course.gpx || race.course.route,
-      surfaces: race.course.surfaces || [], points: race.course.points || [], start: race.start || null });
+      surfaces: race.course.surfaces || [], points: pointsA, start: race.start || null, planB });
     for (const v of race.course.variants || []) {
       const id = `${race.id}-${v.id}`;
       const vf = path.join(ctx.root, 'data', 'courses', ev.slug, `${id}.json`);
@@ -152,7 +176,9 @@ function loadEvent(file, ctx) {
     }
   }
   const fp = ev.finishPlan ? { ...ev.finishPlan, currentLabel: ev.finishPlan.current ? ev.finishPlan.labels?.[ev.finishPlan.current] : null } : null;
-  ev.courseMap = mapRaces.length ? { slug: ev.slug, races: mapRaces, finishPlan: fp } : null;
+  const hasPlans = !!fp && mapRaces.some((r) => r.planB);
+  if (fp) { fp.currentIsA = fp.current === 'A'; fp.currentIsB = fp.current === 'B'; }
+  ev.courseMap = mapRaces.length ? { slug: ev.slug, races: mapRaces, finishPlan: fp, hasPlans } : null;
 
   ev.resultYears = yearKeys
     .filter((k) => (ev.years[k].timing?.raceresultEventId || archiveFor(k)) && !(ev.years[k].date > now))

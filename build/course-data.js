@@ -120,7 +120,9 @@ async function buildCourse(ev, race, src) {
     for (const race of y.races || []) {
       // a race's main route, plus any route options ("variants", e.g. a long and a short way)
       const entries = [{ race, src: race.course?.route || race.course?.gpx }]
-        .concat((race.course?.variants || []).map((v) => ({ race: { id: `${race.id}-${v.id}`, name: v.name }, src: v.route || v.gpx })));
+        .concat((race.course?.variants || []).map((v) => ({ race: { id: `${race.id}-${v.id}`, name: v.name }, src: v.route || v.gpx })))
+        // the bad-weather course ("planB"), for events with a Plan A / Plan B finish
+        .concat(race.course?.planB ? [{ race: { id: `${race.id}-planb`, name: `${race.name} (Plan B)` }, src: race.course.planB.route || race.course.planB.gpx }] : []);
       for (const { race: r, src } of entries) {
         if (!src) continue;
         try { await buildCourse(ev, r, src); } catch (e) { failed++; console.error(`  ERROR ${e.message}`); }

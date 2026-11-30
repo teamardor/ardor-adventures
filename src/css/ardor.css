@@ -439,6 +439,25 @@ img { max-width: 100%; height: auto; }
 .cmap__actions { display: flex; gap: .4rem; }
 .cmap__plan { background: var(--event-light); border-left: 4px solid var(--event-primary); padding: .6rem .9rem; border-radius: 0 .5rem .5rem 0; margin-bottom: .75rem; }
 .cmap__plan p { display: inline; margin: 0; }
+/* Plan A / Plan B switch (events with a bad-weather course) */
+.cmap__plans { margin-bottom: .75rem; }
+.cmap__plan-switch { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.cmap__plan-btn { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem .6rem; text-align: left; background: #fff; border: 2px solid #d5dbe3; border-radius: .75rem; padding: .55rem .85rem; color: var(--aa-navy); }
+.cmap__plan-btn:hover:not(:disabled) { border-color: var(--aa-navy); }
+.cmap__plan-btn.is-on { border-color: var(--event-primary); background: var(--event-light); box-shadow: 0 0 0 3px color-mix(in srgb, var(--event-primary) 25%, transparent); }
+.cmap__plan-btn:disabled { opacity: .5; cursor: not-allowed; }
+.cmap__plan-tag { font: 600 .8rem "Oswald", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--event-secondary, var(--aa-navy)); }
+.cmap__plan-name { font-weight: 600; line-height: 1.25; }
+.cmap__plan-badge { font: 600 .7rem "Oswald", sans-serif; letter-spacing: .06em; text-transform: uppercase; background: var(--aa-navy); color: #fff; border-radius: 2rem; padding: .1rem .5rem; }
+.cmap__plan-note { margin: .5rem 0 0; font-size: .95rem; }
+.cmap__pending { position: absolute; left: 50%; bottom: 1.25rem; transform: translateX(-50%); z-index: 2; width: min(92%, 30rem); background: rgba(255,255,255,.95); border: 2px dashed var(--event-primary); border-radius: .75rem; padding: .75rem 1rem; text-align: center; display: flex; flex-direction: column; gap: .15rem; box-shadow: 0 6px 20px rgba(0,26,51,.15); }
+.cmap__pending[hidden] { display: none; }
+.cmap__pending span { font-size: .9rem; color: var(--aa-muted); }
+.cmap.is-pending .cmap__profile-wrap, .cmap.is-pending .cmap__stats, .cmap.is-pending [data-cmap-fly], .cmap.is-pending .cmap__help { display: none; }
+.course__planb { margin-top: 1.5rem; padding-top: 1rem; border-top: 2px dashed #dfe5ec; }
+.course__planb-pending { color: var(--aa-muted); font-style: italic; }
+.course__planb-stats { color: var(--aa-muted); }
+@media (max-width: 575.98px) { .cmap__plan-switch { grid-template-columns: 1fr; } }
 .cmap__stage { position: relative; border-radius: var(--radius) var(--radius) 0 0; overflow: hidden; background: #dfe7ee; }
 .cmap__map { position: relative; height: min(68vh, 620px); min-height: 360px; }
 .cmap__canvas, .cmap__canvas.mapboxgl-map { position: absolute; inset: 0; } /* mapbox-gl.css sets position: relative on the container */

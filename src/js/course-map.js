@@ -25,7 +25,11 @@
   var DIRECTIONS = { start: 1, finish: 1, parking: 1, plunge: 1, restroom: 1, water: 0, aid: 0 };
   var TYPE_LABEL = { start: 'Start', finish: 'Finish', aid: 'Aid station', turnaround: 'Turnaround', restroom: 'Restrooms', plunge: 'Plunge', parking: 'Parking', water: 'Water', view: 'Viewpoint' };
 
-  var state = { race: null, data: {}, map: null, mapReady: false, is3d: false, fly: null, markers: [], cursorMi: null };
+  // state.base = the race tab; state.race = what's drawn (the race itself, or its Plan B route)
+  var state = { base: null, race: null, plan: 'A', data: {}, map: null, mapReady: false, is3d: false, fly: null, markers: [], cursorMi: null };
+  var hasPlans = !!root.querySelector('[data-cmap-plan]');
+  var defaultPlan = (cfg.finishPlan && cfg.finishPlan.current) || 'A';
+  if (hasPlans) state.plan = defaultPlan;
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---------------------------------------------------------------- helpers
@@ -33,7 +37,8 @@
   function fmtMi(mi) { return mi.toFixed(2); }
   function fmtFt(ft) { return Math.round(ft).toLocaleString() + ' ft'; }
   function race() { return state.race; }
-  function data() { return state.data[state.race.id]; }
+  function data() { return state.race && state.data[state.race.id]; }
+  function pending() { return !!(state.race && state.race.pending); }
   function surfaceAt(mi) {
     var s = (race().surfaces || []).filter(function (x) { return mi >= x.from && mi <= x.to; })[0];
     return s ? s.type : 'road';
@@ -76,12 +81,43 @@
   var tabs = root.querySelectorAll('[data-cmap-race]');
   Array.prototype.forEach.call(tabs, function (b) { b.addEventListener('click', function () { selectRace(b.dataset.cmapRace, true); }); });
 
+  // Plan B of a race, shaped like a race entry (pending = no route mapped yet)
+  function planEntry(base, plan) {
+    if (plan !== 'B' || !base.planB) return base;
+    var b = base.planB;
+    return { id: b.id, name: base.name + ' (Plan B)', dataUrl: b.dataUrl, gpx: b.gpx, surfaces: b.surfaces || [], points: b.points || [], start: base.start, pending: !b.dataUrl, plan: 'B' };
+  }
+  var planBtns = root.querySelectorAll('[data-cmap-plan]');
+  Array.prototype.forEach.call(planBtns, function (b) { b.addEventListener('click', function () { state.plan = b.dataset.cmapPlan; selectRace(state.base.id, true); }); });
+  function showPlan() {
+    var plan = state.race.plan || 'A';
+    Array.prototype.forEach.call(planBtns, function (b) {
+      var p = b.dataset.cmapPlan; b.setAttribute('aria-pressed', String(p === plan)); b.classList.toggle('is-on', p === plan);
+      b.disabled = p === 'B' && !state.base.planB;
+    });
+    Array.prototype.forEach.call(root.querySelectorAll('[data-cmap-plan-note]'), function (n) { n.hidden = n.dataset.cmapPlanNote !== plan; });
+  }
+
+  // id: a race id, or "<race>-planb" for its Plan B route
   function selectRace(id, push) {
-    var r = cfg.races.filter(function (x) { return x.id === id; })[0] || cfg.races[0];
+    var m = hasPlans && /^(.+)-planb$/.exec(id || '');
+    if (m) { id = m[1]; state.plan = 'B'; }
+    var base = cfg.races.filter(function (x) { return x.id === id; })[0] || cfg.races[0];
+    var r = planEntry(base, state.plan);
     stopFlyover();
-    state.race = r;
-    Array.prototype.forEach.call(tabs, function (b) { var on = b.dataset.cmapRace === r.id; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', String(on)); });
+    state.base = base; state.race = r;
+    Array.prototype.forEach.call(tabs, function (b) { var on = b.dataset.cmapRace === base.id; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', String(on)); });
+    if (hasPlans) showPlan();
     if (push && history.replaceState) history.replaceState(null, '', '#map-' + r.id);
+    root.classList.toggle('is-pending', !!r.pending);
+    var pend = $('.cmap__pending'); if (pend) pend.hidden = !r.pending;
+    if (r.pending) {
+      root.classList.remove('is-loading');
+      statsEl.textContent = ''; profEl.textContent = ''; tipEl.hidden = true; state.cursorMi = null;
+      renderLegend();
+      if (state.mapReady) redraw(true);
+      return Promise.resolve();
+    }
     root.classList.add('is-loading');
     var have = state.data[r.id] ? Promise.resolve(state.data[r.id]) : fetch(r.dataUrl).then(function (res) { return res.json(); }).then(function (d) { state.data[r.id] = d; return d; });
     return have.then(function () {
@@ -91,6 +127,7 @@
       if (state.mapReady) drawRoute(true);
     }).catch(function () { root.classList.remove('is-loading'); statsEl.textContent = 'Course data could not load.'; });
   }
+  function redraw(fit) { if (pending()) drawPending(fit); else if (data()) drawRoute(fit); }
 
   // ---------------------------------------------------------------- stats + legend
   function renderStats() {
@@ -102,7 +139,7 @@
   function renderLegend() {
     var lg = $('.cmap__legend'); lg.textContent = '';
     var types = {}; (race().surfaces || []).forEach(function (s) { types[s.type] = true; });
-    if (!Object.keys(types).length) types.road = true;
+    if (!Object.keys(types).length && !pending()) types.road = true;
     Object.keys(types).forEach(function (t) { var s = SURFACE[t] || [t, '#555']; var i = el('span', { class: 'cmap__key' }); var sw = el('i'); sw.style.background = s[1]; i.append(sw, document.createTextNode(s[0])); lg.append(i); });
     var seen = {};
     (race().points || []).forEach(function (p) { if (seen[p.type] || !ICONS[p.type]) return; seen[p.type] = true; var i = el('span', { class: 'cmap__key' }); i.append(iconEl(p.type, true), document.createTextNode(TYPE_LABEL[p.type] || p.type)); lg.append(i); });
@@ -219,12 +256,12 @@
         map.addLayer({ id: 'mile-labels', type: 'symbol', source: 'miles', layout: { 'text-field': ['get', 'mile'], 'text-size': 11, 'text-font': ['DIN Pro Bold', 'Arial Unicode MS Bold'], 'text-allow-overlap': true }, paint: { 'text-color': '#ffffff' } });
         map.addLayer({ id: 'cursor', type: 'circle', source: 'cursor', paint: { 'circle-radius': 8, 'circle-color': cfg.cursorColor || '#F8B400', 'circle-stroke-color': '#001a33', 'circle-stroke-width': 3 } });
         if (state.is3d) map.setTerrain({ source: 'dem', exaggeration: 1.5 });
-        if (state.mapReady && data()) { drawRoute(false); if (state.cursorMi != null) setMapCursor(state.cursorMi); }
+        if (state.mapReady) { redraw(false); if (data() && state.cursorMi != null) setMapCursor(state.cursorMi); }
       });
       map.on('load', function () {
         state.mapReady = true;
         mapEl.classList.remove('is-starting');
-        if (data()) drawRoute(true);
+        redraw(true);
         map.on('mousemove', 'route-line', function (e) { if (state.fly) return; setCursor(nearestMile(e.lngLat), 'map'); map.getCanvas().style.cursor = 'crosshair'; });
         map.on('mouseleave', 'route-line', function () { if (state.fly) return; map.getCanvas().style.cursor = ''; setCursor(null); });
         ['mousedown', 'touchstart', 'wheel'].forEach(function (t) { map.on(t, function (e) { if (state.fly && e.originalEvent && e.originalEvent.isTrusted) stopFlyover(); }); });
@@ -245,22 +282,9 @@
     map.getSource('miles').setData({ type: 'FeatureCollection', features: miles });
     // points of interest as HTML markers (icons + popups)
     state.markers.forEach(function (mk) { mk.remove(); }); state.markers = [];
-    var plan = cfg.finishPlan && cfg.finishPlan.current;
     (race().points || []).forEach(function (pt) {
       var ll = pointLngLat(pt); if (!ll) return;
-      var node = iconEl(pt.type);
-      if (pt.plan) node.classList.add(plan && plan !== pt.plan ? 'is-inactive' : 'is-plan');
-      node.setAttribute('role', 'img'); node.setAttribute('aria-label', pt.name || TYPE_LABEL[pt.type]);
-      var html = el('div', { class: 'cmap__pop' });
-      html.append(el('strong', null, pt.name || TYPE_LABEL[pt.type]));
-      var mi = pointMile(pt); if (mi != null && pt.plan !== 'B') html.append(el('span', null, 'Mile ' + fmtMi(mi)));
-      if (pt.note) html.append(el('p', null, pt.note));
-      if (DIRECTIONS[pt.type]) {
-        var a = el('a', { href: 'https://www.google.com/maps/dir/?api=1&destination=' + ll[1].toFixed(6) + ',' + ll[0].toFixed(6), target: '_blank', rel: 'noopener' }, 'Directions (Google Maps)');
-        a.className = 'cmap__dir'; html.append(a);
-      }
-      var popup = new window.mapboxgl.Popup({ offset: 16, closeButton: false }).setDOMContent(html);
-      state.markers.push(new window.mapboxgl.Marker({ element: node }).setLngLat(ll).setPopup(popup).addTo(map));
+      state.markers.push(addMarker(pt, ll));
     });
     if (fit) {
       var b = new window.mapboxgl.LngLatBounds();
@@ -268,6 +292,34 @@
       (race().points || []).forEach(function (pt) { var ll = pointLngLat(pt); if (ll) b.extend(ll); });
       map.fitBounds(b, { padding: { top: 50, bottom: 50, left: 40, right: 60 }, duration: reduceMotion ? 0 : 800, pitch: state.is3d ? 55 : 0, maxZoom: 16 });
     }
+  }
+  // Plan B with no route yet: just the pins that have their own position (finish, plunge)
+  function drawPending(fit) {
+    var map = state.map, empty = { type: 'FeatureCollection', features: [] };
+    map.getSource('route').setData(empty); map.getSource('miles').setData(empty); map.getSource('cursor').setData(empty);
+    state.markers.forEach(function (mk) { mk.remove(); }); state.markers = [];
+    var pins = (race().points || []).filter(function (pt) { return pt.lng != null && pt.lat != null; });
+    pins.forEach(function (pt) { state.markers.push(addMarker(pt, [pt.lng, pt.lat])); });
+    if (!fit || !pins.length) return;
+    var b = new window.mapboxgl.LngLatBounds(); pins.forEach(function (pt) { b.extend([pt.lng, pt.lat]); });
+    map.fitBounds(b, { padding: 80, duration: reduceMotion ? 0 : 800, pitch: state.is3d ? 55 : 0, maxZoom: 15 });
+  }
+  function addMarker(pt, ll) {
+    var plan = cfg.finishPlan && cfg.finishPlan.current;
+    var node = iconEl(pt.type);
+    if (pt.plan) node.classList.add(plan && plan !== pt.plan ? 'is-inactive' : 'is-plan');
+    node.setAttribute('role', 'img'); node.setAttribute('aria-label', pt.name || TYPE_LABEL[pt.type]);
+    var html = el('div', { class: 'cmap__pop' });
+    html.append(el('strong', null, pt.name || TYPE_LABEL[pt.type]));
+    var mi = data() ? pointMile(pt) : null;
+    if (mi != null && pt.plan !== 'B') html.append(el('span', null, 'Mile ' + fmtMi(mi)));
+    if (pt.note) html.append(el('p', null, pt.note));
+    if (DIRECTIONS[pt.type]) {
+      var a = el('a', { href: 'https://www.google.com/maps/dir/?api=1&destination=' + ll[1].toFixed(6) + ',' + ll[0].toFixed(6), target: '_blank', rel: 'noopener' }, 'Directions (Google Maps)');
+      a.className = 'cmap__dir'; html.append(a);
+    }
+    var popup = new window.mapboxgl.Popup({ offset: 16, closeButton: false }).setDOMContent(html);
+    return new window.mapboxgl.Marker({ element: node }).setLngLat(ll).setPopup(popup).addTo(state.map);
   }
   function nearestMile(lngLat) {
     var c = data().coords, best = 0, bd = Infinity, k = Math.cos(lngLat.lat * Math.PI / 180);
@@ -397,12 +449,17 @@
     var a = e.target.closest && e.target.closest('[data-cmap-jump]');
     if (!a) return;
     e.preventDefault();
+    if (hasPlans && !/-planb$/.test(a.dataset.cmapJump)) state.plan = 'A';
     selectRace(a.dataset.cmapJump, true);
     root.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
   });
 
   // ---------------------------------------------------------------- go
-  window.addEventListener('hashchange', function () { var h = (location.hash.match(/^#map-(.+)$/) || [])[1]; if (h && (!state.race || h !== state.race.id)) selectRace(h, false); });
+  window.addEventListener('hashchange', function () {
+    var h = (location.hash.match(/^#map-(.+)$/) || [])[1]; if (!h || (state.race && h === state.race.id)) return;
+    if (hasPlans && !/-planb$/.test(h)) state.plan = defaultPlan;
+    selectRace(h, false);
+  });
   var first = (location.hash.match(/^#map-(.+)$/) || [])[1];
   selectRace(first || cfg.races[0].id, false);
   if ('IntersectionObserver' in window) {

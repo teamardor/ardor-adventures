@@ -357,7 +357,10 @@
                 "lat": 44.61963,
                 "note": "Old boat ramp at South Beach Marina, used if wind or surf make the ocean unsafe (as in 2026)."
               }
-            ]
+            ],
+            "planB": {
+              "summary": "Used if wind or surf make the ocean unsafe: the finish and plunge move to the old boat ramp at South Beach Marina, with no sand."
+            }
           },
           "start": "09:00",
           "price": 85
@@ -442,7 +445,10 @@
                 "lat": 44.61963,
                 "note": "Old boat ramp at South Beach Marina, used if wind or surf make the ocean unsafe (as in 2026)."
               }
-            ]
+            ],
+            "planB": {
+              "summary": "Used if wind or surf make the ocean unsafe: the finish and plunge move to the old boat ramp at South Beach Marina, with no sand."
+            }
           },
           "start": "09:20",
           "price": 60,
@@ -506,7 +512,10 @@
                 "lat": 44.61963,
                 "note": "Old boat ramp at South Beach Marina, used if wind or surf make the ocean unsafe (as in 2026)."
               }
-            ]
+            ],
+            "planB": {
+              "summary": "Used if wind or surf make the ocean unsafe: the finish and plunge move to the old boat ramp at South Beach Marina, with no sand."
+            }
           },
           "start": "09:30",
           "price": 55,
@@ -573,7 +582,7 @@
   },
   "finishPlan": {
     "current": null,
-    "note": "**Plan A** (shown on the map) finishes at the Pacific shoreline. **Plan B**, used if wind or surf make the ocean unsafe, moves the finish and plunge to the old boat ramp at South Beach Marina. We confirm the plan during race week.",
+    "note": "**Plan A** finishes at the Pacific shoreline. **Plan B**, used if wind or surf make the ocean unsafe, moves the finish and plunge to the old boat ramp at South Beach Marina. Switch between them on the map; we confirm the plan during race week.",
     "labels": {
       "A": "Pacific shoreline",
       "B": "South Beach Marina old boat ramp"
