@@ -37,14 +37,13 @@
       "url": "/results/"
     },
     {
+      "label": "Team Ardor",
+      "url": "/community/team-ardor/"
+    },
+    {
       "label": "Community",
       "url": "/community/",
       "children": [
-        {
-          "label": "Team Ardor",
-          "url": "/community/team-ardor/",
-          "text": "Run and race together"
-        },
         {
           "label": "Rogue Seals",
           "url": "/community/rogue-seals/",
@@ -187,6 +186,10 @@
     {
       "from": "/results/index-old.html",
       "to": "/results/"
+    },
+    {
+      "from": "/team",
+      "to": "/community/team-ardor/"
     }
   ],
   "linkCheckIgnore": [

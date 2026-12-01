@@ -2,17 +2,149 @@
   "teamArdor": {
     "facebookUrl": "https://www.facebook.com/groups/teamardor",
     "runs": [
-      { "day": "Monday", "time": "17:30", "label": "Run" },
-      { "day": "Wednesday", "time": "17:30", "label": "Run" },
-      { "day": "Thursday", "time": "17:30", "label": "Run" },
-      { "day": "Saturday", "time": "09:00", "label": "Long run" },
-      { "day": "Sunday", "time": "09:00", "label": "Run, then the 10:00 AM Rogue Seals plunge" }
+      {
+        "id": "monday",
+        "name": "Motivational Monday",
+        "day": "Monday",
+        "time": "17:30",
+        "distance": "3 to 5 miles",
+        "firstRun": true,
+        "spots": [
+          {
+            "name": "Yaquina Bay Lighthouse",
+            "detail": "Corner of SW Elizabeth St & SW Government St",
+            "mapUrl": "https://www.google.com/maps/search/?api=1&query=SW+Elizabeth+St+%26+SW+Government+St,+Newport,+OR"
+          }
+        ]
+      },
+      {
+        "id": "wednesday",
+        "name": "Wednesday run",
+        "day": "Wednesday",
+        "time": "17:30",
+        "distance": "3 to 5 miles",
+        "firstRun": true,
+        "spots": [
+          {
+            "name": "Under the Yaquina Bay Bridge",
+            "mapUrl": "https://www.google.com/maps/search/?api=1&query=Yaquina+Bay+Bridge,+Newport,+OR",
+            "season": "Winter"
+          }
+        ]
+      },
+      {
+        "id": "thursday",
+        "name": "Thirsty Thursday",
+        "day": "Thursday",
+        "time": "17:30",
+        "distance": "3 to 5 miles",
+        "firstRun": true,
+        "spots": [
+          {
+            "name": "Big Creek",
+            "detail": "Corner of NE Harney St & NE Big Creek Rd",
+            "mapUrl": "https://www.google.com/maps/search/?api=1&query=NE+Harney+St+%26+NE+Big+Creek+Rd,+Newport,+OR",
+            "season": "Winter"
+          },
+          {
+            "name": "Wilder Gate",
+            "mapUrl": "https://www.google.com/maps/search/?api=1&query=Wilder,+Newport,+OR",
+            "season": "Rest of the year"
+          }
+        ]
+      },
+      {
+        "id": "saturday",
+        "name": "Saturday long run",
+        "day": "Saturday",
+        "time": "09:00",
+        "distance": "4 to 15 miles",
+        "text": "The long run for some, a regular run for others. Pick your distance.",
+        "spots": [
+          {
+            "name": "Wilder Gate",
+            "mapUrl": "https://www.google.com/maps/search/?api=1&query=Wilder,+Newport,+OR"
+          }
+        ]
+      },
+      {
+        "id": "sunday",
+        "name": "Sunday run & plunge",
+        "day": "Sunday",
+        "time": "09:00",
+        "distance": "about 50 minutes",
+        "text": "Then join the non-runners for the **10:00 AM Rogue Seals plunge**. Plunging is optional.",
+        "spots": [
+          {
+            "name": "Under the Yaquina Bay Bridge",
+            "mapUrl": "https://www.google.com/maps/search/?api=1&query=Yaquina+Bay+Bridge,+Newport,+OR"
+          }
+        ]
+      }
     ],
     "perks": [
       "Earn **race credit** by volunteering at events",
       "Redeem credit for race entries or official Ardor swag",
       "Early access to group events and challenges",
       "An inclusive, fun-loving running community"
+    ],
+    "promises": [
+      {
+        "title": "Always free",
+        "text": "No dues, no sign-up. Just show up."
+      },
+      {
+        "title": "Nobody runs alone",
+        "text": "We run together. When some head off for extra miles, someone always stays with the group."
+      },
+      {
+        "title": "Every pace",
+        "text": "Most runs are 3 to 5 miles, depending on who shows up. Walk breaks are fine."
+      },
+      {
+        "title": "Dogs welcome",
+        "text": "Bring your four-legged running buddy."
+      }
+    ],
+    "firstRun": [
+      {
+        "title": "Pick a run",
+        "text": "Monday, Wednesday or Thursday evenings are the easiest place to start: 3 to 5 miles, all together."
+      },
+      {
+        "title": "Show up a few minutes early",
+        "text": "Look for the group at the meeting spot and tell us it’s your first time. We’ll introduce you."
+      },
+      {
+        "title": "Run your pace",
+        "text": "We stay together, and someone always stays with the group. No one gets left behind."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Do I have to be fast?",
+        "a": "No. We run together at a pace that works for the group, and someone always stays back with anyone who wants to go slower or shorter."
+      },
+      {
+        "q": "Does it cost anything?",
+        "a": "No. Team Ardor runs are free, and you don’t need to sign up."
+      },
+      {
+        "q": "What if I can’t run the whole way?",
+        "a": "Walk breaks are normal, and someone always stays with the group, so you're never on your own."
+      },
+      {
+        "q": "Can I bring my dog?",
+        "a": "Yes, our runs are dog friendly."
+      },
+      {
+        "q": "What do I bring?",
+        "a": "Running shoes, layers for the coast weather, and a light for the winter evening runs."
+      },
+      {
+        "q": "How do I hear about changes?",
+        "a": "Check this page and the Team Ardor calendar. Text updates are coming soon."
+      }
     ]
   },
   "rogueSeals": {
@@ -26,18 +158,59 @@
     ]
   },
   "volunteerRoles": [
-    { "title": "Setup Crew", "text": "Arrive early to set up tents, water stations, and signage." },
-    { "title": "Aid Station", "text": "Pass out water and energy drinks to runners." },
-    { "title": "Cheer Squad", "text": "Encourage runners along the course with enthusiasm!" },
-    { "title": "Course Marshals", "text": "Direct runners and keep them on the correct course." },
-    { "title": "Finish Line", "text": "Hand out medals and hydrate finishers." },
-    { "title": "Photographers", "text": "Capture key race moments for social media." },
-    { "title": "Course Sweepers", "text": "Make sure every runner completes the course safely." },
-    { "title": "Teardown", "text": "Help break down the event area after the race." }
+    {
+      "title": "Setup Crew",
+      "text": "Arrive early to set up tents, water stations, and signage."
+    },
+    {
+      "title": "Aid Station",
+      "text": "Pass out water and energy drinks to runners."
+    },
+    {
+      "title": "Cheer Squad",
+      "text": "Encourage runners along the course with enthusiasm!"
+    },
+    {
+      "title": "Course Marshals",
+      "text": "Direct runners and keep them on the correct course."
+    },
+    {
+      "title": "Finish Line",
+      "text": "Hand out medals and hydrate finishers."
+    },
+    {
+      "title": "Photographers",
+      "text": "Capture key race moments for social media."
+    },
+    {
+      "title": "Course Sweepers",
+      "text": "Make sure every runner completes the course safely."
+    },
+    {
+      "title": "Teardown",
+      "text": "Help break down the event area after the race."
+    }
   ],
   "partners": {
-    "High School Teams": ["Newport HS XC Team", "Newport High Swim Team", "Newport High Band", "Newport High Cheer"],
-    "Schools": ["Sam Case Elementary", "Neskowin Valley School", "Taft High School"],
-    "Community Organizations": ["Newport Food Pantry", "Food Share of Lincoln County", "Lincoln County Animal Shelter", "My Sister's Place", "Shangri-La Newport", "South Beach Church", "Newport Pride Oregon"]
+    "High School Teams": [
+      "Newport HS XC Team",
+      "Newport High Swim Team",
+      "Newport High Band",
+      "Newport High Cheer"
+    ],
+    "Schools": [
+      "Sam Case Elementary",
+      "Neskowin Valley School",
+      "Taft High School"
+    ],
+    "Community Organizations": [
+      "Newport Food Pantry",
+      "Food Share of Lincoln County",
+      "Lincoln County Animal Shelter",
+      "My Sister's Place",
+      "Shangri-La Newport",
+      "South Beach Church",
+      "Newport Pride Oregon"
+    ]
   }
 }

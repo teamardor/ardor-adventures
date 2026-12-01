@@ -1,30 +1,70 @@
-<!-- {"title": "Team Ardor | Ardor Adventures", "heading": "Team Ardor", "eyebrow": "Our running community", "subheading": "Run together. Race together. Make a difference together.", "hero": "/events/resolution-run/assets/images/carousel/3.jpg", "ctaTitle": "Come run with us", "ctaText": "No sign-up, no fees: just show up to a group run. New faces are always welcome.", "ctaLabel": "Join the Facebook group", "ctaUrl": "https://www.facebook.com/groups/teamardor"} -->
+<!-- {"title": "Team Ardor: Free Group Runs in Newport, Oregon | Ardor Adventures", "description": "Team Ardor is Newport's free, dog-friendly running group. Group runs five days a week, 3 to 15 miles, every pace welcome and nobody runs alone.", "heading": "Come run with us", "eyebrow": "Team Ardor", "subheading": "Free group runs in Newport, five days a week. Every pace is welcome, and nobody runs alone.", "hero": "/events/resolution-run/assets/images/carousel/3.jpg", "heroButtons": [{"label": "See this week's runs", "url": "#runs"}, {"label": "Your first run", "url": "#first-run"}], "ctaTitle": "See you at the next run", "ctaText": "No sign-up, no fees: just show up. New faces are always welcome.", "ctaLabel": "Find a run", "ctaUrl": "#runs"} -->
 {{> page-hero}}
+{{#with data.community.teamArdor}}
 
 <section class="section">
   <div class="container">
     <div class="row g-4 g-lg-5 align-items-center">
       <div class="col-lg-6">
-        <p class="eyebrow">What is Team Ardor?</p>
-        <h2 class="section-title">A crew for every pace</h2>
-        <p class="lead-copy">Team Ardor is our community running group: a welcoming crew of runners of all paces who train together, support local races and give back.</p>
-        <p>We meet several times a week for group runs, and we build community by volunteering at Ardor Adventures events, often alongside local nonprofits and charity partners.</p>
-        <a class="btn btn-event" href="{{data.community.teamArdor.facebookUrl}}" target="_blank" rel="noopener">Join our Facebook group</a>
+        <p class="eyebrow">Never run with a group?</p>
+        <h2 class="section-title">You're exactly who we're hoping to meet</h2>
+        <p class="lead-copy">Team Ardor is Newport's community running crew. Some of us race, some of us are just getting started, and most of us are here for the company.</p>
+        <p>We meet five days a week, run together and look out for each other. On race days you'll find us volunteering at Ardor Adventures events, often alongside local nonprofits.</p>
       </div>
-      <div class="col-lg-6"><img class="split-photo" src="/events/resolution-run/assets/images/carousel/3.jpg" alt="Two runners on a forest path" loading="lazy"></div>
+      <div class="col-lg-6">
+        <ul class="promises">
+          {{#each promises}}<li><strong>{{title}}</strong><span>{{md text}}</span></li>{{/each}}
+        </ul>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="section section--tint">
+<section class="section section--tint" id="runs">
   <div class="container">
-    <h2 class="section-title text-center">Weekly group runs</h2>
-    <div class="day-cards">
-      {{#each data.community.teamArdor.runs}}
-      <div class="day-card"><span class="day-card__day">{{day}}</span><strong>{{time time}}</strong><span>{{label}}</span></div>
+    <p class="eyebrow text-center">Every week</p>
+    <h2 class="section-title text-center">Group runs</h2>
+    <div class="run-cards">
+      {{#each runs}}
+      <article class="run-card{{#if firstRun}} is-first{{/if}}" id="run-{{id}}">
+        <header>
+          <span class="run-card__day">{{day}}</span>
+          <h3>{{name}}</h3>
+          {{#if firstRun}}<span class="run-card__badge">Great first run</span>{{/if}}
+        </header>
+        <p class="run-card__when"><strong>{{time time}}</strong> · {{distance}}</p>
+        {{#if text}}<p class="run-card__text">{{md text}}</p>{{/if}}
+        <ul class="run-card__spots">
+          {{#each spots}}<li>{{#if season}}<span class="run-card__season">{{season}}</span>{{/if}}<a href="{{mapUrl}}" target="_blank" rel="noopener">{{name}}</a>{{#if detail}}<small>{{detail}}</small>{{/if}}</li>{{/each}}
+        </ul>
+      </article>
       {{/each}}
     </div>
-    <p class="text-center mt-3 text-body-secondary">Meeting spots and any changes are posted in the <a href="{{data.community.teamArdor.facebookUrl}}" target="_blank" rel="noopener">Facebook group</a>.</p>
+    <p class="text-center mt-4 text-body-secondary">Plans can change with the weather. Check the Team Ardor calendar before you head out; text updates are coming soon.</p>
+  </div>
+</section>
+
+<section class="section" id="first-run">
+  <div class="container">
+    <p class="eyebrow text-center">Your first run</p>
+    <h2 class="section-title text-center">Three easy steps</h2>
+    <ol class="steps">
+      {{#each firstRun}}<li><h3 class="h5">{{title}}</h3><p class="mb-0">{{md text}}</p></li>{{/each}}
+    </ol>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="container narrow">
+    <h2 class="section-title text-center">Questions newcomers ask</h2>
+    <div class="accordion" id="team-faq">
+      {{#each faq}}
+      <div class="accordion-item">
+        <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#team-faq-{{@index}}" aria-expanded="false" aria-controls="team-faq-{{@index}}">{{q}}</button></h3>
+        <div id="team-faq-{{@index}}" class="accordion-collapse collapse" data-bs-parent="#team-faq"><div class="accordion-body">{{md a}}</div></div>
+      </div>
+      {{/each}}
+    </div>
   </div>
 </section>
 
@@ -32,17 +72,19 @@
   <div class="container">
     <div class="row g-4 g-lg-5 align-items-center">
       <div class="col-lg-6 order-lg-2">
-        <p class="eyebrow">Why join</p>
+        <p class="eyebrow">More than running</p>
         <h2 class="section-title">Perks of being on the team</h2>
-        <ul class="ticks">{{#each data.community.teamArdor.perks}}<li>{{md this}}</li>{{/each}}</ul>
+        <ul class="ticks">{{#each perks}}<li>{{md this}}</li>{{/each}}</ul>
         <div class="d-flex flex-wrap gap-2 mt-4">
           <a class="btn btn-navy" href="/get-involved/volunteer/">Volunteer &amp; earn credit</a>
           <a class="btn btn-outline-dark" href="/community/rogue-seals/">Meet the Rogue Seals</a>
+          <a class="btn btn-outline-dark" href="{{facebookUrl}}" target="_blank" rel="noopener">Facebook group</a>
         </div>
       </div>
-      <div class="col-lg-6 order-lg-1"><img class="split-photo" src="/assets/images/community/rogue-seals-2.jpg" alt="Rogue Seals at Nye Beach" loading="lazy"></div>
+      <div class="col-lg-6 order-lg-1"><img class="split-photo" src="/assets/images/community/rogue-seals-2.jpg" alt="Team Ardor and Rogue Seals at Nye Beach" loading="lazy"></div>
     </div>
   </div>
 </section>
+{{/with}}
 
 {{> cta-band}}
