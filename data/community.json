@@ -38,7 +38,7 @@
           {
             "name": "Under the Yaquina Bay Bridge",
             "mapUrl": "https://www.google.com/maps/search/?api=1&query=Yaquina+Bay+Bridge,+Newport,+OR",
-            "season": "Winter"
+            "season": "November to mid-March"
           }
         ]
       },
@@ -54,12 +54,12 @@
             "name": "Big Creek",
             "detail": "Corner of NE Harney St & NE Big Creek Rd",
             "mapUrl": "https://www.google.com/maps/search/?api=1&query=NE+Harney+St+%26+NE+Big+Creek+Rd,+Newport,+OR",
-            "season": "Winter"
+            "season": "November to mid-March"
           },
           {
             "name": "Wilder Gate",
             "mapUrl": "https://www.google.com/maps/search/?api=1&query=Wilder,+Newport,+OR",
-            "season": "Rest of the year"
+            "season": "Mid-March to October"
           }
         ]
       },
