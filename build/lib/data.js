@@ -45,7 +45,7 @@ function summarize(archive) {
     const mark = (r) => (race.timed && r.miles != null ? `${r.miles} mi` : r.time);
     const byGender = (g) => placed.filter((r) => r.gender === g)
       .sort((a, b) => (a.genderPlace || a.place) - (b.genderPlace || b.place)).slice(0, 3)
-      .map((r, i) => ({ pos: i + 1, name: r.name, time: mark(r), city: r.city }));
+      .map((r, i) => ({ pos: r.genderPlace || i + 1, name: r.name, time: mark(r), city: r.city }));
     const women = byGender('F'), men = byGender('M');
     const overall = women.length || men.length ? [] : placed.slice(0, 3).map((r, i) => ({ pos: i + 1, name: r.name, time: mark(r), city: r.city }));
     return {
@@ -198,6 +198,7 @@ function loadEvent(file, ctx) {
       };
       // Full rows stay out of JSON.stringify (manifest, events.json); the build reads them directly
       Object.defineProperty(ry, 'archiveData', { value: archive || undefined, enumerable: false });
+      for (const race of archive?.races || []) Object.defineProperty(race, 'hasSplits', { value: race.results.some((r) => r.splits?.length), enumerable: false });
       return ry;
     });
   ev.status = computeStatus(ev, y, now);

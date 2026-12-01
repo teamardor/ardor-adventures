@@ -47,8 +47,8 @@
       <h3 class="h5">{{name}} <span class="archive-race__count">{{finishers}} finished{{#if lapMiles}} · {{lapMiles}}-mile lap{{/if}}</span></h3>
       <div class="table-responsive">
         <table class="table table-sm archive-table">
-          <thead><tr><th scope="col">Place</th><th scope="col">Bib</th><th scope="col">Name</th><th scope="col">Gender</th><th scope="col">Age</th>{{#if timed}}<th scope="col">Laps</th><th scope="col">Miles</th><th scope="col">Last lap</th>{{else}}<th scope="col">City</th><th scope="col">Time</th><th scope="col">Pace</th>{{/if}}</tr></thead>
-          <tbody>{{#each results}}<tr><td>{{place}}</td><td>{{bib}}</td><td>{{name}}</td><td>{{gender}}{{#if genderPlace}} <span class="archive-table__gp">({{genderPlace}})</span>{{/if}}</td><td>{{age}}</td>{{#if ../timed}}<td>{{laps}}</td><td>{{miles}}</td><td>{{time}}</td>{{else}}<td>{{city}}</td><td>{{time}}</td><td>{{pace}}</td>{{/if}}</tr>{{/each}}</tbody>
+          <thead><tr><th scope="col">Place</th><th scope="col">Bib</th><th scope="col">Name</th><th scope="col">Gender</th><th scope="col">Age</th>{{#if timed}}<th scope="col">Laps</th><th scope="col">Miles</th><th scope="col">Last lap</th>{{#if hasSplits}}<th scope="col">Splits</th>{{/if}}{{else}}<th scope="col">City</th><th scope="col">Time</th><th scope="col">Pace</th>{{/if}}</tr></thead>
+          <tbody>{{#each results}}<tr><td>{{place}}</td><td>{{bib}}</td><td>{{name}}</td><td>{{gender}}{{#if genderPlace}} <span class="archive-table__gp">({{genderPlace}})</span>{{/if}}</td><td>{{age}}</td>{{#if ../timed}}<td>{{laps}}</td><td>{{miles}}</td><td>{{time}}</td>{{#if ../hasSplits}}<td>{{#if splits}}<details class="splits"><summary>View</summary><table class="splits__table"><thead><tr><th scope="col">Lap</th><th scope="col">Miles</th><th scope="col">Lap time</th><th scope="col">Elapsed</th></tr></thead><tbody>{{#each splits}}<tr><td>{{lap}}</td><td>{{miles}}</td><td>{{lapTime}}</td><td>{{time}}</td></tr>{{/each}}</tbody></table></details>{{/if}}</td>{{/if}}{{else}}<td>{{city}}</td><td>{{time}}</td><td>{{pace}}</td>{{/if}}</tr>{{/each}}</tbody>
         </table>
       </div>
     </section>
