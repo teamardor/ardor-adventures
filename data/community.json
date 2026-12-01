@@ -1,6 +1,7 @@
 {
   "teamArdor": {
     "facebookUrl": "https://www.facebook.com/groups/teamardor",
+    "stravaUrl": null,
     "runs": [
       {
         "id": "monday",
@@ -83,8 +84,7 @@
       }
     ],
     "perks": [
-      "Earn **race credit** by volunteering at events",
-      "Redeem credit for race entries or official Ardor swag",
+      "**Run our races for free.** Volunteer at an Ardor Adventures event and earn race credit toward your next entry or official Ardor swag. Totally optional.",
       "Early access to group events and challenges",
       "An inclusive, fun-loving running community"
     ],
@@ -128,6 +128,10 @@
       {
         "q": "Does it cost anything?",
         "a": "No. Team Ardor runs are free, and you don’t need to sign up."
+      },
+      {
+        "q": "Do I have to volunteer at races?",
+        "a": "No. Plenty of our runners never volunteer. If you’d like to, it’s an easy way to earn race credit and run Ardor Adventures races for free."
       },
       {
         "q": "What if I can’t run the whole way?",
