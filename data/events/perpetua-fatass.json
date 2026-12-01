@@ -255,7 +255,10 @@
             }
           ]
         }
-      ]
+      ],
+      "timing": {
+        "raceresultEventId": 420625
+      }
     }
   },
   "image": "/assets/images/events/perpetua-fatass.jpg",
