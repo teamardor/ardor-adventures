@@ -37,8 +37,9 @@
         "spots": [
           {
             "name": "Under the Yaquina Bay Bridge",
-            "mapUrl": "https://www.google.com/maps/search/?api=1&query=Yaquina+Bay+Bridge,+Newport,+OR",
-            "season": "November to mid-March"
+            "mapUrl": "https://www.google.com/maps/search/?api=1&query=110+SW+26th+St%2C+Newport%2C+OR+97365",
+            "season": "November to mid-March",
+            "detail": "South Beach side, 110 SW 26th St"
           }
         ]
       },
@@ -53,13 +54,14 @@
           {
             "name": "Big Creek",
             "detail": "Corner of NE Harney St & NE Big Creek Rd",
-            "mapUrl": "https://www.google.com/maps/search/?api=1&query=NE+Harney+St+%26+NE+Big+Creek+Rd,+Newport,+OR",
+            "mapUrl": "https://maps.app.goo.gl/RBDcd1yyWTPP9UMu8",
             "season": "November to mid-March"
           },
           {
             "name": "Wilder Gate",
-            "mapUrl": "https://www.google.com/maps/search/?api=1&query=Wilder,+Newport,+OR",
-            "season": "Mid-March to October"
+            "mapUrl": "https://www.google.com/maps/search/?api=1&query=Wilder+Dog+Park%2C+400+SE+College+Way%2C+Newport%2C+OR+97366",
+            "season": "Mid-March to October",
+            "detail": "By the Wilder Dog Park, 400 SE College Way"
           }
         ]
       },
@@ -73,7 +75,8 @@
         "spots": [
           {
             "name": "Wilder Gate",
-            "mapUrl": "https://www.google.com/maps/search/?api=1&query=Wilder,+Newport,+OR"
+            "mapUrl": "https://www.google.com/maps/search/?api=1&query=Wilder+Dog+Park%2C+400+SE+College+Way%2C+Newport%2C+OR+97366",
+            "detail": "By the Wilder Dog Park, 400 SE College Way"
           }
         ]
       },
@@ -87,7 +90,8 @@
         "spots": [
           {
             "name": "Under the Yaquina Bay Bridge",
-            "mapUrl": "https://www.google.com/maps/search/?api=1&query=Yaquina+Bay+Bridge,+Newport,+OR"
+            "mapUrl": "https://www.google.com/maps/search/?api=1&query=Newport+Marina+Boat+Ramp%2C+Newport%2C+OR+97366",
+            "detail": "South Beach Marina boat ramp"
           }
         ]
       }
