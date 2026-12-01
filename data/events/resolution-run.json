@@ -273,7 +273,9 @@
         "note": "Finisher medal included. Race shirt is an optional $15 add-on until December 14, 2026.",
         "shirtDeadline": "2026-12-14"
       },
-      "timing": {},
+      "timing": {
+        "raceresultEventId": 420623
+      },
       "races": [
         {
           "id": "half",
