@@ -752,6 +752,10 @@ img { max-width: 100%; height: auto; }
 .promises strong { font: 600 1.15rem "Oswald", sans-serif; color: var(--aa-navy); text-transform: uppercase; letter-spacing: .03em; }
 .promises span { font-size: .95rem; }
 @media (max-width: 575.98px) { .promises { grid-template-columns: 1fr; } }
+.cal-embed { border-radius: var(--radius); overflow: hidden; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); background: #fff; }
+.cal-embed iframe { display: block; width: 100%; height: 520px; border: 0; }
+.strava-widgets { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; align-items: flex-start; }
+.strava-widgets iframe { border: 0; border-radius: .5rem; background: #fff; max-width: 100%; }
 .run-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
 .run-card { background: #fff; border-radius: var(--radius); padding: 1.25rem; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); border-top: 5px solid var(--aa-navy); display: flex; flex-direction: column; gap: .5rem; }
 .run-card.is-first { border-top-color: var(--aa-gold); }

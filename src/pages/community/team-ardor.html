@@ -40,9 +40,30 @@
       </article>
       {{/each}}
     </div>
-    <p class="text-center mt-4 text-body-secondary">Plans can change with the weather. Check the Team Ardor calendar before you head out; text updates are coming soon.</p>
+    <p class="text-center mt-4 text-body-secondary">Plans can change with the weather. Check the <a href="#calendar">Team Ardor calendar</a> before you head out; text updates are coming soon.</p>
   </div>
 </section>
+
+{{#if calendar}}
+<section class="section" id="calendar">
+  <div class="container">
+    <div class="row g-4 g-lg-5 align-items-start">
+      <div class="col-lg-4">
+        <p class="eyebrow">Calendar</p>
+        <h2 class="section-title">What's coming up</h2>
+        <p>Group runs, changes and Team Ardor get-togethers. Subscribe once and they'll show up on your phone, including any last-minute changes.</p>
+        <div class="d-flex flex-column gap-2 align-items-start">
+          <a class="btn btn-navy" href="{{calendar.googleUrl}}" target="_blank" rel="noopener">Add to Google Calendar</a>
+          <a class="btn btn-outline-dark" href="{{calendar.icsUrl}}">Subscribe on iPhone or Outlook</a>
+        </div>
+      </div>
+      <div class="col-lg-8">
+        <div class="cal-embed"><iframe src="{{calendar.embedUrl}}" title="Team Ardor calendar" loading="lazy"></iframe></div>
+      </div>
+    </div>
+  </div>
+</section>
+{{/if}}
 
 <section class="section" id="first-run">
   <div class="container">
@@ -67,6 +88,27 @@
     </div>
   </div>
 </section>
+
+{{#if strava}}
+<section class="section section--tint" id="strava">
+  <div class="container">
+    <div class="row g-4 g-lg-5 align-items-center">
+      <div class="col-lg-5">
+        <p class="eyebrow">Team Ardor on Strava</p>
+        <h2 class="section-title">Log your miles with the club</h2>
+        <p>Join our Strava club to see who ran this week, cheer each other on and keep the miles going between group runs.</p>
+        <a class="btn btn-event" href="{{stravaUrl}}" target="_blank" rel="noopener">Join the Strava club</a>
+      </div>
+      <div class="col-lg-7">
+        <div class="strava-widgets">
+          <iframe src="{{strava.summaryWidget}}" title="Team Ardor Strava club this week" height="160" width="300" loading="lazy" scrolling="no"></iframe>
+          <iframe src="{{strava.activityWidget}}" title="Latest Team Ardor activities on Strava" height="454" width="300" loading="lazy" scrolling="no"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{{/if}}
 
 <section class="section">
   <div class="container">

@@ -1,7 +1,16 @@
 {
   "teamArdor": {
     "facebookUrl": "https://www.facebook.com/groups/teamardor",
-    "stravaUrl": null,
+    "stravaUrl": "https://www.strava.com/clubs/teamardor",
+    "strava": {
+      "summaryWidget": "https://www.strava.com/clubs/255860/latest-rides/b469ef7c6fbec94589ddeddfaf883d871ce99163?show_rides=false",
+      "activityWidget": "https://www.strava.com/clubs/255860/latest-rides/b469ef7c6fbec94589ddeddfaf883d871ce99163?show_rides=true"
+    },
+    "calendar": {
+      "embedUrl": "https://calendar.google.com/calendar/embed?src=teamardor%40ardoradventures.com&ctz=America%2FLos_Angeles&mode=AGENDA&showTitle=0&showPrint=0&showTabs=1&showCalendars=0&showTz=0",
+      "googleUrl": "https://calendar.google.com/calendar/u/0?cid=dGVhbWFyZG9yQGFyZG9yYWR2ZW50dXJlcy5jb20",
+      "icsUrl": "webcal://calendar.google.com/calendar/ical/teamardor%40ardoradventures.com/public/basic.ics"
+    },
     "runs": [
       {
         "id": "monday",
@@ -147,7 +156,7 @@
       },
       {
         "q": "How do I hear about changes?",
-        "a": "Check this page and the Team Ardor calendar. Text updates are coming soon."
+        "a": "Check the Team Ardor calendar on this page, or subscribe to it on your phone so changes show up automatically. Text updates are coming soon."
       }
     ]
   },
