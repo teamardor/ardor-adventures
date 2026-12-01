@@ -36,11 +36,24 @@
     <h2 class="section-title h4 mt-5">Full results</h2>
     {{/if}}
 
-    <p class="results-tip">Pick a race and list, search by name or bib, and tap <strong>⋯</strong> on a row for the finisher certificate.</p>
     {{#if raceresultEventId}}
+    <p class="results-tip">Pick a race and list, search by name or bib, and tap <strong>⋯</strong> on a row for the finisher certificate.</p>
     <div class="rr-box" data-rr-event="{{raceresultEventId}}" data-rr-view="results"><p class="rr-loading">Loading results…</p></div>
     <p class="small text-body-secondary mt-3">Results not showing? <a href="https://my.raceresult.com/{{raceresultEventId}}/" rel="noopener">View them on RACE|RESULT</a>.</p>
     {{/if}}
+    {{#unless raceresultEventId}}{{#if archiveData}}
+    {{#each archiveData.races}}
+    <section class="archive-race" id="race-{{@index}}">
+      <h3 class="h5">{{name}} <span class="archive-race__count">{{finishers}} finished{{#if lapMiles}} · {{lapMiles}}-mile lap{{/if}}</span></h3>
+      <div class="table-responsive">
+        <table class="table table-sm archive-table">
+          <thead><tr><th scope="col">Place</th><th scope="col">Bib</th><th scope="col">Name</th><th scope="col">Gender</th><th scope="col">Age</th>{{#if timed}}<th scope="col">Laps</th><th scope="col">Miles</th><th scope="col">Last lap</th>{{else}}<th scope="col">City</th><th scope="col">Time</th><th scope="col">Pace</th>{{/if}}</tr></thead>
+          <tbody>{{#each results}}<tr><td>{{place}}</td><td>{{bib}}</td><td>{{name}}</td><td>{{gender}}{{#if genderPlace}} <span class="archive-table__gp">({{genderPlace}})</span>{{/if}}</td><td>{{age}}</td>{{#if ../timed}}<td>{{laps}}</td><td>{{miles}}</td><td>{{time}}</td>{{else}}<td>{{city}}</td><td>{{time}}</td><td>{{pace}}</td>{{/if}}</tr>{{/each}}</tbody>
+        </table>
+      </div>
+    </section>
+    {{/each}}
+    {{/if}}{{/unless}}
     {{#if archive}}<p><a href="{{archive}}">Download archived results (JSON)</a></p>{{/if}}
     {{/with}}
   </div>

@@ -41,11 +41,13 @@ function summarize(archive) {
   // Kids races get no card at all: their times stay in the full results below.
   return archive.races.filter((race) => !/kid|youth|child/i.test(race.name)).map((race) => {
     const placed = race.results.filter((r) => r.place);
+    // timed (fixed-time) races are won on distance, not time
+    const mark = (r) => (race.timed && r.miles != null ? `${r.miles} mi` : r.time);
     const byGender = (g) => placed.filter((r) => r.gender === g)
       .sort((a, b) => (a.genderPlace || a.place) - (b.genderPlace || b.place)).slice(0, 3)
-      .map((r, i) => ({ pos: i + 1, name: r.name, time: r.time, city: r.city }));
+      .map((r, i) => ({ pos: i + 1, name: r.name, time: mark(r), city: r.city }));
     const women = byGender('F'), men = byGender('M');
-    const overall = women.length || men.length ? [] : placed.slice(0, 3).map((r, i) => ({ pos: i + 1, name: r.name, time: r.time, city: r.city }));
+    const overall = women.length || men.length ? [] : placed.slice(0, 3).map((r, i) => ({ pos: i + 1, name: r.name, time: mark(r), city: r.city }));
     return {
       name: race.name, finishers: race.finishers,
       groups: [

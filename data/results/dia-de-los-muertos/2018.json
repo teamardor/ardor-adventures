@@ -1,0 +1,235 @@
+{
+  "event": "dia-de-los-muertos",
+  "name": "Dia de los Muertos Endurance Run",
+  "year": 2018,
+  "date": null,
+  "final": true,
+  "archived": "2026-11-30",
+  "source": "Hand-timed lap sheet (Excel)",
+  "races": [
+    {
+      "name": "24HR",
+      "timed": true,
+      "lapMiles": 2.6,
+      "finishers": 7,
+      "results": [
+        {
+          "place": 1,
+          "bib": "100",
+          "name": "Larry Stephens",
+          "gender": "M",
+          "genderPlace": 1,
+          "age": 62,
+          "laps": 39,
+          "miles": 101.4,
+          "time": "22:27:36"
+        },
+        {
+          "place": 2,
+          "bib": "105",
+          "name": "Karl Jensen",
+          "gender": "M",
+          "genderPlace": 2,
+          "age": 69,
+          "laps": 29,
+          "miles": 75.4,
+          "time": "23:15:09"
+        },
+        {
+          "place": 3,
+          "bib": "103",
+          "name": "Stephen Crozier",
+          "gender": "M",
+          "genderPlace": 3,
+          "age": 57,
+          "laps": 24,
+          "miles": 62.4,
+          "time": "22:20:18"
+        },
+        {
+          "place": 4,
+          "bib": "104",
+          "name": "Kristen Hansen",
+          "gender": "F",
+          "genderPlace": 1,
+          "age": 30,
+          "laps": 24,
+          "miles": 62.4,
+          "time": "22:44:35"
+        },
+        {
+          "place": 5,
+          "bib": "102",
+          "name": "Rob Lowry",
+          "gender": "M",
+          "genderPlace": 4,
+          "age": 50,
+          "laps": 21,
+          "miles": 54.6,
+          "time": "23:16:47"
+        },
+        {
+          "place": 6,
+          "bib": "106",
+          "name": "Ryszard Zielke",
+          "gender": "M",
+          "genderPlace": 5,
+          "age": 41,
+          "laps": 20,
+          "miles": 52.0,
+          "time": "10:01:06"
+        },
+        {
+          "place": 7,
+          "bib": "101",
+          "name": "Laura Follett",
+          "gender": "F",
+          "genderPlace": 2,
+          "age": 52,
+          "laps": 2,
+          "miles": 5.2,
+          "time": "3:03:05"
+        }
+      ]
+    },
+    {
+      "name": "12HR",
+      "timed": true,
+      "lapMiles": 2.6,
+      "finishers": 4,
+      "results": [
+        {
+          "place": 1,
+          "bib": "204",
+          "name": "John",
+          "laps": 20,
+          "miles": 52.0,
+          "time": "11:50:50"
+        },
+        {
+          "place": 2,
+          "bib": "201",
+          "name": "Kelly Hewitt",
+          "gender": "F",
+          "genderPlace": 1,
+          "age": 36,
+          "laps": 16,
+          "miles": 41.6,
+          "time": "11:30:20"
+        },
+        {
+          "place": 3,
+          "bib": "200",
+          "name": "Holly Spitzer",
+          "gender": "F",
+          "genderPlace": 2,
+          "age": 45,
+          "laps": 10,
+          "miles": 26.0,
+          "time": "8:05:00"
+        },
+        {
+          "place": 4,
+          "bib": "203",
+          "name": "Gretchen Ammerman",
+          "gender": "F",
+          "genderPlace": 3,
+          "age": 51,
+          "laps": 9,
+          "miles": 23.4,
+          "time": "11:17:49"
+        }
+      ]
+    },
+    {
+      "name": "6HR",
+      "timed": true,
+      "lapMiles": 2.6,
+      "finishers": 6,
+      "results": [
+        {
+          "place": 1,
+          "bib": "304",
+          "name": "Troy Frost",
+          "gender": "M",
+          "genderPlace": 1,
+          "age": 52,
+          "laps": 14,
+          "miles": 36.4,
+          "time": "5:55:16"
+        },
+        {
+          "place": 2,
+          "bib": "301",
+          "name": "Kaeli Lamont",
+          "gender": "F",
+          "genderPlace": 1,
+          "age": 35,
+          "laps": 10,
+          "miles": 26.0,
+          "time": "5:52:36"
+        },
+        {
+          "place": 3,
+          "bib": "300",
+          "name": "Tamara Baumberger",
+          "gender": "F",
+          "genderPlace": 2,
+          "age": 38,
+          "laps": 9,
+          "miles": 23.4,
+          "time": "5:43:05"
+        },
+        {
+          "place": 4,
+          "bib": "303",
+          "name": "Meredith Matherly",
+          "gender": "F",
+          "genderPlace": 3,
+          "age": 31,
+          "laps": 9,
+          "miles": 23.4,
+          "time": "5:43:05"
+        },
+        {
+          "place": 5,
+          "bib": "302",
+          "name": "Crystal Farstad",
+          "gender": "F",
+          "genderPlace": 4,
+          "age": 41,
+          "laps": 9,
+          "miles": 23.4,
+          "time": "5:52:28"
+        },
+        {
+          "place": 6,
+          "bib": "305",
+          "name": "Kerry Terrel",
+          "gender": "F",
+          "genderPlace": 5,
+          "age": 55,
+          "laps": 7,
+          "miles": 18.2,
+          "time": "5:45:43"
+        }
+      ]
+    },
+    {
+      "name": "2HR",
+      "timed": true,
+      "lapMiles": 2.6,
+      "finishers": 1,
+      "results": [
+        {
+          "place": 1,
+          "bib": "501",
+          "name": "Jeff",
+          "laps": 5,
+          "miles": 13.0,
+          "time": "1:54:49"
+        }
+      ]
+    }
+  ]
+}
