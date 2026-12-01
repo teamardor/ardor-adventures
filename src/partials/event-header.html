@@ -1,4 +1,4 @@
-<header class="event-hero{{#if current.id}} event-hero--{{current.id}}{{/if}}" style="--hero-img:url('{{heroFor event current.id}}')">
+<header class="event-hero{{#if current.id}} event-hero--{{current.id}}{{/if}}{{#if event.theme.heroStyle}} event-hero--{{event.theme.heroStyle}}{{/if}}" style="--hero-img:url('{{heroFor event current.id}}')">
   <div class="container">
     {{#unless current.isOverview}}<p class="event-hero__kicker"><a href="{{event.url}}">{{event.name}}</a></p>{{/unless}}
     <h1 class="event-hero__title">{{#if current.isOverview}}{{event.name}}{{else}}{{current.label}}{{/if}}</h1>

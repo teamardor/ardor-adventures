@@ -347,5 +347,11 @@
       "from": "/navbar.html",
       "to": "/"
     }
+  ],
+  "domainRedirects": [
+    {
+      "host": "chakrablast.com",
+      "to": "https://www.ardoradventures.com/events/chakra-blast/"
+    }
   ]
 }

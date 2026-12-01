@@ -225,6 +225,12 @@ const htaccess = [
   'Options -Indexes',
   '<IfModule mod_rewrite.c>',
   'RewriteEngine On',
+  // Extra domains parked on this hosting (cPanel "Aliases") go straight to their page, before the https step,
+  // so http://chakrablast.com is a single hop (https://chakrablast.com still needs the AutoSSL certificate)
+  ...(data.site.domainRedirects || []).flatMap((d) => [
+    `RewriteCond %{HTTP_HOST} ^(www\\.)?${d.host.replace(/\./g, '\\.')}$ [NC]`,
+    `RewriteRule ^ ${d.to} [L,R=301]`,
+  ]),
   'RewriteCond %{HTTPS} off',
   'RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]',
   '</IfModule>',

@@ -26,6 +26,19 @@
 </section>
 {{/if}}
 
+{{#with event.spectrum}}
+<section class="section spectrum">
+  <div class="container text-center">
+    {{#if eyebrow}}<p class="eyebrow">{{eyebrow}}</p>{{/if}}
+    <h2 class="section-title">{{title}}</h2>
+    {{#if text}}<p class="lead-copy narrow mx-auto">{{md text}}</p>{{/if}}
+    <ol class="spectrum__list">
+      {{#each colors}}<li style="--c:{{color}}"><span class="spectrum__puff" aria-hidden="true"></span><span class="spectrum__name">{{name}}</span></li>{{/each}}
+    </ol>
+  </div>
+</section>
+{{/with}}
+
 {{#if y.races}}
 <section class="section section--tint">
   <div class="container">
@@ -210,6 +223,7 @@
     <div class="row g-2">
       {{#each event.gallery}}<div class="col-6 col-md-3"><img class="rounded-3 w-100 photo-tile" src="{{this}}" alt="{{../event.shortName}} photo" loading="lazy"></div>{{/each}}
     </div>
+    {{#if event.galleryCredit}}<p class="text-center small text-body-secondary mt-3 mb-0">{{md event.galleryCredit}}</p>{{/if}}
     {{#if event.hasPage.photos}}<p class="text-center mt-3"><a href="{{event.url}}photos/">More race photos</a></p>{{/if}}
   </div>
 </section>
