@@ -400,6 +400,7 @@ function loadAll(root) {
   menu.register = openNow.length === 1 ? { url: openNow[0].year.registration.url, external: true, label: 'Register' }
     : { url: '/events/', external: false, label: 'Register' };
   menu.next = upcoming[0] ? menuItem(upcoming[0]) : null;
+  if (upcoming[0]) upcoming[0].isNextRace = true; // its page doesn't need a second Register button in the phone menu
   if (menu.next) menu.next.date = upcoming[0].year.date;
   const undated = listed.filter((e) => !lastDate(e));
   if (undated.length) menu.seasons.push({ label: 'Dates coming', events: undated.map(menuItem) });

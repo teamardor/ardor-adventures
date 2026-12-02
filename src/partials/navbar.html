@@ -74,7 +74,11 @@
           {{/if}}{{/if}}
           {{/each}}
           {{#if data.menu.live}}<li class="nav-item d-none d-lg-block"><a class="live-pill" href="/live/"><span class="live-dot" aria-hidden="true"></span>Live</a></li>{{/if}}
+          {{#if event.is.regOpen}}
+          <li class="nav-item nav-item--register{{#if event.isNextRace}}{{#if data.menu.next.register}} d-none d-lg-block{{/if}}{{/if}}"><a class="btn btn-register" href="{{y.registration.url}}" target="_blank" rel="noopener" aria-label="Register for {{event.name}}">Register</a></li>
+          {{else}}
           <li class="nav-item nav-item--register{{#if data.menu.next.register}} d-none d-lg-block{{/if}}"><a class="btn btn-register" href="{{data.menu.register.url}}"{{#if data.menu.register.external}} target="_blank" rel="noopener"{{/if}}>{{data.menu.register.label}}</a></li>
+          {{/if}}
         </ul>
       </div>
     </div>
