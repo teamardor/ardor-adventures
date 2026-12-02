@@ -9,7 +9,7 @@
 //   npm run photos -- --event turkey-trot --year 2026 --match-faces           (face matching on its own)
 //
 // <folder> holds one subfolder per photo spot, named like the spots the tagger knows:
-//   Pre-Race, Start-Line, On-Course, Finish-Line, Post-Race, Champs, Kids-Run
+//   Pre-Race, Start-Line, On-Course, Finish-Line, Plunge, Sauna, Post-Race, Champs, Kids-Run
 //
 // Three copies of every photo:
 //   original  up to 3000px, no watermark  -> s3://ardor-photos/<slug>-<id>/<year>/<Spot>/<file>   (bib tagging + face search read this one)
@@ -27,7 +27,7 @@ try { sharp = require('sharp'); } catch { fail('The image library is missing. Ru
 const ROOT = path.resolve(__dirname, '..');
 const site = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'site.json'), 'utf8'));
 const store = site.photoStore || {};
-const SPOTS = ['Pre-Race', 'Start-Line', 'On-Course', 'Finish-Line', 'Post-Race', 'Champs', 'Kids-Run'];
+const SPOTS = ['Pre-Race', 'Start-Line', 'On-Course', 'Finish-Line', 'Plunge', 'Sauna', 'Post-Race', 'Champs', 'Kids-Run'];
 const SIZE = { original: 3000, web: 2048, thumb: 640 };
 const QUALITY = { original: 85, web: 80, thumb: 72 };
 const IMAGE = /\.(jpe?g|png|webp|tiff?|heic)$/i;

@@ -33,7 +33,7 @@
     },
     {
       "title": "Start the year with your people",
-      "text": "179 finishers in 2025 and growing fast. You will find familiar faces at the finish and in the warming tent."
+      "text": "217 finishers in 2026 and growing fast. You will find familiar faces at the finish and in the warming tent."
     }
   ],
   "callouts": [
@@ -238,7 +238,41 @@
         "raceresultEventId": 351392
       },
       "photos": {
-        "url": "https://ardor.run/pics"
+        "provider": "ardor",
+        "eventId": 351392,
+        "faceSearch": true,
+        "faceSearchUntil": "2027-01-31",
+        "browseLocations": true,
+        "locations": [
+          {
+            "id": "Plunge",
+            "label": "The plunge",
+            "featured": true,
+            "note": "Every plunge photo from the old boat ramp."
+          },
+          {
+            "id": "Pre-Race",
+            "label": "Pre-race"
+          },
+          {
+            "id": "On-Course",
+            "label": "On course"
+          },
+          {
+            "id": "Finish-Line",
+            "label": "Finish"
+          },
+          {
+            "id": "Sauna",
+            "label": "Sauna"
+          }
+        ],
+        "galleries": [
+          {
+            "label": "2026 gallery on SmugMug",
+            "url": "https://ardor.run/pics"
+          }
+        ]
       },
       "schedule": [
         {
