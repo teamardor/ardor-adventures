@@ -8,6 +8,9 @@ TABLE = 'ArdorPhotoIndex'
 BIB_INDEX = 'BibNumber-index'
 LOCATION_INDEX = 'Location-Index'
 BUCKET_URL = 'https://ardor-photos.s3.us-west-2.amazonaws.com/'
+# Web copies (watermarked, 2048px) and thumbnails (640px) made by `npm run photos`, same path under web/ and thumb/.
+# Photos uploaded before those copies existed fall back to the original in the browser.
+WEB_URL = 'https://ardor-photos-web.s3.us-west-2.amazonaws.com/'
 MAX_PHOTOS = 1000
 
 dynamodb = boto3.resource('dynamodb')
@@ -50,7 +53,12 @@ def lambda_handler(event, context):
             if not photo_key or photo_key in seen:
                 continue
             seen.add(photo_key)
-            photo_data.append({'url': BUCKET_URL + photo_key, 'location': item.get('Location', 'Course')})
+            photo_data.append({
+                'url': BUCKET_URL + photo_key,
+                'web': WEB_URL + 'web/' + photo_key,
+                'thumb': WEB_URL + 'thumb/' + photo_key,
+                'location': item.get('Location', 'Course'),
+            })
             if len(photo_data) >= MAX_PHOTOS:
                 break
 

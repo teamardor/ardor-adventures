@@ -4,6 +4,11 @@
 .ps-search { background: var(--ps-dark); color: #fff; border-radius: 1rem; padding: clamp(1.25rem, 4vw, 2.25rem); background-image: var(--event-motif-hero, none); box-shadow: 0 10px 30px rgba(0, 26, 51, .18); }
 .ps-title { font: 700 clamp(1.6rem, 4vw, 2.3rem) / 1.1 "Oswald", "Arial Narrow", sans-serif; text-transform: uppercase; margin: 0 0 .4rem; color: #fff; }
 .ps-lead { margin: 0 0 1rem; opacity: .9; }
+.ps-years { display: flex; flex-wrap: wrap; gap: .35rem; margin: .5rem 0 .9rem; }
+.ps-year { border: 1px solid rgba(255, 255, 255, .35); background: transparent; color: #fff; border-radius: .5rem; padding: .3rem .8rem; font: 600 1rem "Oswald", sans-serif; letter-spacing: .03em; cursor: pointer; }
+.ps-year:hover { background: rgba(255, 255, 255, .12); }
+.ps-year[aria-pressed="true"] { background: var(--ps-accent); border-color: var(--ps-accent); color: var(--ps-on-accent); }
+.ps-year:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .ps-form { display: flex; gap: .5rem; flex-wrap: wrap; }
 .ps-input { flex: 1 1 260px; min-width: 0; font-size: 1.15rem; padding: .85rem 1rem; border: 2px solid transparent; border-radius: .6rem; color: #1d2530; }
 .ps-input:focus { outline: 3px solid var(--ps-accent); outline-offset: 1px; }

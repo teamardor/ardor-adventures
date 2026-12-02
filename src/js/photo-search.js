@@ -9,7 +9,10 @@
   var cfg = JSON.parse(root.querySelector('[data-ps-config]').textContent);
   var $ = function (s) { return root.querySelector(s); };
   var form = $('.ps-form'), input = $('.ps-input'), status = $('.ps-status'), picker = $('.ps-picker'), banner = $('.ps-banner'), grid = $('.ps-grid');
-  var runners = (cfg.runners || []).map(function (r) { return { bib: String(r[0]), name: r[1], race: r[2] || '', time: r[3] || '', place: r[4] || '', kids: !!r[5] }; });
+  var toRunners = function (list) { return (list || []).map(function (r) { return { bib: String(r[0]), name: r[1], race: r[2] || '', time: r[3] || '', place: r[4] || '', kids: !!r[5] }; }); };
+  var runners = toRunners(cfg.runners);
+  var years = cfg.years || {}, year = String(cfg.year || ''), cache = {};
+  cache[year] = runners;
   var fold = function (s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim(); };
   var current = [];
 
@@ -24,7 +27,7 @@
     q = String(q || '').trim();
     clear();
     if (!q) return;
-    history.replaceState(null, '', '?find=' + encodeURIComponent(q));
+    history.replaceState(null, '', '?' + (year && year !== String(cfg.year) ? 'year=' + year + '&' : '') + 'find=' + encodeURIComponent(q));
     if (/^\d+$/.test(q)) {
       var hit = runners.filter(function (r) { return r.bib === q; })[0];
       return showRunner(hit || { bib: q, name: '' });
@@ -55,7 +58,7 @@
 
   function load(query, label) {
     busy(true);
-    fetch(cfg.api + '/photos?' + query + '&event=' + encodeURIComponent(cfg.eventId))
+    fetch(cfg.api + '/photos?' + query + '&event=' + encodeURIComponent(eventId()))
       .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
       .then(function (d) { busy(false); render(d.photos || [], label); })
       .catch(function () { busy(false); say('Photos could not load right now. Please try again in a minute.', 'error'); });
@@ -64,23 +67,31 @@
   // ------------------------------------------------------------ gallery
   function render(photos, label) {
     current = photos.map(function (p) { return typeof p === 'string' ? { url: p, location: '' } : p; })
-      .filter(function (p) { return /^https:\/\//.test(p.url); });
+      .filter(function (p) { return /^https:\/\//.test(p.url); })
+      .map(function (p) { var ok = function (u) { return /^https:\/\//.test(u || '') ? u : p.url; }; return { url: p.url, web: ok(p.web), thumb: ok(p.thumb), location: p.location || '' }; });
     grid.textContent = '';
     if (!current.length) {
-      return say(cfg.pending ? 'Photos for ' + label + " aren't up yet. " + cfg.pending : 'No photos found for ' + label + '. Not every runner is caught on camera, but check back: we add more as they are tagged.', 'warn');
+      var pending = (years[year] || cfg).pending;
+      return say(pending ? 'Photos for ' + label + " aren't up yet. " + pending : 'No photos found for ' + label + '. Not every runner is caught on camera, but check back: we add more as they are tagged.', 'warn');
     }
     say(current.length + ' photo' + (current.length === 1 ? '' : 's') + ' found. Tap a photo to view it full size.');
     current.forEach(function (p, i) {
       var fig = el('figure', 'ps-photo');
       var btn = el('button', 'ps-photo__btn'); btn.type = 'button';
       btn.setAttribute('aria-label', 'Open photo ' + (i + 1) + (p.location ? ', ' + niceLoc(p.location) : ''));
-      var img = el('img'); img.src = p.url; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+      // the small thumbnail; photos uploaded before thumbnails existed fall back to the original
+      var img = el('img'); img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+      withFallback(img, p.thumb, p.url);
       btn.append(img);
       btn.addEventListener('click', function () { openViewer(i); });
       fig.append(btn);
       if (p.location) fig.append(el('figcaption', null, niceLoc(p.location)));
       grid.append(fig);
     });
+  }
+  function withFallback(img, src, fallback) {
+    img.onerror = function () { if (img.src !== fallback) { img.onerror = null; img.src = fallback; } };
+    img.src = src;
   }
   function niceLoc(s) { return String(s).replace(/[-_]+/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); }); }
 
@@ -108,9 +119,9 @@
   }
   function show() {
     var p = current[idx];
-    viewer.querySelector('.ps-viewer__img').src = p.url;
+    withFallback(viewer.querySelector('.ps-viewer__img'), p.web, p.url);
     viewer.querySelector('.ps-viewer__count').textContent = (idx + 1) + ' of ' + current.length + (p.location ? ' · ' + niceLoc(p.location) : '');
-    viewer.querySelector('.ps-viewer__dl').href = p.url;
+    viewer.querySelector('.ps-viewer__dl').href = p.web;
   }
   function step(d) { idx = (idx + d + current.length) % current.length; show(); }
   function closeViewer() { viewer.classList.remove('is-open'); document.body.style.overflow = ''; }
@@ -136,7 +147,7 @@
       if (!consent.checked || !selfie.files[0]) return;
       clear(); busy(true); say('Looking for your face in this race’s photos…');
       shrink(selfie.files[0]).then(function (b64) {
-        return fetch(cfg.api + '/selfie', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ image: b64, event: String(cfg.eventId), consent: true }) });
+        return fetch(cfg.api + '/selfie', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ image: b64, event: String(eventId()), consent: true }) });
       }).then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
         .then(function (d) {
           busy(false); selfie.value = '';
@@ -160,8 +171,36 @@
     });
   }
 
-  // ------------------------------------------------------------ start: ?find=, ?bib= (links from results) or ?runner=
+  // ------------------------------------------------------------ race year (only when the event has more than one searchable year)
+  function eventId() { return (years[year] || cfg).eventId; }
+  var yearBtns = root.querySelectorAll('[data-ps-year]');
+  function setYear(y, then) {
+    y = String(y);
+    if (!years[y]) return then && then();
+    year = y;
+    Array.prototype.forEach.call(yearBtns, function (b) { b.setAttribute('aria-pressed', String(b.dataset.psYear === y)); });
+    Array.prototype.forEach.call(root.querySelectorAll('[data-ps-year-panel]'), function (p) { p.hidden = p.dataset.psYearPanel !== y; });
+    var lbl = root.querySelector('[data-ps-year-label]'); if (lbl) lbl.textContent = y;
+    var pend = root.querySelector('[data-ps-pending]'); if (pend) pend.textContent = years[y].pending ? ' ' + years[y].pending : '';
+    var face = $('.ps-face'); if (face) face.hidden = !years[y].face;
+    if (cache[y]) { runners = cache[y]; return then && then(); }
+    busy(true); runners = [];
+    fetch(years[y].runnersUrl).then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+      .then(function (list) { cache[y] = runners = toRunners(list); })
+      .catch(function () { cache[y] = runners = []; })
+      .then(function () { busy(false); if (then) then(); });
+  }
+  Array.prototype.forEach.call(yearBtns, function (b) {
+    b.addEventListener('click', function () {
+      if (b.dataset.psYear === year) return;
+      var q = input.value;
+      clear(); say('');
+      setYear(b.dataset.psYear, function () { if (q.trim()) search(q); });
+    });
+  });
+
+  // ------------------------------------------------------------ start: ?year=, ?find=, ?bib= (links from results) or ?runner=
   var qs = new URLSearchParams(location.search);
   var start = qs.get('find') || qs.get('bib') || qs.get('runner');
-  if (start) { input.value = start; search(start); }
+  setYear(qs.get('year') || year, function () { if (start) { input.value = start; search(start); } });
 })();

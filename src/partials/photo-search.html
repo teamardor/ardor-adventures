@@ -1,17 +1,20 @@
 <div class="ps" data-photo-search>
   <script type="application/json" data-ps-config>{{{json event.photoSearch.config}}}</script>
   <div class="ps-search">
-    <h2 class="ps-title">Find your {{event.photoSearch.year}} photos</h2>
-    <p class="ps-lead">Search by <strong>bib number</strong> or <strong>name</strong>.{{#if event.photoSearch.pending}} {{event.photoSearch.pending}}{{/if}}</p>
+    <h2 class="ps-title">Find your <span data-ps-year-label>{{event.photoSearch.year}}</span> photos</h2>
+    {{#if event.photoSearch.multiYear}}<div class="ps-years" role="group" aria-label="Race year">{{#each event.photoSearch.years}}<button type="button" class="ps-year" data-ps-year="{{year}}" aria-pressed="{{#if @first}}true{{else}}false{{/if}}">{{year}}</button>{{/each}}</div>{{/if}}
+    <p class="ps-lead">Search by <strong>bib number</strong> or <strong>name</strong>.<span data-ps-pending>{{#if event.photoSearch.pending}} {{event.photoSearch.pending}}{{/if}}</span></p>
     <form class="ps-form" role="search">
       <label class="visually-hidden" for="psInput">Bib number or name</label>
       <input id="psInput" class="ps-input" type="search" inputmode="search" placeholder="Bib number or name, e.g. 208 or Jane Smith" autocomplete="off" spellcheck="false">
       <button class="ps-go" type="submit">Find photos</button>
     </form>
-    {{#if event.photoSearch.browse}}
-    {{#if event.photoSearch.featured}}<div class="ps-featured">{{#each event.photoSearch.featured}}<button type="button" class="ps-feature" data-ps-location="{{id}}"><strong>{{label}} photos</strong>{{#if note}}<span>{{note}}</span>{{/if}}</button>{{/each}}</div>{{/if}}
-    {{#if event.photoSearch.locations}}<div class="ps-locations"><span>Or browse:</span>{{#each event.photoSearch.locations}}<button type="button" class="ps-chip" data-ps-location="{{id}}">{{label}}</button>{{/each}}</div>{{/if}}
-    {{/if}}
+    {{#each event.photoSearch.years}}
+    {{#if browse}}<div class="ps-browse" data-ps-year-panel="{{year}}"{{#unless @first}} hidden{{/unless}}>
+    {{#if featured}}<div class="ps-featured">{{#each featured}}<button type="button" class="ps-feature" data-ps-location="{{id}}"><strong>{{label}} photos</strong>{{#if note}}<span>{{note}}</span>{{/if}}</button>{{/each}}</div>{{/if}}
+    {{#if locations}}<div class="ps-locations"><span>Or browse:</span>{{#each locations}}<button type="button" class="ps-chip" data-ps-location="{{id}}">{{label}}</button>{{/each}}</div>{{/if}}
+    </div>{{/if}}
+    {{/each}}
   </div>
 
   <p class="ps-status" role="status" aria-live="polite" hidden></p>
@@ -20,10 +23,10 @@
   <div class="ps-grid"></div>
   <div class="ps-spinner" aria-hidden="true"></div>
 
-  {{#if event.photoSearch.faceSearch}}
-  <div class="ps-face">
+  {{#if event.photoSearch.anyFace}}
+  <div class="ps-face"{{#unless event.photoSearch.faceSearch}} hidden{{/unless}}>
     <h3>No bib in your photos? Search by face</h3>
-    <p>Upload a clear selfie and we'll look for you in this race's photos only. <strong>Your selfie is used for this one search and is never stored.</strong> Children's faces are not searchable.{{#if event.photoSearch.faceUntil}} Face search for this race ends {{date event.photoSearch.faceUntil}}.{{/if}}</p>
+    <p>Upload a clear selfie and we'll look for you in this race's photos only. <strong>Your selfie is used for this one search and is never stored.</strong> Children's faces are not searchable.{{#if event.photoSearch.faceUntil}} <span data-ps-face-until>Face search for this race ends {{date event.photoSearch.faceUntil}}.</span>{{/if}}</p>
     <label class="ps-consent-row"><input type="checkbox" class="ps-consent"> I agree to have my photo compared with this race's photos to find me.</label>
     <label class="ps-selfie-btn is-disabled">Choose a selfie<input type="file" class="ps-selfie-input" accept="image/*" capture="user" hidden disabled></label>
   </div>

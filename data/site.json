@@ -200,6 +200,7 @@
     "version": "3.9.4"
   },
   "photoApi": "https://u6vbjhwx96.execute-api.us-west-2.amazonaws.com",
+  "photoStore": { "region": "us-west-2", "originals": "ardor-photos", "web": "ardor-photos-web", "webUrl": "https://ardor-photos-web.s3.us-west-2.amazonaws.com/" },
   "contactApi": "https://u6vbjhwx96.execute-api.us-west-2.amazonaws.com/contact",
   "redirectPrefixes": [
     {

@@ -10,6 +10,29 @@
 Upload path: `<event-slug>-<raceresultEventId>/<year>/<Location>/<file>.jpg`, e.g. `turkey-trot-420621/2026/Kids-Run/IMG_001.jpg`.
 Locations in use: `Pre-Race`, `Start-Line`, `On-Course`, `Finish-Line`, `Post-Race`, `Champs`, `Kids-Run`.
 
+## Adding photos (`npm run photos`)
+Put the photos in one folder per spot (`Finish-Line`, `Kids-Run`, ...), **with no logo on them**, then:
+
+```
+npm run photos -- "D:\Photos\Turkey Trot 2026" --event turkey-trot --year 2026            # make copies, check them
+npm run photos -- "D:\Photos\Turkey Trot 2026" --event turkey-trot --year 2026 --upload   # upload
+npm run photos -- --event shamrock-run --year 2026 --from-s3 --upload                       # photos already in S3
+```
+
+| Copy | Size | Watermark | Bucket |
+|---|---|---|---|
+| original | up to 3000px | none (bib tagging reads it) | `ardor-photos/<slug>-<id>/<year>/<Spot>/` |
+| web | 2048px | Ardor logo + "EVENT YEAR", bottom right | `ardor-photos-web/web/<same path>` |
+| thumb | 640px | none | `ardor-photos-web/thumb/<same path>` |
+
+The search returns all three links; the page shows the thumbnail in the grid and the web copy in the viewer, and falls back to the original for photos that have no copies yet.
+`<id>` is the year's RACE|RESULT event id; years before RACE|RESULT use `<slug without dashes><year>`, e.g. `turkey-trot-turkeytrot2018/2018/...`.
+To make a year searchable on the site, give it `"photos": { "provider": "ardor" }` in `data/events/<slug>.json`; the photos page then shows a button for each year.
+
+### One-time setup for the web copies (done 2026-12-01)
+1. Created the bucket `ardor-photos-web` (us-west-2) with public read for `web/*` and `thumb/*` only, and no upload trigger (so the tagger never sees these copies).
+2. Deployed the updated `PhotoSearcher` and `SelfieSearcher` (they add `web` and `thumb` links), after publishing rollback versions.
+
 ## Deploying
 Code here is what runs in Lambda. Before changing a function, publish its current code as a version (rollback point), then upload:
 
@@ -18,8 +41,8 @@ aws lambda publish-version --function-name <name> --region us-west-2 --descripti
 ```
 
 Rollback points made so far: PhotoSearcher v1, SelfieSearcher v1, BibTagger v1 (all the code before the 2026-11-30 fixes).
+PhotoSearcher v2 and SelfieSearcher v2: the code before the web/thumb links (2026-12-01).
 
 ## Still to do
 - One face collection per race, deleted ~60 days after it (face data currently never expires).
 - Remove children's faces from older Run Love Run / Shamrock photos indexed before the fix.
-- Thumbnails at upload, so galleries load fast on phones.

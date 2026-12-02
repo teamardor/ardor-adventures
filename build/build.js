@@ -147,6 +147,11 @@ for (const ev of data.events) {
   }
 }
 
+// ---------------------------------------------------------------- 5a. photo search: runner list per year (fetched when the year is switched)
+for (const ev of data.events.filter((e) => e.photoSearch)) {
+  for (const y of ev.photoSearch.years) write(path.join(DIST, y.runnersFile), JSON.stringify(y.runners));
+}
+
 // ---------------------------------------------------------------- 5b. standalone photo pages
 // Self-contained HTML (styles and script inlined) for events whose photos are on the Ardor photo service,
 // so the page can be uploaded to the current live site before the new site launches: export/events/<slug>/photos/index.html
@@ -157,7 +162,9 @@ for (const ev of data.events) {
   const inlineJs = fs.readFileSync(path.join(SRC, 'js', 'photo-search.js'), 'utf8').replace(/<\//g, '<\\/');
   const faviconData = encodeURIComponent(fs.readFileSync(path.join(ROOT, 'static', 'assets', 'images', 'brand', 'favicon.svg'), 'utf8'));
   for (const ev of data.events.filter((e) => e.photoSearch)) {
-    const ctx = { site: data.site, data, event: ev, y: ev.year, build: { year: data.today.slice(0, 4), today: data.today },
+    // the old site has no per-year runner files, so the standalone page shows the newest year only
+    const ps = ev.photoSearch, single = { ...ps, multiYear: false, config: { ...ps.config, years: { [ps.year]: ps.config.years[ps.year] } } };
+    const ctx = { site: data.site, data, event: { ...ev, photoSearch: single }, y: ev.year, build: { year: data.today.slice(0, 4), today: data.today },
       page: { title: `${ev.photoSearch.year} Race Photos | ${ev.name}`, description: `Find your ${ev.name} ${ev.photoSearch.year} race photos by bib number or name.` },
       inlineCss, inlineJs, faviconData };
     try {

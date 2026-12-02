@@ -12,6 +12,7 @@ import boto3
 
 COLLECTION_ID = 'ardor-photo-collection'
 BUCKET_URL = 'https://ardor-photos.s3.us-west-2.amazonaws.com/'
+WEB_URL = 'https://ardor-photos-web.s3.us-west-2.amazonaws.com/'  # web/ and thumb/ copies from `npm run photos`
 MATCH_THRESHOLD = 90      # % similarity
 MAX_CANDIDATES = 500      # the collection holds every event, so look wide, then keep only this event
 MAX_IMAGE_BYTES = 5 * 1024 * 1024   # Rekognition limit for image bytes
@@ -74,6 +75,8 @@ def matches_for_event(face_matches, event_id):
             parts = key.split('/')
             best[key] = {
                 'url': BUCKET_URL + key,
+                'web': WEB_URL + 'web/' + key,
+                'thumb': WEB_URL + 'thumb/' + key,
                 'location': parts[2] if len(parts) > 3 else 'Face Match',
                 'similarity': similarity,
             }

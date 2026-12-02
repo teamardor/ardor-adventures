@@ -264,31 +264,48 @@ function loadEvent(file, ctx) {
   // Photos hosted by the Ardor photo service (AWS): "photos": { "provider": "ardor", "eventId": <RACE|RESULT id>, ... }
   // The runner list for name -> bib comes from that year's results archive (public result fields only).
   const photoYears = Object.keys(ev.years).filter((k) => ev.years[k].photos).sort().reverse();
-  const ardorYear = photoYears.find((k) => ev.years[k].photos.provider === 'ardor');
-  if (ardorYear && ctx.site?.photoApi) {
-    const ph = ev.years[ardorYear].photos;
-    const ry = ev.resultYears.find((r) => r.year === ardorYear);
-    const kidsRaces = new Set((ev.years[ardorYear].races || []).filter((r) => r.kids).map((r) => r.name));
-    const runners = [];
-    for (const race of ry?.archiveData?.races || []) {
-      const kids = kidsRaces.has(race.name) || /kid|youth|child/i.test(race.name);
-      // children: bib only, so their names are never put in the page
-      for (const r of race.results) if (r.bib) runners.push([r.bib, kids ? '' : r.name, race.name, kids ? '' : r.time || '', kids ? '' : r.place || '', kids ? 1 : 0]);
-    }
-    const pending = ph.expected && now < ph.expected ? `Photos will be ready by ${new Date(ph.expected + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}.` : '';
+  // Every year with "provider": "ardor" is searchable; the page switches between them (newest first).
+  // Years before RACE|RESULT use a stand-in event id (<slug without dashes><year>), the same one `npm run photos` files them under.
+  const ardorYears = ctx.site?.photoApi ? photoYears.filter((k) => ev.years[k].photos.provider === 'ardor') : [];
+  if (ardorYears.length) {
+    const years = ardorYears.map((yk) => {
+      const yy = ev.years[yk], ph = yy.photos;
+      const ry = ev.resultYears.find((r) => r.year === yk);
+      const kidsRaces = new Set((yy.races || []).filter((r) => r.kids).map((r) => r.name));
+      const runners = [];
+      for (const race of ry?.archiveData?.races || []) {
+        const kids = kidsRaces.has(race.name) || /kid|youth|child/i.test(race.name);
+        // children: bib only, so their names are never put in the page
+        for (const r of race.results) if (r.bib) runners.push([r.bib, kids ? '' : r.name, race.name, kids ? '' : r.time || '', kids ? '' : r.place || '', kids ? 1 : 0]);
+      }
+      const pending = ph.expected && now < ph.expected ? `Photos will be ready by ${new Date(ph.expected + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}.` : '';
+      const entry = {
+        year: yk, pending, credit: ph.credit || null,
+        eventId: String(ph.eventId || yy.timing?.raceresultEventId || ev.slug.replace(/-/g, '') + yk),
+        faceSearch: !!ph.faceSearch, faceUntil: ph.faceSearchUntil || null,
+        // Browse by location: ids must match the location names the photo service tags photos with (e.g. "Finish-Line").
+        // Shown only when "browseLocations": true. "featured" spots (e.g. the untimed Kids Run) get a big button.
+        browse: !!ph.browseLocations,
+        locations: (ph.locations || []).map((l) => (typeof l === 'string' ? { id: l, label: l.replace(/[-_]+/g, ' ') } : l)).filter((l) => !l.featured),
+        featured: (ph.locations || []).filter((l) => typeof l === 'object' && l.featured),
+        runnersFile: `${ev.url}photos/runners-${yk}.json`,
+      };
+      Object.defineProperty(entry, 'runners', { value: runners, enumerable: false });
+      return entry;
+    });
+    const first = years[0];
     ev.photoSearch = {
-      year: ardorYear, pending, credit: ph.credit || null,
-      faceSearch: !!ph.faceSearch, faceUntil: ph.faceSearchUntil || null,
-      // Browse by location: ids must match the location names the photo service tags photos with (e.g. "Finish-Line").
-      // Shown only when "browseLocations": true. "featured" spots (e.g. the untimed Kids Run) get a big button.
-      browse: !!ph.browseLocations,
-      locations: (ph.locations || []).map((l) => (typeof l === 'string' ? { id: l, label: l.replace(/[-_]+/g, ' ') } : l)).filter((l) => !l.featured),
-      featured: (ph.locations || []).filter((l) => typeof l === 'object' && l.featured),
-      config: { api: ctx.site.photoApi.replace(/\/$/, ''), eventId: ph.eventId || ev.years[ardorYear].timing?.raceresultEventId, pending, runners },
+      ...first, // the newest year: what the page opens on
+      years, multiYear: years.length > 1, anyFace: years.some((y) => y.faceSearch),
+      config: {
+        api: ctx.site.photoApi.replace(/\/$/, ''), year: first.year, eventId: first.eventId, pending: first.pending, runners: first.runners,
+        // other years: their runner list is fetched when someone switches to that year
+        years: Object.fromEntries(years.map((y) => [y.year, { eventId: y.eventId, pending: y.pending, face: y.faceSearch, runnersUrl: y.runnersFile }])),
+      },
     };
   }
   // Earlier years: one or more galleries per year ({ galleries: [{ label, url }] } or a single { url })
-  ev.photoArchive = photoYears.filter((k) => k !== ardorYear).map((k) => {
+  ev.photoArchive = photoYears.filter((k) => !ardorYears.includes(k)).map((k) => {
     const ph = ev.years[k].photos;
     const galleries = ph.galleries || (ph.url ? [{ label: 'Photos', url: ph.url }] : []);
     return galleries.length ? { year: k, galleries } : null;
