@@ -215,6 +215,14 @@ function loadEvent(file, ctx) {
   ev.isPast = !y.date || now > (y.endDate || y.date);
   ev.recentlyFinished = !!y.date && ev.isPast && daysBetween(y.endDate || y.date, now) <= 21;
 
+  // Overview extras: upcoming key dates (past ones drop off), registration momentum, schedule folded in
+  ev.keyDatesUpcoming = (ev.keyDates || []).filter((k) => k.date >= now && (!y.date || k.date <= y.date));
+  if (!ev.keyDatesUpcoming.length || !ev.is.beforeRace) ev.keyDatesUpcoming = null;
+  if (ev.momentum?.registered && ev.is.beforeRace) {
+    const m = ev.momentum, pct = m.lastYear ? Math.round((m.registered / m.lastYear - 1) * 100) : null;
+    ev.momentumLine = `${m.registered} runners registered` + (pct > 0 ? `, ${pct}% ahead of this time last year` : '');
+  }
+  ev.scheduleInline = (ev.hidePages || []).includes('schedule') && !!y.schedule?.length;
   const hidden = new Set(ev.hidePages || []);
   ev.pages = PAGE_TYPES.filter((p) => !hidden.has(p.id) && p.has(ev, y, s))
     .map((p) => ({ ...p, has: undefined, label: ev.pageLabels?.[p.id] || p.label, url: ev.url + p.path }));
@@ -260,6 +268,9 @@ function loadEvent(file, ctx) {
   const starts = (y.races || []).map((r) => r.start).filter(Boolean).sort();
   const prices = (y.races || []).map((r) => r.price).filter((n) => n != null);
   ev.glance = { firstStart: starts[0] || null, priceFrom: prices.length ? Math.min(...prices) : (y.registration?.price ?? null) };
+  // prices that change during registration: the race cards show the schedule (current price highlighted), so no "from $X" in the strip
+  ev.priceChanged = !!y.registration?.priceIncrease && now > y.registration.priceIncrease;
+  ev.glance.showPrice = ev.glance.priceFrom != null && !(y.races || []).some((r) => r.priceLater != null);
   if (ev.finishPlan) ev.finishPlan.currentIsB = ev.finishPlan.current === 'B';
   // Photos hosted by the Ardor photo service (AWS): "photos": { "provider": "ardor", "eventId": <RACE|RESULT id>, ... }
   // The runner list for name -> bib comes from that year's results archive (public result fields only).

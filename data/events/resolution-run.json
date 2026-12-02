@@ -15,59 +15,70 @@
     "address": "5580 SW Coast Hwy, Newport, OR 97366"
   },
   "intro": [
-    "Kick off 2027 on the Oregon Coast the rugged way. Choose a Half Marathon, 10K or 5K at South Beach State Park, then finish strong with the Resolution Plunge into the Pacific.",
-    "The Half Marathon mixes pavement with a challenging stretch through the Wilder Trail system. The 10K and 5K are flat, fast road out-and-backs, perfect for a New Year's PR or your first race of the year. We finish at the Pacific shoreline in most years (Plan A); when wind or surf say no, as in 2026, we move the finish and plunge to the old boat ramp at the Port of Newport's South Beach Marina (Plan B). We announce which plan during race week."
+    "Kick off 2027 on the Oregon Coast the rugged way: a Half Marathon, 10K or 5K, then an optional plunge the moment you cross the finish line.",
+    "The Half mixes road with a challenging stretch of the Wilder Trail system. The 10K and 5K are flat, fast road out-and-backs, perfect for a New Year's PR or your first race of the year. **Walkers are welcome in the 5K and 10K.**"
   ],
   "highlights": [
     {
       "title": "Three distances",
-      "text": "Half Marathon on road and coastal trail, or a mostly paved, flat 10K or 5K."
+      "text": "Half Marathon on road and coastal trail, or a flat, fast 10K or 5K."
     },
     {
       "title": "Walkers welcome",
-      "text": "Walkers are welcome in all distances; dogs on leash too."
+      "text": "Walk the 5K or 10K. The Half needs about a 12:30-per-mile pace to make the 2:45 cutoff. Dogs on leash are welcome in every distance."
     },
     {
-      "title": "Free photos",
-      "text": "Free high-resolution race photos, usually within 48 hours."
+      "title": "Awards",
+      "text": "Top 3 women and men in each race, plus a finisher medal for everyone."
     },
     {
       "title": "Start the year with your people",
-      "text": "A small, friendly field where you will recognize faces at the finish, then share stories over hot cocoa."
+      "text": "179 finishers in 2025 and growing fast. You will find familiar faces at the finish and in the warming tent."
     }
   ],
   "callouts": [
     {
       "eyebrow": "The Resolution Plunge",
-      "title": "Finish line, then straight into the Pacific",
-      "text": "There's no group plunge and no waiting around: you take yours the moment you cross the finish line. It's optional, but most runners go in, and nobody forgets their first one.",
+      "title": "Cross the finish line, then straight into the water",
+      "text": "Your plunge happens the moment you finish: no waiting around. It's optional, but most runners go in, and nobody forgets their first one.",
       "image": "/events/resolution-run/assets/images/carousel/13.jpg",
-      "imageAlt": "Two runners sprinting into the surf after finishing",
+      "imageAlt": "Two runners sprinting into the Pacific surf after finishing",
       "plans": true,
       "items": [
         {
-          "title": "Warm up fast.",
-          "text": "Heated changing tents and warming stations are right by the finish."
+          "title": "Drop bags.",
+          "text": "Leave your dry clothes in the gear tent at the start/finish."
         },
         {
-          "title": "Hot drinks.",
-          "text": "Coffee and cocoa, courtesy of the event team."
+          "title": "Warm up fast.",
+          "text": "A large warming tent with changing rooms is right by the finish."
+        },
+        {
+          "title": "Hot drinks and noodles.",
+          "text": "Coffee, cocoa and cups of noodles at the finish."
         },
         {
           "title": "Share it.",
           "text": "Tag your plunge photos with **#NewportResolutionRun**."
         }
       ]
+    },
+    {
+      "eyebrow": "New for 2027",
+      "title": "The Otter Plunge: everyone in, together",
+      "text": "Not running? Bring the family and your bravest friends. At **11:30 AM** we all go in together for one big group plunge, runners and non-runners alike. Plunge-only sign-up opens soon.",
+      "image": "/events/resolution-run/assets/images/carousel/12.jpg",
+      "imageAlt": "A group of plungers cheering waist-deep in the Pacific"
     }
   ],
-  "courseIntro": "All races start at South Beach State Park. The 5K and 10K are flat, fast road out-and-backs; the Half Marathon mixes pavement with the Wilder Trail system. **Plan A** finishes at the Pacific shoreline after about 300 feet of sand; if ocean conditions are unsafe, **Plan B** finishes at South Beach Marina's old boat ramp. We confirm which plan during race week.",
+  "courseIntro": "The 5K and 10K are flat, fast road out-and-backs; the Half Marathon mixes pavement with the Wilder Trail system. **Plan A** starts and finishes at South Beach State Park, with about 300 feet of sand before the finish at the water. **Plan B** (if wind or surf make the ocean unsafe) starts and finishes at the old boat ramp at South Beach Marina, and each course changes a little. We announce the plan on Wednesday, December 30, by 6 PM.",
   "faq": [
     {
       "section": "Registration",
       "items": [
         {
           "q": "How much is it?",
-          "a": "5K $55, 10K $60, Half Marathon $85. 5K and 10K prices go up $5 after December 15, 2026."
+          "a": "5K $55 and 10K $60 through December 15, 2026, then $60 and $65. Half Marathon $85."
         },
         {
           "q": "Can I get a refund?",
@@ -79,7 +90,7 @@
         },
         {
           "q": "Is there a medal and shirt?",
-          "a": "Every finisher gets a medal. Race shirts are an optional $15 add-on; order by **December 14, 2026** to get one."
+          "a": "Every finisher gets a medal. Race shirts are an optional $15 add-on: order by **December 14, 2026** to guarantee yours. After that, we sell our extras while they last."
         }
       ]
     },
@@ -88,15 +99,15 @@
       "items": [
         {
           "q": "Where is the finish and the plunge?",
-          "a": "**Plan A** (most years): the finish line is at the Pacific shoreline, and you plunge straight into the ocean after you cross it. **Plan B** (if wind or surf make the ocean unsafe, as in 2026): the finish and plunge move to the old boat ramp at the Port of Newport's South Beach Marina. We announce the plan during race week by email and on this page."
+          "a": "**Plan A** (most years): everything is at South Beach State Park; the finish line is at the Pacific shoreline after about 300 feet of sand, and you plunge right after you cross it. **Plan B** (if wind or surf make the ocean unsafe, as in 2026): the whole race, start and finish, moves to the old boat ramp at South Beach Marina, at the east end of the old Rogue Brewery building. No sand, and each course changes a little. We announce the plan on **Wednesday, December 30, by 6 PM**, by email and on this page."
         },
         {
           "q": "Is the plunge a group plunge?",
-          "a": "No. You take your plunge the moment you cross the finish line. It's optional, but most runners do it."
+          "a": "Your own plunge happens the moment you cross the finish line. New for 2027, the **Otter Plunge** at 11:30 AM is one big group plunge, open to runners and non-runners."
         },
         {
           "q": "Is there packet pickup before race day?",
-          "a": "Not this year: packet pickup is on race day only. It opens at 8:00 AM at the South Beach State Park Day Use Area, so arrive by 8:15 AM if you're running the Half."
+          "a": "Not this year: packet pickup is on race day only. It opens at **7:30 AM** at the start/finish, so arrive by 8:15 AM if you are running the Half."
         },
         {
           "q": "Can I pick up someone else's packet?",
@@ -108,11 +119,23 @@
         },
         {
           "q": "Where do I park?",
-          "a": "At South Beach State Park. A valid Oregon State Parks permit is required: use an annual pass or buy a daily permit on site. Volunteers will direct you."
+          "a": "Plan A: at South Beach State Park. A valid Oregon State Parks permit is required: use an annual pass or buy a daily permit on site. Plan B: at South Beach Marina. Volunteers will direct you either way."
         },
         {
           "q": "Where are the restrooms?",
           "a": "Real restrooms are at the start/finish (South Beach State Park Day Use lot) and along the course, provided by the Port of Newport."
+        },
+        {
+          "q": "Where do I leave my dry clothes?",
+          "a": "In the gear tent at the start/finish. A large warming tent with changing rooms is right by the finish too, for Plan A and Plan B."
+        },
+        {
+          "q": "What are the awards?",
+          "a": "Top 3 women and men in each race. Every finisher gets a medal."
+        },
+        {
+          "q": "Can non-runners plunge?",
+          "a": "Yes, at the **Otter Plunge**: one big group plunge at 11:30 AM, open to everyone. Plunge-only sign-up opens soon."
         }
       ]
     },
@@ -121,7 +144,7 @@
       "items": [
         {
           "q": "Can I walk?",
-          "a": "Absolutely. Walkers are welcome in all distances. Please start toward the back and be mindful of the course cutoff."
+          "a": "Yes. Walkers are welcome in the 5K and 10K: 10K walkers finish well before the Half Marathon closes. The Half needs about a 12:30-per-mile pace to make the 2:45 cutoff."
         },
         {
           "q": "Are strollers or dogs allowed?",
@@ -168,7 +191,7 @@
     "/events/resolution-run/assets/images/carousel/9.jpg",
     "/events/resolution-run/assets/images/carousel/10.jpg"
   ],
-  "needsReview": "2027 course map: confirm the Half trail section (mapped as miles 3.17 to 10.02; the old site called it a 5.5-mile stretch) and the Plan B marina finish location (currently approximate).",
+  "needsReview": "Otter Plunge: confirm 11:30 AM, price and the RunSignup \"Plunge Only\" link (copy says sign-up opens soon). Momentum line: update \"momentum.registered\" (145 on 2026-12-01). Plan B GPX files for each distance. Half trail section miles (mapped 3.17 to 10.02 vs 5.5-mile stretch on the old site).",
   "years": {
     "2013": {},
     "2014": {},
@@ -270,7 +293,7 @@
         "provider": "runsignup",
         "url": "https://ardor.run/resolution-reg",
         "priceIncrease": "2026-12-15",
-        "note": "Finisher medal included. Race shirt is an optional $15 add-on until December 14, 2026.",
+        "note": "Finisher medal included. Race shirts are an optional $15 add-on: guaranteed if you order by December 14, 2026, then while they last.",
         "shirtDeadline": "2026-12-14"
       },
       "timing": {
@@ -370,13 +393,29 @@
                 "type": "plunge",
                 "plan": "B",
                 "name": "Finish & South Beach Marina Plunge (Plan B)",
-                "lng": -124.05343,
-                "lat": 44.61963,
-                "note": "Old boat ramp at South Beach Marina, used if wind or surf make the ocean unsafe (as in 2026)."
+                "lng": -124.0499,
+                "lat": 44.620161,
+                "note": "Old boat ramp, east end of the old Rogue Brewery building."
               }
             ],
             "planB": {
-              "summary": "Used if wind or surf make the ocean unsafe: the finish and plunge move to the old boat ramp at South Beach Marina, with no sand."
+              "summary": "Used if wind or surf make the ocean unsafe: the race starts and finishes at the old boat ramp at South Beach Marina, with no sand, and the course changes a little.",
+              "points": [
+                {
+                  "type": "start",
+                  "name": "Start (Plan B)",
+                  "lng": -124.0499,
+                  "lat": 44.620161,
+                  "note": "Old boat ramp at South Beach Marina."
+                },
+                {
+                  "type": "plunge",
+                  "name": "Finish & South Beach Marina Plunge (Plan B)",
+                  "lng": -124.0499,
+                  "lat": 44.620161,
+                  "note": "Old boat ramp, east end of the old Rogue Brewery building. No sand."
+                }
+              ]
             }
           },
           "start": "09:00",
@@ -389,7 +428,8 @@
           "summary": "Coastal scenery, a boardwalk segment, and a pass beneath the Yaquina Bay Bridge.",
           "tags": [
             "Chip timed",
-            "Mostly paved"
+            "Mostly paved",
+            "Walkers welcome"
           ],
           "course": {
             "summary": "Coastal scenery, a boardwalk segment, and a pass beneath the Yaquina Bay Bridge.",
@@ -458,13 +498,29 @@
                 "type": "plunge",
                 "plan": "B",
                 "name": "Finish & South Beach Marina Plunge (Plan B)",
-                "lng": -124.05343,
-                "lat": 44.61963,
-                "note": "Old boat ramp at South Beach Marina, used if wind or surf make the ocean unsafe (as in 2026)."
+                "lng": -124.0499,
+                "lat": 44.620161,
+                "note": "Old boat ramp, east end of the old Rogue Brewery building."
               }
             ],
             "planB": {
-              "summary": "Used if wind or surf make the ocean unsafe: the finish and plunge move to the old boat ramp at South Beach Marina, with no sand."
+              "summary": "Used if wind or surf make the ocean unsafe: the race starts and finishes at the old boat ramp at South Beach Marina, with no sand, and the course changes a little.",
+              "points": [
+                {
+                  "type": "start",
+                  "name": "Start (Plan B)",
+                  "lng": -124.0499,
+                  "lat": 44.620161,
+                  "note": "Old boat ramp at South Beach Marina."
+                },
+                {
+                  "type": "plunge",
+                  "name": "Finish & South Beach Marina Plunge (Plan B)",
+                  "lng": -124.0499,
+                  "lat": 44.620161,
+                  "note": "Old boat ramp, east end of the old Rogue Brewery building. No sand."
+                }
+              ]
             }
           },
           "start": "09:20",
@@ -525,13 +581,29 @@
                 "type": "plunge",
                 "plan": "B",
                 "name": "Finish & South Beach Marina Plunge (Plan B)",
-                "lng": -124.05343,
-                "lat": 44.61963,
-                "note": "Old boat ramp at South Beach Marina, used if wind or surf make the ocean unsafe (as in 2026)."
+                "lng": -124.0499,
+                "lat": 44.620161,
+                "note": "Old boat ramp, east end of the old Rogue Brewery building."
               }
             ],
             "planB": {
-              "summary": "Used if wind or surf make the ocean unsafe: the finish and plunge move to the old boat ramp at South Beach Marina, with no sand."
+              "summary": "Used if wind or surf make the ocean unsafe: the race starts and finishes at the old boat ramp at South Beach Marina, with no sand, and the course changes a little.",
+              "points": [
+                {
+                  "type": "start",
+                  "name": "Start (Plan B)",
+                  "lng": -124.0499,
+                  "lat": 44.620161,
+                  "note": "Old boat ramp at South Beach Marina."
+                },
+                {
+                  "type": "plunge",
+                  "name": "Finish & South Beach Marina Plunge (Plan B)",
+                  "lng": -124.0499,
+                  "lat": 44.620161,
+                  "note": "Old boat ramp, east end of the old Rogue Brewery building. No sand."
+                }
+              ]
             }
           },
           "start": "09:30",
@@ -544,9 +616,9 @@
           "group": "Packet Pickup",
           "items": [
             {
-              "time": "8:00 AM",
-              "title": "Race-Day Pickup & Registration",
-              "text": "South Beach State Park Day Use Area. There is no early pickup this year.",
+              "time": "7:30 AM",
+              "title": "Race-day pickup & registration",
+              "text": "At the start/finish. There is no early pickup.",
               "key": true
             }
           ]
@@ -557,19 +629,19 @@
             {
               "time": "9:00 AM",
               "title": "Half Marathon",
-              "text": "2:45 cutoff for full course support. We'll still cheer you across the finish.",
+              "text": "2:45 cutoff for full course support.",
               "key": true
             },
             {
               "time": "9:20 AM",
               "title": "10K",
-              "text": "Flat, fast road out-and-back.",
+              "text": "Walkers welcome.",
               "key": true
             },
             {
               "time": "9:30 AM",
               "title": "5K",
-              "text": "Flat, fast road out-and-back. Walkers welcome.",
+              "text": "Walkers welcome.",
               "key": true
             }
           ]
@@ -579,8 +651,19 @@
           "items": [
             {
               "time": "As you finish",
-              "title": "The Resolution Plunge",
-              "text": "Cross the finish line and plunge. Optional, but most runners do. **Plan A:** the Pacific shoreline. **Plan B:** the old boat ramp at South Beach Marina if ocean conditions are unsafe."
+              "title": "Your plunge",
+              "text": "Optional, right past the finish line."
+            },
+            {
+              "time": "11:30 AM",
+              "title": "The Otter Plunge",
+              "text": "One big group plunge, open to everyone.",
+              "key": true
+            },
+            {
+              "time": "After the races",
+              "title": "Awards",
+              "text": "Top 3 women and men in each race."
             }
           ]
         }
@@ -599,13 +682,49 @@
   },
   "finishPlan": {
     "current": null,
-    "note": "**Plan A** finishes at the Pacific shoreline. **Plan B**, used if wind or surf make the ocean unsafe, moves the finish and plunge to the old boat ramp at South Beach Marina. Switch between them on the map; we confirm the plan during race week.",
+    "announce": "Wednesday, December 30, by 6 PM",
+    "note": "**Plan A** starts and finishes at South Beach State Park, with the plunge in the Pacific. **Plan B**, used if wind or surf make the ocean unsafe, moves the whole race to the old boat ramp at South Beach Marina. Switch between them on the map.",
     "labels": {
       "A": "Pacific Ocean Plunge",
       "B": "South Beach Marina Plunge"
     },
-    "textA": "Most years. About 300 feet of sand to the finish line at the water.",
-    "textB": "If wind or surf make the ocean unsafe, as in 2026. No sand."
+    "textA": "Most years. Start and finish at South Beach State Park; about 300 feet of sand to the finish line at the water.",
+    "textB": "If wind or surf make the ocean unsafe, as in 2026. The whole race moves to the old boat ramp at South Beach Marina. No sand.",
+    "venues": {
+      "A": {
+        "name": "South Beach State Park Day Use Area",
+        "detail": "5580 SW Coast Hwy, Newport",
+        "mapUrl": "https://maps.app.goo.gl/f4kcn8rNvf2ZXCmn7"
+      },
+      "B": {
+        "name": "Old Boat Ramp, South Beach Marina",
+        "detail": "East end of the old Rogue Brewery building",
+        "mapUrl": "https://maps.app.goo.gl/MNYy5iqLgJrzPCYz5"
+      }
+    },
+    "compare": [
+      {
+        "label": "Start & finish",
+        "A": "South Beach State Park Day Use Area, behind the restrooms",
+        "B": "Old boat ramp at South Beach Marina, east end of the old Rogue Brewery building"
+      },
+      {
+        "label": "The plunge",
+        "A": "Into the Pacific, right past the finish line, after about 300 feet of sand",
+        "B": "Into Yaquina Bay at the boat ramp. No sand"
+      },
+      {
+        "label": "Courses",
+        "A": "As shown on the course maps",
+        "B": "Each course changes a little: see Plan B on the course maps"
+      },
+      {
+        "label": "Parking",
+        "A": "State Park lot (Oregon State Parks permit required)",
+        "B": "At the marina; volunteers will direct you"
+      }
+    ],
+    "same": "Either way: your car, the gear tent for drop bags, and the warming tent with changing rooms are all at the start/finish."
   },
   "introImage": "/events/resolution-run/assets/images/carousel/1.jpg",
   "introImageAlt": "Four runners holding hands as they run out of the Pacific surf",
@@ -623,24 +742,73 @@
     {
       "value": "1,001 ft",
       "label": "of climbing in the Half"
-    },
-    {
-      "value": "1",
-      "label": "cold Pacific plunge"
     }
   ],
   "checklist": {
     "title": "Plan your race morning",
     "items": [
-      "An **Oregon State Parks parking permit** (annual pass, or buy a day permit on site)",
-      "A **towel** and a full set of **dry clothes** for after the plunge",
-      "**Warm layers**: hat, gloves and a jacket for the start and the walk back",
+      "Pickup opens at **7:30 AM** on race day (there is no early pickup). Running the Half? Arrive by **8:15 AM**.",
+      "Plan A only: an **Oregon State Parks parking permit** (annual pass, or buy a day permit on site)",
+      "A **drop bag** with a towel and a full set of **dry clothes**: leave it in the gear tent",
+      "**Warm layers**: hat, gloves and a jacket for the start",
       "**Sandals or water shoes** if you plan to plunge",
-      "A **bag for wet clothes**",
-      "Arrive by **8:15 AM** for race-day pickup; the Half starts at 9:00"
+      "A **bag for wet clothes**"
     ]
   },
   "gettingThere": {
-    "text": "Park at South Beach State Park; volunteers will direct you. A valid **Oregon State Parks permit** is required. Restrooms are in the Day Use lot at the start and finish."
-  }
+    "text": "**Plan A:** park at South Beach State Park; volunteers will direct you. A valid **Oregon State Parks permit** is required, and restrooms are in the Day Use lot.\n\n**Plan B:** [the old boat ramp at South Beach Marina](https://maps.app.goo.gl/MNYy5iqLgJrzPCYz5), at the east end of the old Rogue Brewery building.\n\nWe announce the plan on **Wednesday, December 30, by 6 PM**."
+  },
+  "keyDates": [
+    {
+      "date": "2026-12-14",
+      "label": "Last day for a guaranteed race shirt"
+    },
+    {
+      "date": "2026-12-15",
+      "label": "Last day for early 5K and 10K prices"
+    },
+    {
+      "date": "2026-12-21",
+      "label": "Last day to transfer your entry"
+    },
+    {
+      "date": "2026-12-30",
+      "label": "Plan A or B announced by 6 PM"
+    }
+  ],
+  "momentum": {
+    "registered": 145,
+    "lastYear": 112,
+    "asOf": "2026-12-01"
+  },
+  "photoStrip": {
+    "eyebrow": "The plunge",
+    "title": "This is how you start a year",
+    "photos": [
+      {
+        "src": "/events/resolution-run/assets/images/plunge/1.jpg",
+        "alt": "A runner diving flat into the water at the plunge"
+      },
+      {
+        "src": "/events/resolution-run/assets/images/plunge/2.jpg",
+        "alt": "A finisher wading out of the bay, grinning, medal on"
+      },
+      {
+        "src": "/events/resolution-run/assets/images/plunge/3.jpg",
+        "alt": "A runner splashing into the water with arms out"
+      },
+      {
+        "src": "/events/resolution-run/assets/images/plunge/4.jpg",
+        "alt": "A plunger flipping her hair back in front of the Yaquina Bay Bridge"
+      },
+      {
+        "src": "/events/resolution-run/assets/images/plunge/5.jpg",
+        "alt": "Two plungers ducking under the water at the marina"
+      }
+    ]
+  },
+  "hidePages": [
+    "schedule",
+    "sponsors"
+  ]
 }

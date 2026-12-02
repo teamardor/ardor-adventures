@@ -6,10 +6,22 @@
     <dl class="glance__list">
       <div><dt>Date</dt><dd>{{dateShort y.date}}{{#if y.endDate}} to {{dateShort y.endDate}}{{/if}}</dd></div>
       {{#if event.glance.firstStart}}<div><dt>First start</dt><dd>{{time event.glance.firstStart}}</dd></div>{{/if}}
-      {{#if event.location.name}}<div><dt>Where</dt><dd>{{#if event.location.mapUrl}}<a href="{{event.location.mapUrl}}" target="_blank" rel="noopener">{{event.location.name}}</a>{{else}}{{event.location.name}}{{/if}}</dd></div>{{/if}}
+      {{#if event.finishPlan.venues}}<div><dt>Where</dt><dd>{{#with event.finishPlan.venues}}<a href="{{A.mapUrl}}" target="_blank" rel="noopener">{{A.name}}</a><small class="glance__alt">Plan B: <a href="{{B.mapUrl}}" target="_blank" rel="noopener">{{B.name}}</a></small>{{/with}}</dd></div>{{else}}{{#if event.location.name}}<div><dt>Where</dt><dd>{{#if event.location.mapUrl}}<a href="{{event.location.mapUrl}}" target="_blank" rel="noopener">{{event.location.name}}</a>{{else}}{{event.location.name}}{{/if}}</dd></div>{{/if}}{{/if}}
       {{#if y.races}}<div><dt>Distances</dt><dd>{{#each y.races}}{{name}}{{#unless @last}} · {{/unless}}{{/each}}</dd></div>{{/if}}
-      {{#if event.glance.priceFrom}}<div><dt>Entry</dt><dd>from {{money event.glance.priceFrom}}</dd></div>{{else}}{{#if y.registration.note}}<div><dt>Entry</dt><dd>{{y.registration.note}}</dd></div>{{/if}}{{/if}}
+      {{#if event.glance.showPrice}}<div><dt>Entry</dt><dd>from {{money event.glance.priceFrom}}</dd></div>{{else}}{{#unless event.glance.priceFrom}}{{#if y.registration.note}}<div><dt>Entry</dt><dd>{{y.registration.note}}</dd></div>{{/if}}{{/unless}}{{/if}}
     </dl>
+    {{#if event.momentumLine}}<p class="momentum"><span class="momentum__dot" aria-hidden="true"></span>{{event.momentumLine}}{{#if event.is.regOpen}} · <a href="{{y.registration.url}}" target="_blank" rel="noopener">Join them</a>{{/if}}</p>{{/if}}
+  </div>
+</div>
+{{/if}}
+
+{{#if event.keyDatesUpcoming}}
+<div class="key-dates">
+  <div class="container">
+    <h2 class="visually-hidden">Key dates</h2>
+    <ol class="key-dates__list">
+      {{#each event.keyDatesUpcoming}}<li><time datetime="{{date}}">{{monthDay date}}</time><span>{{label}}</span></li>{{/each}}
+    </ol>
   </div>
 </div>
 {{/if}}
@@ -49,7 +61,7 @@
         <div class="race-card h-100">
           <h3>{{name}}</h3>
           {{#if start}}<p class="race-card__start">Start: <strong>{{time start}}</strong></p>{{/if}}
-          {{#if price}}<p class="race-card__price"><strong>{{money price}}</strong>{{#if priceLater}} until {{monthDay y.registration.priceIncrease}}, then {{money priceLater}}{{/if}}</p>{{/if}}
+          {{#if price}}<p class="race-card__price{{#if priceLater}}{{#if ../event.priceChanged}} is-later{{/if}}{{/if}}"{{#if priceLater}} data-price-change="{{y.registration.priceIncrease}}"{{/if}}><strong class="price-early">{{money price}}</strong>{{#if priceLater}} until {{monthDay y.registration.priceIncrease}}, then <strong class="price-late">{{money priceLater}}</strong>{{/if}}</p>{{/if}}
           {{#if course.stats}}<p class="race-card__stats"><span>{{course.stats.distance}}</span><span>{{course.stats.gain}} climb</span></p>{{/if}}
           {{#if summary}}<p>{{md summary}}</p>{{/if}}
           {{#if tags}}<ul class="tag-list">{{#each tags}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
@@ -58,6 +70,11 @@
       </div>
       {{/each}}
     </div>
+    <script>
+    // early price runs through the change date; from the next day the later price is the current one
+    (() => { const t = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
+      document.querySelectorAll('[data-price-change]').forEach((p) => p.classList.toggle('is-later', t > p.dataset.priceChange)); })();
+    </script>
     <p class="text-center mt-4">
       {{#if event.hasPage.course-maps}}<a class="btn btn-outline-dark" href="{{event.url}}course-maps/">Course maps</a>{{/if}}
       {{#if event.hasPage.schedule}}<a class="btn btn-outline-dark" href="{{event.url}}schedule/">Race day schedule</a>{{/if}}
@@ -65,6 +82,35 @@
   </div>
 </section>
 {{/if}}
+
+{{#if event.scheduleInline}}
+<section class="section" id="schedule">
+  <div class="container">
+    <h2 class="section-title text-center">Race-day schedule</h2>
+    <div class="day-schedule">
+      {{#each y.schedule}}
+      <div class="day-schedule__group">
+        <h3>{{group}}</h3>
+        <ol>{{#each items}}<li><span class="day-schedule__time">{{time}}</span><div><strong>{{title}}</strong>{{#if text}} <span>{{md text}}</span>{{/if}}</div></li>{{/each}}</ol>
+      </div>
+      {{/each}}
+    </div>
+  </div>
+</section>
+{{/if}}
+
+{{#with event.photoStrip}}
+<section class="section section--dark photo-strip">
+  <div class="container">
+    {{#if eyebrow}}<p class="eyebrow text-center">{{eyebrow}}</p>{{/if}}
+    <h2 class="section-title text-center">{{title}}</h2>
+    <div class="photo-strip__grid">
+      {{#each photos}}<a href="{{src}}" target="_blank" rel="noopener"><img src="{{src}}" alt="{{alt}}" loading="lazy"></a>{{/each}}
+    </div>
+    {{#if ../event.hasPage.photos}}<p class="text-center mt-4 mb-0"><a class="btn btn-event" href="{{../event.url}}photos/">Find your race photos</a></p>{{/if}}
+  </div>
+</section>
+{{/with}}
 
 {{#if event.teams}}
 <section class="section teams" id="teams">
@@ -146,11 +192,22 @@
         <h2 class="section-title">{{title}}</h2>
         {{#if text}}<p class="lead-copy">{{md text}}</p>{{/if}}
         {{#if plans}}{{#with ../event.finishPlan}}
+        {{#if compare}}
+        <div class="plan-compare">
+          <table>
+            <thead><tr><th scope="col"><span class="visually-hidden">What</span></th><th scope="col" class="{{#if current}}{{#unless currentIsB}}is-on{{/unless}}{{/if}}"><span class="plan-card__tag">Plan A</span>{{labels.A}}</th><th scope="col" class="{{#if currentIsB}}is-on{{/if}}"><span class="plan-card__tag">Plan B</span>{{labels.B}}</th></tr></thead>
+            <tbody>{{#each compare}}<tr><th scope="row">{{label}}</th><td>{{md A}}</td><td>{{md B}}</td></tr>{{/each}}</tbody>
+          </table>
+        </div>
+        {{#if same}}<p class="small mb-2">{{md same}}</p>{{/if}}
+        <p class="plan-status">{{#if current}}<strong>Race-day call: Plan {{current}}.</strong>{{else}}{{#if announce}}<strong>We announce the plan on {{announce}}</strong>, by email and on this page.{{else}}We make the call during race week and post it here and by email.{{/if}}{{/if}}</p>
+        {{else}}
         <div class="plan-cards">
           <div class="plan-card{{#if current}}{{#unless currentIsB}} is-on{{/unless}}{{/if}}"><span class="plan-card__tag">Plan A</span><strong>{{labels.A}}</strong>{{#if textA}}<span>{{textA}}</span>{{/if}}</div>
           <div class="plan-card{{#if currentIsB}} is-on{{/if}}"><span class="plan-card__tag">Plan B</span><strong>{{labels.B}}</strong>{{#if textB}}<span>{{textB}}</span>{{/if}}</div>
         </div>
         <p class="plan-status">{{#if current}}<strong>Race-day call: Plan {{current}}.</strong>{{else}}We make the call during race week and post it here and by email.{{/if}}</p>
+        {{/if}}
         {{/with}}{{/if}}
         {{#if items}}<ul class="ticks">{{#each items}}<li><strong>{{title}}</strong>{{#if text}} {{md text}}{{/if}}</li>{{/each}}</ul>{{/if}}
       </div>

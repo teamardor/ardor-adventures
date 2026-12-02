@@ -152,6 +152,9 @@ img { max-width: 100%; height: auto; }
 .section--dark .feature { color: var(--aa-ink); }
 .feature h3, .race-card h3 { font-size: 1.3rem; }
 .race-card { border-top: 5px solid var(--event-primary); }
+.race-card__price .price-late { font-weight: 400; }
+.race-card__price.is-later .price-early { font-weight: 400; text-decoration: line-through; opacity: .6; }
+.race-card__price.is-later .price-late { font-weight: 700; }
 .race-card__start { font-size: 1.05rem; }
 .race-card__price { margin-top: -.5rem; color: var(--aa-ink); }
 .tag-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
@@ -561,8 +564,36 @@ img { max-width: 100%; height: auto; }
 .glance__list dt { font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; opacity: .7; font-weight: 400; }
 .glance__list dd { margin: 0; font: 600 1.05rem "Oswald", sans-serif; letter-spacing: .02em; }
 .glance__list a { color: #fff; text-decoration-color: var(--event-primary); }
+.glance__alt { display: block; font: 400 .8rem system-ui, sans-serif; letter-spacing: 0; opacity: .85; }
+.momentum { margin: 0; padding: 0 0 .85rem; font-size: .95rem; }
+.momentum__dot { display: inline-block; vertical-align: .1em; margin-right: .5rem; width: .55rem; height: .55rem; border-radius: 50%; background: #4cd07d; box-shadow: 0 0 0 4px rgba(76, 208, 125, .25); }
+.momentum a { color: var(--event-on-dark, var(--event-primary)); font-weight: 600; }
+.key-dates { background: var(--event-light); border-bottom: 1px solid rgba(0, 0, 0, .06); }
+.key-dates__list { list-style: none; margin: 0; padding: .75rem 0; display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; }
+.key-dates__list li { display: flex; align-items: baseline; gap: .5rem; font-size: .95rem; }
+.key-dates__list time { font: 600 .95rem "Oswald", sans-serif; color: var(--aa-navy); white-space: nowrap; min-width: 3.6rem; }
+.day-schedule { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem 2rem; max-width: 960px; margin: 0 auto; }
+.day-schedule__group h3 { font: 600 .85rem "Oswald", sans-serif; text-transform: uppercase; letter-spacing: .08em; color: var(--aa-muted); margin: 0 0 .5rem; }
+.day-schedule__group ol { list-style: none; margin: 0; padding: 0; }
+.day-schedule__group li { display: grid; grid-template-columns: 6.5rem 1fr; gap: .75rem; padding: .55rem 0; border-top: 1px solid #e3e8ee; }
+.day-schedule__time { font: 600 1rem "Oswald", sans-serif; color: var(--aa-navy); }
+.day-schedule__group li span:not(.day-schedule__time) { color: var(--aa-muted); font-size: .92rem; }
+.photo-strip__grid { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: .5rem; aspect-ratio: 2.2 / 1; }
+.photo-strip__grid a { display: block; overflow: hidden; border-radius: .6rem; }
+.photo-strip__grid a:first-child { grid-row: span 2; }
+.photo-strip__grid img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
+.photo-strip__grid a:hover img { transform: scale(1.04); }
+@media (max-width: 767.98px) { .photo-strip__grid { grid-template-columns: 1fr 1fr; grid-template-rows: none; aspect-ratio: auto; } .photo-strip__grid a:first-child { grid-column: span 2; grid-row: auto; } .photo-strip__grid img { aspect-ratio: 3 / 2; height: auto; } }
+.plan-compare { margin: 1.25rem 0 .75rem; overflow-x: auto; }
+.plan-compare table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .92rem; background: #fff; border: 1px solid #dfe5ec; border-radius: .75rem; overflow: hidden; }
+.plan-compare th, .plan-compare td { padding: .6rem .75rem; vertical-align: top; border-top: 1px solid #e8edf2; text-align: left; }
+.plan-compare thead th { border-top: 0; font: 600 1rem "Oswald", sans-serif; color: var(--aa-navy); line-height: 1.25; }
+.plan-compare thead th .plan-card__tag { display: block; width: max-content; margin-bottom: .25rem; }
+.plan-compare tbody th { font-weight: 600; color: var(--aa-navy); white-space: nowrap; width: 1%; }
+.plan-compare .is-on { background: color-mix(in srgb, var(--event-primary) 14%, #fff); }
 .split-photo { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius); box-shadow: 0 10px 30px rgba(0, 26, 51, .18); }
 .eyebrow { font: 600 .85rem "Oswald", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--event-secondary); margin-bottom: .35rem; }
+.section--dark .eyebrow { color: var(--event-on-dark, var(--aa-gold)); }
 .feature-split { background: linear-gradient(180deg, #fff, var(--event-light)); }
 .plan-cards { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin: 1.25rem 0 .5rem; }
 .plan-card { background: #fff; border: 2px solid #dfe5ec; border-radius: .75rem; padding: .85rem 1rem; display: flex; flex-direction: column; gap: .15rem; }
