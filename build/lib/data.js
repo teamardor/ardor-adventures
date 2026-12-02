@@ -282,7 +282,8 @@ function loadEvent(file, ctx) {
       const entry = {
         year: yk, pending, credit: ph.credit || null,
         eventId: String(ph.eventId || yy.timing?.raceresultEventId || ev.slug.replace(/-/g, '') + yk),
-        faceSearch: !!ph.faceSearch, faceUntil: ph.faceSearchUntil || null,
+        // face search ends on faceSearchUntil: the daily cleanup deletes the race's face data two months after the first upload
+        faceSearch: !!ph.faceSearch && !(ph.faceSearchUntil && now > ph.faceSearchUntil), faceUntil: ph.faceSearchUntil || null,
         // Browse by location: ids must match the location names the photo service tags photos with (e.g. "Finish-Line").
         // Shown only when "browseLocations": true. "featured" spots (e.g. the untimed Kids Run) get a big button.
         browse: !!ph.browseLocations,
@@ -300,7 +301,7 @@ function loadEvent(file, ctx) {
       config: {
         api: ctx.site.photoApi.replace(/\/$/, ''), year: first.year, eventId: first.eventId, pending: first.pending, runners: first.runners,
         // other years: their runner list is fetched when someone switches to that year
-        years: Object.fromEntries(years.map((y) => [y.year, { eventId: y.eventId, pending: y.pending, face: y.faceSearch, runnersUrl: y.runnersFile }])),
+        years: Object.fromEntries(years.map((y) => [y.year, { eventId: y.eventId, pending: y.pending, face: y.faceSearch, faceUntil: y.faceUntil, runnersUrl: y.runnersFile }])),
       },
     };
   }

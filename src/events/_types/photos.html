@@ -28,7 +28,7 @@
       <div class="col-lg-5">
         <div class="feature h-100">
           <h2 class="h4">Your privacy</h2>
-          <p>Photos are found by <strong>bib number</strong>.{{#if event.photoSearch.faceSearch}} Face search is optional, needs your consent, and your selfie is not stored.{{/if}}</p>
+          <p>Photos are found by <strong>bib number</strong>.{{#if event.photoSearch.faceSearch}} Face search is optional, needs your consent, and your selfie is not stored. Face data from this race's photos is deleted after face search ends{{#if event.photoSearch.faceUntil}} on {{date event.photoSearch.faceUntil}}{{/if}}.{{/if}}</p>
           {{#each y.races}}{{#if kids}}<p><strong>{{name}}:</strong> photos of children can only be found by bib number, never by face.</p>{{/if}}{{/each}}
           <p class="mb-0">Want a photo of you or your child taken down? <a href="/contact/?topic=photos&amp;event={{event.slug}}">Send us the link</a> and we'll remove it.</p>
         </div>

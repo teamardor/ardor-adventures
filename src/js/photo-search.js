@@ -172,6 +172,8 @@
   }
 
   // ------------------------------------------------------------ race year (only when the event has more than one searchable year)
+  // face search stops after its end date even if the page hasn't been rebuilt since (the face data is deleted then)
+  function faceOpen(c) { return !!(c && c.face) && !(c.faceUntil && new Date().toISOString().slice(0, 10) > c.faceUntil); }
   function eventId() { return (years[year] || cfg).eventId; }
   var yearBtns = root.querySelectorAll('[data-ps-year]');
   function setYear(y, then) {
@@ -182,7 +184,7 @@
     Array.prototype.forEach.call(root.querySelectorAll('[data-ps-year-panel]'), function (p) { p.hidden = p.dataset.psYearPanel !== y; });
     var lbl = root.querySelector('[data-ps-year-label]'); if (lbl) lbl.textContent = y;
     var pend = root.querySelector('[data-ps-pending]'); if (pend) pend.textContent = years[y].pending ? ' ' + years[y].pending : '';
-    var face = $('.ps-face'); if (face) face.hidden = !years[y].face;
+    var face = $('.ps-face'); if (face) face.hidden = !faceOpen(years[y]);
     if (cache[y]) { runners = cache[y]; return then && then(); }
     busy(true); runners = [];
     fetch(years[y].runnersUrl).then(function (r) { if (!r.ok) throw new Error(); return r.json(); })

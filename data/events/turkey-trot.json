@@ -452,7 +452,8 @@
             "label": "Champions"
           }
         ],
-        "faceSearch": false,
+        "faceSearch": true,
+        "faceSearchUntil": "2027-01-31",
         "browseLocations": true
       },
       "sponsors": [

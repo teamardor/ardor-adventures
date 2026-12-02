@@ -5,6 +5,7 @@
 | `BibTagger` | S3 upload to `ardor-photos` | Reads bibs (Rekognition text) and saves rows to DynamoDB `ArdorPhotoIndex`; indexes faces for selfie search, **except** Kids-Run photos and faces estimated under 16 |
 | `PhotoSearcher` | `GET /photos?bib=` or `?location=` + `&event=` | Bib search and browse-by-location, one entry per photo |
 | `SelfieSearcher` | `POST /selfie {image, event, consent: true}` | Face search within one race; the selfie is never stored |
+| `Ardor-Face-Cleanup` | Every day at 3:00 AM Pacific (EventBridge Scheduler `Ardor-Face-Cleanup-Daily`) | Deletes each race's face prints **two months after its photos were first uploaded** (dates in DynamoDB `ArdorFaceExpiry`). Photos and all bib tags stay; only face search stops. `{"dry_run": true}` reports without deleting. |
 | `Ardor-Identity-Propagator` / `-Worker` | `npm run photos -- ... --match-faces` / SQS | Tags photos with no bib by face, from photos of the same race with exactly one bib (read or hand-tagged); saved as `Source = face` with the match score |
 
 Upload path: `<event-slug>-<raceresultEventId>/<year>/<Location>/<file>.jpg`, e.g. `turkey-trot-420621/2026/Kids-Run/IMG_001.jpg`.
@@ -45,6 +46,12 @@ This opens a page on this computer only (http://127.0.0.1:8097) that reads and w
 Hand tags are saved with `Source = manual`. BibTagger keeps them when a photo is uploaded again; the face worker only replaces "no bib" rows.
 Run face matching first (`--match-faces` on the upload, or `npm run photos -- --event <slug> --year <year> --match-faces` on its own), then review what's left. In **All photos**, tick "face matches only" to spot-check them: they have a purple FACE label, and hovering shows the match score.
 
+## Face search
+Turn it on per race year in `data/events/<slug>.json` with `"faceSearch": true` and `"faceSearchUntil"` set to the day before the cleanup date:
+first upload date + 2 months - 1 day (Turkey Trot 2026: uploaded Dec 1, so `"2027-01-31"`). The page hides face search after that date by itself.
+Face matching for tagging (`--match-faces`) also needs the face prints, so do it within the two months.
+Small or distant faces aren't stored (Rekognition's quality filter): about 9 in 10 Turkey Trot photos have at least one searchable face.
+
 ## Deploying
 Code here is what runs in Lambda. Before changing a function, publish its current code as a version (rollback point), then upload:
 
@@ -58,5 +65,3 @@ BibTagger v2: the code before it kept hand tags (2026-12-01).
 Ardor-Identity-Propagator v1 and Ardor-Identity-Worker v1: the code before the face-matching fixes (2026-12-01). The worker's timeout went from 3 s to 120 s at the same time.
 
 ## Still to do
-- One face collection per race, deleted ~60 days after it (face data currently never expires).
-- Remove children's faces from older Run Love Run / Shamrock photos indexed before the fix.
