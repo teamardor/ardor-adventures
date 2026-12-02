@@ -404,8 +404,68 @@ function loadAll(root) {
   if (menu.next) menu.next.date = upcoming[0].year.date;
   const undated = listed.filter((e) => !lastDate(e));
   if (undated.length) menu.seasons.push({ label: 'Dates coming', events: undated.map(menuItem) });
+  // The Live pill and race-day banner are switched on by the visitor's date (navbar script), because the
+  // site is only rebuilt when something is published: each upcoming race's race week and race days.
+  menu.liveWindows = upcoming.filter((e) => e.year.date).slice(0, 4).map((e) => ({
+    name: e.shortName || e.name, from: addDays(e.year.date, -7), day: e.year.date, to: e.year.endDate || e.year.date,
+  }));
 
-  return { ...content, runnerSearch, site, sponsors, events, listed, upcoming, recent, tba, live, resultsIndex, latestResults, menu, volunteerOpen: upcoming.filter((e) => e.year.volunteer?.url), today: ctx.today };
+  const liveFeed = buildLiveFeed(upcoming, latestResults, events);
+
+  return { ...content, runnerSearch, site, sponsors, events, listed, upcoming, recent, tba, live, resultsIndex, latestResults, menu, liveFeed, volunteerOpen: upcoming.filter((e) => e.year.volunteer?.url), today: ctx.today };
+}
+
+// "2027-01-02" + "09:00" (Pacific) -> "2027-01-02T09:00:00-08:00"
+function pacificISO(date, hhmm) {
+  const noon = new Date(`${date}T12:00:00Z`);
+  const tz = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', timeZoneName: 'shortOffset' })
+    .formatToParts(noon).find((p) => p.type === 'timeZoneName').value; // "GMT-8"
+  const h = Number(tz.replace('GMT', '')) || -8;
+  const off = `${h < 0 ? '-' : '+'}${String(Math.abs(h)).padStart(2, '0')}:00`;
+  return `${date}T${String(hhmm).padStart(5, '0')}:00${off}`;
+}
+
+// /live/ reads this feed in the browser and picks its mode (countdown, race week, race day, after the race)
+// from the visitor's clock, so the page changes on race morning without a rebuild.
+function buildLiveFeed(upcoming, latestResults, events) {
+  const photosFor = (e, yk) => {
+    const p = e.photoSearch?.years.find((x) => x.year === yk);
+    return p ? { url: `${e.url}photos/?year=${yk}`, pending: p.pending || null, face: !!p.faceSearch } : null;
+  };
+  const item = (e) => {
+    const y = e.year, yk = (y.date || '').slice(0, 4);
+    const starts = (y.races || []).filter((r) => r.start && y.date).map((r) => ({ name: r.name, at: pacificISO(y.date, r.start) }))
+      .sort((a, b) => a.at.localeCompare(b.at));
+    const fp = e.finishPlan;
+    return {
+      slug: e.slug, name: e.name, shortName: e.shortName || e.name, url: e.url, color: e.theme?.primary || '#F8B400', image: e.image || null,
+      date: y.date, endDate: y.endDate || null, start: starts[0]?.at || null, starts, // no start time yet: count down to the day
+      location: e.location ? { name: e.location.name || null, city: e.location.city || null, mapUrl: e.location.mapUrl || null } : null,
+      register: y.registration?.url || null, regOpens: y.registration?.opens || null, regCloses: y.registration?.closes || null,
+      momentum: e.momentumLine || null,
+      keyDates: (e.keyDates || []).filter((k) => !y.date || k.date <= y.date),
+      schedule: y.schedule?.length ? y.schedule : null,
+      plan: fp ? { announce: fp.announce || null, current: fp.current ? (fp.labels?.[fp.current] ? `Plan ${fp.current}: ${fp.labels[fp.current]}` : `Plan ${fp.current}`) : null } : null,
+      rr: y.timing?.raceresultEventId || null,
+      links: {
+        schedule: e.hasPage.schedule ? `${e.url}schedule/` : e.scheduleInline ? `${e.url}#schedule` : null,
+        courseMaps: e.hasPage['course-maps'] ? `${e.url}course-maps/` : null,
+        startList: e.hasPage['start-list'] ? `${e.url}start-list/` : null,
+        faq: e.hasPage.faq ? `${e.url}faq/` : null,
+        results: `${e.url}results/`, photos: e.hasPage.photos ? `${e.url}photos/` : null,
+      },
+    };
+  };
+  const last = latestResults[0];
+  const lastEv = last && events.find((e) => e.slug === last.eventSlug);
+  const finishers = last?.summary ? last.summary.reduce((t, r) => t + (r.finishers || 0), 0) : null;
+  return {
+    events: upcoming.filter((e) => e.year.date).slice(0, 4).map(item),
+    last: lastEv ? {
+      name: lastEv.name, shortName: lastEv.shortName || lastEv.name, url: lastEv.url, image: lastEv.image || null, color: lastEv.theme?.primary || '#F8B400',
+      year: last.year, date: last.date || null, final: last.final, results: last.url, finishers: finishers || null, photos: photosFor(lastEv, last.year),
+    } : null,
+  };
 }
 
 module.exports = { loadAll, PAGE_TYPES, addDays };

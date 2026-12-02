@@ -844,3 +844,74 @@ img { max-width: 100%; height: auto; }
 .team-calc__total { display: flex; justify-content: space-between; align-items: baseline; margin: 0; font: 600 1.1rem "Oswald", sans-serif; text-transform: uppercase; letter-spacing: .06em; }
 .team-calc__total output { font-size: 2rem; color: var(--event-secondary); }
 @media (max-width: 575px) { .team-calc__fields { grid-template-columns: 1fr 1fr; } .team-calc__fields output { grid-column: 1 / -1; text-align: left; } }
+
+/* ------------------------------------------------------------------ /live/ (race day live hub) */
+.live-hero { position: relative; color: #fff; padding: 4.5rem 0 3.5rem; background: var(--aa-navy-dark) var(--live-img, none) center / cover no-repeat; isolation: isolate; }
+.live-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, rgba(0, 26, 51, .94) 0%, rgba(0, 26, 51, .82) 45%, rgba(0, 26, 51, .45) 100%); }
+.live-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--c, var(--aa-gold)); }
+.live-hero h1 { font-size: clamp(2.2rem, 6vw, 4rem); text-transform: uppercase; line-height: 1.05; margin-bottom: .5rem; max-width: 16ch; }
+.live-hero__eyebrow { font: 600 .9rem "Oswald", sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--c, var(--aa-gold)); margin-bottom: .5rem; }
+.live-hero__eyebrow--live { display: inline-flex; align-items: center; gap: .5rem; background: #b3261e; color: #fff; padding: .25rem .8rem; border-radius: 2rem; }
+.live-hero__meta { font-size: 1.1rem; opacity: .92; margin-bottom: 1.5rem; }
+.live-hero__line { font-size: 1.1rem; margin: 1.25rem 0 0; }
+.live-hero__line .live-dot { background: #4cd07d; margin-right: .5rem; vertical-align: .1em; }
+.live-hero__key { margin: .5rem 0 0; opacity: .92; }
+.live-hero__key strong { color: var(--c, var(--aa-gold)); }
+.live-hero__btns { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.75rem; }
+.live-hero__note { margin: .75rem 0 0; opacity: .85; }
+.live-alerts:not([hidden]) { padding-top: 1.5rem; }
+
+.cd { display: flex; gap: .6rem; }
+.cd__unit { min-width: 5.2rem; padding: .7rem .5rem .55rem; text-align: center; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .18); border-radius: .6rem; backdrop-filter: blur(4px); }
+.cd__num { display: block; font: 600 clamp(2rem, 6vw, 3.25rem)/1 "Oswald", sans-serif; font-variant-numeric: tabular-nums; }
+.cd__label { display: block; margin-top: .3rem; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
+@media (max-width: 575.98px) { .cd { gap: .4rem; } .cd__unit { min-width: 0; flex: 1; } }
+
+.live-kd { list-style: none; padding: 0; margin: 0; max-width: 46rem; }
+.live-kd li { display: grid; grid-template-columns: 4.5rem 1fr auto; gap: 1rem; align-items: baseline; padding: .8rem 0; border-bottom: 1px solid #e3e7ee; }
+.live-kd .kd__date { font: 600 1rem "Oswald", sans-serif; text-transform: uppercase; color: var(--aa-navy); }
+.live-kd .kd__in { font-size: .9rem; color: var(--aa-muted); white-space: nowrap; }
+.live-kd li.is-next .kd__label { font-weight: 600; }
+.live-kd li.is-next .kd__in { color: var(--aa-navy); font-weight: 600; }
+.live-kd li.is-race { border-bottom: 0; }
+.live-kd li.is-race .kd__label { font: 600 1.1rem "Oswald", sans-serif; text-transform: uppercase; }
+
+.live-next { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+.live-next__item { background: #fff; border-radius: .75rem; overflow: hidden; box-shadow: 0 2px 10px rgba(0, 26, 51, .08); border-top: 5px solid var(--c); display: flex; flex-direction: column; }
+.live-next__img img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+.live-next__body { padding: 1rem 1.1rem 1.2rem; }
+.live-next__days { margin: 0 0 .2rem; font-size: .9rem; color: var(--aa-muted); }
+.live-next__days strong { font: 600 1.6rem "Oswald", sans-serif; color: var(--aa-navy); }
+.live-next__item h3 { font-size: 1.25rem; margin-bottom: .2rem; }
+.live-next__item h3 a { color: inherit; text-decoration: none; }
+.live-next__meta { font-size: .95rem; color: var(--aa-muted); margin-bottom: .6rem; }
+
+.live-last { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem; padding: 1.5rem 1.75rem; border-radius: .75rem; background: var(--aa-tint); border-left: 6px solid var(--c); }
+.live-last h2 { font-size: 1.6rem; text-transform: uppercase; margin-bottom: .25rem; }
+.live-last p { margin: 0; }
+.live-last__eyebrow { font: 600 .8rem "Oswald", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--aa-muted); }
+.live-last__btns { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+.live-teaser { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+.live-teaser > div { padding: 1.25rem; border-radius: .6rem; background: rgba(255, 255, 255, .07); border-top: 3px solid var(--aa-gold); }
+.live-teaser h3 { font-size: 1.15rem; text-transform: uppercase; color: var(--aa-gold); margin-bottom: .4rem; }
+.live-teaser p { margin: 0; opacity: .9; }
+
+.live-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+.live-card { padding: 1.1rem 1.2rem; border-radius: .6rem; background: var(--aa-tint); }
+.live-card h3 { font: 600 .9rem "Oswald", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--aa-muted); margin-bottom: .4rem; }
+.live-card p { margin-bottom: .5rem; font-size: 1.02rem; }
+.live-card a { font-weight: 600; }
+
+.live-day { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+@media (min-width: 992px) { .live-day { grid-template-columns: 340px minmax(0, 1fr); } }
+.live-sched { list-style: none; padding: 0; margin: 0; }
+.live-sched li { display: grid; grid-template-columns: 5.5rem 1fr; gap: .75rem; padding: .7rem .75rem; border-radius: .5rem; }
+.live-sched li + li { margin-top: .2rem; }
+.live-sched__time { font: 600 .95rem "Oswald", sans-serif; color: var(--aa-navy); }
+.live-sched small { display: block; color: var(--aa-muted); }
+.live-sched li.is-done { opacity: .5; }
+.live-sched li.is-now { background: #fdecea; }
+.live-sched li.is-next { background: var(--aa-tint); }
+.live-sched__tag { display: inline-block; margin-left: .5rem; padding: .05rem .5rem; border-radius: 1rem; font: 600 .72rem "Oswald", sans-serif; letter-spacing: .08em; text-transform: uppercase; background: var(--aa-navy); color: #fff; vertical-align: .15em; }
+.live-sched__tag.is-now { background: #b3261e; }

@@ -3,7 +3,7 @@
     <a class="navbar-brand d-flex align-items-center gap-2" href="/">
       <img src="/assets/images/brand/logo-simple-white.png" alt="{{site.name}}" height="40">
     </a>
-    {{#if data.menu.live}}<a class="live-pill d-lg-none ms-auto me-2" href="/live/"><span class="live-dot" aria-hidden="true"></span>Live</a>{{/if}}
+    {{#if data.menu.liveWindows}}<a class="live-pill d-lg-none ms-auto me-2" href="/live/" data-live-pill{{#unless data.menu.live}} hidden{{/unless}}><span class="live-dot" aria-hidden="true"></span>Live</a>{{/if}}
     <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#siteMenu" aria-controls="siteMenu" aria-label="Open menu">
       <span class="navbar-toggler-icon"></span>
     </button>
@@ -73,7 +73,7 @@
           <li class="nav-item"><a class="nav-link{{#if active}} active{{/if}}" href="{{url}}"{{#if active}} aria-current="page"{{/if}}>{{label}}</a></li>
           {{/if}}{{/if}}
           {{/each}}
-          {{#if data.menu.live}}<li class="nav-item d-none d-lg-block"><a class="live-pill" href="/live/"><span class="live-dot" aria-hidden="true"></span>Live</a></li>{{/if}}
+          {{#if data.menu.liveWindows}}<li class="nav-item d-none d-lg-block"><a class="live-pill" href="/live/" data-live-pill{{#unless data.menu.live}} hidden{{/unless}}><span class="live-dot" aria-hidden="true"></span>Live</a></li>{{/if}}
           {{#if event.is.regOpen}}
           <li class="nav-item nav-item--register{{#if event.isNextRace}}{{#if data.menu.next.register}} d-none d-lg-block{{/if}}{{/if}}"><a class="btn btn-register" href="{{y.registration.url}}" target="_blank" rel="noopener" aria-label="Register for {{event.name}}">Register</a></li>
           {{else}}
@@ -84,6 +84,19 @@
     </div>
   </div>
 </nav>
-{{#each data.live}}{{#if is.raceDay}}
-<div class="live-banner"><div class="container"><span class="live-dot" aria-hidden="true"></span> <strong>Race day:</strong> {{name}} is on today. <a href="/live/">Live results &amp; updates</a></div></div>
-{{/if}}{{/each}}
+{{#if data.menu.liveWindows}}
+<div class="live-banner" data-live-banner hidden><div class="container"><span class="live-dot" aria-hidden="true"></span> <strong>Race day:</strong> <span data-live-name></span> is on today. <a href="/live/">Live results &amp; updates</a></div></div>
+<script>
+// The Live pill shows during race week and the banner on race day, by the visitor's date (Pacific),
+// so they switch on without a rebuild.
+(function () {
+  var w = {{{json data.menu.liveWindows}}};
+  var t = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date());
+  var week = w.filter(function (x) { return t >= x.from && t <= x.to; });
+  var day = week.filter(function (x) { return t >= x.day; });
+  document.querySelectorAll('[data-live-pill]').forEach(function (a) { a.hidden = !week.length; });
+  var b = document.querySelector('[data-live-banner]');
+  if (b && day.length && location.pathname !== '/live/') { b.querySelector('[data-live-name]').textContent = day.map(function (x) { return x.name; }).join(' and '); b.hidden = false; }
+})();
+</script>
+{{/if}}
