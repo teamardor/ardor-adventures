@@ -66,7 +66,28 @@ and last year's finishes replay 30× fast. Everything resets each time it starts
 - Course flyovers: put `half.mp4`, `10k.mp4` and `5k.mp4` in `raceday/hub/media/` (not in Git). Names are set in `config.json` → `screen.courseVideos`.
 
 ### Printing
-"Print my result" on a tablet prints a plain-text receipt on the **hub laptop's default printer**. Turn it off with `printer.results: false`.
+Tablets never print directly. Every print goes through the hub.
+
+```
+Tablets 1–2 ──▶ hub ──▶ label printer A      Tablets 3–4 ──▶ hub ──▶ label printer B
+All 4 tablets (results) ──▶ hub ──▶ results printer (USB on the hub laptop)
+```
+
+**Name labels (Brother QL-820NWB, 62 mm DK-22212 white film):**
+1. Put each printer on the venue network: Wi-Fi, or a cable to the router.
+2. Give each one a **fixed IP address**, set on the printer's own menu or reserved in the router.
+3. In `config.json`, set `labels.enabled: true`, the printer IPs under `labels.printers`, and which printer each kiosk uses under `labels.kiosks`.
+4. Open each tablet once as `/tablet?kiosk=1` … `?kiosk=4`. It remembers its number and shows "Kiosk 2" in the corner.
+5. In `/control` → **Label printers**, check the printers show OK. **Show label** previews the design.
+
+The hub sends the label straight to the printer (port 9100), so no Windows driver is needed. It asks the printer's status first:
+- If the printer reports a problem (out of labels, cover open, jam) or doesn't answer, the label goes to the other printer. The tablet then says "at the other table".
+- Check-in never waits more than a few seconds on a printer.
+- Every check-in row in `/control` has a **Label** button to reprint.
+
+In practice mode the two printers are pretend ones: labels are saved as PNGs in `var/practice/labels/`.
+
+**Result receipts:** "Print my result" prints a plain-text receipt on the **hub laptop's default printer**. Your current printer is USB-only, so it sits next to the hub laptop. Turn it off with `printer.results: false`.
 
 ## Check-in rules (what the tablet enforces)
 - The runner picks their name. A runner whose bib is already in their race's range is shown as checked in.

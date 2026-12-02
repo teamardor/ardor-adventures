@@ -111,7 +111,10 @@
       if (owner && owner.id !== pt.id) return json(409, { error: 'Bib ' + bib + ' is already taken. Please take the next bib from the pile.' });
       if (isReal(pt) && currentBib(pt) === bib) return json(200, { ok: true, bib: bib, already: true });
       var list = checkins(); list.push({ id: pt.id, name: pt.name, race: pt.race, oldBib: pt.bib, bib: bib, at: Date.now(), status: 'sent' }); store.set('checkins', list);
-      return json(200, { ok: true, bib: bib });
+      // pretend label printers: kiosks 1-2 print at A, 3-4 at B
+      var home = { 1: 'A', 2: 'A', 3: 'B', 4: 'B' }[b.kiosk] || 'A';
+      var lp = store.get('printed', { A: 0, B: 0 }); lp[home]++; store.set('printed', lp);
+      return json(200, { ok: true, bib: bib, label: { ok: true, printer: home, here: true } });
     }
     if (p === '/api/results/search') {
       var s = (q.get('q') || '').trim(), rs = results();
@@ -127,12 +130,17 @@
       if (pin !== PIN) return json(401, { error: 'PIN needed' });
       if (p === '/api/staff/status') {
         var cs = checkins();
-        return json(200, { mode: mode(), modeSetting: store.get('mode', 'auto'), rr: { participantsAt: Date.now(), resultsAt: Date.now(), error: null }, mock: true, participants: people.length, checkedIn: people.filter(isReal).length, finishers: results().length, checkins: cs.slice(-200).reverse(), waiting: 0, announcements: store.get('anns', []), bibChange: true });
+        return json(200, { mode: mode(), modeSetting: store.get('mode', 'auto'), rr: { participantsAt: Date.now(), resultsAt: Date.now(), error: null }, mock: true, participants: people.length, checkedIn: people.filter(isReal).length, finishers: results().length, checkins: cs.slice(-200).reverse(), waiting: 0, announcements: store.get('anns', []), bibChange: true, labels: { enabled: true, printers: ['A', 'B'].map(function (id) { return { id: id, host: 'demo printer', printed: store.get('printed', { A: 0, B: 0 })[id], last: null, error: null }; }) } });
       }
       if (p === '/api/staff/mode') { var m = parse(opts).mode; if (['auto', 'checkin', 'results'].indexOf(m) >= 0) store.set('mode', m); return json(200, { mode: mode() }); }
       if (p === '/api/staff/announce' && method === 'POST') { var t = String(parse(opts).text || '').trim().slice(0, 200); if (!t) return json(400, { error: 'Type a message' }); var a = store.get('anns', []); a.push({ id: Date.now().toString(36), text: t, until: Date.now() + (Number(parse(opts).minutes) || 30) * 60000 }); store.set('anns', a); return json(200, anns()); }
       if (p === '/api/staff/announce' && method === 'DELETE') { store.set('anns', store.get('anns', []).filter(function (a) { return a.id !== q.get('id'); })); return json(200, anns()); }
       if (p === '/api/staff/undo') { var l = checkins(), c = l.filter(function (x) { return x.id === String(parse(opts).id) && x.status !== 'undone'; }).pop(); if (c) { c.status = 'undone'; store.set('checkins', l); } return json(200, { ok: !!c }); }
+      if (p === '/api/staff/reprint') return json(200, { ok: true, printer: 'A', here: true });
+      if (p === '/api/staff/label-preview') {
+        var nm = String(q.get('name') || 'Maria').toUpperCase().slice(0, 18), fs = Math.min(212, Math.round(626 / Math.max(nm.length, 3) / 0.62));
+        return new Response('<svg xmlns="http://www.w3.org/2000/svg" width="696" height="343"><rect width="100%" height="100%" fill="#fff"/><text x="348" y="' + Math.round(137 + fs * 0.36) + '" text-anchor="middle" font-family="Bahnschrift, Oswald, Arial Narrow, Arial" font-weight="700" font-size="' + fs + '">' + nm.replace(/[<&]/g, '') + '</text><text x="348" y="316" text-anchor="middle" font-family="Arial" font-size="48">10K · Bib 512</text></svg>', { headers: { 'Content-Type': 'image/svg+xml' } });
+      }
       if (p === '/api/staff/approach-test') { store.set('approach', { first: q.get('name') || 'Maria', race: '', t: Date.now() }); return json(200, { ok: true }); }
       if (p === '/api/staff/checkins.csv') return new Response('ID,OldBib,Bib,Name,Race,Time\r\n' + checkins().filter(function (c) { return c.status !== 'undone'; }).map(function (c) { return [c.id, c.oldBib, c.bib, '"' + c.name + '"', c.race, new Date(c.at).toISOString()].join(','); }).join('\r\n'), { headers: { 'Content-Type': 'text/csv' } });
     }

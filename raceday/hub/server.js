@@ -14,6 +14,7 @@ const fs = require('fs');
 const path = require('path');
 const { spawn } = require('child_process');
 const QRCode = require('qrcode');
+const { createLabels } = require('./labels');
 
 const MOCK = process.argv.includes('--mock');
 const ROOT = __dirname;
@@ -72,6 +73,10 @@ const state = {
 };
 const saveCheckins = () => writeJson(path.join(VAR, 'checkins.json'), state.checkins);
 const saveAnnouncements = () => writeJson(path.join(VAR, 'announcements.json'), state.announcements);
+// practice mode: two pretend label printers that save PNGs to var/practice/labels/
+if (MOCK) cfg.labels = { enabled: true, lengthMm: 29, printers: { A: { file: true }, B: { file: true } }, kiosks: { 1: 'A', 2: 'A', 3: 'B', 4: 'B' } };
+const labels = createLabels(cfg, VAR, log);
+const labelFor = (p, bib) => ({ first: p.first || String(p.name).split(' ')[0], race: raceOf(p.race)?.short || p.race, bib });
 
 // a check-in shows straight away, even before RR14 has taken the bib change
 function currentBib(p) {
@@ -283,7 +288,10 @@ const server = http.createServer(async (req, res) => {
       log(`check-in: ${pt.name} (${pt.race}) bib ${bib}`);
       broadcast('checkin', { count: checkedInCount() });
       sendCheckins();
-      return send(res, 200, { ok: true, bib });
+      // the name label prints while the tablet shows "You're all set"; check-in never waits on a printer
+      const label = labels.enabled ? await Promise.race([labels.print(labelFor(pt, bib), b.kiosk), new Promise((r) => setTimeout(() => r({ ok: false, slow: true }), 6000))]) : null;
+      if (label) { c.label = label.ok ? label.printer : 'failed'; saveCheckins(); }
+      return send(res, 200, { ok: true, bib, label });
     }
     if (p === '/api/results/search') {
       const q = (u.searchParams.get('q') || '').trim();
@@ -319,7 +327,7 @@ const server = http.createServer(async (req, res) => {
     if (p.startsWith('/api/staff/')) {
       if (!staff(req)) return send(res, 401, { error: 'PIN needed' });
       if (p === '/api/staff/status') return send(res, 200, { mode: mode(), modeSetting: state.mode, rr: state.rr, mock: MOCK, participants: state.participants.size, checkedIn: checkedInCount(), finishers: state.results.length,
-        checkins: state.checkins.slice(-200).reverse(), waiting: state.checkins.filter((c) => c.status === 'pending' || c.status === 'manual').length, announcements: state.announcements, bibChange: !!cfg.rr.bibChangeUrl });
+        checkins: state.checkins.slice(-200).reverse(), waiting: state.checkins.filter((c) => c.status === 'pending' || c.status === 'manual').length, announcements: state.announcements, bibChange: !!cfg.rr.bibChangeUrl, labels: labels.status() });
       if (p === '/api/staff/mode' && req.method === 'POST') { const b = await body(req); if (['auto', 'checkin', 'results'].includes(b.mode)) { state.mode = b.mode; writeJson(path.join(VAR, 'mode.json'), { mode: b.mode }); broadcast('mode', { mode: mode() }); } return send(res, 200, { mode: mode() }); }
       if (p === '/api/staff/announce' && req.method === 'POST') {
         const b = await body(req); const text = String(b.text || '').trim().slice(0, 200);
@@ -329,6 +337,16 @@ const server = http.createServer(async (req, res) => {
       }
       if (p === '/api/staff/announce' && req.method === 'DELETE') { state.announcements = state.announcements.filter((a) => a.id !== u.searchParams.get('id')); saveAnnouncements(); broadcast('announce', activeAnnouncements()); return send(res, 200, activeAnnouncements()); }
       if (p === '/api/staff/undo' && req.method === 'POST') { const b = await body(req); const c = [...state.checkins].reverse().find((x) => x.id === String(b.id) && x.status !== 'undone'); if (c) { c.status = 'undone'; saveCheckins(); } return send(res, 200, { ok: !!c }); }
+      if (p === '/api/staff/reprint' && req.method === 'POST') {
+        const b = await body(req); const pt = state.participants.get(String(b.id || ''));
+        if (!pt || !isReal(pt)) return send(res, 404, { error: 'Not checked in' });
+        const r = await labels.print(labelFor(pt, currentBib(pt)), b.kiosk || null);
+        return send(res, r.ok ? 200 : 503, r.ok ? r : { error: r.off ? 'Labels are off' : 'No printer took it: ' + r.error });
+      }
+      if (p === '/api/staff/label-preview') {
+        const r = await labels.render({ first: u.searchParams.get('name') || 'Maria', race: u.searchParams.get('race') || '10K', bib: u.searchParams.get('bib') || '512' }, cfg.labels?.lengthMm || 29);
+        return send(res, 200, r.png, 'image/png');
+      }
       if (p === '/api/staff/approach-test') { broadcast('approach', { bib: 0, first: u.searchParams.get('name') || 'Maria', name: 'Test', race: '' }); return send(res, 200, { ok: true }); }
       if (p === '/api/staff/checkins.csv') {
         const rows = state.checkins.filter((c) => c.status !== 'undone');

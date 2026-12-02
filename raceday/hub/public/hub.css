@@ -70,3 +70,6 @@ button { font: inherit; cursor: pointer; border: 0; }
 .rs-note { margin-top: 1rem; color: var(--muted); font-size: 1.05rem; }
 
 @media (max-width: 900px) { .tb-hello, .rs-card { grid-template-columns: 1fr; } .tb-main { padding: 1.25rem; } }
+.tb-label { display: inline-block; padding: .8rem 1.2rem; border-radius: .8rem; background: #fffbea; font-size: 1.4rem; }
+.tb-label.is-bad { background: #fdecea; color: var(--bad); }
+.tb-kiosk { font-size: .9rem; opacity: .6; margin-left: .75rem; }

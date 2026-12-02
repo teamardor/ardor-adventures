@@ -24,7 +24,14 @@
     "bibChangeUrl": ""
   },
 
-  "printer": { "results": true, "labelPrinter": "" },
+  "printer": { "results": true },
+
+  "labels": {
+    "enabled": false,
+    "lengthMm": 29,
+    "printers": { "A": { "host": "192.168.1.51" }, "B": { "host": "192.168.1.52" } },
+    "kiosks": { "1": "A", "2": "A", "3": "B", "4": "B" }
+  },
 
   "archiveDir": "../../data/results",
 

@@ -3,6 +3,10 @@
 (function () {
   var app = document.getElementById('app'), title = document.getElementById('title');
   var cfg = null, mode = null, idle = null;
+  // which tablet this is (open once as /tablet?kiosk=2; remembered): decides which label printer it uses
+  var kq = new URLSearchParams(location.search).get('kiosk');
+  if (kq) localStorage.setItem('hubKiosk', kq);
+  var kiosk = localStorage.getItem('hubKiosk') || '';
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var api = function (url, opts) { return fetch(url, opts).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || 'Something went wrong'); return j; }); }); };
   var post = function (url, data) { return api(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }); };
@@ -73,16 +77,21 @@
     document.getElementById('back').addEventListener('click', home);
     go.addEventListener('click', function () {
       go.disabled = true;
-      post('/api/checkin', { id: p.id, bib: bib }).then(function (r) { done(p, r.bib, false); })
+      post('/api/checkin', { id: p.id, bib: bib, kiosk: kiosk }).then(function (r) { done(p, r.bib, false, r.label); })
         .catch(function (e) { err.textContent = e.message; err.hidden = false; go.disabled = false; });
     });
   }
 
-  function done(p, bib, already) {
+  function labelNote(l) {
+    if (!l || l.off) return '';
+    if (l.ok) return '<p class="tb-label">Your name label is printing ' + (l.here ? 'right here' : '<b>at the other table</b>') + '. Stick it on the white panel of your bib.</p>';
+    return '<p class="tb-label is-bad">Your name label didn’t print. A volunteer can print it for you.</p>';
+  }
+  function done(p, bib, already, label) {
     app.innerHTML = '<div class="tb-done"><div class="check">✓</div><div class="big">Bib ' + esc(bib) + '</div>' +
       '<p><strong>' + (already ? 'You’re already checked in, ' : 'You’re all set, ') + esc(p.first) + '!</strong></p>' +
       '<p>Pin your bib on the <b>front</b>, flat and easy to see. Your timing chip is on the back: please don’t fold or cover it.</p>' +
-      (p.shirt && !already ? '<p>Your shirt (' + esc(p.shirt) + ') is at the shirt table.</p>' : '') +
+      (already ? '' : labelNote(label)) + (p.shirt && !already ? '<p>Your shirt (' + esc(p.shirt) + ') is at the shirt table.</p>' : '') +
       '<p style="margin-top:2rem"><button class="btn-alt" id="next">Next runner</button></p></div>';
     document.getElementById('next').addEventListener('click', home);
     resetAfter(10);
@@ -129,7 +138,11 @@
 
   // ------------------------------------------------------------- start + live mode switch
   function setMode(m) { if (m === mode) return; mode = m; home(); }
-  api('/api/config').then(function (c) { cfg = c; setMode(c.mode); });
+  api('/api/config').then(function (c) {
+    cfg = c;
+    if (kiosk) document.querySelector('.tb-top').insertAdjacentHTML('beforeend', '<span class="tb-kiosk">Kiosk ' + esc(kiosk) + '</span>');
+    setMode(c.mode);
+  });
   var es = new EventSource('/api/stream');
   es.addEventListener('mode', function (e) { setMode(JSON.parse(e.data).mode); });
 })();
