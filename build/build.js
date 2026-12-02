@@ -265,6 +265,29 @@ const htaccess = [
   'AddType application/geo+json .geojson',
   '',
 ].join('\n');
+// ---------------------------------------------------------------- staging only: race-day hub demo
+// The hub's pages at /hub-demo/, running on demo.js (in-browser stand-in for the hub server),
+// so they can be tried from anywhere. Never built for production.
+if (data.site.staging) {
+  const HUB = path.join(ROOT, 'raceday', 'hub');
+  const out = path.join(DIST, 'hub-demo');
+  const v = Date.now().toString(36);
+  const pages = { 'index.html': 'index.html', 'tablet.html': 'tablet.html', 'screen.html': 'screen.html', 'names.html': 'names.html', 'control.html': 'control.html' };
+  for (const f of fs.readdirSync(path.join(HUB, 'public'))) {
+    const src = path.join(HUB, 'public', f);
+    if (pages[f]) {
+      let html = fs.readFileSync(src, 'utf8')
+        .replace(/(["'(])\/static\/([^"')?]+)/g, `$1/hub-demo/static/$2?v=${v}`)
+        .replace(/href="\/(tablet|screen|names|control)"/g, 'href="/hub-demo/$1.html"')
+        .replace('<head>', `<head>\n<meta name="robots" content="noindex">\n<script src="/hub-demo/static/demo.js?v=${v}"></script>`);
+      if (f === 'index.html') html = html.replace('<div class="wrap">', '<div class="wrap">\n  <p style="background:#fff2cc;padding:.8rem 1rem;border-radius:.6rem">Demo: last year’s Resolution Run runners, finishes replaying 30× fast. Open the pages in separate tabs; they work together. Staff PIN: <b>demo</b>. <a href="#" onclick="hubDemoReset();return false">Start over</a></p>');
+      write(path.join(out, f), html);
+    } else write(path.join(out, 'static', f), fs.readFileSync(src));
+  }
+  write(path.join(out, 'static', 'demo.js'), fs.readFileSync(path.join(HUB, 'demo', 'demo.js')));
+  console.log('  staging: race-day hub demo at /hub-demo/');
+}
+
 write(path.join(DIST, '.htaccess'), data.site.staging
   ? htaccess + '\n# Staging: keep search engines out\n<IfModule mod_headers.c>\n  Header set X-Robots-Tag "noindex, nofollow"\n</IfModule>\n'
     + (process.env.STAGING_HTPASSWD
