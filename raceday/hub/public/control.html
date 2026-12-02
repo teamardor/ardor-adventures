@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hub control</title>
+<link rel="stylesheet" href="/static/hub.css">
+<style>
+  body { background: #fff; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 1rem; }
+  header { display: flex; align-items: center; gap: .75rem; background: var(--navy); color: #fff; padding: .75rem 1rem; }
+  header img { height: 32px; } header h1 { font-size: 1.2rem; margin-left: auto; color: var(--gold); }
+  section { border-bottom: 1px solid #e3e7ee; padding: 1rem 0; }
+  h2 { font-size: 1.1rem; color: var(--navy); margin-bottom: .6rem; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+  .stats div { background: var(--tint); border-radius: .6rem; padding: .6rem; text-align: center; }
+  .stats strong { display: block; font: 600 1.8rem var(--head); color: var(--navy); }
+  .stats span { font-size: .8rem; color: var(--muted); }
+  .seg { display: flex; gap: .4rem; } .seg button { flex: 1; padding: .7rem; border-radius: .5rem; background: var(--tint); font-weight: 600; }
+  .seg button.on { background: var(--navy); color: #fff; }
+  textarea, input { width: 100%; font: inherit; font-size: 1.05rem; padding: .6rem; border: 2px solid #c9d1dc; border-radius: .5rem; }
+  .row { display: flex; gap: .5rem; margin-top: .5rem; align-items: center; }
+  .b { padding: .6rem 1rem; border-radius: .5rem; background: var(--gold); font-weight: 700; }
+  .b2 { padding: .45rem .8rem; border-radius: .5rem; background: var(--tint); font-weight: 600; }
+  .note { font-size: .9rem; color: var(--muted); }
+  .warn { background: #fdecea; color: var(--bad); padding: .6rem .8rem; border-radius: .5rem; font-weight: 600; }
+  .ok { color: var(--ok); font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; font-size: .92rem; } td { padding: .4rem .3rem; border-bottom: 1px solid #eef1f5; }
+  .tag { font-size: .75rem; font-weight: 700; padding: .1rem .45rem; border-radius: 1rem; background: var(--tint); }
+  .tag.manual, .tag.pending { background: #fff2cc; } .tag.sent { background: #dff3e6; } .tag.undone { text-decoration: line-through; }
+</style>
+</head>
+<body>
+<header><img src="/static/logo.png" alt=""><h1>Hub control</h1></header>
+<div class="wrap">
+  <section id="login"><h2>Staff PIN</h2><div class="row"><input id="pin" type="password" inputmode="numeric" autocomplete="off"><button class="b" id="go">Open</button></div><p class="note" id="loginMsg"></p></section>
+  <div id="main" hidden>
+    <section><div id="rrWarn"></div><div class="stats"><div><strong id="sIn">0</strong><span>checked in</span></div><div><strong id="sAll">0</strong><span>registered</span></div><div><strong id="sFin">0</strong><span>finished</span></div></div>
+      <p class="note" id="rrNote"></p></section>
+    <section><h2>Tablets show</h2><div class="seg" id="mode"><button data-m="auto">Automatic</button><button data-m="checkin">Check-in</button><button data-m="results">Results</button></div>
+      <p class="note">Automatic: check-in until 15 minutes after the last start, then results.</p></section>
+    <section><h2>Announcement on the big screen</h2><textarea id="ann" rows="2" maxlength="200" placeholder="e.g. The 5K start is delayed 10 minutes."></textarea>
+      <div class="row"><select id="mins"><option value="15">for 15 min</option><option value="30" selected>for 30 min</option><option value="60">for 1 hour</option><option value="240">all day</option></select><button class="b" id="post">Post it</button></div>
+      <div id="anns"></div></section>
+    <section><h2>Check-ins</h2><p id="waiting"></p><div class="row"><button class="b2" id="csv">Download CSV for RR14 import</button></div><table id="log"></table></section>
+    <section><h2>Test the name display</h2><div class="row"><input id="tname" value="Maria"><button class="b2" id="test">Send</button></div></section>
+  </div>
+</div>
+<script>
+(function () {
+  var pin = sessionStorage.getItem('hubPin') || '';
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var call = function (url, opts) { opts = opts || {}; opts.headers = Object.assign({ 'X-Pin': pin, 'Content-Type': 'application/json' }, opts.headers || {}); return fetch(url, opts); };
+  var $ = function (id) { return document.getElementById(id); };
+  function load() {
+    call('/api/staff/status').then(function (r) {
+      if (r.status === 401) { $('login').hidden = false; $('main').hidden = true; if (pin) $('loginMsg').textContent = 'Wrong PIN.'; return null; }
+      return r.json();
+    }).then(function (s) {
+      if (!s) return;
+      sessionStorage.setItem('hubPin', pin); $('login').hidden = true; $('main').hidden = false;
+      $('sIn').textContent = s.checkedIn; $('sAll').textContent = s.participants; $('sFin').textContent = s.finishers;
+      var age = function (t) { return t ? Math.round((Date.now() - t) / 1000) + 's ago' : 'never'; };
+      $('rrWarn').innerHTML = s.rr.error ? '<p class="warn">RR14 is not answering: ' + esc(s.rr.error) + '. Check-in keeps working; changes wait in the queue.</p>' : '';
+      $('rrNote').innerHTML = s.mock ? '<b>Practice mode</b>: last year’s runners, finishes replaying fast.' : 'RR14 runners read ' + age(s.rr.participantsAt) + ', results ' + age(s.rr.resultsAt) + '.';
+      document.querySelectorAll('#mode button').forEach(function (b) { b.classList.toggle('on', b.dataset.m === s.modeSetting); });
+      $('anns').innerHTML = s.announcements.filter(function (a) { return a.until > Date.now(); }).map(function (a) { return '<div class="row"><span style="flex:1">' + esc(a.text) + '</span><button class="b2" data-del="' + a.id + '">Remove</button></div>'; }).join('');
+      $('waiting').innerHTML = s.bibChange ? (s.waiting ? '<span class="warn">' + s.waiting + ' bib changes waiting to reach RR14 (retrying).</span>' : '<span class="ok">All bib changes are in RR14.</span>')
+        : '<span class="note">Bib changes are not sent to RR14 automatically yet: import the CSV in RR14, or type them in.</span>';
+      $('log').innerHTML = s.checkins.slice(0, 60).map(function (c) {
+        return '<tr><td>' + new Date(c.at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + '</td><td>' + esc(c.name) + '<br><span class="note">' + esc(c.race) + '</span></td><td><b>' + c.bib + '</b><br><span class="note">was ' + esc(c.oldBib) + '</span></td><td><span class="tag ' + c.status + '">' + c.status + '</span></td><td>' + (c.status !== 'undone' ? '<button class="b2" data-undo="' + esc(c.id) + '">Undo</button>' : '') + '</td></tr>';
+      }).join('');
+    });
+  }
+  $('go').addEventListener('click', function () { pin = $('pin').value; load(); });
+  $('mode').addEventListener('click', function (e) { var m = e.target.dataset.m; if (m) call('/api/staff/mode', { method: 'POST', body: JSON.stringify({ mode: m }) }).then(load); });
+  $('post').addEventListener('click', function () { call('/api/staff/announce', { method: 'POST', body: JSON.stringify({ text: $('ann').value, minutes: $('mins').value }) }).then(function () { $('ann').value = ''; load(); }); });
+  document.addEventListener('click', function (e) {
+    var d = e.target.dataset;
+    if (d.del) call('/api/staff/announce?id=' + d.del, { method: 'DELETE' }).then(load);
+    if (d.undo && confirm('Undo this check-in? The runner keeps their old bib in the hub.')) call('/api/staff/undo', { method: 'POST', body: JSON.stringify({ id: d.undo }) }).then(load);
+  });
+  $('csv').addEventListener('click', function () {
+    call('/api/staff/checkins.csv').then(function (r) { return r.blob(); }).then(function (b) { var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'checkins.csv'; a.click(); });
+  });
+  $('test').addEventListener('click', function () { call('/api/staff/approach-test?name=' + encodeURIComponent($('tname').value)); });
+  load(); setInterval(function () { if (!$('main').hidden) load(); }, 10000);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big screen</title>
+<link rel="stylesheet" href="/static/hub.css">
+<style>
+  /* Sized in vw so it fills any 16:9 screen or LED wall (1920x1080 or smaller) */
+  body { background: var(--navy-dark); color: #fff; overflow: hidden; cursor: none; }
+  .sc { position: fixed; inset: 0; display: grid; grid-template-rows: auto 1fr auto; }
+  .sc-top { display: flex; align-items: center; gap: 1.5vw; padding: 1.2vw 2.5vw; background: rgba(0, 0, 0, .25); }
+  .sc-top img { height: 3.4vw; }
+  .sc-top .ev { font: 600 1.9vw var(--head); text-transform: uppercase; letter-spacing: .05em; }
+  .sc-top .clock { margin-left: auto; font: 600 2.2vw var(--head); color: var(--gold); }
+  .stage { position: relative; overflow: hidden; }
+  .slide { position: absolute; inset: 0; padding: 2.5vw 3.5vw; display: flex; flex-direction: column; justify-content: center; opacity: 0; transition: opacity .8s; }
+  .slide.on { opacity: 1; }
+  .slide h1 { font-size: 5.2vw; line-height: 1.02; }
+  .slide h2 { font-size: 3.2vw; color: var(--gold); margin-bottom: 1.5vw; }
+  .eyebrow { font: 600 1.5vw var(--head); letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-bottom: .8vw; }
+  .bg { background: linear-gradient(100deg, rgba(0, 26, 51, .95), rgba(0, 26, 51, .6)), url('/static/event.jpg') center / cover; }
+  .cd { display: flex; gap: 1.2vw; margin-top: 2vw; }
+  .cd div { min-width: 11vw; text-align: center; padding: 1.2vw 1vw; background: rgba(255, 255, 255, .1); border-radius: 1vw; }
+  .cd strong { display: block; font: 600 7vw/1 var(--head); font-variant-numeric: tabular-nums; }
+  .cd span { font: 600 1.2vw var(--head); letter-spacing: .15em; text-transform: uppercase; opacity: .8; }
+  .ann { font: 600 4.4vw/1.2 var(--head); max-width: 80vw; }
+  .ann-bar { width: 8vw; height: .6vw; background: var(--gold); margin-bottom: 2vw; }
+  .course video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .course .label { position: absolute; left: 3.5vw; bottom: 3vw; padding: 1vw 1.6vw; background: rgba(0, 26, 51, .8); border-left: .8vw solid var(--c); }
+  .course .label strong { font: 600 3.2vw var(--head); text-transform: uppercase; display: block; }
+  .course .label span { font-size: 1.6vw; }
+  .sched { display: grid; grid-template-columns: repeat(auto-fit, minmax(22vw, 1fr)); gap: 1.5vw; }
+  .sched div { padding: 1.6vw; border-radius: 1vw; background: rgba(255, 255, 255, .08); border-top: .6vw solid var(--c); }
+  .sched strong { display: block; font: 600 3vw var(--head); text-transform: uppercase; }
+  .sched span { font: 600 4vw var(--head); color: var(--gold); }
+  .fin { display: grid; grid-template-columns: 1fr 1fr; gap: 1vw 3vw; }
+  .fin div { display: grid; grid-template-columns: 1fr auto; align-items: baseline; padding: .9vw 1.2vw; background: rgba(255, 255, 255, .07); border-radius: .7vw; border-left: .6vw solid var(--c); }
+  .fin strong { font: 600 2.4vw var(--head); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fin small { grid-column: 1; font-size: 1.3vw; opacity: .8; }
+  .fin em { grid-row: 1 / 3; grid-column: 2; font: 600 3vw var(--head); font-style: normal; color: var(--gold); }
+  .lb { display: grid; grid-template-columns: 1fr 1fr; gap: 3vw; }
+  .lb h3 { font-size: 2vw; color: var(--gold); letter-spacing: .12em; margin-bottom: .8vw; }
+  .lb ol { list-style: none; padding: 0; margin: 0; }
+  .lb li { display: grid; grid-template-columns: 3.2vw 1fr auto; gap: 1vw; align-items: baseline; padding: .7vw 0; border-bottom: 1px solid rgba(255, 255, 255, .12); font-size: 2.1vw; }
+  .lb li b { font: 600 2.2vw var(--head); color: var(--gold); }
+  .lb li span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lb li em { font: 600 2.3vw var(--head); font-style: normal; }
+  .ticker { height: 4.6vw; display: flex; align-items: center; gap: 2vw; padding: 0 2.5vw; background: var(--gold); color: var(--navy-dark); font: 600 2vw var(--head); text-transform: uppercase; white-space: nowrap; overflow: hidden; }
+  .ticker b { position: relative; z-index: 1; flex: none; background: var(--navy-dark); color: var(--gold); padding: .2vw 1vw; border-radius: .4vw; box-shadow: 1.5vw 0 0 var(--gold); }
+  .ticker .t-in { display: inline-block; animation: tick 30s linear infinite; }
+  @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .approach { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(0, 26, 51, .94); z-index: 5; }
+  .approach .go { font: 600 4vw var(--head); color: var(--gold); letter-spacing: .3em; }
+  .approach .who { font: 600 13vw/1 var(--head); text-transform: uppercase; text-align: center; }
+  .approach .what { font-size: 2.4vw; opacity: .85; margin-top: 1vw; }
+</style>
+</head>
+<body>
+<div class="sc">
+  <header class="sc-top"><img src="/static/logo.png" alt=""><span class="ev" id="ev"></span><span class="clock" id="clock"></span></header>
+  <div class="stage" id="stage"></div>
+  <footer class="ticker" id="ticker" hidden></footer>
+</div>
+<div class="approach" id="approach" hidden><div class="go">Here comes</div><div class="who" id="who"></div><div class="what" id="what"></div></div>
+<script src="/static/screen.js"></script>
+</body>
+</html>

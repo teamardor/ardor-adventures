@@ -1,0 +1,12 @@
+{
+  "name": "ardor-raceday-hub",
+  "private": true,
+  "description": "Race-day hub: self check-in, results kiosk, big screen and announcer names. Runs on the hub laptop, talks to RR14 on the local network.",
+  "scripts": {
+    "start": "node server.js",
+    "mock": "node server.js --mock"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}

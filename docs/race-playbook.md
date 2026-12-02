@@ -51,53 +51,29 @@ After any event-file change: push, check staging, then Actions → **Publish to 
 - [ ] **Email:** one clear sentence, a map link, and what changes.
 
 ### Race day
-- [ ] **Race-day operations:** see *Race day* below (still being planned).
-- [ ] `/live/` switches to race day at midnight: Now/Next schedule and the RACE|RESULT live results. Web Forwarding from RR14 feeds it.
 
-### Day after: email 4, "thank you"
-- [ ] Check the results and fix anything people report.
-- [ ] **Results:** `npm run archive -- <event> <year>`, with `years.<year>.results.final: false` while they're provisional; remove it when they're final.
-- [ ] **Photos:**
-  - [ ] `npm run photos -- D:\LoadPhotos\<folder> --event <event> --year <year> --upload --match-faces`
-  - [ ] **Event file:** `years.<year>.photos` with `provider: "ardor"`, `faceSearch: true` and `faceSearchUntil` (about 4–8 weeks out). Face data is deleted automatically two months after upload.
-  - [ ] Tag the misses when you have time: `npm run review -- --event <event> --year <year>`.
-- [ ] **Email:** thank you, results, photos, finisher card, and the three-question survey.
-- [ ] **RR14:** add the "Your race photos" link in the participant details (`year=` this year).
+The race-day hub (`raceday/hub/`, setup in its README) runs check-in, the results kiosk, the big screen and the finish-line names. The timing laptop runs RR14 only.
 
-### A week after
-- [ ] Read the survey answers. Put next year's fixes in `needsReview` in the event file, and save the best quote for next year's page.
-- [ ] Add next year's date as soon as you know it. A "save the date" keeps the event in the "Coming up" list.
+### The week before
+- [ ] **Bibs** (order by the Monday of race week at the latest; Marathon Printing takes about 4 days): same size, with a name panel and a barcode. Number ranges per distance go into the hub's `config.json`.
+- [ ] Map chips to bibs in RR14. Runners keep their virtual bibs until check-in.
+- [ ] RR14: the two Simple API lists (participants, results) and the announcer exporter. Paste the links into `config.json`.
+- [ ] Practice run at home: `npm run mock` in `raceday/hub`, with the tablets on the same Wi-Fi.
+- [ ] Charge the tablets. Course flyover videos go in `raceday/hub/media/`.
 
----
+### Setup (about 90 minutes before pickup)
+- [ ] Trailer power up, then the hotspot/bridge, the timing laptop and the hub laptop (`npm start`).
+- [ ] `/control` on your phone: RR14 should show "read a few seconds ago", with the registered count right.
+- [ ] Tablets: open the home-screen app and check it shows **Check-in**. Bib piles go next to the tablets, color by distance, lowest number on top.
+- [ ] Big screen on `/screen`, ground LED on `/names`. Send a test name from `/control`.
 
-## Standard key dates
+### Pickup
+- [ ] One volunteer floats by the tablets. Walk-ups go to the walk-up table.
+- [ ] Every 15 minutes: check `/control` for check-ins waiting for RR14, or download the CSV and import it.
 
-Use the same labels every year, so runners learn them:
+### Racing
+- [ ] The tablets switch to **Find your result** 15 minutes after the last start (or switch them from `/control`).
+- [ ] Post announcements from `/control` (awards time, plunge, delays).
 
-| Key date | Label |
-|---|---|
-| Shirt deadline | Last day for a guaranteed race shirt |
-| Price change | Last day for early {{race}} prices |
-| Transfer deadline | Last day to transfer your entry |
-| Weather call (if any) | Plan A or B announced by {{time}} |
-
-Leave out dates that don't apply. Race day is added automatically on `/live/`.
-
----
-
-## The four emails
-
-Templates with the real wording: `docs/emails/resolution-run-2027.md`. Copy that file for each race, change the facts, and delete what doesn't apply.
-
-| # | When | What |
-|---|---|---|
-| 1 | ~3 weeks out | Shirt deadline, price change, what's new, the beneficiary |
-| 2 | ~5 days out | Know before you go |
-| 3 | Weather-call day | Plan A or B (only for events with a backup plan) |
-| 4 | Day after (once photos are tagged) | Thank you, results, photos, survey |
-
----
-
-## Race day
-
-*To be written with the race-day operations plan: check-in, the results kiosk, the selfie screen, announcer names, and the finish-line QR code.*
+### After
+- [ ] Download the check-in CSV from `/control` for the records.

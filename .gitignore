@@ -69,3 +69,7 @@ legacy/
 
 # Generated pages for uploading to the current live site (made by the build)
 export/
+
+# --- Race-day hub: runtime data (participants, check-ins, walk-ups) and local config with Simple API keys
+raceday/hub/var/
+raceday/hub/config.json
