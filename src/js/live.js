@@ -164,13 +164,13 @@
 
   function teaser() {
     var t = [
-      ['Live results', 'Times by race as runners cross the line, updated every few seconds.'],
-      ['Race alerts', 'Start times, course changes and Plan A or B, the moment we know.'],
-      ['Find a runner', 'Look up a friend by name or bib and follow them home.'],
-      ['Your photos', 'Posted within days. Search by bib, name or a selfie.'],
+      ['Live results', 'Results by race as runners finish, sent straight from the timing tent.'],
+      ['Today’s schedule', 'What’s happening now and next, from pickup to awards.'],
+      ['Find a runner', 'Look up a friend by name or bib and see their finish.'],
+      ['Your photos', 'Free, usually within 48 hours. Search by bib, name or a selfie.'],
     ];
     return '<section class="section section--dark"><div class="container"><p class="eyebrow">On race morning</p><h2 class="section-title">This page goes live</h2>' +
-      '<p class="lead-copy">Bookmark it. On race day it turns into the race-day hub for runners, families and everyone following from home.</p><div class="live-teaser">' +
+      '<p class="lead-copy">Bookmark it. On race morning this page switches to the day’s schedule and live results, for runners and everyone cheering from home.</p><div class="live-teaser">' +
       t.map(function (x) { return '<div><h3>' + esc(x[0]) + '</h3><p>' + esc(x[1]) + '</p></div>'; }).join('') + '</div></div></section>';
   }
 
