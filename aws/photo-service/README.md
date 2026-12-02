@@ -63,5 +63,3 @@ Rollback points made so far: PhotoSearcher v1, SelfieSearcher v1, BibTagger v1 (
 PhotoSearcher v2 and SelfieSearcher v2: the code before the web/thumb links (2026-12-01).
 BibTagger v2: the code before it kept hand tags (2026-12-01).
 Ardor-Identity-Propagator v1 and Ardor-Identity-Worker v1: the code before the face-matching fixes (2026-12-01). The worker's timeout went from 3 s to 120 s at the same time.
-
-## Still to do
