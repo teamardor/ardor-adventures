@@ -33,6 +33,18 @@ To make a year searchable on the site, give it `"photos": { "provider": "ardor" 
 1. Created the bucket `ardor-photos-web` (us-west-2) with public read for `web/*` and `thumb/*` only, and no upload trigger (so the tagger never sees these copies).
 2. Deployed the updated `PhotoSearcher` and `SelfieSearcher` (they add `web` and `thumb` links), after publishing rollback versions.
 
+## Tagging by hand (`npm run review`)
+```
+npm run review -- --event turkey-trot --year 2026
+```
+This opens a page on this computer only (http://127.0.0.1:8097) that reads and writes `ArdorPhotoIndex` with your AWS sign-in. It has three views:
+- **No bib**: type the bib(s) you can see, or choose "No bib visible" to set the photo aside.
+- **Check these**: photos tagged with a number that isn't a runner's bib.
+- **All photos**: filter by bib or name to fix a runner's photos.
+
+Hand tags are saved with `Source = manual`. BibTagger keeps them when a photo is uploaded again; the face worker only replaces "no bib" rows.
+Run the face matching (`Ardor-Identity-Propagator`) first, then review what's left.
+
 ## Deploying
 Code here is what runs in Lambda. Before changing a function, publish its current code as a version (rollback point), then upload:
 
@@ -42,6 +54,7 @@ aws lambda publish-version --function-name <name> --region us-west-2 --descripti
 
 Rollback points made so far: PhotoSearcher v1, SelfieSearcher v1, BibTagger v1 (all the code before the 2026-11-30 fixes).
 PhotoSearcher v2 and SelfieSearcher v2: the code before the web/thumb links (2026-12-01).
+BibTagger v2: the code before it kept hand tags (2026-12-01).
 
 ## Still to do
 - One face collection per race, deleted ~60 days after it (face data currently never expires).

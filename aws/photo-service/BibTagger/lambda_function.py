@@ -66,11 +66,14 @@ def lambda_handler(event, context):
 
         found_bibs = set(raw_detections)
         
-        # 3. Cleanup Old Records
-        clear_old_records(key)
+        # 3. Cleanup Old Records (tags added by hand in the photo review page are kept)
+        manual = clear_old_records(key)
+        found_bibs -= manual
 
         # 4. Save to DynamoDB
-        if not found_bibs:
+        if not found_bibs and manual:
+            print(f"No new Bib found for {key}; kept hand tags {manual}.")
+        elif not found_bibs:
             save_to_db(key, "0", event_id, location)
             print(f"No Bib found for {key}. Year '{event_year}' ignored.")
         else:
@@ -82,16 +85,22 @@ def lambda_handler(event, context):
         print(f"Error processing {key}: {e}")
 
 def clear_old_records(photo_key):
+    """Delete this photo's machine-made rows; return the bibs tagged by hand (Source = manual), which stay."""
+    manual = set()
     try:
         response = table.query(
             KeyConditionExpression=boto3.dynamodb.conditions.Key('PhotoKey').eq(photo_key)
         )
         for item in response.get('Items', []):
+            if item.get('Source') == 'manual':
+                manual.add(item['BibNumber'])
+                continue
             table.delete_item(
                 Key={'PhotoKey': item['PhotoKey'], 'BibNumber': item['BibNumber']}
             )
     except Exception as e:
         print(f"Cleanup error: {e}")
+    return manual
 
 def save_to_db(photo_key, bib, event_id, location):
     table.put_item(

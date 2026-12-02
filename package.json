@@ -12,7 +12,8 @@
     "dev": "node build/build.js && node build/serve.js 8080",
     "archive": "node build/archive-results.js",
     "courses": "node build/course-data.js",
-    "photos": "node build/photos.js"
+    "photos": "node build/photos.js",
+    "review": "node build/photo-review.js"
   },
   "devDependencies": {
     "sharp": "^0.35.6"

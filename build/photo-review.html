@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo review</title>
+<style>
+  :root { --navy: #003366; --dark: #001a33; --gold: #F8B400; --bg: #f3f5f8; --line: #d9e0e8; --muted: #5b6675; --red: #c62828; --green: #2e7d32; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.4 system-ui, "Segoe UI", sans-serif; background: var(--bg); color: #1d2530; }
+  header { position: sticky; top: 0; z-index: 5; background: var(--dark); color: #fff; padding: .7rem 1.2rem; display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; align-items: center; }
+  header h1 { font-size: 1.1rem; margin: 0; letter-spacing: .02em; }
+  header h1 small { color: var(--gold); font-weight: 600; margin-left: .4rem; }
+  .tabs { display: flex; gap: .3rem; }
+  .tab { border: 1px solid rgba(255,255,255,.3); background: transparent; color: #fff; border-radius: .5rem; padding: .35rem .8rem; cursor: pointer; font: inherit; }
+  .tab[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--dark); font-weight: 700; }
+  .tab b { font-weight: 700; margin-left: .25rem; }
+  .tools { display: flex; gap: .6rem; align-items: center; margin-left: auto; }
+  .tools input[type=search] { padding: .35rem .6rem; border-radius: .4rem; border: 0; width: 14rem; font: inherit; }
+  .tools label { font-size: .85rem; opacity: .9; }
+  .btn { border: 0; border-radius: .5rem; padding: .45rem .9rem; font: inherit; font-weight: 700; cursor: pointer; background: var(--gold); color: var(--dark); }
+  .btn--ghost { background: transparent; color: inherit; border: 1px solid currentColor; font-weight: 500; }
+  .help { padding: .6rem 1.2rem; color: var(--muted); font-size: .88rem; border-bottom: 1px solid var(--line); background: #fff; }
+  .help kbd { background: #eef1f5; border: 1px solid var(--line); border-radius: .25rem; padding: 0 .3rem; font-size: .8rem; }
+  main { padding: 1rem 1.2rem 4rem; }
+  .empty { text-align: center; color: var(--muted); padding: 3rem 1rem; font-size: 1.05rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: .9rem; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: .7rem; overflow: hidden; display: flex; flex-direction: column; }
+  .card.is-done { outline: 3px solid var(--green); }
+  .card.is-aside { opacity: .55; }
+  .card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; cursor: zoom-in; background: #e6ebf0; }
+  .card__body { padding: .55rem .65rem .7rem; display: flex; flex-direction: column; gap: .45rem; }
+  .card__meta { font-size: .78rem; color: var(--muted); display: flex; justify-content: space-between; gap: .5rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: .3rem; min-height: 1.6rem; }
+  .tag { display: inline-flex; align-items: center; gap: .3rem; background: #e8eef6; border-radius: 1rem; padding: .1rem .2rem .1rem .6rem; font-size: .85rem; }
+  .tag strong { font-weight: 700; }
+  .tag span { color: var(--muted); max-width: 11rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tag.is-unknown { background: #fde7e7; color: var(--red); }
+  .tag.is-manual { box-shadow: inset 0 0 0 1px var(--navy); }
+  .tag button { border: 0; background: rgba(0,0,0,.08); border-radius: 50%; width: 1.3rem; height: 1.3rem; line-height: 1; cursor: pointer; font-size: .9rem; color: inherit; }
+  .tag button:hover { background: rgba(0,0,0,.2); }
+  .none { font-size: .85rem; color: var(--muted); }
+  .entry { display: flex; gap: .35rem; }
+  .entry input { flex: 1; min-width: 0; padding: .4rem .55rem; border: 1px solid var(--line); border-radius: .4rem; font: inherit; font-size: 1rem; }
+  .entry input:focus { outline: 3px solid var(--gold); border-color: transparent; }
+  .entry button { white-space: nowrap; }
+  .hint { font-size: .8rem; color: var(--muted); min-height: 1.1em; }
+  .hint.is-bad { color: var(--red); }
+  .busy { font-size: .78rem; color: var(--muted); }
+  .err { color: var(--red); font-size: .82rem; }
+  /* review mode */
+  .rv { position: fixed; inset: 0; z-index: 20; background: rgba(0,10,20,.94); display: none; grid-template-columns: minmax(0, 1fr) 340px; }
+  .rv.is-open { display: grid; }
+  .rv__stage { position: relative; overflow: hidden; min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; }
+  .rv__stage img { max-width: 100%; max-height: 100%; transition: transform .15s; cursor: zoom-in; user-select: none; }
+  .rv__stage img.is-zoom { cursor: zoom-out; }
+  .rv__panel { background: #fff; padding: 1.1rem; display: flex; flex-direction: column; gap: .8rem; overflow: auto; }
+  .rv__count { font-size: .85rem; color: var(--muted); }
+  .rv__panel h2 { font-size: 1rem; margin: 0; word-break: break-all; }
+  .rv__panel .entry input { font-size: 1.3rem; padding: .55rem .7rem; }
+  .rv__keys { font-size: .82rem; color: var(--muted); line-height: 1.7; margin-top: auto; }
+  .rv__keys kbd { background: #eef1f5; border: 1px solid var(--line); border-radius: .25rem; padding: 0 .3rem; }
+  .rv__close { position: absolute; top: .6rem; left: .6rem; z-index: 2; }
+  .rv__nav { display: flex; gap: .4rem; }
+  @media (max-width: 800px) { .rv { grid-template-columns: 1fr; grid-template-columns: minmax(0, 1fr); grid-template-rows: 55vh 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Photo review</h1>
+  <div class="tabs" role="group" aria-label="View">
+    <button class="tab" data-view="none" aria-pressed="true">No bib<b id="n-none"></b></button>
+    <button class="tab" data-view="check" aria-pressed="false">Check these<b id="n-check"></b></button>
+    <button class="tab" data-view="all" aria-pressed="false">All photos<b id="n-all"></b></button>
+  </div>
+  <div class="tools">
+    <label id="aside-wrap"><input type="checkbox" id="show-aside"> show set aside (<span id="n-aside">0</span>)</label>
+    <input type="search" id="filter" placeholder="Filter by bib or name" hidden>
+    <button class="btn" id="start">Review one by one</button>
+    <button class="btn btn--ghost" id="reload" title="Read the index again from AWS">Reload</button>
+  </div>
+</header>
+<p class="help" id="help"></p>
+<main><div class="grid" id="grid"></div><p class="empty" id="empty" hidden></p></main>
+
+<div class="rv" id="rv" role="dialog" aria-modal="true" aria-label="Review photo">
+  <div class="rv__stage"><button class="btn btn--ghost rv__close" id="rv-close" style="color:#fff">✕ Close (Esc)</button><img id="rv-img" alt=""></div>
+  <div class="rv__panel">
+    <div class="rv__count" id="rv-count"></div>
+    <h2 id="rv-file"></h2>
+    <div class="tags" id="rv-tags"></div>
+    <div class="entry"><input id="rv-input" inputmode="numeric" autocomplete="off" placeholder="Bib(s), e.g. 259 or 259 260"></div>
+    <div class="hint" id="rv-hint"></div>
+    <div class="rv__nav">
+      <button class="btn" id="rv-save">Save &amp; next</button>
+      <button class="btn btn--ghost" id="rv-aside">No bib visible</button>
+    </div>
+    <div class="rv__nav">
+      <button class="btn btn--ghost" id="rv-prev">‹ Back</button>
+      <button class="btn btn--ghost" id="rv-next">Skip ›</button>
+    </div>
+    <div class="err" id="rv-err"></div>
+    <div class="rv__keys">
+      <kbd>Enter</kbd> save the bibs you typed and go to the next photo (empty: just next)<br>
+      <kbd>Shift</kbd>+<kbd>Enter</kbd> no bib visible: set it aside<br>
+      <kbd>←</kbd> <kbd>→</kbd> previous / next (when the box is empty)<br>
+      Click the photo to zoom in on a bib.<br>
+      <kbd>Esc</kbd> back to the grid
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var TOKEN = '__TOKEN__';
+  var D = null, view = 'none', list = [], rvIdx = 0;
+  var $ = function (id) { return document.getElementById(id); };
+  var el = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  var HELP = {
+    none: 'Photos where no bib was read. Type the bib(s) you can see, or mark "No bib visible" (back of a runner, no bib in the shot). Tagged photos leave this list when you switch views or reload.',
+    check: 'Photos tagged with a number that isn\'t any runner\'s bib (red): Rekognition misread something. Remove the wrong number and add the right bib if you can see it.',
+    all: 'Every photo with its bibs. Filter by bib or name to fix a runner\'s photos ("that\'s not me" or "I\'m missing from this one"). Outlined labels were added by hand.'
+  };
+
+  function api(url, body, reload) {
+    var h = { 'X-Review-Token': TOKEN };
+    if (body) h['Content-Type'] = 'application/json';
+    if (reload) h['X-Reload'] = '1';
+    return fetch(url, { method: body ? 'POST' : 'GET', headers: h, body: body ? JSON.stringify(body) : undefined })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || 'HTTP ' + r.status); return j; }); });
+  }
+  var known = function (b) { return !!D.runners[b]; };
+  var unknownIn = function (p) { return p.bibs.some(function (t) { return !known(t.bib); }); };
+  var thumb = function (p) { return D.webBase + 'thumb/' + p.key; };
+  var web = function (p) { return D.webBase + 'web/' + p.key; };
+  var orig = function (p) { return D.origBase + p.key; };
+  function img(src, fallback) { var i = el('img'); i.alt = ''; i.loading = 'lazy'; i.onerror = function () { if (i.src !== fallback) { i.onerror = null; i.src = fallback; } }; i.src = src; return i; }
+
+  function counts() {
+    var c = { none: 0, aside: 0, check: 0 };
+    D.photos.forEach(function (p) { if (!p.bibs.length) { if (p.reviewed) c.aside++; else c.none++; } if (Object.keys(D.runners).length && unknownIn(p)) c.check++; });
+    $('n-none').textContent = c.none; $('n-aside').textContent = c.aside; $('n-check').textContent = c.check; $('n-all').textContent = D.photos.length;
+  }
+  function select() {
+    var q = $('filter').value.trim().toLowerCase();
+    return D.photos.filter(function (p) {
+      if (view === 'none') return !p.bibs.length && (!p.reviewed || $('show-aside').checked);
+      if (view === 'check') return unknownIn(p);
+      if (!q) return true;
+      return p.bibs.some(function (t) { var r = D.runners[t.bib]; return t.bib === q || (r && r[0].toLowerCase().indexOf(q) !== -1); }) || p.file.toLowerCase().indexOf(q) !== -1;
+    });
+  }
+
+  // ------------------------------------------------------------ bib labels + entry, shared by cards and review mode
+  function renderTags(box, p) {
+    box.textContent = '';
+    if (!p.bibs.length) box.append(el('span', 'none', p.reviewed ? 'No bib visible (set aside)' : 'No bib'));
+    p.bibs.forEach(function (t) {
+      var r = D.runners[t.bib];
+      var tag = el('span', 'tag' + (r ? '' : ' is-unknown') + (t.manual ? ' is-manual' : ''));
+      tag.title = r ? r[0] + (r[1] ? ' · ' + r[1] : '') : 'Not a bib in the results';
+      tag.append(el('strong', null, t.bib), el('span', null, r ? r[0] : 'not a runner'));
+      var x = el('button', null, '×'); x.type = 'button'; x.title = 'Remove bib ' + t.bib; x.setAttribute('aria-label', 'Remove bib ' + t.bib);
+      x.addEventListener('click', function () { change(p, [], [t.bib]); });
+      tag.append(x); box.append(tag);
+    });
+  }
+  function parse(v) { return (v.match(/\d{1,5}/g) || []).filter(function (b) { return b !== '0'; }); }
+  function hintFor(hint, v) {
+    var b = parse(v);
+    hint.className = 'hint';
+    hint.textContent = b.map(function (x) { var r = D.runners[x]; if (!r) hint.className = 'hint is-bad'; return x + ': ' + (r ? r[0] + (r[1] ? ' (' + r[1] + ')' : '') : 'not in the results'); }).join(' · ');
+  }
+  var cards = {};
+  function change(p, add, remove, reviewed) {
+    var card = cards[p.key];
+    if (card) card.busy.textContent = 'Saving…';
+    $('rv-err').textContent = '';
+    return api('/api/tag', { key: p.key, add: add, remove: remove, reviewed: reviewed }).then(function (np) {
+      p.bibs = np.bibs; p.reviewed = np.reviewed;
+      if (card) { card.busy.textContent = ''; card.err.textContent = ''; renderTags(card.tags, p); card.root.classList.toggle('is-done', !!add.length); card.root.classList.toggle('is-aside', !p.bibs.length && p.reviewed); }
+      if ($('rv').classList.contains('is-open') && list[rvIdx] === p) renderTags($('rv-tags'), p);
+      counts();
+      return p;
+    }).catch(function (e) {
+      if (card) { card.busy.textContent = ''; card.err.textContent = 'Not saved: ' + e.message; }
+      $('rv-err').textContent = 'Not saved: ' + e.message;
+      throw e;
+    });
+  }
+
+  // ------------------------------------------------------------ grid
+  function render() {
+    list = select(); cards = {};
+    var grid = $('grid'); grid.textContent = '';
+    $('help').textContent = HELP[view];
+    $('aside-wrap').hidden = view !== 'none'; $('filter').hidden = view !== 'all';
+    $('empty').hidden = !!list.length;
+    $('empty').textContent = view === 'none' ? 'Every photo has a bib or is set aside. Nice work.' : view === 'check' ? 'No unknown numbers left.' : 'No photos match.';
+    $('start').disabled = !list.length;
+    list.forEach(function (p, i) {
+      var root = el('article', 'card' + (!p.bibs.length && p.reviewed ? ' is-aside' : ''));
+      var im = img(thumb(p), orig(p)); im.addEventListener('click', function () { openReview(i); });
+      var body = el('div', 'card__body');
+      var meta = el('div', 'card__meta'); meta.append(el('span', null, p.file), el('span', null, p.location.replace(/-/g, ' ')));
+      var tags = el('div', 'tags');
+      var entry = el('form', 'entry'); var inp = el('input'); inp.placeholder = 'Add bib(s)'; inp.inputMode = 'numeric'; inp.autocomplete = 'off';
+      var addBtn = el('button', 'btn', 'Add'); entry.append(inp, addBtn);
+      var hint = el('div', 'hint'), busy = el('div', 'busy'), err = el('div', 'err');
+      inp.addEventListener('input', function () { hintFor(hint, inp.value); });
+      entry.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var b = parse(inp.value);
+        var nextInput = function () { var n = grid.querySelectorAll('.entry input')[i + 1]; if (n) { n.focus(); n.scrollIntoView({ block: 'center' }); } };
+        if (!b.length) return nextInput();
+        change(p, b, []).then(function () { inp.value = ''; hint.textContent = ''; nextInput(); }).catch(function () {});
+      });
+      body.append(meta, tags, entry, hint, busy, err);
+      root.append(im, body); grid.append(root);
+      cards[p.key] = { root: root, tags: tags, busy: busy, err: err };
+      renderTags(tags, p);
+    });
+  }
+
+  // ------------------------------------------------------------ review one by one
+  function openReview(i) { if (!list.length) return; $('rv').classList.add('is-open'); document.body.style.overflow = 'hidden'; show(i || 0); }
+  function closeReview() { $('rv').classList.remove('is-open'); document.body.style.overflow = ''; render(); }
+  function show(i) {
+    rvIdx = Math.max(0, Math.min(list.length - 1, i));
+    var p = list[rvIdx], im = $('rv-img');
+    im.classList.remove('is-zoom'); im.style.transform = '';
+    im.onerror = function () { if (im.src !== orig(p)) { im.onerror = null; im.src = orig(p); } };
+    im.src = web(p);
+    $('rv-count').textContent = 'Photo ' + (rvIdx + 1) + ' of ' + list.length + ' · ' + p.location.replace(/-/g, ' ');
+    $('rv-file').textContent = p.file;
+    renderTags($('rv-tags'), p);
+    $('rv-input').value = ''; $('rv-hint').textContent = ''; $('rv-err').textContent = '';
+    $('rv-input').focus();
+    if (list[rvIdx + 1]) { var pre = new Image(); pre.src = web(list[rvIdx + 1]); }
+  }
+  function next() { if (rvIdx < list.length - 1) show(rvIdx + 1); else { $('rv-hint').className = 'hint'; $('rv-hint').textContent = 'That was the last photo in this view.'; } }
+  function saveNext() { var b = parse($('rv-input').value); if (!b.length) return next(); change(list[rvIdx], b, []).then(next).catch(function () {}); }
+  function aside() { var p = list[rvIdx]; if (p.bibs.length) { $('rv-hint').className = 'hint is-bad'; $('rv-hint').textContent = 'This photo has bibs. Remove them first if they are wrong.'; return; } change(p, [], [], true).then(next).catch(function () {}); }
+  $('rv-input').addEventListener('input', function () { hintFor($('rv-hint'), this.value); });
+  $('rv-input').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); if (e.shiftKey) aside(); else saveNext(); }
+    else if (e.key === 'ArrowRight' && !this.value) { e.preventDefault(); next(); }
+    else if (e.key === 'ArrowLeft' && !this.value) { e.preventDefault(); show(rvIdx - 1); }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('rv').classList.contains('is-open')) closeReview(); });
+  $('rv-save').addEventListener('click', saveNext);
+  $('rv-aside').addEventListener('click', aside);
+  $('rv-next').addEventListener('click', next);
+  $('rv-prev').addEventListener('click', function () { show(rvIdx - 1); });
+  $('rv-close').addEventListener('click', closeReview);
+  $('rv-img').addEventListener('click', function (e) {
+    var im = this, r = im.getBoundingClientRect();
+    if (im.classList.toggle('is-zoom')) { im.style.transformOrigin = ((e.clientX - r.left) / r.width * 100) + '% ' + ((e.clientY - r.top) / r.height * 100) + '%'; im.style.transform = 'scale(2.6)'; }
+    else im.style.transform = '';
+    $('rv-input').focus();
+  });
+
+  // ------------------------------------------------------------ start
+  Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (t) {
+    t.addEventListener('click', function () { view = t.dataset.view; document.querySelectorAll('.tab').forEach(function (b) { b.setAttribute('aria-pressed', String(b === t)); }); render(); });
+  });
+  $('show-aside').addEventListener('change', render);
+  var ft; $('filter').addEventListener('input', function () { clearTimeout(ft); ft = setTimeout(render, 200); });
+  $('start').addEventListener('click', function () { openReview(0); });
+  $('reload').addEventListener('click', function () { load(true); });
+  function load(reload) {
+    $('help').textContent = 'Loading…';
+    api('/api/data', null, reload).then(function (d) {
+      D = d; document.title = 'Photo review · ' + d.event + ' ' + d.year;
+      $('title').innerHTML = ''; $('title').append(document.createTextNode('Photo review'), el('small', null, d.event + ' ' + d.year));
+      counts(); render();
+    }).catch(function (e) { $('help').textContent = 'Could not load: ' + e.message; });
+  }
+  load(false);
+})();
+</script>
+</body>
+</html>
