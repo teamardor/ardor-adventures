@@ -37,6 +37,8 @@
   .tag span { color: var(--muted); max-width: 11rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .tag.is-unknown { background: #fde7e7; color: var(--red); }
   .tag.is-manual { box-shadow: inset 0 0 0 1px var(--navy); }
+  .tag.is-face { background: #efe7fb; box-shadow: inset 0 0 0 1px #7b4fc9; }
+  .tag em { font-style: normal; font-size: .72rem; font-weight: 700; color: #6a3fb8; text-transform: uppercase; letter-spacing: .03em; }
   .tag button { border: 0; background: rgba(0,0,0,.08); border-radius: 50%; width: 1.3rem; height: 1.3rem; line-height: 1; cursor: pointer; font-size: .9rem; color: inherit; }
   .tag button:hover { background: rgba(0,0,0,.2); }
   .none { font-size: .85rem; color: var(--muted); }
@@ -76,6 +78,7 @@
   <div class="tools">
     <label id="aside-wrap"><input type="checkbox" id="show-aside"> show set aside (<span id="n-aside">0</span>)</label>
     <input type="search" id="filter" placeholder="Filter by bib or name" hidden>
+    <label id="face-wrap" hidden><input type="checkbox" id="face-only"> face matches only (<span id="n-face">0</span>)</label>
     <button class="btn" id="start">Review one by one</button>
     <button class="btn btn--ghost" id="reload" title="Read the index again from AWS">Reload</button>
   </div>
@@ -120,7 +123,7 @@
   var HELP = {
     none: 'Photos where no bib was read. Type the bib(s) you can see, or mark "No bib visible" (back of a runner, no bib in the shot). Tagged photos leave this list when you switch views or reload.',
     check: 'Photos tagged with a number that isn\'t any runner\'s bib (red): Rekognition misread something. Remove the wrong number and add the right bib if you can see it.',
-    all: 'Every photo with its bibs. Filter by bib or name to fix a runner\'s photos ("that\'s not me" or "I\'m missing from this one"). Outlined labels were added by hand.'
+    all: 'Every photo with its bibs. Filter by bib or name to fix a runner\'s photos ("that\'s not me" or "I\'m missing from this one"). Navy outline: tagged by hand. Purple FACE: matched by face, worth a quick check (tick "face matches only"). Hover a label for details.'
   };
 
   function api(url, body, reload) {
@@ -138,8 +141,9 @@
   function img(src, fallback) { var i = el('img'); i.alt = ''; i.loading = 'lazy'; i.onerror = function () { if (i.src !== fallback) { i.onerror = null; i.src = fallback; } }; i.src = src; return i; }
 
   function counts() {
-    var c = { none: 0, aside: 0, check: 0 };
-    D.photos.forEach(function (p) { if (!p.bibs.length) { if (p.reviewed) c.aside++; else c.none++; } if (Object.keys(D.runners).length && unknownIn(p)) c.check++; });
+    var c = { none: 0, aside: 0, check: 0, face: 0 };
+    D.photos.forEach(function (p) { if (!p.bibs.length) { if (p.reviewed) c.aside++; else c.none++; } if (Object.keys(D.runners).length && unknownIn(p)) c.check++; if (p.bibs.some(function (t) { return t.source === 'face'; })) c.face++; });
+    $('n-face').textContent = c.face;
     $('n-none').textContent = c.none; $('n-aside').textContent = c.aside; $('n-check').textContent = c.check; $('n-all').textContent = D.photos.length;
   }
   function select() {
@@ -147,6 +151,7 @@
     return D.photos.filter(function (p) {
       if (view === 'none') return !p.bibs.length && (!p.reviewed || $('show-aside').checked);
       if (view === 'check') return unknownIn(p);
+      if ($('face-only').checked && !p.bibs.some(function (t) { return t.source === 'face'; })) return false;
       if (!q) return true;
       return p.bibs.some(function (t) { var r = D.runners[t.bib]; return t.bib === q || (r && r[0].toLowerCase().indexOf(q) !== -1); }) || p.file.toLowerCase().indexOf(q) !== -1;
     });
@@ -158,9 +163,11 @@
     if (!p.bibs.length) box.append(el('span', 'none', p.reviewed ? 'No bib visible (set aside)' : 'No bib'));
     p.bibs.forEach(function (t) {
       var r = D.runners[t.bib];
-      var tag = el('span', 'tag' + (r ? '' : ' is-unknown') + (t.manual ? ' is-manual' : ''));
-      tag.title = r ? r[0] + (r[1] ? ' · ' + r[1] : '') : 'Not a bib in the results';
+      var tag = el('span', 'tag' + (r ? '' : ' is-unknown') + (t.source === 'manual' ? ' is-manual' : '') + (t.source === 'face' ? ' is-face' : ''));
+      var how = t.source === 'manual' ? 'tagged by hand' : t.source === 'face' ? 'matched by face' + (t.similarity ? ' (' + t.similarity + '%)' : '') : 'bib read from the photo';
+      tag.title = (r ? r[0] + (r[1] ? ' · ' + r[1] : '') : 'Not a bib in the results') + ' · ' + how;
       tag.append(el('strong', null, t.bib), el('span', null, r ? r[0] : 'not a runner'));
+      if (t.source === 'face') tag.append(el('em', null, 'face'));
       var x = el('button', null, '×'); x.type = 'button'; x.title = 'Remove bib ' + t.bib; x.setAttribute('aria-label', 'Remove bib ' + t.bib);
       x.addEventListener('click', function () { change(p, [], [t.bib]); });
       tag.append(x); box.append(tag);
@@ -195,7 +202,7 @@
     list = select(); cards = {};
     var grid = $('grid'); grid.textContent = '';
     $('help').textContent = HELP[view];
-    $('aside-wrap').hidden = view !== 'none'; $('filter').hidden = view !== 'all';
+    $('aside-wrap').hidden = view !== 'none'; $('filter').hidden = view !== 'all'; $('face-wrap').hidden = view !== 'all';
     $('empty').hidden = !!list.length;
     $('empty').textContent = view === 'none' ? 'Every photo has a bib or is set aside. Nice work.' : view === 'check' ? 'No unknown numbers left.' : 'No photos match.';
     $('start').disabled = !list.length;
@@ -266,6 +273,7 @@
     t.addEventListener('click', function () { view = t.dataset.view; document.querySelectorAll('.tab').forEach(function (b) { b.setAttribute('aria-pressed', String(b === t)); }); render(); });
   });
   $('show-aside').addEventListener('change', render);
+  $('face-only').addEventListener('change', render);
   var ft; $('filter').addEventListener('input', function () { clearTimeout(ft); ft = setTimeout(render, 200); });
   $('start').addEventListener('click', function () { openReview(0); });
   $('reload').addEventListener('click', function () { load(true); });

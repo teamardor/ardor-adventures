@@ -5,7 +5,7 @@
 | `BibTagger` | S3 upload to `ardor-photos` | Reads bibs (Rekognition text) and saves rows to DynamoDB `ArdorPhotoIndex`; indexes faces for selfie search, **except** Kids-Run photos and faces estimated under 16 |
 | `PhotoSearcher` | `GET /photos?bib=` or `?location=` + `&event=` | Bib search and browse-by-location, one entry per photo |
 | `SelfieSearcher` | `POST /selfie {image, event, consent: true}` | Face search within one race; the selfie is never stored |
-| `Ardor-Identity-Propagator` / `-Worker` | Run by hand / SQS | Tags photos where the bib wasn't readable, using face matches with tagged photos |
+| `Ardor-Identity-Propagator` / `-Worker` | `npm run photos -- ... --match-faces` / SQS | Tags photos with no bib by face, from photos of the same race with exactly one bib (read or hand-tagged); saved as `Source = face` with the match score |
 
 Upload path: `<event-slug>-<raceresultEventId>/<year>/<Location>/<file>.jpg`, e.g. `turkey-trot-420621/2026/Kids-Run/IMG_001.jpg`.
 Locations in use: `Pre-Race`, `Start-Line`, `On-Course`, `Finish-Line`, `Post-Race`, `Champs`, `Kids-Run`.
@@ -43,7 +43,7 @@ This opens a page on this computer only (http://127.0.0.1:8097) that reads and w
 - **All photos**: filter by bib or name to fix a runner's photos.
 
 Hand tags are saved with `Source = manual`. BibTagger keeps them when a photo is uploaded again; the face worker only replaces "no bib" rows.
-Run the face matching (`Ardor-Identity-Propagator`) first, then review what's left.
+Run face matching first (`--match-faces` on the upload, or `npm run photos -- --event <slug> --year <year> --match-faces` on its own), then review what's left. In **All photos**, tick "face matches only" to spot-check them: they have a purple FACE label, and hovering shows the match score.
 
 ## Deploying
 Code here is what runs in Lambda. Before changing a function, publish its current code as a version (rollback point), then upload:
@@ -55,6 +55,7 @@ aws lambda publish-version --function-name <name> --region us-west-2 --descripti
 Rollback points made so far: PhotoSearcher v1, SelfieSearcher v1, BibTagger v1 (all the code before the 2026-11-30 fixes).
 PhotoSearcher v2 and SelfieSearcher v2: the code before the web/thumb links (2026-12-01).
 BibTagger v2: the code before it kept hand tags (2026-12-01).
+Ardor-Identity-Propagator v1 and Ardor-Identity-Worker v1: the code before the face-matching fixes (2026-12-01). The worker's timeout went from 3 s to 120 s at the same time.
 
 ## Still to do
 - One face collection per race, deleted ~60 days after it (face data currently never expires).

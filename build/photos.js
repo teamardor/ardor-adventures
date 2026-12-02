@@ -5,6 +5,8 @@
 //   npm run photos -- <folder> --event turkey-trot --year 2026 --upload   ...and upload originals, web copies and thumbnails
 //   npm run photos -- --event shamrock-run --year 2026 --from-s3 [--upload]
 //        (photos already in S3: download the originals and make the copies)
+//   add --match-faces to the upload: when tagging is done, photos with no bib get tagged by face
+//   npm run photos -- --event turkey-trot --year 2026 --match-faces           (face matching on its own)
 //
 // <folder> holds one subfolder per photo spot, named like the spots the tagger knows:
 //   Pre-Race, Start-Line, On-Course, Finish-Line, Post-Race, Champs, Kids-Run
@@ -39,9 +41,10 @@ const opt = (n) => { const i = args.indexOf('--' + n); return i >= 0 ? args[i + 
 const valued = new Set(['--event', '--year', '--only']);
 const folderArg = args.find((a, i) => !a.startsWith('--') && !valued.has(args[i - 1]));
 const slug = opt('event'), year = opt('year');
-const fromS3 = flag('from-s3'), upload = flag('upload');
-if (!slug || !year || (!folderArg && !fromS3)) {
-  console.log(fs.readFileSync(__filename, 'utf8').split('\n').slice(1, 17).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
+const fromS3 = flag('from-s3'), upload = flag('upload'), matchFaces = flag('match-faces');
+const facesOnly = matchFaces && !folderArg && !fromS3;
+if (!slug || !year || (!folderArg && !fromS3 && !matchFaces)) {
+  console.log(fs.readFileSync(__filename, 'utf8').split('\n').slice(1, 19).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
   process.exit(1);
 }
 const evFile = path.join(ROOT, 'data', 'events', slug + '.json');
@@ -62,6 +65,7 @@ const srcDir = fromS3 ? path.join(work, '_from-s3') : work;
 // ---------------------------------------------------------------- main
 (async () => {
   console.log(`\n${ev.name} ${year}: s3 path ${prefix}/  (event id ${eventId})`);
+  if (facesOnly) return startFaceMatching();
   if (fromS3) {
     console.log(`Downloading originals from s3://${store.originals}/${prefix}/ ...`);
     aws(['s3', 'sync', `s3://${store.originals}/${prefix}/`, srcDir, '--only-show-errors']);
@@ -125,6 +129,10 @@ const srcDir = fromS3 ? path.join(work, '_from-s3') : work;
     aws(['s3', 'sync', path.join(out, k, prefix), `s3://${store.web}/${k}/${prefix}/`, ...cache]);
   }
   console.log('\nUploaded. Tagging takes a few seconds per photo; bib search works as soon as photos are tagged.');
+  if (matchFaces) {
+    await waitForTagging(new Set(files.map(({ spot, file }) => `${prefix}/${spot}/${/\.jpe?g$/i.test(file) ? file : file.replace(IMAGE, '.jpg')}`)));
+    startFaceMatching();
+  }
 })().catch((e) => fail(e.stack || e.message));
 
 // ---------------------------------------------------------------- watermark: Ardor logo + "EVENT YEAR", bottom right
@@ -152,7 +160,40 @@ async function watermark(w, h, cache) {
   return res;
 }
 
+// ---------------------------------------------------------------- face matching
+// Each upload is tagged by BibTagger within seconds; face matching needs those tags, so wait for them first.
+async function waitForTagging(keys) {
+  process.stdout.write(`Waiting for bib tagging of ${keys.size} photos `);
+  for (let i = 0; i < 60; i++) {
+    const res = awsJson(['dynamodb', 'scan', '--table-name', 'ArdorPhotoIndex', '--filter-expression', 'EventID = :e',
+      '--expression-attribute-values', JSON.stringify({ ':e': { S: eventId } }), '--projection-expression', 'PhotoKey']);
+    const done = new Set((res.Items || []).map((it) => it.PhotoKey.S).filter((k) => keys.has(k)));
+    if (done.size >= keys.size) { console.log(' done.'); return; }
+    process.stdout.write('.');
+    await new Promise((r) => setTimeout(r, 10000));
+  }
+  console.log(' still going after 10 minutes; starting face matching with what is tagged so far.');
+}
+function startFaceMatching() {
+  const tmp = require('os').tmpdir();
+  const inFile = path.join(tmp, `ardor-faces-${process.pid}.json`), outFile = path.join(tmp, `ardor-faces-${process.pid}-out.json`);
+  fs.writeFileSync(inFile, JSON.stringify({ target_event_id: eventId }));
+  try {
+    awsJson(['lambda', 'invoke', '--function-name', 'Ardor-Identity-Propagator', '--cli-binary-format', 'raw-in-base64-out', '--payload', 'file://' + inFile, outFile]);
+    const res = JSON.parse(fs.readFileSync(outFile, 'utf8'));
+    if (res.errorMessage) fail(`Face matching didn't start: ${res.errorMessage}`);
+    console.log(`\nFace matching started. ${JSON.parse(res.body || '""')}`);
+    console.log('It runs in AWS and takes a few minutes. Matches show in the review page with a purple FACE label.');
+  } finally { fs.rmSync(inFile, { force: true }); fs.rmSync(outFile, { force: true }); }
+}
+
 // ---------------------------------------------------------------- helpers
+function awsJson(a) {
+  try {
+    const out = execFileSync('aws', [...a, '--region', store.region || 'us-west-2', '--output', 'json'], { maxBuffer: 256 * 1024 * 1024 }).toString();
+    return out.trim() ? JSON.parse(out) : {};
+  } catch (e) { fail(`The AWS command failed: aws ${a.slice(0, 2).join(' ')}. Signed in? (aws login)\n${String(e.stderr || e.message).trim()}`); }
+}
 function fresh(file, src) { try { return fs.statSync(file).mtimeMs >= fs.statSync(src).mtimeMs; } catch { return false; } }
 function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 function aws(a) {

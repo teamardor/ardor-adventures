@@ -39,7 +39,7 @@ if (fs.existsSync(runnersFile)) for (const r of JSON.parse(fs.readFileSync(runne
 else console.warn(`No runner list (${path.relative(ROOT, runnersFile)}): run "npm run build" first to see names next to bibs.`);
 
 const TOKEN = crypto.randomBytes(16).toString('hex'); // the page sends it back, so other websites can't post here
-const photos = new Map(); // key -> { key, location, bibs: Map(bib -> manual?), reviewed }
+const photos = new Map(); // key -> { key, location, bibs: Map(bib -> { source: 'read' | 'manual' | 'face', similarity }), reviewed }
 
 // ---------------------------------------------------------------- AWS CLI
 function aws(a) {
@@ -61,7 +61,7 @@ async function load() {
     if (!/\.(jpe?g|png|webp)$/i.test(key)) continue; // folder placeholders
     const p = photos.get(key) || { key, location: it.Location?.S || '', bibs: new Map(), reviewed: false };
     if (bib === '0') p.reviewed = p.reviewed || it.Reviewed?.BOOL === true;
-    else p.bibs.set(bib, it.Source?.S === 'manual');
+    else p.bibs.set(bib, { source: it.Source?.S || 'read', similarity: it.Similarity ? Number(it.Similarity.N) : null });
     photos.set(key, p);
   }
 }
@@ -72,7 +72,7 @@ async function save(key, add, remove, reviewed) {
   const p = photos.get(key);
   const next = new Map(p.bibs);
   for (const b of remove) next.delete(b);
-  for (const b of add) next.set(b, true);
+  for (const b of add) next.set(b, { source: 'manual', similarity: null });
   const row = (bib, extra = {}) => ({ PutRequest: { Item: { PhotoKey: S(key), BibNumber: S(bib), EventID: S(eventId), Location: S(p.location), ...extra } } });
   const del = (bib) => ({ DeleteRequest: { Key: { PhotoKey: S(key), BibNumber: S(bib) } } });
   const ops = [];
@@ -93,7 +93,7 @@ async function save(key, add, remove, reviewed) {
   return p;
 }
 
-const view = (p) => ({ key: p.key, file: p.key.split('/').pop(), location: p.location, reviewed: p.reviewed, bibs: [...p.bibs].map(([bib, manual]) => ({ bib, manual })) });
+const view = (p) => ({ key: p.key, file: p.key.split('/').pop(), location: p.location, reviewed: p.reviewed, bibs: [...p.bibs].map(([bib, t]) => ({ bib, source: t.source, similarity: t.similarity })) });
 
 // ---------------------------------------------------------------- web server (this computer only)
 let queue = Promise.resolve(); // saves run one at a time, in order
