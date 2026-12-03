@@ -74,9 +74,18 @@ When ordering, ask the printer to match **PANTONE 7685 C** and **144 C**, and to
 | 3 | Bin signs (5K, 10K, HALF), files above | 3 | Resolution Run | Dec 21 |
 | 4 | **Feather flags**, 15 ft, in 7685 blue and 144 orange. Word flags: CHECK-IN, RESULTS, REGISTRATION, BAG DROP, WARMING TENT, START, FINISH. Plus logo flags to replace the worn ones. Ground spike (sand, grass) and cross base + water bag (asphalt) for each. Retire the generic yellow ones. | 7 + replacements | Resolution Run if in time, else Shamrock | Dec 10 |
 | 5 | **Printed hi-vis vests**: ARDOR CREW on the back, "Ask me" on the front | 20 | Resolution Run if in time | Dec 10 |
-| 6 | **Barricades** to replace the PVC: aluminum or steel bike-rack style with flat feet (work on sand and asphalt). About 26 panels × 7.5 ft covers your 200 ft of banners. Sandbags. Check trailer weight. | ~26 | ASAP | now |
-| 7 | **Barricade covers** (replace the mesh banners): one per panel, 7685 blue field, mixing logo, sponsors and "Almost there!" near the finish | ~26 | Shamrock | Feb |
+| 6 | **Barricades** to replace the PVC: aluminum bike-rack style with flat feet, 7.5 ft panels (work on sand and asphalt, lighter than steel). Sandbags or ballast for each. See **Finish chute** below. | 16 | ASAP | now |
+| 7 | **Barricade covers** (replace the mesh banners): one per panel, 7685 blue field, mixing logo, sponsors and "Almost there!" on the panels nearest the line | 16 | Shamrock | Feb |
 | 8 | **Heavy-duty tents** (commercial aluminum frame), logo-only printed valances, so the job words stay on swappable headers | 2–4 | Shamrock | Jan |
+
+## Finish chute
+
+16 panels of 7.5 ft:
+- **Before the line: 6 per side (45 ft).** Long enough for the last push, photos and spectators along both sides.
+- **After the line: 2 per side (15 ft).** Room to slow down and get a medal handed over by name, then out to the plunge or the warming tent.
+- About 10–12 ft wide at the mats.
+
+The announcer timing point (5000S) and the ground LED go **before the chute starts, about 100 ft out**. Runners see their name, then run into the chute. The LED stays out of the funnel and out of the finish photos.
 
 ## Still open
 - Plan B site plan (marina layout and where the trailer parks).
