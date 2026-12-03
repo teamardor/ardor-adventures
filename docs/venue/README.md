@@ -4,8 +4,12 @@ How an Ardor race site looks and flows, from the parking lot to the finish. One 
 
 ## The rules
 
-1. **Physical colors are Ardor blue and orange**, matching the flags and barricade banners we own. Blue `#2F6DB5`, orange `#F39A3D`, dark text `#14284B`. Give the printer a physical sample (a banner) to match.
-2. **Race colors mark races only:** Half `#1f4e9c`, 10K `#c8102e`, 5K `#0a7f3f`. They're used on the bib bins, corral signs, tablets and LED slides. Services (check-in, bags, warming tent) are never race colored.
+1. **Outdoor colors come from the logo's Pantones, used for distance:**
+   - **PANTONE 7685 C** blue (about `#1D4F91`) is the main field color on flags, barricade covers and tent headers. It stays strong under gray coastal skies, and white text on it reads from far away.
+   - **PANTONE 144 C** orange (about `#ED8B00`) is the accent and the second flag color. Text on orange is blue, never white: white on orange is hard to read at a distance.
+   - **PANTONE 549 C** teal (about `#5E9CAE`) is a third color for small areas only. It's soft and turns grayish on overcast days and in sun-faded fabric, so it shouldn't be the main color of anything big.
+   - Hex values are screen approximations. The printer matches the **Pantone numbers**, and we ask for a printed sample (strike-off) before the full run.
+2. **Distance colors are the same at every event:** 5K green `#0a7f3f`, 10K red `#c8102e`, Half purple `#6B3FA0` (not blue, so it never looks like a brand sign). They're used on the bib bins, corral signs, tablets and LED slides. Add new distances in `make-signs.js`. Services (check-in, bags, warming tent) never use a distance color.
 3. **Signs go high and say one word.** Flags and tent headers are read from the parking lot. Details go on A-frames at the tent.
 4. **One QR code:** `ardoradventures.com/live/` (schedule, find a runner, results, photos).
 5. **Personal first.** The tech does the typing, so volunteers can greet people, and hand medals over by name (it's on the bib label).
@@ -14,16 +18,17 @@ How an Ardor race site looks and flows, from the parking lot to the finish. One 
 
 ![Plan A site plan](resolution-run-plan-a.png)
 
-`resolution-run-plan-a.svg` is a schematic, not to scale. The tent row sits by the restrooms, around 44.60149, -124.06515.
+`resolution-run-plan-a.svg` is a schematic, not to scale. Runners come back from the north and pass the restrooms on their way down the beach path, so **everything for people stays south of the restrooms and the path**. The north side is runners only.
+The trailer stays in the lot in front of the restrooms.
 
 | Where | What |
 |---|---|
 | Overflow lot | S1 "Runners →" at its exit. A blue flag where the path meets the road. Walk about 4 min. |
 | Main lot south end | S2 map board. |
-| Main lot | Orange and blue flags about 30 ft apart, leading to the tents. **START** at the north end. **Trailer** in front of the restrooms (power for hub, printers, LED). |
-| Tent row | **Check-in → Results** (10×20, facing the lot, S3 queue sign at the line). **Registration** (10×10, orange header, its own line). **Bag drop** (10×10). |
-| Grass by the beach path | **Warming tent** with changing rooms. Results screen faces the finish path. |
-| Beach | Finish chute on **sand** (barricades with sandbags). Ground LED with names before the finish. Plunge at the water. |
+| Main lot | Orange and blue flags about 30 ft apart, leading to the tents. **START** at the north end; courses go north. **Trailer** in front of the restrooms (timing, hub, power). |
+| North of the restrooms | **Runners only.** The way back from the north to the beach path. No tents, no spectators. |
+| South of the restrooms | **Check-in → Results** (10×20, facing the lot, S3 queue sign at the line). **Registration** (10×10, its own line) and **Bag drop** (10×10) behind it. **Warming tent** near the beach path. **LED** facing the path: announcements, then results. |
+| Beach | Finish chute on **sand** (barricades with sandbags). Spectators on the south side. Ground LED with names before the finish. Plunge at the water. |
 
 **Plan B (South Beach Marina, asphalt):** same kit. Barricades need ballast, not stakes. Site plan still to draw.
 
@@ -47,10 +52,11 @@ Wind on the coast: **40 lb per leg** on every tent. Water or sand weights, plus 
 |---|---|---|
 | `header-check-in`, `header-results` | 10 ft × 2 ft | 13 oz vinyl, hemmed, grommets every 2 ft, bungees |
 | `header-registration`, `header-bags`, `header-warming` | 10 ft × 2 ft | same |
-| `s3-check-in-queue` | 24 × 36 in | 4 mm coroplast in an A-frame |
+| `s3-check-in-queue` | 24 × 36 in | 4 mm coroplast in an A-frame. Generic: works at every event |
+| `bin-5k`, `bin-10k`, `bin-half` | 11 × 8.5 in | coroplast, one per bib pile |
 | `s1-runners-right`, `s1-runners-left` | 24 × 18 in | coroplast on an H-stake |
 
-**Before printing:** the logo in these files is a 509 px PNG, fine for previews but too small for a 10 ft banner. Ask whoever printed the barricade banners for the **vector logo** (AI, EPS, SVG or PDF), and I'll swap it in. The printer gets PDFs with the fonts outlined.
+**Before printing:** the logo in these files is a 509 px PNG, fine for previews but too small for a 10 ft banner. We need the **vector logo files** (AI, EPS, SVG or PDF) from the logo sheet; then the printer gets PDFs with the fonts outlined.
 
 ## Order list
 
@@ -58,11 +64,11 @@ Wind on the coast: **40 lb per leg** on every tent. Water or sand weights, plus 
 |---|---|---|---|---|
 | 1 | Tent headers (files above) | 5 | Resolution Run | Dec 10 |
 | 2 | Coroplast: S3 queue sign + A-frame, 2× S1 arrows, S2 map board 36×24 | 4 | Resolution Run | Dec 21 (with bibs) |
-| 3 | Bib bin signs in race colors (HALF, 10K, 5K), 11×8.5 coroplast | 3 | Resolution Run | Dec 21 |
-| 4 | **Word feather flags**, 15 ft, blue/orange to match: CHECK-IN, RESULTS, REGISTRATION, BAG DROP, WARMING TENT, START, FINISH. Ground spike (sand, grass) and cross base + water bag (asphalt) for each. Replace the generic yellow ones. | 7 | Resolution Run if in time, else Shamrock | Dec 10 |
+| 3 | Bin signs (5K, 10K, HALF), files above | 3 | Resolution Run | Dec 21 |
+| 4 | **Feather flags**, 15 ft, in 7685 blue and 144 orange. Word flags: CHECK-IN, RESULTS, REGISTRATION, BAG DROP, WARMING TENT, START, FINISH. Plus logo flags to replace the worn ones. Ground spike (sand, grass) and cross base + water bag (asphalt) for each. Retire the generic yellow ones. | 7 + replacements | Resolution Run if in time, else Shamrock | Dec 10 |
 | 5 | **Printed hi-vis vests**: ARDOR CREW on the back, "Ask me" on the front | 20 | Resolution Run if in time | Dec 10 |
 | 6 | **Barricades** to replace the PVC: aluminum or steel bike-rack style with flat feet (work on sand and asphalt). About 26 panels × 7.5 ft covers your 200 ft of banners. Sandbags. Check trailer weight. | ~26 | ASAP | now |
-| 7 | **Barricade scrims**: reprint the chute banners one per panel, mixing brand, sponsors and "Almost there!" near the finish | ~26 | Shamrock | Feb |
+| 7 | **Barricade covers** (replace the mesh banners): one per panel, 7685 blue field, mixing logo, sponsors and "Almost there!" near the finish | ~26 | Shamrock | Feb |
 | 8 | **Heavy-duty tents** (commercial aluminum frame), logo-only printed valances, so the job words stay on swappable headers | 2–4 | Shamrock | Jan |
 
 ## Still open

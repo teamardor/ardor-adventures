@@ -1,112 +1,122 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 860" font-family="Bahnschrift, Oswald, Arial Narrow, Arial, sans-serif">
-  <!-- Resolution Run, Plan A: South Beach State Park day-use area. Schematic, not to scale. North is up. -->
+  <!-- Resolution Run, Plan A: South Beach State Park day-use area. Schematic, not to scale. North is up.
+       Runners come back from the north and run past the restrooms to the beach, so everything for people
+       (tents, spectators) stays SOUTH of the restrooms and the beach path. -->
   <defs>
-    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d2733"/></marker>
-    <marker id="arO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#F39A3D"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#14284B"/></marker>
+    <marker id="arO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ED8B00"/></marker>
+    <marker id="arR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c8102e"/></marker>
     <pattern id="sand" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#efe3c4"/><circle cx="3" cy="4" r="1" fill="#dccb9f"/><circle cx="9" cy="9" r="1" fill="#dccb9f"/></pattern>
-    <g id="flagB"><line x1="0" y1="0" x2="0" y2="-26" stroke="#1d2733" stroke-width="1.5"/><path d="M0,-26 C10,-24 12,-12 8,0 L0,0 z" fill="#2F6DB5"/></g>
-    <g id="flagO"><line x1="0" y1="0" x2="0" y2="-26" stroke="#1d2733" stroke-width="1.5"/><path d="M0,-26 C10,-24 12,-12 8,0 L0,0 z" fill="#F39A3D"/></g>
+    <g id="flagB"><line x1="0" y1="0" x2="0" y2="-26" stroke="#14284B" stroke-width="1.5"/><path d="M0,-26 C10,-24 12,-12 8,0 L0,0 z" fill="#1D4F91"/></g>
+    <g id="flagO"><line x1="0" y1="0" x2="0" y2="-26" stroke="#14284B" stroke-width="1.5"/><path d="M0,-26 C10,-24 12,-12 8,0 L0,0 z" fill="#ED8B00"/></g>
   </defs>
 
   <rect width="1400" height="860" fill="#e6eee3"/>
   <!-- ocean, beach, dunes -->
-  <rect x="0" y="0" width="120" height="860" fill="#9cc3dd"/>
   <path d="M120,0 C135,200 110,500 128,860 L0,860 L0,0 z" fill="#9cc3dd"/>
   <rect x="122" y="0" width="230" height="860" fill="url(#sand)"/>
   <path d="M352,0 L470,0 C440,250 470,320 450,860 L352,860 z" fill="#d7dcb8"/>
   <text x="60" y="430" fill="#2b5b7d" font-size="22" transform="rotate(-90 60 430)" text-anchor="middle" letter-spacing="4">PACIFIC OCEAN</text>
-  <text x="400" y="120" fill="#7c8160" font-size="15" text-anchor="middle" transform="rotate(-90 400 120)">DUNES</text>
+  <text x="400" y="700" fill="#7c8160" font-size="15" text-anchor="middle" transform="rotate(-90 400 700)">DUNES</text>
 
-  <!-- trees -->
-  <path d="M470,0 L760,0 L760,250 C700,280 620,300 560,330 L470,330 z" fill="#b9cfae"/>
-  <path d="M470,470 L700,450 L700,860 L450,860 z" fill="#b9cfae"/>
+  <!-- trees and grass -->
+  <path d="M470,0 L740,0 L740,200 L470,200 z" fill="#b9cfae"/>
+  <path d="M470,620 L740,620 L740,860 L450,860 z" fill="#b9cfae"/>
   <path d="M930,0 L1060,0 L1060,860 L930,860 z" fill="#b9cfae"/>
+  <rect x="470" y="200" width="270" height="420" fill="#d3e2c7"/>
 
-  <!-- roads -->
+  <!-- roads and lots -->
   <path d="M1110,0 L1110,860" stroke="#c9ccd1" stroke-width="34"/>
   <text x="1110" y="560" font-size="14" fill="#5b6776" text-anchor="middle" transform="rotate(-90 1110 560)">S BEACH ST PARK RD</text>
-  <path d="M720,740 L1400,740" stroke="#c9ccd1" stroke-width="30"/>
-
-  <!-- main lot -->
-  <rect x="740" y="210" width="170" height="540" rx="14" fill="#c9ccd1"/>
-  <g stroke="#ffffff" stroke-width="2" opacity=".7">
-    <line x1="790" y1="240" x2="790" y2="720"/><line x1="860" y1="240" x2="860" y2="720"/>
-  </g>
-  <text x="825" y="640" font-size="22" text-anchor="middle" fill="#3d4652">MAIN LOT</text>
-  <text x="825" y="662" font-size="13" text-anchor="middle" fill="#5b6776">State Parks permit</text>
-
-  <!-- overflow lot -->
+  <path d="M720,760 L1400,760" stroke="#c9ccd1" stroke-width="30"/>
+  <rect x="740" y="160" width="170" height="610" rx="14" fill="#c9ccd1"/>
+  <g stroke="#ffffff" stroke-width="2" opacity=".7"><line x1="790" y1="190" x2="790" y2="740"/><line x1="860" y1="190" x2="860" y2="740"/></g>
+  <text x="825" y="680" font-size="22" text-anchor="middle" fill="#3d4652">MAIN LOT</text>
+  <text x="825" y="702" font-size="13" text-anchor="middle" fill="#5b6776">State Parks permit</text>
   <rect x="1180" y="300" width="190" height="340" rx="16" fill="#c9ccd1"/>
   <text x="1275" y="460" font-size="22" text-anchor="middle" fill="#3d4652">OVERFLOW</text>
   <text x="1275" y="484" font-size="22" text-anchor="middle" fill="#3d4652">LOT</text>
 
-  <!-- walking route overflow -> tents -->
-  <path d="M1240,640 L1240,712 L760,712 L760,420 L700,420" fill="none" stroke="#F39A3D" stroke-width="5" stroke-dasharray="10 8" marker-end="url(#arO)"/>
-  <!-- path from tents to the beach -->
-  <path d="M600,405 C520,400 470,410 380,430" fill="none" stroke="#e9dfc2" stroke-width="16" stroke-linecap="round"/>
+  <!-- start -->
+  <rect x="760" y="176" width="130" height="10" fill="#14284B"/>
+  <text x="825" y="208" font-size="18" text-anchor="middle" fill="#14284B">START</text>
+  <path d="M825,170 L825,120" stroke="#14284B" stroke-width="3" marker-end="url(#ar)"/>
+  <text x="840" y="140" font-size="12" fill="#14284B">courses go north</text>
 
-  <!-- restroom + grass -->
-  <rect x="470" y="330" width="270" height="140" fill="#d3e2c7"/>
+  <!-- runners' way back: from the north, past the restrooms, down the beach path -->
+  <path d="M600,40 L600,250 C600,330 590,380 560,392 L380,428" fill="none" stroke="#c8102e" stroke-width="5" stroke-dasharray="12 7" marker-end="url(#arR)"/>
+  <text x="612" y="90" font-size="13" fill="#c8102e">runners coming back</text>
+  <text x="612" y="106" font-size="13" fill="#c8102e">from the north</text>
+  <rect x="478" y="300" width="112" height="40" rx="4" fill="#fff" stroke="#c8102e"/>
+  <text x="534" y="317" font-size="11" text-anchor="middle" fill="#c8102e">RUNNERS ONLY</text>
+  <text x="534" y="332" font-size="11" text-anchor="middle" fill="#c8102e">keep clear</text>
+
+  <!-- beach path -->
+  <path d="M640,410 C560,405 480,412 380,436" fill="none" stroke="#e9dfc2" stroke-width="16" stroke-linecap="round" opacity=".9"/>
+
+  <!-- restroom and trailer -->
   <rect x="630" y="352" width="50" height="44" fill="#6b4f4f"/>
   <text x="655" y="380" font-size="12" text-anchor="middle" fill="#fff">WC</text>
+  <rect x="752" y="352" width="100" height="40" rx="4" fill="#14284B"/>
+  <text x="802" y="370" font-size="13" text-anchor="middle" fill="#fff">TRAILER</text>
+  <text x="802" y="384" font-size="11" text-anchor="middle" fill="#fff">timing · hub · power</text>
 
-  <!-- trailer -->
-  <rect x="752" y="380" width="100" height="34" rx="4" fill="#1d2733"/>
-  <text x="802" y="402" font-size="14" text-anchor="middle" fill="#fff">TRAILER · POWER</text>
+  <!-- dividing line: everything for people is south of here -->
+  <line x1="470" y1="446" x2="740" y2="446" stroke="#14284B" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="736" y="440" font-size="11" text-anchor="end" fill="#14284B">everything for people stays south ↓</text>
 
   <!-- tents -->
   <g font-size="12" text-anchor="middle">
-    <rect x="690" y="300" width="80" height="40" fill="#2F6DB5"/><text x="730" y="318" fill="#fff">CHECK-IN</text><text x="730" y="332" fill="#fff">→ RESULTS</text>
-    <rect x="640" y="300" width="40" height="40" fill="#F39A3D"/><text x="660" y="324" fill="#fff" font-size="10">REG</text>
-    <rect x="590" y="300" width="40" height="40" fill="#5b6776"/><text x="610" y="324" fill="#fff" font-size="10">BAGS</text>
-    <rect x="510" y="420" width="80" height="40" fill="#b3261e"/><text x="550" y="438" fill="#fff">WARMING</text><text x="550" y="452" fill="#fff" font-size="10">changing rooms</text>
-    <rect x="700" y="430" width="34" height="26" fill="#1d2733"/><text x="717" y="447" fill="#fff" font-size="9">LED</text>
+    <rect x="640" y="480" width="90" height="46" fill="#1D4F91"/><text x="685" y="499" fill="#fff">CHECK-IN</text><text x="685" y="515" fill="#fff">→ RESULTS</text>
+    <rect x="640" y="540" width="44" height="44" fill="#ED8B00"/><text x="662" y="566" fill="#1D4F91" font-size="10">REG</text>
+    <rect x="692" y="540" width="38" height="44" fill="#5E9CAE"/><text x="711" y="566" fill="#fff" font-size="10">BAGS</text>
+    <rect x="480" y="470" width="96" height="46" fill="#ED8B00"/><text x="528" y="490" fill="#1D4F91">WARMING</text><text x="528" y="505" fill="#1D4F91" font-size="10">changing rooms</text>
+    <rect x="588" y="462" width="36" height="22" fill="#14284B"/><text x="606" y="477" fill="#fff" font-size="9">LED</text>
   </g>
-
-  <!-- start -->
-  <rect x="760" y="228" width="130" height="10" fill="#1d2733"/>
-  <text x="825" y="222" font-size="18" text-anchor="middle" fill="#1d2733">START</text>
-  <path d="M825,214 L825,170" stroke="#1d2733" stroke-width="3" marker-end="url(#ar)"/>
-  <text x="840" y="186" font-size="12" fill="#1d2733">courses out</text>
+  <text x="560" y="540" font-size="11" fill="#14284B" text-anchor="middle">LED faces the path:</text>
+  <text x="560" y="553" font-size="11" fill="#14284B" text-anchor="middle">announcements, then results</text>
 
   <!-- finish chute on sand + plunge -->
-  <path d="M380,418 L215,418 M380,446 L215,446" stroke="#2F6DB5" stroke-width="5"/>
-  <rect x="205" y="410" width="10" height="44" fill="#1d2733"/>
-  <text x="290" y="404" font-size="16" text-anchor="middle" fill="#1d2733">FINISH CHUTE (sand)</text>
-  <text x="210" y="480" font-size="16" text-anchor="middle" fill="#1d2733">FINISH</text>
-  <path d="M200,432 L140,432" stroke="#2b5b7d" stroke-width="3" marker-end="url(#ar)"/>
+  <path d="M380,420 L215,420 M380,448 L215,448" stroke="#1D4F91" stroke-width="5"/>
+  <rect x="205" y="412" width="10" height="44" fill="#14284B"/>
+  <text x="300" y="404" font-size="16" text-anchor="middle" fill="#14284B">FINISH CHUTE (sand)</text>
+  <text x="210" y="482" font-size="16" text-anchor="middle" fill="#14284B">FINISH</text>
+  <path d="M200,434 L140,434" stroke="#2b5b7d" stroke-width="3" marker-end="url(#ar)"/>
   <text x="150" y="400" font-size="14" fill="#2b5b7d" text-anchor="middle">PLUNGE</text>
-
-  <!-- ground LED on approach -->
   <rect x="330" y="456" width="40" height="12" fill="#F8B400"/><text x="350" y="486" font-size="11" text-anchor="middle">"GO MARIA!"</text>
+  <text x="290" y="512" font-size="12" text-anchor="middle" fill="#14284B">spectators: south side</text>
+
+  <!-- walking route from the overflow lot to the tents -->
+  <path d="M1240,640 L1240,730 L765,730 L765,505 L742,505" fill="none" stroke="#ED8B00" stroke-width="5" stroke-dasharray="10 8" marker-end="url(#arO)"/>
 
   <!-- flags -->
   <use href="#flagO" x="1240" y="300"/>
-  <use href="#flagB" x="1150" y="712"/>
-  <use href="#flagO" x="1000" y="712"/>
-  <use href="#flagB" x="760" y="560"/>
-  <use href="#flagO" x="760" y="470"/>
-  <use href="#flagB" x="600" y="392"/>
-  <use href="#flagO" x="470" y="392"/>
-  <use href="#flagB" x="390" y="465"/>
+  <use href="#flagB" x="1150" y="730"/>
+  <use href="#flagO" x="1000" y="730"/>
+  <use href="#flagB" x="765" y="640"/>
+  <use href="#flagO" x="765" y="580"/>
+  <use href="#flagB" x="636" y="476"/>
+  <use href="#flagO" x="476" y="466"/>
+  <use href="#flagB" x="390" y="470"/>
 
   <!-- signs -->
-  <g font-size="11" fill="#1d2733">
-    <rect x="1225" y="652" width="30" height="16" fill="#fff" stroke="#1d2733"/><text x="1262" y="665">S1 "Runners →"</text>
-    <rect x="770" y="696" width="30" height="16" fill="#fff" stroke="#1d2733"/><text x="806" y="692">S2 map board</text>
-    <rect x="735" y="346" width="16" height="16" fill="#fff" stroke="#1d2733"/><text x="730" y="292" text-anchor="middle">S3 queue sign ↓</text>
+  <g font-size="11" fill="#14284B">
+    <rect x="1225" y="652" width="30" height="16" fill="#fff" stroke="#14284B"/><text x="1262" y="665">S1 "Runners →"</text>
+    <rect x="770" y="712" width="30" height="16" fill="#fff" stroke="#14284B"/><text x="806" y="724">S2 map board</text>
+    <rect x="740" y="482" width="16" height="16" fill="#fff" stroke="#14284B"/><text x="760" y="476">S3 queue sign</text>
   </g>
 
   <!-- legend -->
   <g transform="translate(980,40)">
-    <rect width="400" height="214" rx="10" fill="#fff" stroke="#c9d1dc"/>
-    <text x="16" y="30" font-size="20" fill="#003366">RESOLUTION RUN · PLAN A</text>
+    <rect width="400" height="232" rx="10" fill="#fff" stroke="#c9d1dc"/>
+    <text x="16" y="30" font-size="20" fill="#1D4F91">RESOLUTION RUN · PLAN A</text>
     <text x="16" y="50" font-size="12" fill="#5b6776">South Beach State Park day use. Schematic, not to scale. N ↑</text>
-    <use href="#flagB" x="24" y="92"/><use href="#flagO" x="40" y="92"/><text x="60" y="88" font-size="13">15 ft branded flags (4 blue, 4 orange)</text>
-    <path d="M18,110 L52,110" stroke="#F39A3D" stroke-width="5" stroke-dasharray="8 6"/><text x="60" y="114" font-size="13">Walk from the overflow lot (about 4 min)</text>
-    <rect x="18" y="126" width="34" height="14" fill="#2F6DB5"/><text x="60" y="138" font-size="13">Tent: check-in, turns into results</text>
-    <path d="M18,160 L52,160" stroke="#2F6DB5" stroke-width="5"/><text x="60" y="164" font-size="13">Barricades with banner scrims</text>
-    <rect x="18" y="176" width="34" height="12" fill="#F8B400"/><text x="60" y="188" font-size="13">Ground LED: runner names</text>
-    <rect x="18" y="196" width="22" height="12" fill="#fff" stroke="#1d2733"/><text x="60" y="206" font-size="13">S1–S3 coroplast signs</text>
+    <use href="#flagB" x="24" y="92"/><use href="#flagO" x="40" y="92"/><text x="60" y="88" font-size="13">15 ft flags (blue 7685, orange 144)</text>
+    <path d="M18,110 L52,110" stroke="#c8102e" stroke-width="5" stroke-dasharray="10 6"/><text x="60" y="114" font-size="13">Runners' way to the finish: keep clear</text>
+    <path d="M18,132 L52,132" stroke="#ED8B00" stroke-width="5" stroke-dasharray="8 6"/><text x="60" y="136" font-size="13">Walk from the overflow lot (about 4 min)</text>
+    <rect x="18" y="148" width="34" height="14" fill="#1D4F91"/><text x="60" y="160" font-size="13">Tent: check-in, turns into results</text>
+    <path d="M18,182 L52,182" stroke="#1D4F91" stroke-width="5"/><text x="60" y="186" font-size="13">Barricades with covers</text>
+    <rect x="18" y="198" width="34" height="12" fill="#F8B400"/><text x="60" y="208" font-size="13">Ground LED: runner names</text>
+    <rect x="18" y="216" width="22" height="10" fill="#fff" stroke="#14284B"/><text x="60" y="226" font-size="13">S1–S3 coroplast signs</text>
   </g>
 </svg>

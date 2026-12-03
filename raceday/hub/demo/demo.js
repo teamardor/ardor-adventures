@@ -6,7 +6,7 @@
   var CFG = {
     event: { name: 'Newport Resolution Run & Plunge', shortName: 'Resolution Run', slug: 'resolution-run', year: 2027, date: '2027-01-02', site: 'https://ardoradventures.com' },
     races: [
-      { name: 'Half Marathon', short: 'Half', start: '09:00', bibs: [1001, 1125], color: '#1f4e9c' },
+      { name: 'Half Marathon', short: 'Half', start: '09:00', bibs: [1001, 1125], color: '#6B3FA0' },
       { name: '10K', short: '10K', start: '09:20', bibs: [501, 650], color: '#c8102e' },
       { name: '5K', short: '5K', start: '09:30', bibs: [101, 275], color: '#0a7f3f' },
     ],

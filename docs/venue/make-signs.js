@@ -1,14 +1,17 @@
 // Venue signs: writes print-size SVGs and PNG previews to docs/venue/signs/.
 // Run from the repo root:  node docs/venue/make-signs.js   (uses sharp from raceday/hub)
-// Colors follow the physical kit (flags and barricade banners): Ardor blue and orange.
+// Outdoor palette from the brand Pantones: 7685 blue fields, 144 orange accents, 549 teal as a third color.
+// Text on orange is blue, never white (white on orange is hard to read from a distance).
 'use strict';
 const fs = require('fs');
 const path = require('path');
 const sharp = require(path.join(__dirname, '../../raceday/hub/node_modules/sharp'));
 
 const OUT = path.join(__dirname, 'signs');
-const BLUE = '#2F6DB5', ORANGE = '#F39A3D', NAVY = '#14284B', WHITE = '#ffffff';
-const RACES = [['Half Marathon', '#1f4e9c'], ['10K', '#c8102e'], ['5K', '#0a7f3f']];
+const BLUE = '#1D4F91' /* PANTONE 7685 C */, ORANGE = '#ED8B00' /* PANTONE 144 C */, TEAL = '#5E9CAE' /* PANTONE 549 C */;
+const NAVY = '#14284B', WHITE = '#ffffff';
+// Distance colors, the same at every event (bib bins, corral signs, tablets, LED). Add distances here.
+const DISTANCES = [['5K', '#0a7f3f'], ['10K', '#c8102e'], ['HALF', '#6B3FA0', 'Half Marathon']];
 const FONT = 'Bahnschrift, Oswald, Arial Narrow, Arial, sans-serif';
 const logo = 'data:image/png;base64,' + fs.readFileSync(path.join(__dirname, '../../static/assets/images/brand/logo-simple-white.png')).toString('base64');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -18,13 +21,13 @@ const svg = (wIn, hIn, body) => `<svg xmlns="http://www.w3.org/2000/svg" width="
 
 // Tent header: 10 ft x 2 ft vinyl, hemmed, grommets every 2 ft. Logo left, one word, small line under it.
 function header(word, sub, bg = BLUE) {
-  const W = 1200, H = 240;
+  const W = 1200, H = 240, ink = bg === ORANGE ? BLUE : WHITE;
   return svg(120, 24, `
     <rect width="${W}" height="${H}" fill="${bg}"/>
     <rect y="${H - 18}" width="${W}" height="18" fill="${bg === BLUE ? ORANGE : BLUE}"/>
     <image href="${logo}" x="40" y="55" width="280" height="85"/>
-    <text x="${W / 2 + 120}" y="${sub ? 140 : 160}" text-anchor="middle" font-size="${Math.min(128, Math.round(760 / (word.length * 0.66)))}" font-weight="700" fill="${WHITE}" letter-spacing="4">${esc(word)}</text>
-    ${sub ? `<text x="${W / 2 + 120}" y="196" text-anchor="middle" font-size="40" fill="${WHITE}">${esc(sub)}</text>` : ''}`);
+    <text x="${W / 2 + 120}" y="${sub ? 140 : 160}" text-anchor="middle" font-size="${Math.min(128, Math.round(760 / (word.length * 0.66)))}" font-weight="700" fill="${ink}" letter-spacing="4">${esc(word)}</text>
+    ${sub ? `<text x="${W / 2 + 120}" y="196" text-anchor="middle" font-size="40" fill="${ink}">${esc(sub)}</text>` : ''}`);
 }
 
 // S3: queue sign, 24 x 36 in coroplast on an A-frame at the start of the check-in line
@@ -34,7 +37,6 @@ function queueSign() {
     <circle cx="34" cy="${y}" r="19" fill="${ORANGE}"/><text x="34" y="${y + 9}" text-anchor="middle" font-size="25" font-weight="700" fill="${WHITE}">${n}</text>
     <text x="64" y="${y - 1}" font-size="19" font-weight="700" fill="${NAVY}">${esc(big)}</text>
     <text x="64" y="${y + 17}" font-size="12" fill="#3d4652">${esc(small)}</text>`;
-  const chips = RACES.map(([r, c], i) => `<rect x="${20 + i * 70}" y="272" width="62" height="32" rx="6" fill="${c}"/><text x="${51 + i * 70}" y="294" text-anchor="middle" font-size="16" font-weight="700" fill="${WHITE}">${esc(r === 'Half Marathon' ? 'HALF' : r)}</text>`).join('');
   return svg(24, 36, `
     <rect width="${W}" height="${H}" fill="${WHITE}"/>
     <rect width="${W}" height="64" fill="${BLUE}"/>
@@ -42,9 +44,9 @@ function queueSign() {
     <text x="224" y="42" text-anchor="end" font-size="22" font-weight="700" fill="${WHITE}">CHECK-IN</text>
     <text x="20" y="98" font-size="17" font-weight="700" fill="${NAVY}">3 STEPS · ABOUT 1 MINUTE</text>
     ${step(1, 136, 'Find your name', 'on any tablet')}
-    ${step(2, 186, 'Take the top bib', 'from your race’s color pile')}
-    ${step(3, 236, 'Type its number', 'your name label prints')}
-    ${chips}
+    ${step(2, 192, 'Take the top bib', 'from your distance’s pile')}
+    ${step(3, 248, 'Type its number', 'your name label prints')}
+    <text x="20" y="300" font-size="13" fill="#3d4652">Pin it on the front. Have a great race!</text>
     <rect x="0" y="318" width="${W}" height="42" fill="#fdeedd"/>
     <text x="20" y="344" font-size="13" fill="${NAVY}">Not registered yet? <tspan font-weight="700">Orange tent.</tspan></text>`);
 }
@@ -61,6 +63,17 @@ function arrowSign(dir) {
     <rect y="${H - 8}" width="${W}" height="8" fill="${ORANGE}"/>`);
 }
 
+// Bin sign: 11 x 8.5 in coroplast, one per distance, taped to the front of each bib pile
+function binSign([label, color, long]) {
+  const W = 110, H = 85;
+  return svg(11, 8.5, `
+    <rect width="${W}" height="${H}" fill="${color}"/>
+    <text x="55" y="${long ? 48 : 54}" text-anchor="middle" font-size="${label.length > 3 ? 34 : 42}" font-weight="700" fill="${WHITE}">${esc(label)}</text>
+    ${long ? `<text x="55" y="62" text-anchor="middle" font-size="8" fill="${WHITE}">${esc(long)}</text>` : ''}
+    <rect y="${H - 14}" width="${W}" height="14" fill="${WHITE}"/>
+    <text x="55" y="${H - 4}" text-anchor="middle" font-size="7.5" font-weight="700" fill="${color}">TAKE THE TOP BIB</text>`);
+}
+
 const signs = {
   'header-check-in': header('CHECK-IN', 'Find your name on a tablet'),
   'header-results': header('RESULTS', 'Find your time on a tablet'),
@@ -70,6 +83,7 @@ const signs = {
   's1-runners-right': arrowSign('right'),
   's1-runners-left': arrowSign('left'),
   's3-check-in-queue': queueSign(),
+  ...Object.fromEntries(DISTANCES.map((d) => ['bin-' + d[0].toLowerCase(), binSign(d)])),
 };
 
 (async () => {

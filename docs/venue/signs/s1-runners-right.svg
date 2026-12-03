@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="24in" height="18in" viewBox="0 0 240 180" font-family="Bahnschrift, Oswald, Arial Narrow, Arial, sans-serif">
-    <rect width="240" height="180" fill="#2F6DB5"/>
+    <rect width="240" height="180" fill="#1D4F91"/>
     <text x="120" y="42" text-anchor="middle" font-size="34" font-weight="700" fill="#ffffff" letter-spacing="2">RUNNERS</text>
     <text x="120" y="62" text-anchor="middle" font-size="13" fill="#ffffff">Check-in · Start · Finish</text>
-    <path d="M150,96 L150,70 L205,115 L150,160 L150,134 L36,134 L36,96 z" fill="#F39A3D"/>
-    <rect y="172" width="240" height="8" fill="#F39A3D"/></svg>
+    <path d="M150,96 L150,70 L205,115 L150,160 L150,134 L36,134 L36,96 z" fill="#ED8B00"/>
+    <rect y="172" width="240" height="8" fill="#ED8B00"/></svg>
