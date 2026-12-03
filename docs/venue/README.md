@@ -74,8 +74,8 @@ When ordering, ask the printer to match **PANTONE 7685 C** and **144 C**, and to
 | 3 | Bin signs (5K, 10K, HALF), files above | 3 | Resolution Run | Dec 21 |
 | 4 | **Feather flags**, 15 ft, in 7685 blue and 144 orange. Word flags: CHECK-IN, RESULTS, REGISTRATION, BAG DROP, WARMING TENT, START, FINISH. Plus logo flags to replace the worn ones. Ground spike (sand, grass) and cross base + water bag (asphalt) for each. Retire the generic yellow ones. | 7 + replacements | Resolution Run if in time, else Shamrock | Dec 10 |
 | 5 | **Printed hi-vis vests**: ARDOR CREW on the back, "Ask me" on the front | 20 | Resolution Run if in time | Dec 10 |
-| 6 | **Barricades** to replace the PVC: aluminum bike-rack style with flat feet, 7.5 ft panels (work on sand and asphalt, lighter than steel). Sandbags or ballast for each. See **Finish chute** below. | 16 | ASAP | now |
-| 7 | **Barricade covers** (replace the mesh banners): one per panel, 7685 blue field, mixing logo, sponsors and "Almost there!" on the panels nearest the line | 16 | Shamrock | Feb |
+| 6 | **Barricades** to replace the PVC: **steel** bike-rack style, 7.5 ft, flat feet, hook-and-loop joints (e.g. SONCO LightGuard S-700 or heavy-duty S-500). Steel weight keeps them standing without sandbags in normal wind; keep sandbags in the trailer for storm days. Set up as a U, not straight lines. See **Finish chute** below. | 16 | ASAP | now |
+| 7 | **Barricade covers** (replace the mesh banners): one per panel, **mesh that lets wind through** (not solid vinyl), 7685 blue field, mixing logo, sponsors and "Almost there!" on the panels nearest the line | 16 | Shamrock | Feb |
 | 8 | **Heavy-duty tents** (commercial aluminum frame), logo-only printed valances, so the job words stay on swappable headers | 2–4 | Shamrock | Jan |
 
 ## Finish chute
