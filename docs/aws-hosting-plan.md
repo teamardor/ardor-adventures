@@ -1,6 +1,6 @@
 # Plan: move ardoradventures.com from HostGator to AWS
 
-Draft, 2026-12-01. Nothing here has been done yet.
+Draft, 2026-12-01. Switch moved up to the night of 2026-12-03. Step 2 (build changes) is done; nothing has been set up on AWS yet.
 
 **Why:** the new site went live on HostGator on 2026-11-30. On 2026-12-01 the HostGator server stopped answering: the live site, staging and cPanel all timed out at once. The new site is static files plus the AWS API, so it doesn't need a web server of its own. It can be served from Amazon S3 through CloudFront (Amazon's CDN), in the same AWS account as the API and photos.
 
@@ -35,7 +35,10 @@ Still to check on the server:
 - **Other subdomains** on the account. (The other domains are at Squarespace; see below.)
 - **Every DNS record** in cPanel's Zone Editor: Google MX, SPF, DKIM, DMARC, Google verification, SES, SendGrid, `api` and any others.
 
-### 2. Build changes (in the repo, testable locally)
+### 2. Build changes (in the repo, testable locally): done 2026-12-03
+
+Done: `build/lib/cloudfront.js` writes `dist/_cloudfront/function.js` (about 4 KB), and `.github/workflows/deploy-aws.yml` publishes to S3 with the cache headers below, updates the function and refreshes the cache. Still set up in AWS rather than the build: 404 page and security headers (step 3).
+
 - The build writes `dist/_cloudfront/function.js` with:
   - `/folder/` → `/folder/index.html`, and `/folder` → `/folder/` (301);
   - the 9 redirects, 37 old-site folder prefixes and 16 per-event redirects already in `site.json`;
@@ -51,7 +54,7 @@ Still to check on the server:
 ### 3. AWS setup (with your OK, step by step)
 1. ACM certificate in us-east-1 (CloudFront requires that region) for `ardoradventures.com`, `www.ardoradventures.com` and `staging.ardoradventures.com`. It's validated by DNS records.
 2. S3 buckets `ardoradventures-site` and `ardoradventures-staging`: private, versioning on, old versions expire after 90 days.
-3. Two CloudFront distributions with Origin Access Control (only CloudFront can read the buckets) and the function attached.
+3. Two CloudFront distributions with Origin Access Control (only CloudFront can read the buckets) and the function attached (viewer request). Error pages: S3's 403 and 404 both show `/404.html` with status 404. Response headers policy: HSTS and friends; staging also sends `X-Robots-Tag: noindex`.
 4. GitHub OIDC role allowed to sync only those two buckets and refresh their caches. No access keys are stored in GitHub.
 5. Route 53 hosted zone with a copy of every record from the step 1 inventory. It isn't used until the nameservers change.
 
