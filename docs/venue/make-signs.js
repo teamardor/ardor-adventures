@@ -13,7 +13,16 @@ const NAVY = '#14284B', WHITE = '#ffffff';
 // Distance colors, the same at every event (bib bins, corral signs, tablets, LED). Add distances here.
 const DISTANCES = [['5K', '#0a7f3f'], ['10K', '#c8102e'], ['HALF', '#6B3FA0', 'Half Marathon']];
 const FONT = 'Bahnschrift, Oswald, Arial Narrow, Arial, sans-serif';
-const logo = 'data:image/png;base64,' + fs.readFileSync(path.join(__dirname, '../../static/assets/images/brand/logo-simple-white.png')).toString('base64');
+// Vector logo (converted from the Illustrator EPS files by docs/brand/eps2svg.py), placed inline so print files stay vector.
+// logo(file, x, yCenter, width): fits the artwork's real outline into width, centered on yCenter.
+function logo(file, x, yc, w) {
+  const src = fs.readFileSync(path.join(__dirname, '../brand/logo', file), 'utf8');
+  const paths = src.match(/<path[^>]*\/>/g).join('');
+  const nums = (paths.match(/ d="([^"]*)"/g) || []).join(' ').match(/-?\d*\.?\d+/g).map(Number);
+  const xs = nums.filter((_, i) => i % 2 === 0), ys = nums.filter((_, i) => i % 2 === 1);
+  const minX = Math.min(...xs), minY = Math.min(...ys), s = w / (Math.max(...xs) - minX), h = (Math.max(...ys) - minY) * s;
+  return `<g transform="translate(${x - minX * s} ${yc - h / 2 - minY * s}) scale(${s})">${paths}</g>`;
+}
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 // sizes in inches; 10 SVG units = 1 inch
@@ -25,7 +34,7 @@ function header(word, sub, bg = BLUE) {
   return svg(120, 24, `
     <rect width="${W}" height="${H}" fill="${bg}"/>
     <rect y="${H - 18}" width="${W}" height="18" fill="${bg === BLUE ? ORANGE : BLUE}"/>
-    <image href="${logo}" x="40" y="55" width="280" height="85"/>
+    ${logo('wordmark-white.svg', 40, (H - 18) / 2, 280)}
     <text x="${W / 2 + 120}" y="${sub ? 140 : 160}" text-anchor="middle" font-size="${Math.min(128, Math.round(760 / (word.length * 0.66)))}" font-weight="700" fill="${ink}" letter-spacing="4">${esc(word)}</text>
     ${sub ? `<text x="${W / 2 + 120}" y="196" text-anchor="middle" font-size="40" fill="${ink}">${esc(sub)}</text>` : ''}`);
 }
@@ -40,7 +49,7 @@ function queueSign() {
   return svg(24, 36, `
     <rect width="${W}" height="${H}" fill="${WHITE}"/>
     <rect width="${W}" height="64" fill="${BLUE}"/>
-    <image href="${logo}" x="16" y="18" width="92" height="28"/>
+    ${logo('wordmark-white.svg', 16, 32, 96)}
     <text x="224" y="42" text-anchor="end" font-size="22" font-weight="700" fill="${WHITE}">CHECK-IN</text>
     <text x="20" y="98" font-size="17" font-weight="700" fill="${NAVY}">3 STEPS · ABOUT 1 MINUTE</text>
     ${step(1, 136, 'Find your name', 'on any tablet')}
@@ -94,4 +103,21 @@ const signs = {
     await sharp(Buffer.from(s), { density: Math.max(72, Math.round(2800 / wIn)) }).resize({ width: 1400 }).png().toFile(path.join(OUT, name + '.png'));
     console.log(name);
   }
+  // Print-ready PDFs at full size (vector, fonts embedded), printed by headless Chrome or Edge
+  const browser = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find((b) => fs.existsSync(b));
+  if (!browser) return console.log('PDFs skipped: Chrome or Edge not found');
+  const { execFileSync } = require('child_process');
+  const os = require('os');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'signs-'));
+  const PDF = path.join(__dirname, 'print');
+  fs.mkdirSync(PDF, { recursive: true });
+  for (const [name, s] of Object.entries(signs)) {
+    const [, w, h] = s.match(/width="([\d.]+)in" height="([\d.]+)in"/);
+    const html = path.join(tmp, name + '.html');
+    fs.writeFileSync(html, `<!doctype html><meta charset="utf-8"><style>@page{size:${w}in ${h}in;margin:0}html,body{margin:0}svg{display:block;width:${w}in;height:${h}in}</style>${s}`);
+    execFileSync(browser, ['--headless=new', '--disable-gpu', '--no-pdf-header-footer', `--user-data-dir=${path.join(tmp, 'profile')}`,
+      `--print-to-pdf=${path.join(PDF, name + '.pdf')}`, 'file:///' + html.split(path.sep).join('/')], { stdio: 'ignore' });
+  }
+  fs.rmSync(tmp, { recursive: true, force: true });
+  console.log('PDFs in docs/venue/print/');
 })();

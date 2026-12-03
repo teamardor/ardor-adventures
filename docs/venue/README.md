@@ -46,7 +46,10 @@ Wind on the coast: **40 lb per leg** on every tent. Water or sand weights, plus 
 
 ## Print files
 
-`node docs/venue/make-signs.js` writes these to `signs/`: an SVG at print size, and a PNG preview.
+`node docs/venue/make-signs.js` writes each sign three ways:
+- **`print/*.pdf`: send these to the printer.** Full size, vector, logo and fonts embedded.
+- `signs/*.svg`: editable source at print size.
+- `signs/*.png`: previews.
 
 | File | Size | Material |
 |---|---|---|
@@ -56,7 +59,11 @@ Wind on the coast: **40 lb per leg** on every tent. Water or sand weights, plus 
 | `bin-5k`, `bin-10k`, `bin-half` | 11 × 8.5 in | coroplast, one per bib pile |
 | `s1-runners-right`, `s1-runners-left` | 24 × 18 in | coroplast on an H-stake |
 
-**Before printing:** the logo in these files is a 509 px PNG, fine for previews but too small for a 10 ft banner. We need the **vector logo files** (AI, EPS, SVG or PDF) from the logo sheet; then the printer gets PDFs with the fonts outlined.
+**Logo:** vector, from the original Illustrator EPS files. `docs/brand/eps2svg.py` converts them, and `docs/brand/logo/` holds the versions in Pantone colors:
+- `wordmark-white.svg`, `wordmark-blue.svg` (7685) and `wordmark-orange.svg` (144);
+- `badge.svg` and `badge-outline.svg` (the full-color circle logo).
+
+When ordering, ask the printer to match **PANTONE 7685 C** and **144 C**, and to send a printed sample first. If they want fonts outlined, they can do it in one step on their end. Otherwise ask and I'll outline them.
 
 ## Order list
 
