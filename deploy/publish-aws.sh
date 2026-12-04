@@ -14,6 +14,7 @@ DIST=${DIST_DIR:-dist}
 # folders kept from the old site (deploy/site-keep.txt) live only in S3: never delete them
 KEEP=()
 while read -r d; do KEEP+=(--exclude "$d/*"); done < <(grep -v '^\s*#' deploy/site-keep.txt | grep -v '^\.' | tr -d '\r' | sed '/^\s*$/d')
+# filters: the last matching one wins, so SKIP always goes after any --include
 SKIP=(--exclude "_cloudfront/*" --exclude ".htaccess")
 S3="s3://$BUCKET"
 q=(--no-progress --only-show-errors)
@@ -22,12 +23,12 @@ q=(--no-progress --only-show-errors)
 aws s3 sync "$DIST" "$S3" "${q[@]}" "${SKIP[@]}" --exclude "*.html" --exclude "*.css" --exclude "*.js" --exclude "*.json" \
   --exclude "*.geojson" --exclude "*.xml" --exclude "*.txt" --cache-control "public, max-age=2592000"
 # CSS and JS: a year (pages link them with ?v=<hash>)
-aws s3 cp "$DIST" "$S3" --recursive "${q[@]}" "${SKIP[@]}" --exclude "*" --include "*.css" --include "*.js" --cache-control "public, max-age=31536000"
+aws s3 cp "$DIST" "$S3" --recursive "${q[@]}" --exclude "*" --include "*.css" --include "*.js" "${SKIP[@]}" --cache-control "public, max-age=31536000"
 # data: 5 minutes
-aws s3 cp "$DIST" "$S3" --recursive "${q[@]}" "${SKIP[@]}" --exclude "*" --include "*.json" --cache-control "public, max-age=300"
-aws s3 cp "$DIST" "$S3" --recursive "${q[@]}" "${SKIP[@]}" --exclude "*" --include "*.geojson" --cache-control "public, max-age=300" --content-type "application/geo+json"
+aws s3 cp "$DIST" "$S3" --recursive "${q[@]}" --exclude "*" --include "*.json" "${SKIP[@]}" --cache-control "public, max-age=300"
+aws s3 cp "$DIST" "$S3" --recursive "${q[@]}" --exclude "*" --include "*.geojson" "${SKIP[@]}" --cache-control "public, max-age=300" --content-type "application/geo+json"
 # pages: always checked
-aws s3 cp "$DIST" "$S3" --recursive "${q[@]}" "${SKIP[@]}" --exclude "*" --include "*.html" --include "*.xml" --include "*.txt" --cache-control "no-cache"
+aws s3 cp "$DIST" "$S3" --recursive "${q[@]}" --exclude "*" --include "*.html" --include "*.xml" --include "*.txt" "${SKIP[@]}" --cache-control "no-cache"
 # remove files that no longer exist (S3 versioning keeps the old copies for 90 days)
 aws s3 sync "$DIST" "$S3" --delete "${q[@]}" "${SKIP[@]}" "${KEEP[@]}"
 echo "uploaded to $S3"
