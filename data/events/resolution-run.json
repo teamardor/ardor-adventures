@@ -84,7 +84,7 @@
       "items": [
         {
           "q": "How much is it?",
-          "a": "5K $55 and 10K $60 through December 15, 2026, then $60 and $65. Half Marathon $85."
+          "a": "5K $55, 10K $60 and Half Marathon $85 through December 15, 2026, then $60, $65 and $95."
         },
         {
           "q": "Can I get a refund?",
@@ -332,7 +332,7 @@
       "registration": {
         "provider": "runsignup",
         "url": "https://ardor.run/resolution-reg",
-        "priceIncrease": "2026-12-15",
+        "priceIncrease": "2026-12-16",
         "note": "Finisher medal included. Race shirts are an optional $15 add-on: guaranteed if you order by December 14, 2026, then while they last.",
         "shirtDeadline": "2026-12-14"
       },
@@ -805,7 +805,7 @@
     },
     {
       "date": "2026-12-15",
-      "label": "Last day for early 5K and 10K prices"
+      "label": "Last day for current prices (all distances go up $5–10 on Dec 16)"
     },
     {
       "date": "2026-12-21",
