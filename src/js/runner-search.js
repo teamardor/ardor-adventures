@@ -30,7 +30,7 @@
       return words.every(function (w) { return name.indexOf(w) !== -1; });
     });
     if (!hits.length) {
-      out.append(el('p', 'runner-results__empty', 'No archived results for “' + input.value.trim() + '”. Try just a last name, or browse an event below.'));
+      out.append(el('p', 'runner-results__empty', 'Nothing in this tide pool for “' + input.value.trim() + '”. Check the spelling, try just a last name, or browse an event below.'));
       return;
     }
     hits.sort(function (a, b) { return a[0].localeCompare(b[0]) || b[2] - a[2]; });

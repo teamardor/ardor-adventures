@@ -111,7 +111,7 @@
       rowsEl.innerHTML = shown.map(function (r) {
         var rc = races[r[4]] || {};
         return '<tr><td>' + esc(r[0] + ' ' + r[1]) + '</td><td>' + esc([r[2], r[3]].filter(Boolean).join(', ')) + '</td><td><span class="sl-tag" style="background:' + (rc.color || '#003366') + '">' + esc(rc.name || '') + '</span></td>' + (hasTeams ? '<td>' + esc(r[5]) + '</td>' : '') + '</tr>';
-      }).join('') || '<tr><td colspan="' + (hasTeams ? 4 : 3) + '">No one matches yet. ' + (cfg.regUrl ? '<a href="' + esc(cfg.regUrl) + '" target="_blank" rel="noopener">Register</a> and it could be you.' : '') + '</td></tr>';
+      }).join('') || '<tr><td colspan="' + (hasTeams ? 4 : 3) + '" class="sl-empty">Nothing in this tide pool yet. ' + (cfg.regUrl ? '<a href="' + esc(cfg.regUrl) + '" target="_blank" rel="noopener">Register</a> and it could be you.' : '') + '</td></tr>';
       countEl.textContent = hits.length === d.runners.length ? 'Showing ' + shown.length + ' of ' + num(hits.length) + ' runners' : num(hits.length) + ' match';
       more.hidden = shown.length >= hits.length;
     }

@@ -7,6 +7,7 @@
 <a class="visually-hidden-focusable skip-link" href="#main">Skip to content</a>
 {{#if site.staging}}<div class="staging-strip">Staging preview: not the live site</div>{{/if}}
 {{> navbar}}
+{{#if site.whaleWatch.weeks}}<script type="application/json" id="whaleWeeks">{{json site.whaleWatch.weeks}}</script><div class="whale-bar" hidden><div class="container"><span class="whale-bar__icon" aria-hidden="true"></span><span class="whale-bar__text"></span> <a href="{{site.whaleWatch.url}}" target="_blank" rel="noopener">Where to watch</a><button type="button" class="whale-bar__close" aria-label="Hide this message">×</button></div></div>{{/if}}
 <main id="main">
 {{{body}}}
 </main>

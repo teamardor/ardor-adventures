@@ -141,4 +141,24 @@
     all();
     return { all: all };
   })();
+
+  // Whale Watch Week banner (Oregon State Parks, late December): data/site.json whaleWatch.weeks, by Pacific date,
+  // so it switches on and off by itself. "Hide" keeps it hidden for the rest of that week.
+  (function () {
+    var bar = document.querySelector('.whale-bar'), src = document.getElementById('whaleWeeks');
+    if (!bar || !src) return;
+    var p = {};
+    new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', month: '2-digit', day: '2-digit', year: 'numeric' })
+      .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+    var md = p.month + '-' + p.day;
+    var wk = (JSON.parse(src.textContent || '[]') || []).filter(function (w) { return md >= w.from && md <= w.to; })[0];
+    if (!wk) return;
+    var key = 'whaleHidden:' + p.year + '-' + wk.from;
+    try { if (localStorage.getItem(key)) return; } catch (e) {}
+    bar.querySelector('.whale-bar__text').textContent = wk.text;
+    bar.hidden = false;
+    bar.querySelector('.whale-bar__close').addEventListener('click', function () {
+      bar.hidden = true; try { localStorage.setItem(key, '1'); } catch (e) {}
+    });
+  })();
 })();

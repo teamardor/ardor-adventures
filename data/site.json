@@ -352,5 +352,12 @@
       "from": "/navbar.html",
       "to": "/"
     }
-  ]
+  ],
+  "whaleWatch": {
+    "note": "Oregon State Parks Whale Watch Weeks (late December, late March). Confirm the dates each year on their site; the banner shows on these days (Pacific time) and switches itself off.",
+    "url": "https://stateparks.oregon.gov/index.cfm?do=things-to-do.whale-watching",
+    "weeks": [
+      { "from": "12-27", "to": "12-31", "text": "It's Whale Watch Week: gray whales are migrating south past Newport. Look offshore on your cool-down!" }
+    ]
+  }
 }

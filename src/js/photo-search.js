@@ -72,7 +72,7 @@
     grid.textContent = '';
     if (!current.length) {
       var pending = (years[year] || cfg).pending;
-      return say(pending ? 'Photos for ' + label + " aren't up yet. " + pending : 'No photos found for ' + label + '. Not every runner is caught on camera, but check back: we add more as they are tagged.', 'warn');
+      return say(pending ? 'Photos for ' + label + " aren't up yet. " + pending : 'A gull may have flown off with these: no photos found for ' + label + ' yet. Not every runner is caught on camera, but check back: we add more as they are tagged.', 'warn');
     }
     say(current.length + ' photo' + (current.length === 1 ? '' : 's') + ' found. Tap a photo to view it full size.');
     current.forEach(function (p, i) {

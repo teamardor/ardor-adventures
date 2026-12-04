@@ -139,7 +139,7 @@
       var tag = i === nowIdx ? '<span class="live-sched__tag is-now">Now</span>' : i === nextIdx ? '<span class="live-sched__tag">Next · in ' + (it.t - now.mins) + ' min</span>' : '';
       return '<li class="' + (i === nowIdx ? 'is-now' : i === nextIdx ? 'is-next' : i < nowIdx ? 'is-done' : '') + '"><span class="live-sched__time">' + esc(it.time) + '</span><span><strong>' + esc(it.title) + '</strong>' + tag + (it.text ? '<small>' + esc(it.text) + '</small>' : '') + '</span></li>';
     }).join('') + '</ol>' : '';
-    var results = e.rr ? '<div class="rr-box" data-rr-event="' + esc(e.rr) + '" data-rr-view="live"><p class="rr-loading">Loading live results…</p></div>' +
+    var results = e.rr ? '<div class="rr-box" data-rr-event="' + esc(e.rr) + '" data-rr-view="live"><p class="rr-loading">Reeling in live results…</p></div>' +
       '<p class="small mt-2">Results not loading? <a href="https://my.raceresult.com/' + esc(e.rr) + '/" target="_blank" rel="noopener">Open them on RACE|RESULT</a>.</p>'
       : '<p>Live results will appear here as runners finish.</p>';
     return '<section class="section"><div class="container live-day">' +
