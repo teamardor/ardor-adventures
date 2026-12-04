@@ -60,6 +60,14 @@ Done: `build/lib/cloudfront.js` writes `dist/_cloudfront/function.js` (about 4 K
 - Security headers (HSTS and friends) via a CloudFront response headers policy.
 
 ### 3. AWS setup (with your OK, step by step)
+
+Done 2026-12-03 (account 183180554650):
+- ACM certificate in us-east-1 for `ardoradventures.com`, `www` and `staging`, tag `project=ardor-site`: pending until its three check records are in DNS (they're at the end of `deploy/route53-zone.txt`). An unchecked request expires after 72 hours; request it again if so.
+- S3 buckets `ardoradventures-site` and `ardoradventures-staging` in us-west-2: public access blocked, versioning on, old versions deleted after 90 days.
+- To undo: delete the two (empty) buckets and the certificate. Nothing else in the account was touched.
+
+After the move: stop using the root login for the CLI. Make an admin user (IAM Identity Center) for daily use, and keep root behind MFA.
+
 1. ACM certificate in us-east-1 (CloudFront requires that region) for `ardoradventures.com`, `www.ardoradventures.com` and `staging.ardoradventures.com`. It's validated by DNS records.
 2. S3 buckets `ardoradventures-site` and `ardoradventures-staging`: private, versioning on, old versions expire after 90 days.
 3. Two CloudFront distributions with Origin Access Control (only CloudFront can read the buckets) and the function attached (viewer request). Error pages: S3's 403 and 404 both show `/404.html` with status 404. Response headers policy: HSTS and friends; staging also sends `X-Robots-Tag: noindex`.

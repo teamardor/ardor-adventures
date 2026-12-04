@@ -50,3 +50,8 @@ seoqmi5d27edwkcro3c2taxw2whfipuw._domainkey  IN  CNAME  seoqmi5d27edwkcro3c2taxw
 
 ; ---- SmugMug custom domain (old photo galleries)
 photos                  IN  CNAME  domains.smugmug.com.
+
+; ---- ACM certificate check for CloudFront (ardoradventures.com, www, staging). Keep: ACM re-checks these to renew.
+_bdde6d86dfe5964cb9e203e9f94c8a64          IN  CNAME  _fb0cb76d3e74d255a958f3fe35b03fb7.wzccmgtwzk.acm-validations.aws.
+_57553a6ce9b2ae8ff665a9262b1d7565.www      IN  CNAME  _c3d7ffbaf808dde095c3d5f6604575b5.wzccmgtwzk.acm-validations.aws.
+_06d12957a66b9dd24e7ec8e9f36abd4d.staging  IN  CNAME  _462669e85112250ded19cb13606a6122.wzccmgtwzk.acm-validations.aws.
