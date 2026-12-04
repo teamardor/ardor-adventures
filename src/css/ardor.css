@@ -1050,3 +1050,33 @@ a.after-card:hover, a.after-card:focus-visible { transform: translateY(-3px); bo
   .after-next img { width: 100%; height: 160px; }
 }
 .race-day-note { max-width: 44rem; margin: 1.5rem auto 0; text-align: center; color: #3d4652; }
+
+/* ---------------------------------------------------------------- home: hero follows the next race, just finished, crew band */
+.home-hero--race { background-image: linear-gradient(90deg, rgba(0, 26, 51, .82) 0%, rgba(0, 26, 51, .55) 55%, rgba(0, 26, 51, .2) 100%), var(--hero-img); background-position: center 15%; }
+.home-hero .lead { max-width: 38rem; }
+.home-next { margin: 1.5rem 0 1.25rem; padding-left: 1rem; border-left: 4px solid var(--aa-gold); }
+.home-next__label { margin: 0; text-transform: uppercase; letter-spacing: .08em; font-size: .85rem; color: var(--aa-gold); font-weight: 700; }
+.home-next__name { margin: .1rem 0 .25rem; font: 700 1.6rem/1.2 "Oswald", sans-serif; }
+.home-next__name a { color: #fff; text-decoration: none; }
+.home-next__name a:hover { text-decoration: underline; }
+.home-next__momentum { padding: 0; color: rgba(255, 255, 255, .92); }
+.just-done { display: grid; grid-template-columns: 45% 1fr; border-radius: 1rem; overflow: hidden; background: #fff; text-decoration: none; color: var(--aa-ink);
+  box-shadow: 0 8px 22px rgba(0, 26, 51, .08); transition: transform .15s; }
+.just-done:hover { transform: translateY(-3px); color: var(--aa-ink); }
+.just-done img { width: 100%; height: 100%; min-height: 200px; object-fit: cover; }
+.just-done__body { display: flex; flex-direction: column; gap: .3rem; padding: 1.5rem; }
+.just-done__kicker { text-transform: uppercase; letter-spacing: .06em; font-size: .8rem; color: var(--aa-muted); }
+.just-done__body strong { font: 700 1.8rem/1.1 "Oswald", sans-serif; color: var(--aa-navy); }
+.just-done__go { margin-top: auto; font-weight: 700; color: var(--aa-navy); }
+.crew-band { padding: 3rem 0; background: #fff; border-top: 1px solid #e6ebf2; }
+.crew-band__facts { list-style: none; padding: 0; margin: 0 0 1.5rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; text-align: center; }
+.crew-band__facts strong { display: block; font: 700 1.6rem/1.15 "Oswald", sans-serif; color: var(--aa-navy); }
+.crew-band__facts span { color: var(--aa-muted); }
+.crew-band__quote { max-width: 40rem; margin: 0 auto; text-align: center; font-size: 1.2rem; font-style: italic; color: #3d4652; }
+.crew-band__quote span { display: block; margin-top: .4rem; font-style: normal; font-size: .95rem; color: var(--aa-muted); }
+@media (max-width: 767.98px) {
+  .home-hero--race { background-image: linear-gradient(rgba(0, 26, 51, .55), rgba(0, 26, 51, .8)), var(--hero-img); }
+  .just-done { grid-template-columns: 1fr; }
+  .just-done img { height: 200px; }
+  .crew-band__facts { grid-template-columns: 1fr 1fr; }
+}

@@ -1,34 +1,26 @@
 <!-- {"title": "Ardor Adventures | Running events on the Oregon Coast", "description": "Community running events in Newport and along the Oregon Coast: 5Ks to ultras, trail runs and holiday traditions."} -->
-<header class="home-hero">
+<header class="home-hero{{#if data.home.next}} home-hero--race{{/if}}"{{#if data.home.heroImage}} style="--hero-img:url('{{data.home.heroImage}}')"{{/if}}>
   <div class="container">
     <h1>Run the Oregon Coast</h1>
-    <p class="lead">Community races from 1 mile to 48 hours, from Newport's waterfront to coastal trails.</p>
+    <p class="lead">Small, friendly races in Newport since {{data.home.since}}, from a 1-mile kids run to 48 hours on the trails.</p>
+    {{#with data.home.next}}
+    <div class="home-next">
+      <p class="home-next__label">Next up · {{date year.date}}</p>
+      <p class="home-next__name"><a href="{{url}}">{{name}}</a></p>
+      {{#if momentumLine}}<p class="momentum home-next__momentum" data-momentum data-src="{{momentumData.src}}" data-count="{{momentumData.count}}" data-min="{{momentumData.min}}" data-price-up="{{momentumData.priceUp}}" data-shirt="{{momentumData.shirt}}"><span class="momentum__dot" aria-hidden="true"></span><span data-momentum-text>{{momentumLine}}</span></p>{{/if}}
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      {{#if is.regOpen}}<a class="btn btn-gold btn-lg" href="{{year.registration.url}}" target="_blank" rel="noopener">Register</a>{{else}}<a class="btn btn-gold btn-lg" href="{{url}}">Event details</a>{{/if}}
+      <a class="btn btn-outline-light btn-lg" href="/events/">All races</a>
+    </div>
+    {{else}}
     <div class="d-flex flex-wrap gap-2">
       <a class="btn btn-gold btn-lg" href="/events/">Find your next race</a>
       <a class="btn btn-outline-light btn-lg" href="/results/">Results</a>
     </div>
+    {{/with}}
   </div>
 </header>
-
-{{#with data.upcoming.0}}
-<section class="section next-race">
-  <div class="container">
-    <div class="row g-4 align-items-center">
-      <div class="col-lg-6"><img class="rounded-3 w-100 shadow-sm" src="{{image}}" alt=""></div>
-      <div class="col-lg-6">
-        <p class="eyebrow">Next up</p>
-        <h2 class="section-title">{{name}}</h2>
-        <p class="fs-5">{{date year.date}}{{#if location.name}} · {{location.name}}{{/if}}</p>
-        {{#if daysToGo}}<p class="countdown-big"><strong>{{daysToGo}}</strong> days to go</p>{{/if}}
-        <div class="d-flex flex-wrap gap-2">
-          {{#if is.regOpen}}<a class="btn btn-gold" href="{{year.registration.url}}" target="_blank" rel="noopener">Register</a>{{/if}}
-          <a class="btn btn-outline-dark" href="{{url}}">Event details</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-{{/with}}
 
 {{#if data.recent}}
 <section class="section section--tint">
@@ -36,13 +28,17 @@
     <h2 class="section-title">Just finished</h2>
     <div class="row g-4">
       {{#each data.recent}}
-      <div class="col-md-6"><div class="feature h-100 d-flex flex-column">
-        <h3>{{name}}</h3><p>{{date year.date}}</p>
-        <div class="mt-auto d-flex gap-2">
-          {{#if hasPage.results}}<a class="btn btn-navy btn-sm" href="{{url}}results/">Results</a>{{/if}}
-          {{#if hasPage.photos}}<a class="btn btn-outline-dark btn-sm" href="{{url}}photos/">Photos</a>{{/if}}
-        </div>
-      </div></div>
+      <div class="col-lg-8">
+        <a class="just-done" href="{{url}}">
+          <img src="{{#if afterRaceView.hero}}{{afterRaceView.hero}}{{else}}{{image}}{{/if}}" alt="" loading="lazy">
+          <span class="just-done__body">
+            <span class="just-done__kicker">{{name}} · {{dateShort year.date}}</span>
+            <strong>{{#if afterRaceView.title}}{{afterRaceView.title}}{{else}}Thank you!{{/if}}</strong>
+            <span>{{#if afterRaceView.finishers}}{{afterRaceView.finishers}} finishers{{/if}}{{#if afterRaceView.photoCount}} · {{afterRaceView.photoCount}} free photos{{/if}}</span>
+            <span class="just-done__go">Results &amp; photos →</span>
+          </span>
+        </a>
+      </div>
       {{/each}}
     </div>
   </div>
@@ -58,6 +54,18 @@
     <div class="row g-4">
       {{#each data.upcoming}}<div class="col-sm-6 col-lg-4">{{> event-card}}</div>{{/each}}
     </div>
+  </div>
+</section>
+
+<section class="crew-band">
+  <div class="container">
+    <ul class="crew-band__facts">
+      <li><strong>Since {{data.home.since}}</strong><span>on the Oregon Coast</span></li>
+      <li><strong>{{data.home.racesPerYear}} races</strong><span>a year</span></li>
+      <li><strong>1 mile to 48 hours</strong><span>kids runs to ultras</span></li>
+      <li><strong>Every photo free</strong><span>search by bib or selfie</span></li>
+    </ul>
+    <p class="crew-band__quote">“We're a small crew from Newport who think the best way to see this coast is on foot.”<span>The Ardor crew</span></p>
   </div>
 </section>
 

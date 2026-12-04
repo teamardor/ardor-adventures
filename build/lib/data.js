@@ -454,7 +454,13 @@ function loadAll(root) {
 
   const liveFeed = buildLiveFeed(upcoming, latestResults, events);
 
-  return { ...content, runnerSearch, site, sponsors, events, listed, upcoming, recent, tba, live, resultsIndex, latestResults, menu, liveFeed, volunteerOpen: upcoming.filter((e) => e.year.volunteer?.url), today: ctx.today };
+  // Home page: the hero follows the next race (its card photo) when it's within 75 days; otherwise Yaquina Head.
+  const nextUp = upcoming.find((e) => e.year.date && daysBetween(ctx.today, e.year.date) <= 75) || null;
+  const home = {
+    next: nextUp, heroImage: nextUp?.image || null,
+    racesPerYear: listed.filter((e) => !e.is.tba).length, since: site.since || 2012,
+  };
+  return { ...content, runnerSearch, site, sponsors, events, listed, upcoming, recent, tba, live, resultsIndex, latestResults, menu, liveFeed, home, volunteerOpen: upcoming.filter((e) => e.year.volunteer?.url), today: ctx.today };
 }
 
 // "2027-01-02" + "09:00" (Pacific) -> "2027-01-02T09:00:00-08:00"
