@@ -90,4 +90,16 @@
     if (q) { input.value = q; apply(); }
   });
 
+
+  // Event overview: "152 runners registered, 36% ahead of this time last year" from the live start list
+  // (written every 5 minutes from RunSignup). The built-in line stays if the file can't be read.
+  document.querySelectorAll('[data-live-momentum]').forEach(function (el) {
+    fetch(el.getAttribute('data-live-momentum'), { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (!d || !d.total) return;
+      var lead = d.lastYearSamePoint ? Math.round((d.total / d.lastYearSamePoint - 1) * 100) : 0;
+      var t = el.querySelector('[data-momentum-text]');
+      if (t) t.textContent = d.total.toLocaleString('en-US') + ' runners registered' + (lead > 0 ? ', ' + lead + '% ahead of this time last year' : '');
+    }).catch(function () {});
+  });
+
 })();

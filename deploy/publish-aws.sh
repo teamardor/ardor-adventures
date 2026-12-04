@@ -15,7 +15,8 @@ DIST=${DIST_DIR:-dist}
 KEEP=()
 while read -r d; do KEEP+=(--exclude "$d/*"); done < <(grep -v '^\s*#' deploy/site-keep.txt | grep -v '^\.' | tr -d '\r' | sed '/^\s*$/d')
 # filters: the last matching one wins, so SKIP always goes after any --include
-SKIP=(--exclude "_cloudfront/*" --exclude ".htaccess")
+# data/live/ is written by the ArdorStartList Lambda every 5 minutes: never upload over it or delete it
+SKIP=(--exclude "_cloudfront/*" --exclude ".htaccess" --exclude "data/live/*")
 S3="s3://$BUCKET"
 q=(--no-progress --only-show-errors)
 

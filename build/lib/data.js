@@ -222,6 +222,16 @@ function loadEvent(file, ctx) {
     const m = ev.momentum, pct = m.lastYear ? Math.round((m.registered / m.lastYear - 1) * 100) : null;
     ev.momentumLine = `${m.registered} runners registered` + (pct > 0 ? `, ${pct}% ahead of this time last year` : '');
   }
+  // Live start list (RunSignup events): the page reads /data/live/<slug>/start-list.json, written every
+  // 5 minutes by the ArdorStartList Lambda (aws/start-list). Race week and race day add RACE|RESULT's list with bibs.
+  ev.startList = {
+    slug: ev.slug, date: y.date || null, live: y.registration?.provider === 'runsignup',
+    races: (y.races || []).map((r) => ({ id: r.id, name: r.name, start: r.start || null })),
+    regUrl: ev.is.regOpen ? y.registration.url : null,
+    priceIncrease: y.registration?.priceIncrease || null, shirtDeadline: y.registration?.shirtDeadline || null,
+    showRr: ev.is.raceWeek || ev.is.raceDay,
+  };
+  if (ev.momentum?.registered && ev.is.beforeRace && ev.startList.live) ev.liveMomentum = true;
   ev.scheduleInline = (ev.hidePages || []).includes('schedule') && !!y.schedule?.length;
   const hidden = new Set(ev.hidePages || []);
   ev.pages = PAGE_TYPES.filter((p) => !hidden.has(p.id) && p.has(ev, y, s))

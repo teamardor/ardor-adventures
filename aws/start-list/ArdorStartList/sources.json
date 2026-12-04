@@ -1,0 +1,15 @@
+[
+  {
+    "slug": "resolution-run",
+    "name": "Newport Resolution Run",
+    "raceId": 100524,
+    "date": "2027-01-02",
+    "lastYearDate": "2026-01-03",
+    "keyParam": "/ardor/runsignup/race-100524",
+    "races": [
+      { "id": "half", "name": "Half Marathon", "match": "half" },
+      { "id": "10k", "name": "10K", "match": "10k" },
+      { "id": "5k", "name": "5K", "match": "5k" }
+    ]
+  }
+]

@@ -10,7 +10,7 @@
       {{#if y.races}}<div><dt>Distances</dt><dd>{{#each y.races}}{{name}}{{#unless @last}} · {{/unless}}{{/each}}</dd></div>{{/if}}
       {{#if event.glance.showPrice}}<div><dt>Entry</dt><dd>from {{money event.glance.priceFrom}}</dd></div>{{else}}{{#unless event.glance.priceFrom}}{{#if y.registration.note}}<div><dt>Entry</dt><dd>{{y.registration.note}}</dd></div>{{/if}}{{/unless}}{{/if}}
     </dl>
-    {{#if event.momentumLine}}<p class="momentum"><span class="momentum__dot" aria-hidden="true"></span>{{event.momentumLine}}{{#if event.is.regOpen}} · <a href="{{y.registration.url}}" target="_blank" rel="noopener">Join them</a>{{/if}}</p>{{/if}}
+    {{#if event.momentumLine}}<p class="momentum"{{#if event.liveMomentum}} data-live-momentum="/data/live/{{event.slug}}/start-list.json"{{/if}}><span class="momentum__dot" aria-hidden="true"></span><span data-momentum-text>{{event.momentumLine}}</span>{{#if event.is.regOpen}} · <a href="{{y.registration.url}}" target="_blank" rel="noopener">Join them</a>{{/if}}</p>{{/if}}
   </div>
 </div>
 {{/if}}
