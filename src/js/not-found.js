@@ -20,7 +20,10 @@
     var low = next.filter(function (x) { return x.type === 'L'; })[0], high = next.filter(function (x) { return x.type === 'H'; })[0];
     if (!low || !high) return;
     var v = parseFloat(low.v);
-    el.innerHTML = '<strong>Meanwhile in Newport:</strong> next low tide at Yaquina Bay is ' + time(low.t) + ' (' + ft(v) + '), high tide ' + time(high.t) + ' (' + ft(parseFloat(high.v)) + '). ' +
+    var first = low.t < high.t ? low : high, second = first === low ? high : low; // whichever comes next goes first
+    var name = function (x) { return x.type === 'L' ? 'low' : 'high'; };
+    el.innerHTML = '<strong>Meanwhile in Newport:</strong> next ' + name(first) + ' tide at Yaquina Bay is ' + time(first.t) + ' (' + ft(parseFloat(first.v)) + '), then ' +
+      name(second) + ' tide ' + time(second.t) + ' (' + ft(parseFloat(second.v)) + '). ' +
       (v <= 0 ? 'A minus tide: great for tide pooling at Yaquina Head. ' : v <= 1 ? 'Low enough for a tide pool walk. ' : '') +
       '<a href="https://tidesandcurrents.noaa.gov/stationhome.html?id=9435380" target="_blank" rel="noopener">NOAA tides</a>';
     el.hidden = false;
