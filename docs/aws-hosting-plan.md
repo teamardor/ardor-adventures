@@ -105,24 +105,26 @@ After the move: stop using the root login for the CLI. Make an admin user (IAM I
 - Tidy the SPF record to `v=spf1 include:_spf.google.com ~all`. `a` and `mx` allowed the HostGator server to send mail; SendGrid is no longer used (moved to EmailOctopus, 2026-12-01). EmailOctopus and SES sign with their own DKIM records, so those records need copying in step 1, not adding to SPF.
 - Retire `deploy/publish.sh` and the SSH secrets in GitHub.
 
-## Other domains (registered at Squarespace, not affected by the move)
-Checked on 2026-12-01:
+## Other domains (registered at Squarespace)
+Forwarding set up in Squarespace on 2026-12-03: **permanent (301)**, root and `www`, paths removed, straight to `https://www.ardoradventures.com/...` in one hop.
 
-| Domain | Today | Recommendation |
+| Domain | Forwards to | Expires |
 |---|---|---|
-| `chakrablast.com` | Shows a 404 page | Squarespace **domain forwarding** (301, keep the path off) to `https://www.ardoradventures.com/events/chakra-blast/`. This replaces the planned cPanel alias + AutoSSL; the `domainRedirects` entry in `site.json` can be removed once it works. |
-| `coasthillsevents.com` | Forwards to `http://www.ardoradventures.com/` (302) | Change the target to `https://www.ardoradventures.com/` and make it a 301 (permanent), so it's one hop and search engines credit the main site |
-| `lincolncityhalf.com` | Forwards to `http://ardoradventures.com/` (302) | Same, or to a specific event page if it belongs to one |
-| `newportrunningclub.com` | Forwards to `http://ardoradventures.com/` (302) | `https://www.ardoradventures.com/community/team-ardor/` |
-| `oregoncoastrunning.com` | Forwards to `http://ardoradventures.com/` (301) | Target `https://www.ardoradventures.com/` |
-| `oregoncoastendurancechallenge.com`, `pacificcoastendurancechallenge.com` | No website record: they don't open at all | Forward to the home page or the relevant event, or let them lapse |
-| `ardor.run` | Short-link service | Unchanged |
+| `chakrablast.com` | /events/chakra-blast/ | **Dec 27, 2026**: renew if keeping |
+| `coasthillsevents.com` | / | Jan 2027 |
+| `lincolncityhalf.com` | /events/lincoln-city-half/ | Feb 17, 2027 |
+| `newportrunningclub.com` | /community/team-ardor/ | Jan 31, 2027 |
+| `oregoncoastrunning.com` | / | Oct 19, 2027 |
+| `oregoncoastendurancechallenge.com` | / (decide at renewal) | Feb 2, 2027 |
+| `pacificcoastendurancechallenge.com` | / (decide at renewal) | Jan 31, 2027 |
+| `ardor.run` | short links, unchanged | Jul 7, 2027 |
 
-Squarespace forwarding only needs Squarespace, so these keep working through any HostGator outage. They didn't today, because they forward to `http://` on HostGator.
+Removed on 2026-12-03 because they blocked forwarding: the old Network Solutions record **A `@` → 209.17.116.10** on `newportrunningclub.com` and `chakrablast.com`. Left as they were: their `*` wildcard A records and old Network Solutions mail records (`mail`, `smtp`, MX), and GoDaddy mail records on `oregoncoastrunning.com`. Clean those up later if those mailboxes aren't used.
+The `domainRedirects` entry for chakrablast.com was removed from `site.json` (Squarespace handles it now).
 
 ## Questions for you
 1. ~~Registrar~~: HostGator (answered 2026-12-01).
 2. ~~SendGrid~~: no longer used; email newsletters go through EmailOctopus (answered 2026-12-01).
 3. ~~Twilio webhook~~: `/sms/incoming.php`, not kept; SMS restarts on AWS later (answered 2026-12-01).
 4. Which day suits you for the switch?
-5. Which pages should `lincolncityhalf.com`, `newportrunningclub.com` and the two endurance-challenge domains go to?
+5. ~~Side domains~~: forwarded (2026-12-03).
