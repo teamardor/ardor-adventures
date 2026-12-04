@@ -42,7 +42,7 @@
         <span class="after-next__kicker">Next up</span>
         <strong>{{name}}</strong>
         <span>{{date year.date}}{{#if location.name}} · {{location.name}}{{/if}}</span>
-        {{#if momentumLine}}<span class="after-next__momentum"{{#if liveMomentum}} data-live-momentum="/data/live/{{slug}}/start-list.json"{{/if}}><span data-momentum-text>{{momentumLine}}</span></span>{{/if}}
+        {{#if momentumLine}}<span class="after-next__momentum" data-momentum data-src="{{momentumData.src}}" data-count="{{momentumData.count}}" data-min="{{momentumData.min}}" data-price-up="{{momentumData.priceUp}}" data-shirt="{{momentumData.shirt}}"><span data-momentum-text>{{momentumLine}}</span></span>{{/if}}
       </span>
       <span class="btn btn-gold after-next__btn">{{#if is.regOpen}}Register{{else}}Learn more{{/if}}</span>
     </a>

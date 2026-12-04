@@ -91,16 +91,43 @@
   });
 
 
-  // Event overview: "152 runners registered, 36% ahead of this time last year" from the live start list
-  // (written every 5 minutes from RunSignup). The built-in line stays if the file can't be read.
-  document.querySelectorAll('[data-live-momentum]').forEach(function (el) {
-    fetch(el.getAttribute('data-live-momentum'), { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-      if (!d || !d.total) return;
-      var lead = d.lastYearSamePoint ? Math.round((d.total / d.lastYearSamePoint - 1) * 100) : 0;
-      var t = el.querySelector('[data-momentum-text]');
-      if (t) t.textContent = d.total.toLocaleString('en-US') + ' runners registered' + (lead > 0 ? ', ' + lead + '% ahead of this time last year' : '');
-    }).catch(function () {});
-  });
+  // Registration momentum line (event overview, "Next up" cards, /live/): "155 runners registered" plus one of
+  //   a deadline within 7 days ("price goes up in 3 days"; shirts only when no price change is coming), or
+  //   this week's sign-ups ("23 joined this week", 5 or more).
+  // The count comes from the live start list (data-src, every 5 minutes) or the build (data-count); under data-min it's
+  // left out ("Registration is open"). Markup: [data-momentum] with a [data-momentum-text] inside.
+  window.ArdorMomentum = (function () {
+    var today = function () {
+      var p = {};
+      new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' })
+        .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+      return p.year + '-' + p.month + '-' + p.day;
+    };
+    var days = function (a, b) { return Math.round((Date.parse(b + 'T12:00:00Z') - Date.parse(a + 'T12:00:00Z')) / 864e5); };
+    function text(total, week, el) {
+      var t = today(), min = +el.getAttribute('data-min') || 0, up = el.getAttribute('data-price-up'), shirt = el.getAttribute('data-shirt');
+      var extra = null;
+      if (up) { var d = days(t, up); if (d >= 1 && d <= 7) { extra = d === 1 ? 'price goes up tomorrow' : 'price goes up in ' + d + ' days'; } }
+      // shirts only when no price change is coming: the price affects everyone
+      if (shirt && !extra) { var s = days(t, shirt); if (s >= 0 && s <= 7) extra = s === 0 ? 'last day to order a shirt' : s === 1 ? 'shirt orders close tomorrow' : 'shirt orders close in ' + s + ' days'; }
+      if (!extra && week >= 5) extra = week + ' joined this week';
+      var head = total >= min && total > 0 ? total.toLocaleString('en-US') + ' runners registered' : 'Registration is open';
+      return head + (extra ? ' · ' + extra : '');
+    }
+    function one(el) {
+      if (el.getAttribute('data-momentum-done')) return;
+      el.setAttribute('data-momentum-done', '1');
+      var put = function (total, week) { var t = el.querySelector('[data-momentum-text]'); if (t) t.textContent = text(total, week, el); };
+      var src = el.getAttribute('data-src'), count = +el.getAttribute('data-count') || 0;
+      if (!src) return put(count, 0);
+      fetch(src, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) { if (d && d.total) put(d.total, d.last7Days || 0); else put(count, 0); })
+        .catch(function () { put(count, 0); });
+    }
+    function all(root) { (root || document).querySelectorAll('[data-momentum]').forEach(one); }
+    all();
+    return { all: all, text: text };
+  })();
 
 
   // Race morning at the coast: sunrise (computed here) and the day's tides from NOAA, for events with a "coast"

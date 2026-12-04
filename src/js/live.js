@@ -82,7 +82,7 @@
       h = '<p class="live-hero__eyebrow">' + (o.mode === 'week' ? 'Race week' : 'Next race') + '</p><h1>' + esc(e.name) + '</h1>' +
         '<p class="live-hero__meta">' + esc(longDate(e.date)) + (e.start ? ' · ' + esc(clock(e.start)) : '') + (where(e) ? ' · ' + esc(where(e)) : '') + '</p>' +
         countdownHtml(e) +
-        (e.momentum ? '<p class="live-hero__line momentum-line"><span class="live-dot" aria-hidden="true"></span>' + esc(e.momentum) + '</p>' : '') +
+        (e.momentum ? '<p class="live-hero__line momentum-line"' + momAttrs(e) + '><span class="live-dot" aria-hidden="true"></span><span data-momentum-text>' + esc(e.momentum) + '</span></p>' : '') +
         (o.mode === 'countdown' && nextKeyDate(e, now) ? '<p class="live-hero__key"><strong>' + esc(shortDate(nextKeyDate(e, now).date)) + ':</strong> ' + esc(nextKeyDate(e, now).label) + '</p>' : '') +
         '<div class="live-hero__btns">' + (reg && reg.open ? btn(e.register, 'Register', 'btn-register btn-lg', true) : '') +
         btn(e.url, 'Event info', 'btn-outline-light btn-lg') + '</div>' +
@@ -124,6 +124,13 @@
   }
 
   // Race morning at the coast: sunrise and tides (filled in by ArdorTide in site.js)
+  // attributes for ArdorMomentum (site.js), which fills in the live count, deadlines and this week's sign-ups
+  function momAttrs(e) {
+    var m = e.momentumData; if (!m) return '';
+    return ' data-momentum data-src="' + esc(m.src || '') + '" data-count="' + esc(m.count || '') + '" data-min="' + esc(m.min || '') +
+      '" data-price-up="' + esc(m.priceUp || '') + '" data-shirt="' + esc(m.shirt || '') + '"';
+  }
+
   function tideLine(e) {
     var c = e.coast;
     return '<div class="container"><p class="race-tide race-tide--live" data-race-tide data-date="' + esc(c.date) + '" data-station="' + esc(c.station) +
@@ -155,7 +162,7 @@
       return '<article class="live-next__item" style="--c:' + esc(e.color) + '">' + (e.image ? '<a href="' + esc(e.url) + '" class="live-next__img"><img src="' + esc(e.image) + '" alt="" loading="lazy"></a>' : '') +
         '<div class="live-next__body"><p class="live-next__days"><strong>' + n + '</strong> ' + (n === 1 ? 'day' : 'days') + ' to go</p><h3><a href="' + esc(e.url) + '">' + esc(e.name) + '</a></h3>' +
         '<p class="live-next__meta">' + esc(longDate(e.date)) + (e.location && e.location.city ? ' · ' + esc(e.location.city) : '') + '</p>' +
-        (e.momentum ? '<p class="small mb-2">' + esc(e.momentum) + '</p>' : '') +
+        (e.momentum ? '<p class="small mb-2"' + momAttrs(e) + '><span data-momentum-text>' + esc(e.momentum) + '</span></p>' : '') +
         (r && r.open ? btn(e.register, 'Register', 'btn-register btn-sm', true) : r ? '<p class="small mb-0">' + esc(r.text) + '</p>' : '') + '</div></article>';
     }).join('') + '</div></div></section>';
   }
@@ -202,6 +209,7 @@
     }
     app.innerHTML = html;
     if (window.ArdorTide) window.ArdorTide.all(app);
+    if (window.ArdorMomentum) window.ArdorMomentum.all(app);
     if (o.mode === 'raceday' && window.ArdorRR) window.ArdorRR.init(app.querySelectorAll('[data-rr-event]'));
     tick();
     startAlerts();

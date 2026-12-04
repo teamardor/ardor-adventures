@@ -218,9 +218,18 @@ function loadEvent(file, ctx) {
   // Overview extras: upcoming key dates (past ones drop off), registration momentum, schedule folded in
   ev.keyDatesUpcoming = (ev.keyDates || []).filter((k) => k.date >= now && (!y.date || k.date <= y.date));
   if (!ev.keyDatesUpcoming.length || !ev.is.beforeRace) ev.keyDatesUpcoming = null;
-  if (ev.momentum?.registered && ev.is.beforeRace) {
-    const m = ev.momentum, pct = m.lastYear ? Math.round((m.registered / m.lastYear - 1) * 100) : null;
-    ev.momentumLine = `${m.registered} runners registered` + (pct > 0 ? `, ${pct}% ahead of this time last year` : '');
+  // Registration momentum: "155 runners registered · price goes up in 3 days" (or "· 23 joined this week").
+  // The build writes the count it knows; site.js (ArdorMomentum) fills in the live count and the second half.
+  // Below 25 runners the count is left out ("Registration is open").
+  const MIN_SHOWN = 25;
+  const liveList = y.registration?.provider === 'runsignup' || !!y.registration?.liveStartList;
+  if (ev.is.beforeRace && (ev.momentum?.registered || (liveList && ev.is.regOpen))) {
+    const n = ev.momentum?.registered || 0;
+    ev.momentumLine = n >= MIN_SHOWN ? `${n.toLocaleString('en-US')} runners registered` : 'Registration is open';
+    ev.momentumData = {
+      src: liveList ? `/data/live/${ev.slug}/start-list.json` : null, count: n || null, min: MIN_SHOWN,
+      priceUp: ev.is.regOpen ? y.registration?.priceIncrease || null : null, shirt: ev.is.regOpen ? y.registration?.shirtDeadline || null : null,
+    };
   }
   // Live start list (RunSignup events): the page reads /data/live/<slug>/start-list.json, written every
   // 5 minutes by the ArdorStartList Lambda (aws/start-list) from RunSignup, or from RACE|RESULT for events
@@ -232,7 +241,6 @@ function loadEvent(file, ctx) {
     priceIncrease: y.registration?.priceIncrease || null, shirtDeadline: y.registration?.shirtDeadline || null,
     showRr: ev.is.raceWeek || ev.is.raceDay,
   };
-  if (ev.momentum?.registered && ev.is.beforeRace && ev.startList.live) ev.liveMomentum = true;
   // After the race: a "thank you" landing page (src/partials/event-after-race.html) from the day after the race
   // until next year's registration opens, when the event's data file has an "afterRace" block.
   // For 45 days it leads with "Thank you"; after that with "See you next year".
@@ -475,7 +483,7 @@ function buildLiveFeed(upcoming, latestResults, events) {
       date: y.date, endDate: y.endDate || null, start: starts[0]?.at || null, starts, // no start time yet: count down to the day
       location: e.location ? { name: e.location.name || null, city: e.location.city || null, mapUrl: e.location.mapUrl || null } : null,
       register: y.registration?.url || null, regOpens: y.registration?.opens || null, regCloses: y.registration?.closes || null,
-      momentum: e.momentumLine || null,
+      momentum: e.momentumLine || null, momentumData: e.momentumData || null,
       keyDates: (e.keyDates || []).filter((k) => !y.date || k.date <= y.date),
       schedule: y.schedule?.length ? y.schedule : null,
       plan: fp ? { announce: fp.announce || null, current: fp.current ? (fp.labels?.[fp.current] ? `Plan ${fp.current}: ${fp.labels[fp.current]}` : `Plan ${fp.current}`) : null } : null,
