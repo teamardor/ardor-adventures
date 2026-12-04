@@ -1,0 +1,9 @@
+{"Comment":"ROLLBACK: website back to HostGator. Run: aws route53 change-resource-record-sets --hosted-zone-id Z0037925DOX0ZKMTEUBE --change-batch file://deploy/route53-rollback.json",
+"Changes":[
+{"Action":"DELETE","ResourceRecordSet":{"Name":"ardoradventures.com.","Type":"AAAA","AliasTarget":{"HostedZoneId":"Z2FDTNDATAQYW2","DNSName":"d2i4vjmtu3f6zo.cloudfront.net.","EvaluateTargetHealth":false}}},
+{"Action":"DELETE","ResourceRecordSet":{"Name":"www.ardoradventures.com.","Type":"AAAA","AliasTarget":{"HostedZoneId":"Z2FDTNDATAQYW2","DNSName":"d2i4vjmtu3f6zo.cloudfront.net.","EvaluateTargetHealth":false}}},
+{"Action":"DELETE","ResourceRecordSet":{"Name":"staging.ardoradventures.com.","Type":"AAAA","AliasTarget":{"HostedZoneId":"Z2FDTNDATAQYW2","DNSName":"drptq3515eq4y.cloudfront.net.","EvaluateTargetHealth":false}}},
+{"Action":"UPSERT","ResourceRecordSet":{"Name":"ardoradventures.com.","Type":"A","TTL":300,"ResourceRecords":[{"Value":"50.6.161.14"}]}},
+{"Action":"DELETE","ResourceRecordSet":{"Name":"www.ardoradventures.com.","Type":"A","AliasTarget":{"HostedZoneId":"Z2FDTNDATAQYW2","DNSName":"d2i4vjmtu3f6zo.cloudfront.net.","EvaluateTargetHealth":false}}},
+{"Action":"CREATE","ResourceRecordSet":{"Name":"www.ardoradventures.com.","Type":"CNAME","TTL":300,"ResourceRecords":[{"Value":"ardoradventures.com."}]}},
+{"Action":"UPSERT","ResourceRecordSet":{"Name":"staging.ardoradventures.com.","Type":"A","TTL":300,"ResourceRecords":[{"Value":"50.6.161.14"}]}}]}
