@@ -960,3 +960,34 @@ img { max-width: 100%; height: auto; }
   .sl-bar { grid-template-columns: 6rem 1fr 2.6rem; }
 }
 .sl-updated .live-dot { background: #4cd07d; margin-right: .45rem; }
+
+/* ---------------------------------------------------------------- 404: the octopus (src/pages/404.html, partials/octopus.html) */
+.octo { position: relative; overflow: hidden; color: #fff; padding: 3rem 0 2.5rem;
+  background: radial-gradient(ellipse at 50% 0%, #2a63a8 0%, #1D4F91 40%, #14284B 100%); }
+.octo__title { font-size: clamp(1.8rem, 4vw, 2.8rem); text-align: center; margin-bottom: .75rem; }
+.octo__lead { max-width: 44rem; margin: 0 auto 1rem; text-align: center; font-size: 1.05rem; color: rgba(255, 255, 255, .88); }
+.octo__stage { position: relative; max-width: 980px; margin: 0 auto; }
+.octo__art { display: block; width: 100%; height: auto; }
+.octo__links { position: absolute; inset: 0; }
+.octo__link { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); white-space: nowrap;
+  background: #fff; color: var(--aa-navy); font-weight: 700; text-decoration: none; border-radius: 2rem; padding: .4rem 1rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .25); border: 3px solid #ED8B00; font-size: .95rem; transition: transform .15s, background .15s; }
+.octo__link:hover, .octo__link:focus-visible { background: #F9D4AB; color: var(--aa-navy-dark); transform: translate(-50%, -50%) scale(1.06); }
+.octo__link:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.octo__tide { max-width: 44rem; margin: 1.25rem auto 0; text-align: center; font-size: .95rem; color: rgba(255, 255, 255, .85); }
+.octo__tide a { color: #F9D4AB; }
+.octo__body, .octo__arms { transform-origin: 50% 52%; transform-box: view-box; animation: octo-bob 5s ease-in-out infinite; }
+.octo__eyes { transform-origin: 50% 42.5%; transform-box: view-box; animation: octo-blink 6s infinite; }
+.octo__bubbles circle { animation: octo-bubble 7s linear infinite; }
+.octo__bubbles circle:nth-child(2n) { animation-duration: 9s; animation-delay: -3s; }
+.octo__bubbles circle:nth-child(3n) { animation-duration: 11s; animation-delay: -6s; }
+@keyframes octo-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes octo-blink { 0%, 46%, 50%, 100% { transform: scaleY(1); } 48% { transform: scaleY(.1); } }
+@keyframes octo-bubble { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-140px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .octo__body, .octo__arms, .octo__eyes, .octo__bubbles circle { animation: none; } }
+@media (max-width: 640px) {
+  .octo { padding-top: 2rem; }
+  .octo__links { position: static; display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: 1rem; align-items: center; }
+  .octo__link { position: static; transform: none; text-align: center; white-space: normal; }
+  .octo__link:hover, .octo__link:focus-visible { transform: none; }
+}

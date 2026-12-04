@@ -1,12 +1,21 @@
-<!-- {"title": "Page not found | Ardor Adventures", "heading": "Off course!", "subheading": "We couldn't find that page.", "noindex": true} -->
-{{> page-hero}}
-<section class="section">
-  <div class="container narrow">
-    <p>It may have moved when we rebuilt the site. Try one of these:</p>
-    <ul class="link-list">
-      <li><a href="/events/">All events</a></li>
-      <li><a href="/results/">Results</a></li>
-      {{#each data.upcoming}}<li><a href="{{url}}">{{name}}</a></li>{{/each}}
-    </ul>
+<!-- {"title": "Page not found | Ardor Adventures", "noindex": true, "scripts": ["/assets/js/not-found.js"]} -->
+<section class="octo">
+  <div class="container">
+    <h1 class="octo__title">An octopus ran off with this page.</h1>
+    <p class="octo__lead">Giant Pacific octopuses, like the one at Newport's Hatfield Marine Science Center, are famous escape artists. Turns out, so is this page. It may have moved when we rebuilt the site, so grab one of these instead:</p>
+    <div class="octo__stage">
+      {{> octopus}}
+      <nav class="octo__links" aria-label="Where to next">
+        <a class="octo__link" style="--x:12%;--y:17.2%" href="/">Home</a>
+        <a class="octo__link" style="--x:7%;--y:48.4%" href="/events/">Events</a>
+        <a class="octo__link" style="--x:14%;--y:76.6%" href="/results/">Results</a>
+        <a class="octo__link" style="--x:34%;--y:91.4%" href="/live/">Race Day Live</a>
+        {{#each data.upcoming}}{{#if @first}}<a class="octo__link" style="--x:66%;--y:91.4%" href="{{url}}">{{#if shortName}}{{shortName}}{{else}}{{name}}{{/if}}</a>{{/if}}{{/each}}
+        <a class="octo__link" style="--x:86%;--y:76.6%" href="/community/team-ardor/">Team Ardor</a>
+        <a class="octo__link" style="--x:93%;--y:48.4%" href="/get-involved/volunteer/">Volunteer</a>
+        <a class="octo__link" style="--x:88%;--y:17.2%" href="/contact/">Contact</a>
+      </nav>
+    </div>
+    <p class="octo__tide" id="tideLine" hidden></p>
   </div>
 </section>
