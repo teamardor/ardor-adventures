@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 300 300" font-family="Bahnschrift, Oswald, Arial Narrow, Arial, sans-serif">
+    <defs>
+  <path id="p-top" d="M 28 150 A 122 122 0 0 1 272 150"/>
+  <path id="p-bot" d="M 28 150 A 122 122 0 0 0 272 150"/><clipPath id="pinner"><circle cx="150" cy="150" r="98"/></clipPath></defs>
+    <circle cx="150" cy="150" r="146" fill="#C9A24D" stroke="#8A6A26" stroke-width="2"/>
+    <circle cx="150" cy="150" r="140" fill="#ED8B00" stroke="#8A6A26" stroke-width="1.5"/>
+    
+  <text font-size="22" font-weight="700" fill="#14284B" letter-spacing="3" text-anchor="middle"><textPath href="#p-top" startOffset="50%">OTTER PLUNGE 2027</textPath></text>
+  <text font-size="22" font-weight="700" fill="#14284B" letter-spacing="3" text-anchor="middle" dominant-baseline="hanging"><textPath href="#p-bot" startOffset="50%">I TOOK THE PLUNGE</textPath></text>
+    <circle cx="150" cy="150" r="100" fill="#C9A24D" stroke="#8A6A26" stroke-width="2"/>
+    <g clip-path="url(#pinner)">
+      <rect x="40" y="40" width="220" height="220" fill="#5E9CAE"/>
+      <path d="M30 172 Q45 166 60 172 T90 172 T120 172 T150 172 T180 172 T210 172 T240 172 T270 172 V280 H30 Z" fill="#1D4F91" stroke="#C9A24D" stroke-width="2"/>
+      <g transform="translate(-8.550000000000011 -19.55000000000001) scale(1.05)" stroke="#8A6A26" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M92 182 C80 186 70 190 60 189 C68 184 78 180 90 176 Z" fill="#C9A24D"/>
+    <path d="M94 178 C100 162 140 158 172 160 C192 161 204 168 206 178 C200 190 180 194 150 194 C120 194 100 190 94 178 Z" fill="#C9A24D"/>
+    <path d="M100 170 C96 158 100 150 108 148 C112 152 110 162 106 171 Z" fill="#C9A24D"/>
+    <path d="M114 167 C112 155 118 148 126 148 C128 153 124 162 120 169 Z" fill="#C9A24D"/>
+    <circle cx="214" cy="170" r="19" fill="#C9A24D"/>
+    <circle cx="203" cy="155" r="5" fill="#C9A24D"/><circle cx="224" cy="153" r="5" fill="#C9A24D"/>
+    <ellipse cx="217" cy="177" rx="10" ry="7" fill="#E6C977"/>
+    <ellipse cx="217" cy="174" rx="3.4" ry="2.4" fill="#14284B" stroke="none"/>
+    <circle cx="208" cy="166" r="2.3" fill="#14284B" stroke="none"/><circle cx="224" cy="165" r="2.3" fill="#14284B" stroke="none"/>
+    <path d="M213 181 Q217 184 221 181" fill="none" stroke="#14284B" stroke-width="1.4"/>
+    <path d="M205 178 L192 176 M205 181 L193 182 M229 178 L242 175 M229 181 L241 183" stroke="#8A6A26" stroke-width="1"/>
+    <circle cx="180" cy="162" r="10" fill="#E6C977"/>
+    <path d="M180 155 L181.6 160 L186.6 160.2 L182.6 163.2 L184 168 L180 165 L176 168 L177.4 163.2 L173.4 160.2 L178.4 160 Z" fill="none" stroke="#8A6A26" stroke-width="1"/>
+    <path d="M170 168 C172 160 178 158 184 160 M192 168 C190 160 184 158 176 159" fill="none" stroke="#8A6A26" stroke-width="2.2"/>
+  </g>
+      <path d="M30 206 Q45 201 60 206 T90 206 T120 206 T150 206 T180 206 T210 206 T240 206 T270 206 V280 H30 Z" fill="#1D4F91" stroke="#C9A24D" stroke-width="2"/>
+    </g></svg>
