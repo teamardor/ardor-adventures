@@ -69,7 +69,7 @@ Done 2026-12-03 (account 183180554650):
 - Response headers policies `ardor-site-headers` (HSTS 1 year without subdomains, nosniff, SAMEORIGIN, referrer policy) and `ardor-staging-headers` (same + `X-Robots-Tag: noindex, nofollow`).
 - Origin access control `ardor-site-s3` (`E11A5GCFUJMFX5`); each bucket policy lets only its own distribution read it.
 - CloudFront distributions: site `EXCW1ZD2ZE8IO` (`d2i4vjmtu3f6zo.cloudfront.net`), staging `E3C6SKJZBJZZ0` (`drptq3515eq4y.cloudfront.net`). PriceClass 100, HTTP/2+3, S3 403/404 show `/404.html` as 404. No custom domains yet: they're added once the certificate is issued.
-- GitHub OIDC provider and role `ardor-site-deploy`: only `teamardor/ardor-adventures` on `main` can use it; it can only write the two buckets, update the two functions and refresh the two caches.
+- GitHub OIDC provider and role `ardor-site-deploy`: only `teamardor/ardor-adventures` on `main` can use it (GitHub now signs as `repo:teamardor@47831542/ardor-adventures@1477471138:ref:refs/heads/main`, with the org and repo IDs; the trust accepts that and the plain-name form); it can only write the two buckets, update the two functions and refresh the two caches.
 - First production upload by hand (`bash deploy/publish-aws.sh production`), tested on the CloudFront address: pages 200, redirects 301, unknown pages 404, security and cache headers present.
 - To undo: delete the distributions (disable first), functions, policies, OAC, role, OIDC provider, hosted zone, buckets and certificate. Nothing else in the account was touched.
 
