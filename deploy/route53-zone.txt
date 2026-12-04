@@ -9,7 +9,8 @@
 ; Dropped from the HostGator zone (cPanel or unused): autoconfig, autodiscover, webdisk, whm, webmail,
 ; localhost, the *.staging cPanel names, the cPanel SRV records, _cpanel-dcv-test-record,
 ; _acme-challenge.www (HostGator's certificate check), default._domainkey (mail sent by the HostGator
-; server, which won't send for us), and SendGrid's sending records (em6132, s1/s2._domainkey).
+; server, which won't send for us), and all SendGrid records (em6132, s1/s2._domainkey, url8559,
+; 53720160): the account is being closed, unused since about September 2026.
 $ORIGIN ardoradventures.com.
 $TTL 3600
 
@@ -46,10 +47,6 @@ _dmarc                  IN  TXT    "v=DMARC1; p=none;"
 aqrf4if6rlp3zxjxpetqhmsrmzrz4dit._domainkey  IN  CNAME  aqrf4if6rlp3zxjxpetqhmsrmzrz4dit.dkim.amazonses.com.
 m6t5trh675k6bak3l4hkwbu77j4a7s3t._domainkey  IN  CNAME  m6t5trh675k6bak3l4hkwbu77j4a7s3t.dkim.amazonses.com.
 seoqmi5d27edwkcro3c2taxw2whfipuw._domainkey  IN  CNAME  seoqmi5d27edwkcro3c2taxw2whfipuw.dkim.amazonses.com.
-
-; ---- SendGrid link branding: keeps links in old emails working. Delete when the SendGrid account is closed.
-url8559                 IN  CNAME  sendgrid.net.
-53720160                IN  CNAME  sendgrid.net.
 
 ; ---- SmugMug custom domain (old photo galleries)
 photos                  IN  CNAME  domains.smugmug.com.
