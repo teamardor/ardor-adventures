@@ -1,0 +1,52 @@
+{{#with event.afterRaceView}}
+<section class="section after-race">
+  <div class="container">
+    <div class="after-race__cards">
+      <a class="after-card" href="{{../event.url}}results/">
+        <span class="after-card__kicker">{{../event.currentYear}} results{{#if resultsFinal}} · <b class="after-card__final">Final</b>{{else}} · <b class="after-card__prov">Provisional</b>{{/if}}</span>
+        <strong class="after-card__title">{{#if finishers}}{{finishers}} finishers{{else}}See the results{{/if}}</strong>
+        {{#if races}}<span class="after-card__text">{{#each races}}{{name}} {{finishers}}{{#unless @last}} · {{/unless}}{{/each}}</span>{{/if}}
+        <span class="after-card__go">Find your time →</span>
+      </a>
+      {{#if ../event.hasPage.photos}}
+      <a class="after-card" href="{{../event.url}}photos/">
+        <span class="after-card__kicker">Race photos · free</span>
+        <strong class="after-card__title">{{#if photoCount}}{{photoCount}} photos{{else}}Find your photos{{/if}}</strong>
+        <span class="after-card__text">Search by bib, name or a selfie. Don't miss the costumes.</span>
+        <span class="after-card__go">Find yourself →</span>
+      </a>
+      {{/if}}
+      {{#if next}}
+      <div class="after-card after-card--next">
+        <span class="after-card__kicker">See you next year</span>
+        <strong class="after-card__title">{{date next.date}}</strong>
+        {{#if next.registrationOpens}}<span class="after-card__text">Registration opens {{date next.registrationOpens}}.</span>{{/if}}
+        {{#if signup}}<div class="after-card__signup"><span class="after-card__text">Get a heads-up when it opens:</span><script async src="https://eocampaign1.com/form/{{signup}}.js" data-form="{{signup}}"></script></div>
+        {{else}}<span class="after-card__text">Dates and registration are posted here first.</span>{{/if}}
+      </div>
+      {{/if}}
+    </div>
+
+    {{#if photos}}
+    <div class="after-race__photos">
+      {{#each photos}}<a href="{{../../event.url}}photos/"><img src="{{src}}" alt="{{alt}}" loading="lazy"></a>{{/each}}
+    </div>
+    {{/if}}
+
+    {{#if causeText}}<p class="after-race__cause">{{md causeText}}</p>{{/if}}
+
+    {{#each ../data.upcoming}}{{#if @first}}
+    <a class="after-next" href="{{url}}">
+      {{#if image}}<img src="{{image}}" alt="" loading="lazy">{{/if}}
+      <span class="after-next__body">
+        <span class="after-next__kicker">Next up</span>
+        <strong>{{name}}</strong>
+        <span>{{date year.date}}{{#if location.name}} · {{location.name}}{{/if}}</span>
+        {{#if momentumLine}}<span class="after-next__momentum"{{#if liveMomentum}} data-live-momentum="/data/live/{{slug}}/start-list.json"{{/if}}><span data-momentum-text>{{momentumLine}}</span></span>{{/if}}
+      </span>
+      <span class="btn btn-gold after-next__btn">{{#if is.regOpen}}Register{{else}}Learn more{{/if}}</span>
+    </a>
+    {{/if}}{{/each}}
+  </div>
+</section>
+{{/with}}

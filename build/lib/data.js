@@ -233,6 +233,25 @@ function loadEvent(file, ctx) {
     showRr: ev.is.raceWeek || ev.is.raceDay,
   };
   if (ev.momentum?.registered && ev.is.beforeRace && ev.startList.live) ev.liveMomentum = true;
+  // After the race: a "thank you" landing page (src/partials/event-after-race.html) from the day after the race
+  // until next year's registration opens, when the event's data file has an "afterRace" block.
+  // For 45 days it leads with "Thank you"; after that with "See you next year".
+  if (ev.afterRace && ev.is.postRace) {
+    const a = ev.afterRace, next = a.next || {};
+    const arch = ev.resultYears.find((r) => r.year === ev.currentYear)?.archiveData;
+    const races = arch ? arch.races.map((r) => ({ name: r.name, finishers: r.results.length })) : [];
+    const days = y.date ? daysBetween(y.endDate || y.date, now) : 999;
+    if (!(next.registrationOpens && now >= next.registrationOpens)) {
+      ev.afterRaceView = {
+        thanks: days <= 45, title: days <= 45 ? (a.thanksTitle || 'Thank you!') : (a.saveTitle || 'See you next year!'),
+        hero: a.hero || null, photos: a.photos || [], photoCount: a.photoCount ? Number(a.photoCount).toLocaleString('en-US') : null,
+        finishers: races.reduce((t, r) => t + r.finishers, 0) || null, races: races.length > 1 ? races : null,
+        resultsFinal: y.results?.final !== false, causeText: a.causeText || null,
+        next: next.date ? { date: next.date, registrationOpens: next.registrationOpens || null } : null,
+        signup: a.signup !== false && ctx.site?.emailOctopus?.formId ? ctx.site.emailOctopus.formId : null,
+      };
+    }
+  }
   // Race morning at the coast (sunrise + tides, drawn in the browser by ArdorTide in site.js)
   ev.raceMorning = ev.coast?.tideStation && y.date && (ev.is.beforeRace || ev.is.raceDay)
     ? { place: ev.coast.place || null, station: ev.coast.tideStation, lat: ev.coast.lat, lng: ev.coast.lng, date: y.date } : null;

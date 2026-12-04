@@ -1,4 +1,6 @@
 {{> event-header}}
+{{#if event.afterRaceView}}{{> event-after-race}}{{/if}}
+{{#unless event.afterRaceView}}
 
 {{#if y.date}}
 <div class="glance">
@@ -27,6 +29,8 @@
 </div>
 {{/if}}
 
+{{/unless}}
+
 {{#if event.intro}}
 <section class="section">
   <div class="container{{#unless event.introImage}} narrow{{/unless}}">
@@ -52,6 +56,7 @@
 </section>
 {{/with}}
 
+{{#unless event.afterRaceView}}
 {{#if y.races}}
 <section class="section section--tint">
   <div class="container">
@@ -99,6 +104,7 @@
   </div>
 </section>
 {{/if}}
+{{/unless}}
 
 {{#with event.photoStrip}}
 <section class="section section--dark photo-strip">

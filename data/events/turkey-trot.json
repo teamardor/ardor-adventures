@@ -226,6 +226,49 @@
     "note": "Photos are usually posted by the Tuesday after the race, so our photographers get Thanksgiving with their families too. Search by bib number or name.",
     "archiveUrl": "https://photos.ardoradventures.com/Newport-Turkey-Trot"
   },
+  "afterRace": {
+    "thanksTitle": "Thank you, Newport!",
+    "saveTitle": "See you Thanksgiving morning",
+    "hero": "https://ardor-photos-web.s3.us-west-2.amazonaws.com/web/turkey-trot-420621/2026/Pre-Race/turkey-trot-2026-trishna-0059.jpg",
+    "photoCount": 1093,
+    "causeText": "Every paid registration supported **Food Share of Lincoln County**, helping local families through the holidays. Thank you, and thank you to every volunteer who stood out in the rain with us.",
+    "next": {
+      "date": "2027-11-25",
+      "registrationOpens": "2027-02-01"
+    },
+    "photos": [
+      {
+        "src": "https://ardor-photos-web.s3.us-west-2.amazonaws.com/thumb/turkey-trot-420621/2026/Costume/turkey-trot-2026-trishna-0171.jpg",
+        "full": "https://ardor-photos-web.s3.us-west-2.amazonaws.com/web/turkey-trot-420621/2026/Costume/turkey-trot-2026-trishna-0171.jpg",
+        "alt": "A runner in a turkey costume spreads her wings"
+      },
+      {
+        "src": "https://ardor-photos-web.s3.us-west-2.amazonaws.com/thumb/turkey-trot-420621/2026/Costume/turkey-trot-2026-trishna-0159.jpg",
+        "full": "https://ardor-photos-web.s3.us-west-2.amazonaws.com/web/turkey-trot-420621/2026/Costume/turkey-trot-2026-trishna-0159.jpg",
+        "alt": "Pigs in blankets and strips of bacon line up before the race"
+      },
+      {
+        "src": "https://ardor-photos-web.s3.us-west-2.amazonaws.com/thumb/turkey-trot-420621/2026/On-Course/IMG_6047-2-1-smr.JPG",
+        "full": "https://ardor-photos-web.s3.us-west-2.amazonaws.com/web/turkey-trot-420621/2026/On-Course/IMG_6047-2-1-smr.JPG",
+        "alt": "Two runners with the Yaquina Bay Bridge behind them"
+      },
+      {
+        "src": "https://ardor-photos-web.s3.us-west-2.amazonaws.com/thumb/turkey-trot-420621/2026/On-Course/IMG_6440-2-1-smr.JPG",
+        "full": "https://ardor-photos-web.s3.us-west-2.amazonaws.com/web/turkey-trot-420621/2026/On-Course/IMG_6440-2-1-smr.JPG",
+        "alt": "An inflatable pig and a pig rider on the bay path"
+      },
+      {
+        "src": "https://ardor-photos-web.s3.us-west-2.amazonaws.com/thumb/turkey-trot-420621/2026/On-Course/IMG_6327-2-1-smr.JPG",
+        "full": "https://ardor-photos-web.s3.us-west-2.amazonaws.com/web/turkey-trot-420621/2026/On-Course/IMG_6327-2-1-smr.JPG",
+        "alt": "A runner in a caveman costume throws his arms up"
+      },
+      {
+        "src": "https://ardor-photos-web.s3.us-west-2.amazonaws.com/thumb/turkey-trot-420621/2026/On-Course/IMG_6222-2-1-smr.JPG",
+        "full": "https://ardor-photos-web.s3.us-west-2.amazonaws.com/web/turkey-trot-420621/2026/On-Course/IMG_6222-2-1-smr.JPG",
+        "alt": "A runner and her black lab on the course"
+      }
+    ]
+  },
   "years": {
     "2019": {
       "date": "2019-11-28",
@@ -411,7 +454,7 @@
         "raceresultEventId": 420621
       },
       "results": {
-        "final": false
+        "final": true
       },
       "volunteer": {
         "url": "https://ardor.run/turkey-vol"

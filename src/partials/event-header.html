@@ -1,7 +1,8 @@
-<header class="event-hero{{#if current.id}} event-hero--{{current.id}}{{/if}}{{#if event.theme.heroStyle}} event-hero--{{event.theme.heroStyle}}{{/if}}" style="--hero-img:url('{{heroFor event current.id}}')">
+<header class="event-hero{{#if current.id}} event-hero--{{current.id}}{{/if}}{{#if event.theme.heroStyle}} event-hero--{{event.theme.heroStyle}}{{/if}}" style="--hero-img:url('{{#if current.isOverview}}{{#if event.afterRaceView.hero}}{{event.afterRaceView.hero}}{{else}}{{heroFor event current.id}}{{/if}}{{else}}{{heroFor event current.id}}{{/if}}')">
   <div class="container">
     {{#unless current.isOverview}}<p class="event-hero__kicker"><a href="{{event.url}}">{{event.name}}</a></p>{{/unless}}
-    <h1 class="event-hero__title">{{#if current.isOverview}}{{event.name}}{{else}}{{current.label}}{{/if}}</h1>
+    {{#if current.isOverview}}{{#if event.afterRaceView}}<p class="event-hero__kicker">{{event.name}}</p>{{/if}}{{/if}}
+    <h1 class="event-hero__title">{{#if current.isOverview}}{{#if event.afterRaceView}}{{event.afterRaceView.title}}{{else}}{{event.name}}{{/if}}{{else}}{{current.label}}{{/if}}</h1>
     {{#if current.isOverview}}
       {{#if y.edition}}<p class="event-hero__edition">{{y.edition}}</p>{{/if}}
       <p class="event-hero__meta">
@@ -17,6 +18,6 @@
   </div>
 </header>
 {{> event-subnav}}
-{{#unless ry}}{{> event-status}}{{/unless}}
+{{#unless ry}}{{#unless event.afterRaceView}}{{> event-status}}{{/unless}}{{/unless}}
 {{#if event.retired}}<div class="wip-bar"><div class="container"><strong>{{event.name}} is no longer held.</strong> {{#if event.retiredNote}}{{md event.retiredNote}}{{else}}Thank you to everyone who ran it with us.{{/if}}{{#if event.hasPage.results}} <a href="{{event.url}}results/">Past results</a> stay here.{{/if}} <a href="/events/">See our current events</a>.</div></div>{{/if}}
 {{#if event.comingSoon}}<div class="wip-bar"><div class="container">{{#if event.comingSoonNote}}<strong>Website coming soon.</strong> {{md event.comingSoonNote}}{{else}}<strong>New website in progress.</strong> We're moving {{event.name}} to our new site, so some details are still on the way.{{/if}}{{#if event.hasPage.results}} <a href="{{event.url}}results/">Past results</a> are ready now.{{/if}}</div></div>{{/if}}
