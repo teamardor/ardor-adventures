@@ -83,6 +83,7 @@
       {
         "id": "sunday",
         "name": "Sunday run & plunge",
+        "plunge": true,
         "day": "Sunday",
         "time": "09:00",
         "distance": "about 50 minutes",

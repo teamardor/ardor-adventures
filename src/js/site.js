@@ -166,7 +166,7 @@
     }
     function all(root) { (root || document).querySelectorAll('[data-race-tide]').forEach(one); }
     all();
-    return { all: all };
+    return { all: all, sunrise: function (d, lat, lng) { return clock(sunrise(d, lat, lng)); } };
   })();
 
   // Whale Watch Week banner (Oregon State Parks, late December): data/site.json whaleWatch.weeks, by Pacific date,

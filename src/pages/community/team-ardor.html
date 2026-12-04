@@ -1,4 +1,4 @@
-<!-- {"title": "Team Ardor: Free Group Runs in Newport, Oregon | Ardor Adventures", "description": "Team Ardor is Newport's free, dog-friendly running group. Group runs five days a week, 3 to 15 miles, every pace welcome and nobody runs alone.", "heading": "Come run with us", "eyebrow": "Team Ardor", "subheading": "Free group runs in Newport, five days a week. Every pace is welcome, and nobody runs alone.", "hero": "/events/resolution-run/assets/images/carousel/3.jpg", "heroButtons": [{"label": "See this week's runs", "url": "#runs"}, {"label": "Your first run", "url": "#first-run"}], "ctaTitle": "See you at the next run", "ctaText": "No sign-up, no fees: just show up. New faces are always welcome.", "ctaLabel": "Find a run", "ctaUrl": "#runs"} -->
+<!-- {"title": "Team Ardor: Free Group Runs in Newport, Oregon | Ardor Adventures", "description": "Team Ardor is Newport's free, dog-friendly running group. Group runs five days a week, 3 to 15 miles, every pace welcome and nobody runs alone.", "heading": "Come run with us", "eyebrow": "Team Ardor", "subheading": "Free group runs in Newport, five days a week. Every pace is welcome, and nobody runs alone.", "hero": "/events/resolution-run/assets/images/carousel/3.jpg", "heroButtons": [{"label": "See this week's runs", "url": "#runs"}, {"label": "Your first run", "url": "#first-run"}], "ctaTitle": "See you at the next run", "ctaText": "No sign-up, no fees: just show up. New faces are always welcome.", "ctaLabel": "Find a run", "ctaUrl": "#runs", "scripts": ["/assets/js/plunge.js"]} -->
 {{> page-hero}}
 {{#with data.community.teamArdor}}
 
@@ -34,6 +34,7 @@
         </header>
         <p class="run-card__when"><strong>{{time time}}</strong> · {{distance}}</p>
         {{#if text}}<p class="run-card__text">{{md text}}</p>{{/if}}
+        {{#if plunge}}<p class="race-tide plunge-line" data-plunge data-time="10:00" data-station="9435380" data-lat="44.6368" data-lng="-124.0624" hidden></p>{{/if}}
         <ul class="run-card__spots">
           {{#each spots}}<li>{{#if season}}<span class="run-card__season">{{season}}</span>{{/if}}<a href="{{mapUrl}}" target="_blank" rel="noopener">{{name}}</a>{{#if detail}}<small>{{detail}}</small>{{/if}}</li>{{/each}}
         </ul>
