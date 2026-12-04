@@ -233,6 +233,9 @@ function loadEvent(file, ctx) {
     showRr: ev.is.raceWeek || ev.is.raceDay,
   };
   if (ev.momentum?.registered && ev.is.beforeRace && ev.startList.live) ev.liveMomentum = true;
+  // Race morning at the coast (sunrise + tides, drawn in the browser by ArdorTide in site.js)
+  ev.raceMorning = ev.coast?.tideStation && y.date && (ev.is.beforeRace || ev.is.raceDay)
+    ? { place: ev.coast.place || null, station: ev.coast.tideStation, lat: ev.coast.lat, lng: ev.coast.lng, date: y.date } : null;
   ev.scheduleInline = (ev.hidePages || []).includes('schedule') && !!y.schedule?.length;
   const hidden = new Set(ev.hidePages || []);
   ev.pages = PAGE_TYPES.filter((p) => !hidden.has(p.id) && p.has(ev, y, s))
@@ -458,6 +461,7 @@ function buildLiveFeed(upcoming, latestResults, events) {
       schedule: y.schedule?.length ? y.schedule : null,
       plan: fp ? { announce: fp.announce || null, current: fp.current ? (fp.labels?.[fp.current] ? `Plan ${fp.current}: ${fp.labels[fp.current]}` : `Plan ${fp.current}`) : null } : null,
       rr: y.timing?.raceresultEventId || null,
+      coast: e.raceMorning || null,
       links: {
         schedule: e.hasPage.schedule ? `${e.url}schedule/` : e.scheduleInline ? `${e.url}#schedule` : null,
         courseMaps: e.hasPage['course-maps'] ? `${e.url}course-maps/` : null,

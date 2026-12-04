@@ -14,6 +14,12 @@
     "mapUrl": "https://maps.app.goo.gl/f4kcn8rNvf2ZXCmn7",
     "address": "5580 SW Coast Hwy, Newport, OR 97366"
   },
+  "coast": {
+    "place": "South Beach",
+    "tideStation": "9435380",
+    "lat": 44.6015,
+    "lng": -124.0651
+  },
   "intro": [
     "Kick off 2027 on the Oregon Coast the rugged way: a Half Marathon, 10K or 5K, then an optional plunge the moment you cross the finish line.",
     "The Half mixes road with a challenging stretch of the Wilder Trail system. The 10K and 5K are flat, fast road out-and-backs, perfect for a New Year's PR or your first race of the year. **Walkers are welcome in the 5K and 10K.**"

@@ -102,4 +102,43 @@
     }).catch(function () {});
   });
 
+
+  // Race morning at the coast: sunrise (computed here) and the day's tides from NOAA, for events with a "coast"
+  // block in their data file. Markup: <p data-race-tide data-date data-station data-lat data-lng data-place hidden>.
+  // Used on the event overview and on /live/ in race week (live.js calls ArdorTide.all after it draws).
+  window.ArdorTide = (function () {
+    var rad = Math.PI / 180;
+    var clock = function (d) { return d.toLocaleTimeString('en-US', { timeZone: 'America/Los_Angeles', hour: 'numeric', minute: '2-digit' }); };
+    var hhmm = function (t) { var h = +t.slice(11, 13); return (h % 12 || 12) + ':' + t.slice(14, 16) + (h < 12 ? ' AM' : ' PM'); };
+    var ft = function (v) { v = Math.round(v * 10) / 10; return (v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + ' ft'; };
+    function sunrise(d, lat, lng) { // sunrise equation (NOAA/Meeus approximation, within a minute or two)
+      var jd = Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10), 12) / 864e5 + 2440587.5;
+      var J = Math.ceil(jd - 2451545 + 0.0008) - lng / 360, M = (357.5291 + 0.98560028 * J) % 360;
+      var C = 1.9148 * Math.sin(M * rad) + 0.02 * Math.sin(2 * M * rad) + 0.0003 * Math.sin(3 * M * rad);
+      var L = (M + C + 180 + 102.9372) % 360, Jt = 2451545 + J + 0.0053 * Math.sin(M * rad) - 0.0069 * Math.sin(2 * L * rad);
+      var sd = Math.sin(L * rad) * Math.sin(23.4397 * rad), cd = Math.cos(Math.asin(sd));
+      var w = Math.acos((Math.sin(-0.833 * rad) - Math.sin(lat * rad) * sd) / (Math.cos(lat * rad) * cd)) / rad;
+      return new Date((Jt - w / 360 - 2440587.5) * 864e5);
+    }
+    function one(el) {
+      var d = el.getAttribute('data-date'), st = el.getAttribute('data-station');
+      if (!d || !st || el.getAttribute('data-done')) return;
+      el.setAttribute('data-done', '1');
+      var parts = ['sunrise ' + clock(sunrise(d, +el.getAttribute('data-lat'), +el.getAttribute('data-lng')))];
+      var show = function () { el.innerHTML = '<strong>Race morning at ' + (el.getAttribute('data-place') || 'the coast') + ':</strong> ' + parts.join(' · '); el.hidden = false; };
+      fetch('https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=predictions&application=ardoradventures.com&station=' + encodeURIComponent(st) +
+        '&datum=MLLW&time_zone=lst_ldt&units=english&interval=hilo&format=json&begin_date=' + d.replace(/-/g, '') + '&range=24')
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          (j.predictions || []).filter(function (x) { return x.t.slice(11, 13) >= '05' && x.t.slice(11, 13) < '17'; }).forEach(function (x) {
+            parts.push((x.type === 'H' ? 'high' : 'low') + ' tide ' + hhmm(x.t) + ' (' + ft(parseFloat(x.v)) + ')');
+          });
+          show();
+        })
+        .catch(show); // NOAA down: sunrise alone
+    }
+    function all(root) { (root || document).querySelectorAll('[data-race-tide]').forEach(one); }
+    all();
+    return { all: all };
+  })();
 })();

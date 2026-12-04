@@ -123,6 +123,13 @@
     }).join('') + '</div>' + (e.links.faq ? '<p class="mt-3">Questions? <a href="' + esc(e.links.faq) + '">Read the FAQ</a>.</p>' : '') + '</div></section>';
   }
 
+  // Race morning at the coast: sunrise and tides (filled in by ArdorTide in site.js)
+  function tideLine(e) {
+    var c = e.coast;
+    return '<div class="container"><p class="race-tide race-tide--live" data-race-tide data-date="' + esc(c.date) + '" data-station="' + esc(c.station) +
+      '" data-lat="' + esc(c.lat) + '" data-lng="' + esc(c.lng) + '" data-place="' + esc(c.place || '') + '" hidden></p></div>';
+  }
+
   function raceDay(e, now) {
     var items = [];
     (e.schedule || []).forEach(function (g) { (g.items || []).forEach(function (it) { items.push({ t: toMins(it.time), time: it.time, title: it.title, text: it.text }); }); });
@@ -187,12 +194,14 @@
     if (o.mode === 'none') html = '<header class="page-hero"><div class="container"><h1>Race day live</h1><p class="lead">New race dates are on the way.</p></div></header>' + justFinished(o);
     else {
       html = hero(o, now) + '<div id="liveAlerts" class="container live-alerts" hidden></div>';
+      if ((o.mode === 'raceday' || o.mode === 'week') && o.ev && o.ev.coast) html += tideLine(o.ev);
       if (o.mode === 'raceday') html += raceDay(o.ev, now) + comingUp(o.ev, now);
       else if (o.mode === 'after') html += comingUp(null, now);
       else if (o.mode === 'week') html += weekInfo(o.ev) + keyDates(o.ev, now) + comingUp(o.ev, now) + justFinished(o);
       else html += keyDates(o.ev, now) + comingUp(o.ev, now) + justFinished(o) + teaser();
     }
     app.innerHTML = html;
+    if (window.ArdorTide) window.ArdorTide.all(app);
     if (o.mode === 'raceday' && window.ArdorRR) window.ArdorRR.init(app.querySelectorAll('[data-rr-event]'));
     tick();
     startAlerts();
