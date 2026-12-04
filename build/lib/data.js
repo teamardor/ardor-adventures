@@ -459,6 +459,9 @@ function loadAll(root) {
   const home = {
     next: nextUp, heroImage: nextUp?.image || null,
     racesPerYear: listed.filter((e) => !e.is.tba).length, since: site.since || 2012,
+    // sponsor thank-you strip: one logo each (two State Parks records share a logo)
+    sponsors: Object.values(sponsors).filter((sp, i, all) => sp.logo && all.findIndex((x) => x.logo === sp.logo) === i),
+    signup: site.emailOctopus?.formId || null,
   };
   return { ...content, runnerSearch, site, sponsors, events, listed, upcoming, recent, tba, live, resultsIndex, latestResults, menu, liveFeed, home, volunteerOpen: upcoming.filter((e) => e.year.volunteer?.url), today: ctx.today };
 }

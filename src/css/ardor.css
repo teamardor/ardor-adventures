@@ -1084,3 +1084,23 @@ a.after-card:hover, a.after-card:focus-visible { transform: translateY(-3px); bo
 .run-card .plunge-line { font-size: .9rem; }
 .fact-card__note { display: block; margin-top: .3rem; font-size: .85rem; line-height: 1.4; color: rgba(255, 255, 255, .8); }
 .fact-card__note a { color: var(--aa-gold); }
+
+/* home: join the crew, sponsor strip, signup card */
+.join-crew { background: var(--aa-tint); }
+.crew-card { display: flex; flex-direction: column; height: 100%; border-radius: 1rem; overflow: hidden; background: #fff; color: var(--aa-ink);
+  text-decoration: none; box-shadow: 0 8px 22px rgba(0, 26, 51, .08); transition: transform .15s; }
+.crew-card:hover, .crew-card:focus-visible { transform: translateY(-3px); color: var(--aa-ink); }
+.crew-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.crew-card__body { display: flex; flex-direction: column; gap: .35rem; padding: 1.3rem 1.4rem 1.5rem; flex: 1; }
+.crew-card__kicker { text-transform: uppercase; letter-spacing: .06em; font-size: .8rem; color: var(--aa-muted); }
+.crew-card__body strong { font: 700 1.6rem/1.15 "Oswald", sans-serif; color: var(--aa-navy); }
+.crew-card__go { margin-top: auto; padding-top: .4rem; font-weight: 700; color: var(--aa-navy); }
+.sponsor-strip { margin-top: 2.5rem; text-align: center; }
+.sponsor-strip__title { text-transform: uppercase; letter-spacing: .08em; font-size: .85rem; color: var(--aa-muted); margin-bottom: 1rem; }
+.sponsor-strip ul { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.5rem 2.5rem; }
+.sponsor-strip img { max-height: 56px; max-width: 150px; object-fit: contain; filter: grayscale(.2); }
+.sponsor-strip a:hover img { filter: none; }
+.sponsor-strip__cta { font-weight: 700; color: var(--aa-navy); }
+.signup-card { height: 100%; padding: 1.5rem; border-radius: 1rem; background: var(--aa-navy); color: #fff; }
+.signup-card h3 { color: var(--aa-gold); font-size: 1.5rem; }
+.signup-card p { color: rgba(255, 255, 255, .85); }

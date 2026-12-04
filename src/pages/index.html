@@ -40,6 +40,15 @@
         </a>
       </div>
       {{/each}}
+      {{#if data.home.signup}}
+      <div class="col-lg-4">
+        <div class="signup-card">
+          <h3>Get race dates first</h3>
+          <p>New dates, early prices and race-week tips. A few emails a month, never spam.</p>
+          <script async src="https://eocampaign1.com/form/{{data.home.signup}}.js" data-form="{{data.home.signup}}"></script>
+        </div>
+      </div>
+      {{/if}}
     </div>
   </div>
 </section>
@@ -69,12 +78,39 @@
   </div>
 </section>
 
-<section class="section section--dark">
+<section class="section join-crew">
   <div class="container">
-    <div class="row g-4 text-center">
-      <div class="col-md-4"><h3>Volunteer</h3><p>Earn race credit or raise funds for your school or nonprofit.</p><a class="btn btn-gold" href="/get-involved/volunteer/">Get involved</a></div>
-      <div class="col-md-4"><h3>Team Ardor</h3><p>Weekly group runs for every pace, plus a Sunday ocean plunge.</p><a class="btn btn-gold" href="/community/team-ardor/">Run with us</a></div>
-      <div class="col-md-4"><h3>Sponsor</h3><p>Put your business in front of active, local families.</p><a class="btn btn-gold" href="/get-involved/support-us/">Support us</a></div>
+    <h2 class="section-title">Join the crew</h2>
+    <div class="row g-4">
+      <div class="col-md-6">
+        <a class="crew-card" href="/community/team-ardor/">
+          <img src="/assets/images/community/rogue-seals-2.jpg" alt="A Rogue Seal dives off the dock under the Yaquina Bay Bridge" loading="lazy">
+          <span class="crew-card__body">
+            <span class="crew-card__kicker">Team Ardor · free</span>
+            <strong>Run with us</strong>
+            <span>Free group runs, five days a week, every pace welcome. Sundays end with a dip in the Pacific.</span>
+            <span class="crew-card__go">See this week's runs →</span>
+          </span>
+        </a>
+      </div>
+      <div class="col-md-6">
+        <a class="crew-card" href="/get-involved/volunteer/">
+          <img src="/assets/images/community/volunteer-medal.jpg" alt="A volunteer hands a smiling finisher her medal at the Newport Turkey Trot" loading="lazy">
+          <span class="crew-card__body">
+            <span class="crew-card__kicker">Volunteer</span>
+            <strong>Help at a race, run the next one free</strong>
+            <span>Hand out medals, cheer at the turnaround, keep the finish line moving. You earn race credit for your next entry.</span>
+            <span class="crew-card__go">Pick a race to help →</span>
+          </span>
+        </a>
+      </div>
     </div>
+    {{#if data.home.sponsors}}
+    <div class="sponsor-strip">
+      <p class="sponsor-strip__title">Thank you to our sponsors and partners</p>
+      <ul>{{#each data.home.sponsors}}<li><a href="{{url}}" target="_blank" rel="noopener"><img src="{{logo}}" alt="{{name}}" loading="lazy"></a></li>{{/each}}</ul>
+      <a class="sponsor-strip__cta" href="/get-involved/support-us/">Become a sponsor →</a>
+    </div>
+    {{/if}}
   </div>
 </section>
