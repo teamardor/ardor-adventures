@@ -444,16 +444,8 @@
             "label": "Finish"
           },
           {
-            "id": "Post-Race",
-            "label": "Post-race"
-          },
-          {
             "id": "Costume",
             "label": "Costumes"
-          },
-          {
-            "id": "Champs",
-            "label": "Champions"
           }
         ],
         "faceSearch": true,
