@@ -193,7 +193,8 @@
     }
   ],
   "linkCheckIgnore": [
-    "/legacy/"
+    "/legacy/",
+    "/data/live/"
   ],
   "mapbox": {
     "style": "mapbox://styles/mapbox/outdoors-v12",

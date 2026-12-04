@@ -15,9 +15,8 @@
 
 name: Deploy to staging
 
+# Retired 2026-12-03: staging.ardoradventures.com is served from AWS (deploy-aws.yml). Manual only until HostGator is cancelled.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 concurrency:
