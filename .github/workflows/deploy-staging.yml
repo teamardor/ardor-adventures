@@ -13,7 +13,7 @@
 #   STAGING_PORT           SSH port (HostGator shared hosting: 2222)
 #   STAGING_HTPASSWD       optional: full path of the cPanel Directory Privacy password file for the staging folder
 
-name: Deploy to staging
+name: "Retired: deploy staging to HostGator"
 
 # Retired 2026-12-03: staging.ardoradventures.com is served from AWS (deploy-aws.yml). Manual only until HostGator is cancelled.
 on:

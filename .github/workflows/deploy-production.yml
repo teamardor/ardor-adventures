@@ -1,3 +1,5 @@
+# RETIRED 2026-12-03: ardoradventures.com is served from AWS. Publish with "Publish to AWS" (deploy-aws.yml), target production.
+# This one only uploads to the old HostGator server, which visitors no longer see. Kept until HostGator is cancelled.
 # Publish the site to ardoradventures.com (HostGator public_html over SFTP). Manual only:
 # Actions > "Publish to production" > Run workflow > choose a mode (type "publish" for anything but preview).
 #
@@ -12,7 +14,7 @@
 # Secrets (shared with staging): STAGING_SSH_KEY, STAGING_SSH_PASSPHRASE, STAGING_HOST, STAGING_USER, MAPBOX_PUBLIC_TOKEN
 # Variables: STAGING_PORT, PRODUCTION_PATH (e.g. /home2/<cpanel-user>/public_html)
 
-name: Publish to production
+name: "Retired: publish to HostGator"
 
 on:
   workflow_dispatch:
