@@ -1,20 +1,12 @@
 # Publish the site to AWS (S3 + CloudFront). See docs/aws-hosting-plan.md.
-#   push to main       -> staging (once AWS_STAGING_BUCKET is set)
+#   push to main       -> staging
 #   Run workflow (manual) -> staging or production; production needs "publish" typed in confirm
 #
-# No AWS keys are stored in GitHub: the job signs in with GitHub's OIDC token and a role that may only
-# sync the two site buckets, update the two CloudFront functions and refresh the two caches.
+# No AWS keys are stored in GitHub: the job signs in with GitHub's OIDC token as the role ardor-site-deploy,
+# which may only upload to the two site buckets, update the two CloudFront functions and refresh the two caches.
+# Bucket, distribution and function names are in deploy/publish-aws.sh.
 #
-# Repository variables (Settings > Secrets and variables > Actions > Variables):
-#   AWS_ROLE_ARN                 arn:aws:iam::<account>:role/ardor-site-deploy
-#   AWS_STAGING_BUCKET           ardoradventures-staging
-#   AWS_STAGING_DISTRIBUTION     CloudFront distribution ID for staging
-#   AWS_STAGING_FUNCTION         CloudFront function name for staging (ardor-staging-request)
-#   AWS_PRODUCTION_BUCKET        ardoradventures-site
-#   AWS_PRODUCTION_DISTRIBUTION  CloudFront distribution ID for www.ardoradventures.com
-#   AWS_PRODUCTION_FUNCTION      ardor-site-request
-#   STAGING_URL                  https://staging.ardoradventures.com
-# Secrets: MAPBOX_PUBLIC_TOKEN, STAGING_BASIC_AUTH ("user:password" for staging)
+# Secrets: MAPBOX_PUBLIC_TOKEN, STAGING_BASIC_AUTH ("user:password" for staging, from .secrets/staging-site.txt)
 
 name: Publish to AWS
 
@@ -42,10 +34,7 @@ concurrency:
 
 jobs:
   publish:
-    if: >-
-      ${{ vars.AWS_ROLE_ARN != '' && (
-        (github.event_name == 'push' && vars.AWS_STAGING_BUCKET != '') ||
-        (github.event_name == 'workflow_dispatch' && (github.event.inputs.target == 'staging' || github.event.inputs.confirm == 'publish'))) }}
+    if: ${{ github.event_name == 'push' || github.event.inputs.target == 'staging' || github.event.inputs.confirm == 'publish' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -57,19 +46,9 @@ jobs:
         with:
           node-version: 24
 
-      - name: Pick the target
+      - name: Pick the address
         run: |
-          if [ "$TARGET" = production ]; then
-            echo "BUCKET=${{ vars.AWS_PRODUCTION_BUCKET }}" >> "$GITHUB_ENV"
-            echo "DIST_ID=${{ vars.AWS_PRODUCTION_DISTRIBUTION }}" >> "$GITHUB_ENV"
-            echo "FUNCTION=${{ vars.AWS_PRODUCTION_FUNCTION }}" >> "$GITHUB_ENV"
-            echo "SITE_URL=https://www.ardoradventures.com" >> "$GITHUB_ENV"
-          else
-            echo "BUCKET=${{ vars.AWS_STAGING_BUCKET }}" >> "$GITHUB_ENV"
-            echo "DIST_ID=${{ vars.AWS_STAGING_DISTRIBUTION }}" >> "$GITHUB_ENV"
-            echo "FUNCTION=${{ vars.AWS_STAGING_FUNCTION }}" >> "$GITHUB_ENV"
-            echo "SITE_URL=${{ vars.STAGING_URL }}" >> "$GITHUB_ENV"
-          fi
+          [ "$TARGET" = staging ] && echo "SITE_URL=https://staging.ardoradventures.com" >> "$GITHUB_ENV" || true
 
       - name: Build (fail on broken links)
         env:
@@ -77,45 +56,18 @@ jobs:
           MAPBOX_PUBLIC_TOKEN: ${{ secrets.MAPBOX_PUBLIC_TOKEN }}
           STAGING_BASIC_AUTH: ${{ secrets.STAGING_BASIC_AUTH }}
         run: |
-          [ "$TARGET" = production ] && unset SITE_URL
+          if [ "$TARGET" = staging ] && [ -z "$STAGING_BASIC_AUTH" ]; then
+            echo "::error::Add the STAGING_BASIC_AUTH secret first, so staging isn't public"; exit 1
+          fi
           node build/build.js --strict
 
       - uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          role-to-assume: arn:aws:iam::183180554650:role/ardor-site-deploy
           aws-region: us-west-2
 
-      - name: Upload to S3
-        run: |
-          # folders kept from the old site (deploy/site-keep.txt) live only in S3: never delete them
-          KEEP=()
-          while read -r d; do KEEP+=(--exclude "$d/*"); done < <(grep -v '^\s*#' deploy/site-keep.txt | grep -v '^\.' | sed '/^\s*$/d' | tr -d '\r')
-          SKIP=(--exclude "_cloudfront/*" --exclude ".htaccess")
-          S3="s3://$BUCKET"
-          # images and everything else: a month
-          aws s3 sync dist "$S3" --no-progress "${SKIP[@]}" --exclude "*.html" --exclude "*.css" --exclude "*.js" --exclude "*.json" --exclude "*.geojson" --exclude "*.xml" --exclude "*.txt" \
-            --cache-control "public, max-age=2592000"
-          # CSS and JS: a year (pages link them with ?v=<hash>)
-          aws s3 cp dist "$S3" --recursive --no-progress "${SKIP[@]}" --exclude "*" --include "*.css" --include "*.js" --cache-control "public, max-age=31536000"
-          # data: 5 minutes
-          aws s3 cp dist "$S3" --recursive --no-progress "${SKIP[@]}" --exclude "*" --include "*.json" --cache-control "public, max-age=300"
-          aws s3 cp dist "$S3" --recursive --no-progress "${SKIP[@]}" --exclude "*" --include "*.geojson" --cache-control "public, max-age=300" --content-type "application/geo+json"
-          # pages: always checked
-          aws s3 cp dist "$S3" --recursive --no-progress "${SKIP[@]}" --exclude "*" --include "*.html" --include "*.xml" --include "*.txt" --cache-control "no-cache"
-          # remove pages that no longer exist (S3 versioning keeps the old copies for 90 days)
-          aws s3 sync dist "$S3" --delete --no-progress "${SKIP[@]}" "${KEEP[@]}"
-
-      - name: Update the CloudFront function (redirects, clean URLs)
-        run: |
-          ETAG=$(aws cloudfront describe-function --name "$FUNCTION" --query ETag --output text)
-          aws cloudfront update-function --name "$FUNCTION" --if-match "$ETAG" \
-            --function-config '{"Comment":"Generated by build/build.js","Runtime":"cloudfront-js-2.0"}' \
-            --function-code fileb://dist/_cloudfront/function.js > /dev/null
-          ETAG=$(aws cloudfront describe-function --name "$FUNCTION" --query ETag --output text)
-          aws cloudfront publish-function --name "$FUNCTION" --if-match "$ETAG" > /dev/null
-
-      - name: Refresh the CloudFront cache
-        run: aws cloudfront create-invalidation --distribution-id "$DIST_ID" --paths "/*" --query Invalidation.Id --output text
+      - name: Upload to S3, update redirects, refresh the cache
+        run: bash deploy/publish-aws.sh "$TARGET"
 
       - name: Check the site
         if: env.TARGET == 'production'

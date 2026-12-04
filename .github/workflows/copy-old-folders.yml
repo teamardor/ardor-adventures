@@ -1,0 +1,67 @@
+# One-off: copy the folders kept from the old site (deploy/site-keep.txt: privacy, sms-terms, sms-opt-in,
+# email, email-assets, downloads) from HostGator to the AWS site buckets, so they keep their URLs.
+# Run by hand from the Actions tab. Safe to re-run: it only adds or replaces those folders.
+# Uses the HostGator SSH secrets of the old publish workflow and the AWS role ardor-site-deploy.
+
+name: Copy old folders to AWS
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HOST: ${{ secrets.STAGING_HOST }}
+      USER: ${{ secrets.STAGING_USER }}
+      PORT: ${{ vars.STAGING_PORT }}
+      REMOTE: ${{ vars.PRODUCTION_PATH }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Set up SSH key
+        env:
+          SSH_KEY: ${{ secrets.STAGING_SSH_KEY }}
+          SSH_PASSPHRASE: ${{ secrets.STAGING_SSH_PASSPHRASE }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          if ! ssh-keygen -y -P "" -f ~/.ssh/deploy_key >/dev/null 2>&1; then
+            ssh-keygen -p -P "$SSH_PASSPHRASE" -N "" -f ~/.ssh/deploy_key >/dev/null 2>&1
+          fi
+          ssh-keyscan -p "${PORT:-2222}" "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Download from HostGator
+        run: |
+          mkdir -p old
+          for d in $(grep -v '^\s*#' deploy/site-keep.txt | grep -v '^\.' | tr -d '\r' | sed '/^\s*$/d'); do
+            lftp -e "set sftp:connect-program 'ssh -a -x -i $HOME/.ssh/deploy_key -o UserKnownHostsFile=$HOME/.ssh/known_hosts'; \
+              mirror --verbose=1 '$REMOTE/$d' 'old/$d'; quit" -u "$USER," -p "${PORT:-2222}" "sftp://$HOST" || echo "::warning::$d not copied"
+          done
+          find old -type f | sed 's#^old/##' | sort
+          if find old -name '*.php' | grep -q .; then echo "::warning::PHP files can't run on S3; these pages need rebuilding:"; find old -name '*.php'; fi
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::183180554650:role/ardor-site-deploy
+          aws-region: us-west-2
+
+      - name: Upload to both buckets
+        run: |
+          for b in ardoradventures-site ardoradventures-staging; do
+            aws s3 sync old "s3://$b" --no-progress --exclude "*.php" --cache-control "public, max-age=86400"
+          done
+          aws cloudfront create-invalidation --distribution-id EXCW1ZD2ZE8IO --paths "/*" --query Invalidation.Id --output text
+          aws cloudfront create-invalidation --distribution-id E3C6SKJZBJZZ0 --paths "/*" --query Invalidation.Id --output text
+
+      - name: Clean up key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
