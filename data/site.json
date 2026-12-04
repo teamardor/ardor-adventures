@@ -359,5 +359,9 @@
     "weeks": [
       { "from": "12-27", "to": "12-31", "text": "It's Whale Watch Week: gray whales are migrating south past Newport. Look offshore on your cool-down!" }
     ]
+  },
+  "about": {
+    "note": "showTeam: the Meet the team block on /about (data/staff). Off until there's new team content.",
+    "showTeam": false
   }
 }
