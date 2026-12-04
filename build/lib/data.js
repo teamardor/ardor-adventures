@@ -454,6 +454,40 @@ function loadAll(root) {
 
   const liveFeed = buildLiveFeed(upcoming, latestResults, events);
 
+  // Race calendar (/events/): every listed race once, in the 12 months from this one, grouped by month.
+  // A race with a date (this year's, or next year's already set, e.g. afterRace.next) shows it; a race without
+  // one goes in the month it usually runs, from its last date ("Usually early May").
+  const MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const startMonth = ctx.today.slice(0, 7);
+  const calendar = [];
+  for (const e of listed) {
+    let date = e.year.date && e.year.date >= ctx.today ? e.year.date : (e.afterRace?.next?.date || null);
+    let usual = false;
+    if (!date) {
+      const last = Object.values(e.years).map((y) => y.date).filter((d) => d && d < ctx.today).sort().pop();
+      if (!last) continue;
+      let y = Number(ctx.today.slice(0, 4));
+      date = `${y}${last.slice(4)}`;
+      if (date.slice(0, 7) < startMonth) date = `${y + 1}${last.slice(4)}`;
+      usual = true;
+    }
+    const d = Number(date.slice(8, 10)), m = Number(date.slice(5, 7)) - 1;
+    calendar.push({
+      ev: e, date, usual, month: MONTHS_LONG[m], monthKey: date.slice(0, 7),
+      usualText: usual ? `Usually ${d <= 10 ? 'early' : d <= 20 ? 'mid' : 'late'} ${MONTHS_LONG[m]}` : null,
+      regOpens: e.regOpens || e.afterRace?.next?.registrationOpens || null,
+    });
+  }
+  calendar.sort((a, b) => a.date.localeCompare(b.date));
+  const calendarMonths = [];
+  for (const c of calendar) {
+    let g = calendarMonths[calendarMonths.length - 1];
+    if (!g || g.key !== c.monthKey) calendarMonths.push(g = { key: c.monthKey, month: c.month, year: c.monthKey.slice(0, 4), races: [] });
+    g.races.push(c);
+  }
+  // show the year next to a month only when the calendar crosses into a new year
+  calendarMonths.forEach((g, i) => { g.showYear = i === 0 || g.year !== calendarMonths[i - 1].year; });
+
   // Home page: the hero follows the next race (its card photo) when it's within 75 days; otherwise Yaquina Head.
   const nextUp = upcoming.find((e) => e.year.date && daysBetween(ctx.today, e.year.date) <= 75) || null;
   const home = {
@@ -463,7 +497,7 @@ function loadAll(root) {
     sponsors: Object.values(sponsors).filter((sp, i, all) => sp.logo && all.findIndex((x) => x.logo === sp.logo) === i),
     signup: site.emailOctopus?.formId || null,
   };
-  return { ...content, runnerSearch, site, sponsors, events, listed, upcoming, recent, tba, live, resultsIndex, latestResults, menu, liveFeed, home, volunteerOpen: upcoming.filter((e) => e.year.volunteer?.url), today: ctx.today };
+  return { ...content, runnerSearch, site, sponsors, events, listed, upcoming, recent, tba, live, resultsIndex, latestResults, menu, liveFeed, home, calendarMonths, volunteerOpen: upcoming.filter((e) => e.year.volunteer?.url), today: ctx.today };
 }
 
 // "2027-01-02" + "09:00" (Pacific) -> "2027-01-02T09:00:00-08:00"

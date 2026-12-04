@@ -1,0 +1,10 @@
+{{#with ev}}<article class="event-card h-100{{#if ../usual}} event-card--usual{{/if}}"{{#if theme.primary}} style="--event-primary:{{theme.primary}}"{{/if}}>
+  <a class="event-card__img" href="{{url}}"><img src="{{#if image}}{{image}}{{else}}/assets/images/brand/yaquina-head-hero.webp{{/if}}" alt="" loading="lazy"></a>
+  <div class="event-card__body">
+    {{#if ../usual}}<p class="event-card__date event-card__date--usual"><span class="event-card__month">{{month ../date}}</span><span class="event-card__day">?</span></p>
+    {{else}}<p class="event-card__date"><span class="event-card__month">{{month ../date}}</span><span class="event-card__day">{{day ../date}}</span></p>{{/if}}
+    <h3 class="event-card__title"><a href="{{url}}">{{name}}</a></h3>
+    {{#if year.races}}<p class="event-card__races">{{#each year.races}}{{name}}{{#unless @last}} · {{/unless}}{{/each}}</p>{{/if}}
+    <p class="event-card__status status-{{status}}">{{#if ../usual}}{{../usualText}} · date coming soon{{#if ../regOpens}}<br>Registration opens {{dateShort ../regOpens}}{{/if}}{{else}}{{#if ../regOpens}}Registration opens {{dateShort ../regOpens}}{{else}}{{#if is.regOpen}}Registration open{{/if}}{{#if is.raceDay}}Race day!{{/if}}{{#if is.upcoming}}Coming soon{{/if}}{{/if}}{{/if}}</p>
+  </div>
+</article>{{/with}}
