@@ -14,8 +14,18 @@ const TYPES = {
   '.txt': 'text/plain', '.geojson': 'application/geo+json', '.gpx': 'application/gpx+xml', '.woff2': 'font/woff2',
 };
 
+// /data/live/ only exists on AWS (written every 5 minutes by the ArdorStartList Lambda): fetch it from the live site
+// (CloudFront's own address, so it works even where DNS still points at the old host)
+const LIVE = process.env.LIVE_ORIGIN || 'https://d2i4vjmtu3f6zo.cloudfront.net';
+
 http.createServer((req, res) => {
   let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  if (p.startsWith('/data/live/') && !fs.existsSync(path.join(DIST, p))) {
+    return require('https').get(LIVE + p, (up) => {
+      res.writeHead(up.statusCode, { 'Content-Type': up.headers['content-type'] || TYPES['.json'], 'Cache-Control': 'no-store' });
+      up.pipe(res);
+    }).on('error', () => { res.writeHead(502); res.end(); });
+  }
   let file = path.normalize(path.join(DIST, p));
   if (!file.startsWith(DIST)) { res.writeHead(403); return res.end(); }
   if (fs.existsSync(file) && fs.statSync(file).isDirectory()) {
