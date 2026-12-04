@@ -69,7 +69,9 @@
       h = '<p class="live-hero__eyebrow live-hero__eyebrow--live"><span class="live-dot" aria-hidden="true"></span> Live · Race day</p>' +
         '<h1>' + esc(e.name) + '</h1><p class="live-hero__meta">' + esc(where(e)) + '</p>' +
         (startNote ? '<p class="live-hero__line">' + esc(startNote) + '</p>' : '') +
-        '<div class="live-hero__btns">' + btn('#liveResults', 'Live results', 'btn-register btn-lg') + btn(e.url, 'Event info', 'btn-outline-light btn-lg') + '</div>';
+        // race morning: online registration stays open until registration.closes (e.g. 7:00 AM); the tent sign's QR lands here
+        (e.register && e.regCloses && Date.now() < Date.parse(e.regCloses) ? '<p class="live-hero__line"><strong>Not registered yet?</strong> Online is open until ' + esc(clock(e.regCloses)) + ', and it costs less than at the tent.</p>' : '') +
+        '<div class="live-hero__btns">' + (e.register && e.regCloses && Date.now() < Date.parse(e.regCloses) ? btn(e.register, 'Register now', 'btn-register btn-lg', true) + btn('#liveResults', 'Live results', 'btn-outline-light btn-lg') : btn('#liveResults', 'Live results', 'btn-register btn-lg')) + btn(e.url, 'Event info', 'btn-outline-light btn-lg') + '</div>';
     } else if (o.mode === 'after') {
       var name = o.last ? o.last.name + ' ' + o.last.year : e.name;
       var ph = o.last ? o.last.photos : null;

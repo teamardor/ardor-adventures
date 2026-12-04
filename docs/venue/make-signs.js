@@ -72,6 +72,34 @@ function arrowSign(dir) {
     <rect y="${H - 8}" width="${W}" height="8" fill="${ORANGE}"/>`);
 }
 
+// QR code as SVG squares (the hub's qrcode library, error correction M); x, y, size in sign units
+const QRCode = require(path.join(__dirname, '../../raceday/hub/node_modules/qrcode'));
+function qr(text, x, y, size, color = NAVY) {
+  const m = QRCode.create(text, { errorCorrectionLevel: 'M' }).modules, n = m.size, q = 4, c = size / (n + 2 * q);
+  let d = '';
+  for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (m.get(r, k)) d += `M${(k + q) * c} ${(r + q) * c}h${c}v${c}h${-c}z`;
+  return `<g transform="translate(${x} ${y})"><rect width="${size}" height="${size}" fill="${WHITE}"/><path d="${d}" fill="${color}"/></g>`;
+}
+
+// S4: registration tent sign, 24 x 36 in coroplast on an A-frame. Generic: the QR goes to /live/, which shows a
+// big Register button on race morning until online registration closes, then nudges people to check-in.
+function regTentSign() {
+  const W = 240, H = 360;
+  return svg(24, 36, `
+    <rect width="${W}" height="${H}" fill="${WHITE}"/>
+    <rect width="${W}" height="64" fill="${ORANGE}"/>
+    ${logo('wordmark-blue.svg', 14, 32, 72)}
+    <text x="226" y="40" text-anchor="end" font-size="17" font-weight="700" fill="${BLUE}">REGISTRATION</text>
+    <text x="120" y="100" text-anchor="middle" font-size="31" font-weight="700" fill="${NAVY}" letter-spacing="1">SKIP THE LINE</text>
+    <text x="120" y="118" text-anchor="middle" font-size="12.5" fill="#3d4652">Register on your phone.</text>
+    <text x="120" y="133" text-anchor="middle" font-size="12.5" font-weight="700" fill="${BLUE}">It costs less online.</text>
+    <rect x="45" y="142" width="150" height="150" rx="8" fill="${WHITE}" stroke="${BLUE}" stroke-width="3"/>
+    ${qr('https://www.ardoradventures.com/live/', 50, 147, 140)}
+    <text x="120" y="307" text-anchor="middle" font-size="11" font-weight="700" fill="${BLUE}">ardoradventures.com/live</text>
+    <rect x="0" y="318" width="${W}" height="42" fill="${BLUE}"/>
+    <text x="120" y="344" text-anchor="middle" font-size="13" fill="${WHITE}">Done? Head to <tspan font-weight="700" fill="${ORANGE}">CHECK-IN</tspan> for your bib</text>`);
+}
+
 // Bin sign: 11 x 8.5 in coroplast, one per distance, taped to the front of each bib pile
 function binSign([label, color, long]) {
   const W = 110, H = 85;
@@ -92,6 +120,7 @@ const signs = {
   's1-runners-right': arrowSign('right'),
   's1-runners-left': arrowSign('left'),
   's3-check-in-queue': queueSign(),
+  's4-registration-qr': regTentSign(),
   ...Object.fromEntries(DISTANCES.map((d) => ['bin-' + d[0].toLowerCase(), binSign(d)])),
 };
 

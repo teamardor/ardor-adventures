@@ -38,7 +38,7 @@ The trailer stays in the lot in front of the restrooms.
 |---|---|---|
 | Check-in, then Results | 10×20 | CHECK-IN, swapped for RESULTS when the tablets switch |
 | Warming tent | 10×20 (×2 if needed), sidewalls | WARMING TENT (orange) |
-| Registration (walk-ups) | 10×10 | REGISTRATION (orange) |
+| Registration (walk-ups) | 10×10 | REGISTRATION (orange), plus the S4 "Skip the line" QR sign in front |
 | Bag drop | 10×10 | BAG DROP |
 | Timing / spare | 10×10 | none |
 
@@ -56,6 +56,7 @@ Wind on the coast: **40 lb per leg** on every tent. Water or sand weights, plus 
 | `header-check-in`, `header-results` | 10 ft × 2 ft | 13 oz vinyl, hemmed, grommets every 2 ft, bungees |
 | `header-registration`, `header-bags`, `header-warming` | 10 ft × 2 ft | same |
 | `s3-check-in-queue` | 24 × 36 in | 4 mm coroplast in an A-frame. Generic: works at every event |
+| `s4-registration-qr` | 24 × 36 in | 4 mm coroplast in an A-frame at the registration tent: "Skip the line, register on your phone". The QR opens /live/, which shows **Register now** on race morning until online registration closes. **Take it down when online closes** (7:00 AM at the Resolution Run): after that the tent is the only way in. Scan the preview with a phone before ordering. |
 | `bin-5k`, `bin-10k`, `bin-half` | 11 × 8.5 in | coroplast, one per bib pile |
 | `s1-runners-right`, `s1-runners-left` | 24 × 18 in | coroplast on an H-stake |
 
@@ -70,7 +71,7 @@ When ordering, ask the printer to match **PANTONE 7685 C** and **144 C**, and to
 | # | Item | Qty | For | Order by |
 |---|---|---|---|---|
 | 1 | Tent headers (files above) | 5 | Resolution Run | Dec 10 |
-| 2 | Coroplast: S3 queue sign + A-frame, 2× S1 arrows, S2 map board 36×24 | 4 | Resolution Run | Dec 21 (with bibs) |
+| 2 | Coroplast: S3 queue sign + A-frame, S4 registration QR sign + A-frame, 2× S1 arrows, S2 map board 36×24 | 5 | Resolution Run | Dec 21 (with bibs) |
 | 3 | Bin signs (5K, 10K, HALF), files above | 3 | Resolution Run | Dec 21 |
 | 4 | **Feather flags**, 15 ft, in 7685 blue and 144 orange. Word flags: CHECK-IN, RESULTS, REGISTRATION, BAG DROP, WARMING TENT, START, FINISH. Plus logo flags to replace the worn ones. Ground spike (sand, grass) and cross base + water bag (asphalt) for each. Retire the generic yellow ones. | 7 + replacements | Resolution Run if in time, else Shamrock | Dec 10 |
 | 5 | **Printed hi-vis vests**: ARDOR CREW on the back, "Ask me" on the front | 20 | Resolution Run if in time | Dec 10 |
