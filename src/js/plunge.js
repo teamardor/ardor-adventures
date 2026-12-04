@@ -1,7 +1,8 @@
 // Sunday plunge line (Rogue Seals, Team Ardor): the tide at plunge time this Sunday, sunrise, and the water
 // temperature right now, from NOAA station 9435380 (South Beach, Yaquina Bay). Markup:
 //   <p data-plunge data-time="10:00" data-station="9435380" data-lat=".." data-lng=".." hidden></p>
-// Sunrise comes from ArdorTide in site.js. If NOAA doesn't answer, the line stays hidden.
+// Sunrise comes from ArdorTide in site.js. A big high tide near plunge time adds a nudge to check data-fb (the Facebook
+// group) for this week's spot. If NOAA doesn't answer, the line stays hidden.
 (function () {
   'use strict';
   var els = document.querySelectorAll('[data-plunge]');
@@ -41,7 +42,11 @@
       if (window.ArdorTide && ArdorTide.sunrise) parts.push('sunrise ' + ArdorTide.sunrise(ds, +el.getAttribute('data-lat'), +el.getAttribute('data-lng')));
       var w = res[1] && res[1].data && res[1].data[0];
       if (w && w.v) parts.push('Yaquina Bay water ' + Math.round(+w.v) + '°F right now');
-      el.innerHTML = '<strong>' + label + ':</strong> ' + parts.join(' · ');
+      // a big high tide near plunge time (9 ft+, within 90 minutes) often moves us off Nye Beach: point to the group
+      var fb = el.getAttribute('data-fb');
+      var big = tides.some(function (x) { return x.type === 'H' && +x.v >= 9 && Math.abs(mins(x.t) - plunge) <= 90; });
+      el.innerHTML = '<strong>' + label + ':</strong> ' + parts.join(' · ') +
+        (big && fb ? '. <strong>Big tide:</strong> check the <a href="' + fb + '" target="_blank" rel="noopener">Facebook group</a> for this week\'s spot.' : '');
       el.hidden = false;
     }).catch(function () {});
   });

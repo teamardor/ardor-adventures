@@ -34,14 +34,14 @@
         </header>
         <p class="run-card__when"><strong>{{time time}}</strong> · {{distance}}</p>
         {{#if text}}<p class="run-card__text">{{md text}}</p>{{/if}}
-        {{#if plunge}}<p class="race-tide plunge-line" data-plunge data-time="10:00" data-station="9435380" data-lat="44.6368" data-lng="-124.0624" hidden></p>{{/if}}
+        {{#if plunge}}<p class="race-tide plunge-line" data-plunge data-fb="https://www.facebook.com/groups/teamardor" data-time="10:00" data-station="9435380" data-lat="44.6368" data-lng="-124.0624" hidden></p>{{/if}}
         <ul class="run-card__spots">
           {{#each spots}}<li>{{#if season}}<span class="run-card__season">{{season}}</span>{{/if}}<a href="{{mapUrl}}" target="_blank" rel="noopener">{{name}}</a>{{#if detail}}<small>{{detail}}</small>{{/if}}</li>{{/each}}
         </ul>
       </article>
       {{/each}}
     </div>
-    <p class="text-center mt-4 text-body-secondary">Plans can change with the weather. Check the <a href="#calendar">Team Ardor calendar</a> before you head out; text updates are coming soon.</p>
+    <p class="text-center mt-4 text-body-secondary">Plans can change with the weather and the tide. We post each week's spots in the <a href="{{facebookUrl}}" target="_blank" rel="noopener">Team Ardor Facebook group</a>, so check it before you head out.</p>
   </div>
 </section>
 

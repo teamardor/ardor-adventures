@@ -87,12 +87,25 @@
         "day": "Sunday",
         "time": "09:00",
         "distance": "about 50 minutes",
-        "text": "Then join the non-runners for the **10:00 AM Rogue Seals plunge**. Plunging is optional.",
+        "text": "Then join the non-runners for the **10:00 AM Rogue Seals plunge**. Plunging is optional. High surf or a big tide can move us, so we post this week's spot in the [Facebook group](https://www.facebook.com/groups/teamardor).",
         "spots": [
           {
-            "name": "Under the Yaquina Bay Bridge",
+            "season": "Usual spot",
+            "name": "Nye Beach",
+            "mapUrl": "https://www.google.com/maps/search/?api=1&query=Nye+Beach+Turnaround%2C+Newport%2C+OR+97365",
+            "detail": "The Nye Beach turnaround, end of NW Beach Dr"
+          },
+          {
+            "season": "Big surf or tide",
+            "name": "Agate Beach Wayside",
+            "mapUrl": "https://www.google.com/maps/search/?api=1&query=Agate+Beach+State+Recreation+Site%2C+Newport%2C+OR",
+            "detail": "North Newport, off Hwy 101"
+          },
+          {
+            "season": "Big surf or tide",
+            "name": "South Beach Marina",
             "mapUrl": "https://www.google.com/maps/search/?api=1&query=Newport+Marina+Boat+Ramp%2C+Newport%2C+OR+97366",
-            "detail": "South Beach Marina boat ramp"
+            "detail": "Boat ramp, under the Yaquina Bay Bridge"
           }
         ]
       }
@@ -161,13 +174,14 @@
       },
       {
         "q": "How do I hear about changes?",
-        "a": "Check the Team Ardor calendar on this page, or subscribe to it on your phone so changes show up automatically. Text updates are coming soon."
+        "a": "We post each week's meeting spots in the [Team Ardor Facebook group](https://www.facebook.com/groups/teamardor), including Sunday moves for high surf or big tides. The calendar on this page has the regular schedule: subscribe on your phone so changes show up automatically."
       }
     ]
   },
   "rogueSeals": {
     "when": "Every Sunday, 10:00 AM",
     "where": "Nye Beach, Newport",
+    "whereNote": "High surf or a big tide moves us to Agate Beach Wayside or South Beach Marina: we post it in the [Team Ardor Facebook group](https://www.facebook.com/groups/teamardor).",
     "photos": [
       "/assets/images/community/rogue-seals-1.jpg",
       "/assets/images/community/rogue-seals-2.jpg",
