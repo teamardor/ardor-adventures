@@ -9,7 +9,7 @@
   var cfg = JSON.parse(cfgEl.textContent || '{}');
   if (!cfg.live) return;
   // Distance colors are the same at every event (bib bins, signs, tablets, LED)
-  var COLORS = { '5k': '#0a7f3f', '10k': '#c8102e', half: '#6B3FA0', marathon: '#1f2937' };
+  var COLORS = { '5k': '#0a7f3f', '10k': '#c8102e', half: '#6B3FA0', marathon: '#1f2937', '9-miles': '#0369a1', '20k': '#0f766e', '30k': '#b45309', '50k': '#1f2937' };
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var PAGE = 50;
 
@@ -37,6 +37,7 @@
     var races = d.races.map(function (r) { return { id: r.id, name: r.name, count: r.count, color: COLORS[r.id] || '#003366' }; });
     var raceMax = Math.max.apply(null, races.map(function (r) { return r.count; }).concat(1));
     var t = today(), h = [];
+    var hasTeams = d.runners.some(function (r) { return r[5]; });
 
     // 1. momentum
     var lead = d.lastYearSamePoint ? Math.round((d.total / d.lastYearSamePoint - 1) * 100) : null;
@@ -88,10 +89,10 @@
       '<input type="search" class="form-control" id="slQ" placeholder="Search by name, town or team" aria-label="Search the start list">' +
       '<div class="sl-filter" role="group" aria-label="Distance"><button type="button" class="active" data-r="">All</button>' +
       races.map(function (r, i) { return '<button type="button" data-r="' + i + '">' + esc(r.name) + '</button>'; }).join('') + '</div></div>' +
-      '<div class="table-responsive"><table class="table sl-table"><thead><tr><th>Name</th><th>Hometown</th><th>Race</th><th>Team</th></tr></thead><tbody id="slRows"></tbody></table></div>' +
+      '<div class="table-responsive"><table class="table sl-table"><thead><tr><th>Name</th><th>Hometown</th><th>Race</th>' + (hasTeams ? '<th>Team</th>' : '') + '</tr></thead><tbody id="slRows"></tbody></table></div>' +
       '<p id="slCount" class="sl-note"></p><button type="button" class="btn btn-outline-secondary btn-sm" id="slMore" hidden>Show all</button></section>');
 
-    h.push('<p class="sl-updated"><span class="live-dot" aria-hidden="true"></span>Updated ' + esc(ago(d.generated)) + ' from registration. New sign-ups show up within about 5 minutes.</p>');
+    h.push('<p class="sl-updated"><span class="live-dot" aria-hidden="true"></span>Updated ' + esc(ago(d.generated)) + ' from registration. ' + (d.source === 'raceresult' ? 'New sign-ups are added a few times a week.' : 'New sign-ups show up within about 5 minutes.') + '</p>');
     app.innerHTML = h.join('');
     app.hidden = false;
     var fb = document.getElementById('slFallback'); if (fb) fb.hidden = true;
@@ -109,8 +110,8 @@
       var shown = all || words.length ? hits : hits.slice(0, PAGE);
       rowsEl.innerHTML = shown.map(function (r) {
         var rc = races[r[4]] || {};
-        return '<tr><td>' + esc(r[0] + ' ' + r[1]) + '</td><td>' + esc([r[2], r[3]].filter(Boolean).join(', ')) + '</td><td><span class="sl-tag" style="background:' + (rc.color || '#003366') + '">' + esc(rc.name || '') + '</span></td><td>' + esc(r[5]) + '</td></tr>';
-      }).join('') || '<tr><td colspan="4">No one matches yet. ' + (cfg.regUrl ? '<a href="' + esc(cfg.regUrl) + '" target="_blank" rel="noopener">Register</a> and it could be you.' : '') + '</td></tr>';
+        return '<tr><td>' + esc(r[0] + ' ' + r[1]) + '</td><td>' + esc([r[2], r[3]].filter(Boolean).join(', ')) + '</td><td><span class="sl-tag" style="background:' + (rc.color || '#003366') + '">' + esc(rc.name || '') + '</span></td>' + (hasTeams ? '<td>' + esc(r[5]) + '</td>' : '') + '</tr>';
+      }).join('') || '<tr><td colspan="' + (hasTeams ? 4 : 3) + '">No one matches yet. ' + (cfg.regUrl ? '<a href="' + esc(cfg.regUrl) + '" target="_blank" rel="noopener">Register</a> and it could be you.' : '') + '</td></tr>';
       countEl.textContent = hits.length === d.runners.length ? 'Showing ' + shown.length + ' of ' + num(hits.length) + ' runners' : num(hits.length) + ' match';
       more.hidden = shown.length >= hits.length;
     }

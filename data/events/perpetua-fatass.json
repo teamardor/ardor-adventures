@@ -48,6 +48,7 @@
       "date": "2027-01-09",
       "registration": {
         "url": "https://ardor.run/perpetua-reg",
+        "liveStartList": "raceresult",
         "note": "Free. Registration required."
       },
       "races": [

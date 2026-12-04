@@ -1,7 +1,7 @@
 # Live start lists (AWS, us-west-2)
 
-`ArdorStartList` (Lambda, Python 3.13) reads each race in `ArdorStartList/sources.json` from the RunSignup API every
-5 minutes and writes `data/live/<slug>/start-list.json` to both site buckets (`ardoradventures-site`, `ardoradventures-staging`).
+`ArdorStartList` (Lambda, Python 3.13) reads each race in `ArdorStartList/sources.json` every 5 minutes, from the
+RunSignup API or, for races registered elsewhere, from a RACE|RESULT Simple API list (`"source": "raceresult"`),  and writes `data/live/<slug>/start-list.json` to both site buckets (`ardoradventures-site`, `ardoradventures-staging`).
 The start list page (`src/events/_types/start-list.html` + `src/js/start-list.js`) and the momentum line on the event
 overview read that file. If it's missing, the page shows the RACE|RESULT list instead.
 
@@ -28,6 +28,13 @@ No ages, birthdays, emails, phones or street addresses leave the function.
    ```
 3. Add the race to `sources.json` (slug as on the site, race date, last year's date, and a `match` word for each distance's RunSignup event name), then deploy.
 4. Each new year: update `date` and `lastYearDate`.
+
+## RACE|RESULT source (UltraSignup races)
+UltraSignup has no API: registrations are imported into RR14 with `raceday/ultrasignup/import.js`, and the start list reads
+the event's Simple API list (fields Bib, FirstName, Lastname, City, State, Race, Gender, Age, Club, Created). Store its key as
+`/ardor/raceresult/<eventId>`, add the race with `"source": "raceresult"`, `"rrEvent"` and `"keyParam"`, and set
+`registration.liveStartList: "raceresult"` in the event's data file so the page uses it. "Last 7 days" counts by the date
+each runner was entered in RR14. Perpetua Fat Ass 2027 (420625) works this way.
 
 ## Deploy
 ```

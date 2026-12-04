@@ -223,9 +223,10 @@ function loadEvent(file, ctx) {
     ev.momentumLine = `${m.registered} runners registered` + (pct > 0 ? `, ${pct}% ahead of this time last year` : '');
   }
   // Live start list (RunSignup events): the page reads /data/live/<slug>/start-list.json, written every
-  // 5 minutes by the ArdorStartList Lambda (aws/start-list). Race week and race day add RACE|RESULT's list with bibs.
+  // 5 minutes by the ArdorStartList Lambda (aws/start-list) from RunSignup, or from RACE|RESULT for events
+  // registered elsewhere (registration.liveStartList: "raceresult", e.g. UltraSignup imported into RR14). Race week and race day add RACE|RESULT's list with bibs.
   ev.startList = {
-    slug: ev.slug, date: y.date || null, live: y.registration?.provider === 'runsignup',
+    slug: ev.slug, date: y.date || null, live: y.registration?.provider === 'runsignup' || !!y.registration?.liveStartList,
     races: (y.races || []).map((r) => ({ id: r.id, name: r.name, start: r.start || null })),
     regUrl: ev.is.regOpen ? y.registration.url : null,
     priceIncrease: y.registration?.priceIncrease || null, shirtDeadline: y.registration?.shirtDeadline || null,

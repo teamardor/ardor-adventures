@@ -7,9 +7,51 @@
     "lastYearDate": "2026-01-03",
     "keyParam": "/ardor/runsignup/race-100524",
     "races": [
-      { "id": "half", "name": "Half Marathon", "match": "half" },
-      { "id": "10k", "name": "10K", "match": "10k" },
-      { "id": "5k", "name": "5K", "match": "5k" }
+      {
+        "id": "half",
+        "name": "Half Marathon",
+        "match": "half"
+      },
+      {
+        "id": "10k",
+        "name": "10K",
+        "match": "10k"
+      },
+      {
+        "id": "5k",
+        "name": "5K",
+        "match": "5k"
+      }
+    ]
+  },
+  {
+    "slug": "perpetua-fatass",
+    "name": "Perpetua Fat Ass",
+    "source": "raceresult",
+    "rrEvent": 420625,
+    "date": "2027-01-09",
+    "keyParam": "/ardor/raceresult/420625",
+    "races": [
+      {
+        "id": "9-miles",
+        "name": "9 Miler",
+        "match": "9mile"
+      },
+      {
+        "id": "20k",
+        "name": "20K",
+        "match": "20k"
+      },
+      {
+        "id": "30k",
+        "name": "30K-ish",
+        "match": "30k"
+      },
+      {
+        "id": "50k",
+        "name": "50K",
+        "match": "50k"
+      }
     ]
   }
 ]

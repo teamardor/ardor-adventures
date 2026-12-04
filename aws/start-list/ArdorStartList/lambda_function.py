@@ -1,4 +1,4 @@
-"""Live start lists from RunSignup (Lambda, Python 3.13, us-west-2).
+"""Live start lists from RunSignup or RACE|RESULT (Lambda, Python 3.13, us-west-2).
 
 Every 5 minutes (EventBridge rule ArdorStartListEvery5Min) this reads each race in sources.json from the
 RunSignup API and writes a public summary to data/live/<slug>/start-list.json in the site buckets.
@@ -8,7 +8,8 @@ city, state, distance and team, plus totals. No ages, birthdays, emails, phones 
 
 Secrets come from SSM Parameter Store (SecureString), never from the code or the website:
   /ardor/runsignup/api-reg, /ardor/runsignup/api-reg-secret   API caller registration
-  <keyParam>-key, <keyParam>-secret                            the race's own API key (one per race)
+  <keyParam>-key, <keyParam>-secret                            a RunSignup race's own API key (one per race)
+  /ardor/raceresult/<eventId>                                  a RACE|RESULT Simple API list key (source "raceresult")
 
 Run by hand with a test event {"dry": true} to log the summary without writing it.
 """
@@ -120,60 +121,96 @@ def events_for(src, race_date):
     return out
 
 
+def race_index(src, name):
+    n = (name or '').lower().replace(' ', '')
+    return next((i for i, r in enumerate(src['races']) if r['match'] in n), None)
+
+
+# Each source returns (people, last year's people or None). A person is a dict:
+# race (index into src['races']), first, last, city, state, country, gender, age, team, reg (datetime or None)
+def load_runsignup(src):
+    def person(i, p):
+        u, a = p['user'], p['user'].get('address') or {}
+        return {'race': i, 'first': u.get('first_name'), 'last': u.get('last_name'), 'city': a.get('city'), 'state': a.get('state'),
+                'country': a.get('country_code') or 'US', 'gender': u.get('gender'), 'age': p.get('age'), 'team': p.get('team_name'), 'reg': reg_time(p)}
+    this_year = events_for(src, src['date'])
+    people = [person(i, p) for i, r in enumerate(src['races']) if r['id'] in this_year for p in participants(src, this_year[r['id']])]
+    prev = None
+    if src.get('lastYearDate'):
+        prev = [person(None, p) for eid in events_for(src, src['lastYearDate']).values() for p in participants(src, eid)]
+    return people, prev
+
+
+def load_raceresult(src):
+    """A RACE|RESULT Simple API list (for races registered elsewhere, e.g. UltraSignup, imported into RR14).
+    List fields: Bib, FirstName, Lastname, City, State, Race, Gender, Age, Club, Created."""
+    url = f"https://api.raceresult.com/{src['rrEvent']}/{param(src['keyParam'])}"
+    with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'ArdorStartList/1.0'}), timeout=20) as r:
+        rows = json.load(r)
+    people = []
+    for p in rows:
+        i = race_index(src, p.get('Race') or p.get('Contest'))
+        if i is None:
+            continue
+        try:
+            reg = datetime.fromisoformat(p.get('Created') or '')
+        except ValueError:
+            reg = None
+        people.append({'race': i, 'first': p.get('FirstName'), 'last': p.get('Lastname') or p.get('LastName'), 'city': p.get('City'),
+                       'state': p.get('State'), 'country': p.get('Country') or 'US', 'gender': p.get('Gender'), 'age': p.get('Age'),
+                       'team': p.get('Club'), 'reg': reg})
+    return people, None
+
+
+LOADERS = {'runsignup': load_runsignup, 'raceresult': load_raceresult}
+
+
 def summarize(src):
     now = datetime.now(PACIFIC)
-    this_year = events_for(src, src['date'])
-    rows = []
-    for i, r in enumerate(src['races']):
-        if r['id'] in this_year:
-            rows += [(i, p) for p in participants(src, this_year[r['id']])]
+    people, prev = LOADERS[src.get('source', 'runsignup')](src)
 
     # last year at the same number of days before the race
     last_same = last_final = None
-    if src.get('lastYearDate'):
+    if prev:
         days_out = (date.fromisoformat(src['date']) - now.date()).days
         cutoff = datetime.combine(date.fromisoformat(src['lastYearDate']) - timedelta(days=days_out), datetime.max.time(), PACIFIC)
-        prev = [p for eid in events_for(src, src['lastYearDate']).values() for p in participants(src, eid)]
-        if prev:
-            last_final = len(prev)
-            last_same = sum(1 for p in prev if (reg_time(p) or now) <= cutoff)
+        last_final = len(prev)
+        last_same = sum(1 for p in prev if (p['reg'] or now) <= cutoff)
 
-    people = [p for _, p in rows]
-    ages = sorted(int(p['age']) for p in people if str(p.get('age') or '').isdigit() and int(p['age']) > 0)
-    us = [p['user'].get('address') or {} for p in people]
-    states = Counter(a.get('state') for a in us if a.get('state') and (a.get('country_code') or 'US') == 'US')
-    countries = Counter(a.get('country_code') or 'US' for a in us)
-    cities = Counter((nice(a.get('city')), a.get('state')) for a in us if a.get('city'))
+    age = lambda p: int(p['age']) if str(p.get('age') or '').isdigit() and int(p['age']) > 0 else None
+    ages = sorted(a for a in map(age, people) if a)
+    states = Counter(p['state'] for p in people if p['state'] and p['country'] in ('US', 'USA'))
+    countries = Counter('US' if p['country'] in ('US', 'USA') else p['country'] for p in people)
+    cities = Counter((nice(p['city']), p['state']) for p in people if p['city'])
     dist = {s: miles(NEWPORT, STATES[s][1:]) for s in states if s in STATES and s != 'OR'}
     top = max(dist.values(), default=0)
     far = [STATES[s][0] for s in sorted(dist, key=dist.get, reverse=True) if dist[s] >= top - 25]  # near-ties: show both
     bands = Counter(('Under 20' if a < 20 else '70+' if a >= 70 else f'{a // 10 * 10}s') for a in ages)
-    teams = Counter(p.get('team_name') for p in people if p.get('team_name'))
+    teams = Counter(p['team'] for p in people if p['team'])
     week_ago = now - timedelta(days=7)
+    has_dates = any(p['reg'] for p in people)
 
     runners = []
-    for i, p in rows:
-        u, a = p['user'], p['user'].get('address') or {}
-        minor = str(p.get('age') or '').isdigit() and int(p['age']) < 18
-        last = nice(u.get('last_name'))
-        runners.append([nice(u.get('first_name')), (last[:1] + '.') if minor and last else last,
-                        nice(a.get('city')), a.get('state') or '', i, p.get('team_name') or ''])
+    for p in people:
+        minor = (age(p) or 99) < 18
+        last = nice(p['last'])
+        runners.append([nice(p['first']), (last[:1] + '.') if minor and last else last, nice(p['city']), p['state'] or '', p['race'], p['team'] or ''])
     runners.sort(key=lambda r: (r[1].lower(), r[0].lower()))
 
     return {
         'generated': datetime.now(timezone.utc).isoformat(timespec='seconds'),
-        'slug': src['slug'], 'name': src['name'], 'date': src['date'],
+        'slug': src['slug'], 'name': src['name'], 'date': src['date'], 'source': src.get('source', 'runsignup'),
         'total': len(people),
         'lastYearSamePoint': last_same, 'lastYearFinal': last_final,
-        'last7Days': sum(1 for p in people if (reg_time(p) or week_ago) > week_ago),
-        'races': [{'id': r['id'], 'name': r['name'], 'count': sum(1 for i, _ in rows if i == n)} for n, r in enumerate(src['races'])],
+        'last7Days': sum(1 for p in people if p['reg'] and p['reg'] > week_ago) if has_dates else None,
+        'races': [{'id': r['id'], 'name': r['name'], 'count': sum(1 for p in people if p['race'] == n)} for n, r in enumerate(src['races'])],
         'stateCount': len(states), 'countryCount': len(countries),
         'states': [[s, STATES.get(s, (s,))[0], n] for s, n in states.most_common()],
         'cities': [[c, s, n] for (c, s), n in cities.most_common(5)],
-        'locals': sum(1 for a in us if (a.get('city') or '').strip().lower() in LINCOLN_COUNTY and a.get('state') == 'OR'),
+        'locals': sum(1 for p in people if (p['city'] or '').strip().lower() in LINCOLN_COUNTY and p['state'] == 'OR'),
         'farthest': far,  # state names, farthest first; [] when everyone is from Oregon
-        'women': sum(1 for p in people if p['user'].get('gender') == 'F'),
-        'men': sum(1 for p in people if p['user'].get('gender') == 'M'),
+        'women': sum(1 for p in people if (p['gender'] or '')[:1].upper() in ('F', 'W')),
+        'men': sum(1 for p in people if (p['gender'] or '')[:1].upper() == 'M'),
         'ages': {'min': ages[0], 'max': ages[-1], 'median': int(statistics.median(ages))} if ages else None,
         'ageBands': [[b, bands[b]] for b in ['Under 20', '20s', '30s', '40s', '50s', '60s', '70+'] if bands[b]],
         'teams': [[t, n] for t, n in teams.most_common() if n >= 2],
