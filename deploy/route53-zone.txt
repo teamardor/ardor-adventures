@@ -1,0 +1,55 @@
+; Route 53 zone for ardoradventures.com, from the HostGator Zone Editor export of 2026-12-03.
+; Import in Route 53 > Hosted zones > ardoradventures.com > Import zone file (paste everything below).
+; Route 53 adds its own NS and SOA records.
+;
+; The website records (apex, www, staging) still point at HostGator here, so changing the nameservers
+; changes nothing visible. Once CloudFront is tested, they become ALIAS records to CloudFront in Route 53
+; (instant to switch back: TTL 300).
+;
+; Dropped from the HostGator zone (cPanel or unused): autoconfig, autodiscover, webdisk, whm, webmail,
+; localhost, the *.staging cPanel names, the cPanel SRV records, _cpanel-dcv-test-record,
+; _acme-challenge.www (HostGator's certificate check), default._domainkey (mail sent by the HostGator
+; server, which won't send for us), and SendGrid's sending records (em6132, s1/s2._domainkey).
+$ORIGIN ardoradventures.com.
+$TTL 3600
+
+; ---- website: HostGator until the switch, then CloudFront ALIAS records
+@                 300   IN  A      50.6.161.14
+www               300   IN  CNAME  ardoradventures.com.
+staging           300   IN  A      50.6.161.14
+
+; ---- HostGator access during the 1-2 month fallback (delete when HostGator is cancelled)
+cpanel            300   IN  A      50.6.161.14
+ftp               300   IN  A      50.6.161.14
+
+; ---- Google Workspace mail
+@                       IN  MX     1  aspmx.l.google.com.
+@                       IN  MX     5  alt1.aspmx.l.google.com.
+@                       IN  MX     5  alt2.aspmx.l.google.com.
+@                       IN  MX     10 alt3.aspmx.l.google.com.
+@                       IN  MX     10 alt4.aspmx.l.google.com.
+imap                    IN  CNAME  imap.googlemail.com.
+pop                     IN  CNAME  pop.googlemail.com.
+smtp                    IN  CNAME  smtp.googlemail.com.
+mail                    IN  CNAME  ghs.google.com.
+calendar                IN  CNAME  ghs.google.com.
+docs                    IN  CNAME  ghs.google.com.
+sites                   IN  CNAME  ghs.google.com.
+start                   IN  CNAME  ghs.google.com.
+
+; ---- SPF: Google only. "a" and "mx" let the HostGator server send as us; SendGrid is no longer used.
+; Amazon SES and EmailOctopus pass with their own DKIM (below / their side), not SPF.
+@                       IN  TXT    "v=spf1 include:_spf.google.com ~all"
+_dmarc                  IN  TXT    "v=DMARC1; p=none;"
+
+; ---- Amazon SES (contact form, RR14 email): DKIM
+aqrf4if6rlp3zxjxpetqhmsrmzrz4dit._domainkey  IN  CNAME  aqrf4if6rlp3zxjxpetqhmsrmzrz4dit.dkim.amazonses.com.
+m6t5trh675k6bak3l4hkwbu77j4a7s3t._domainkey  IN  CNAME  m6t5trh675k6bak3l4hkwbu77j4a7s3t.dkim.amazonses.com.
+seoqmi5d27edwkcro3c2taxw2whfipuw._domainkey  IN  CNAME  seoqmi5d27edwkcro3c2taxw2whfipuw.dkim.amazonses.com.
+
+; ---- SendGrid link branding: keeps links in old emails working. Delete when the SendGrid account is closed.
+url8559                 IN  CNAME  sendgrid.net.
+53720160                IN  CNAME  sendgrid.net.
+
+; ---- SmugMug custom domain (old photo galleries)
+photos                  IN  CNAME  domains.smugmug.com.

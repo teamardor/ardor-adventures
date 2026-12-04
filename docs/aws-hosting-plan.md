@@ -25,6 +25,14 @@ Draft, 2026-12-01. Switch moved up to the night of 2026-12-03. Step 2 (build cha
 ## Steps
 
 ### 1. Inventory what still runs on HostGator (before anything moves)
+
+**DNS: done 2026-12-03.** `deploy/route53-zone.txt` is the HostGator zone, sorted into keep / change / drop, ready for Route 53's "Import zone file". Its website records still point at HostGator, so the nameserver change can happen on its own, with no visible change; the website then moves by switching `@`, `www` and `staging` to CloudFront ALIAS records in Route 53 (TTL 300, instant to undo).
+
+Found in the export, to fix after the move:
+- **No Google Workspace DKIM record** (`google._domainkey`): mail from @ardoradventures.com isn't DKIM-signed. Turn it on in Google Admin > Apps > Gmail > Authenticate email, and add the TXT record it gives in Route 53.
+- **No EmailOctopus records**: newsletters aren't authenticated for our domain. EmailOctopus > Settings > Domains gives the records.
+- DMARC is `p=none` with no reports; tighten once Google DKIM is on.
+
 The reset on 2026-11-30 kept these folders in `public_html` (`deploy/site-keep.txt`):
 - `privacy`, `sms-terms`, `sms-opt-in`: Twilio's A2P registration links to these. They must stay at the same URLs, so they get copied into S3 as-is (or rebuilt as site pages if they're PHP).
 - `email`, `email-assets`, `downloads`: images and files linked from sent emails. Copy into S3 at the same paths.
