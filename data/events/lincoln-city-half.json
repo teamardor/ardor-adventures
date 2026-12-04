@@ -43,6 +43,7 @@
       }
     },
     "2027": {
+      "date": "2027-05-08",
       "races": [
         {
           "id": "half-marathon",
@@ -86,5 +87,6 @@
   "theme": {
     "preset": "coastal-kites"
   },
-  "comingSoon": true
+  "comingSoon": true,
+  "dateRule": "The Saturday before Mother's Day"
 }
