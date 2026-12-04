@@ -74,6 +74,30 @@
       "volunteer": {
         "url": "https://ardor.run/celebration-vol/"
       }
+    },
+    "2027": {
+      "date": "2027-07-04",
+      "races": [
+        {
+          "id": "half-marathon",
+          "name": "Half Marathon"
+        },
+        {
+          "id": "10k",
+          "name": "10K"
+        },
+        {
+          "id": "5k",
+          "name": "5K"
+        },
+        {
+          "id": "kids-run",
+          "name": "Kids Run"
+        }
+      ],
+      "volunteer": {
+        "url": "https://ardor.run/celebration-vol/"
+      }
     }
   },
   "image": "/assets/images/events/celebration-run.jpg",

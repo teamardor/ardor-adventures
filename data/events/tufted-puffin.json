@@ -37,6 +37,31 @@
       "volunteer": {
         "url": "https://ardor.run/puffin-vol/"
       }
+    },
+    "2027": {
+      "date": "2027-08-07",
+      "endDate": "2027-08-08",
+      "races": [
+        {
+          "id": "24hr",
+          "name": "24HR"
+        },
+        {
+          "id": "12hr",
+          "name": "12HR"
+        },
+        {
+          "id": "6hr",
+          "name": "6HR"
+        },
+        {
+          "id": "team-relay",
+          "name": "Team Relay"
+        }
+      ],
+      "volunteer": {
+        "url": "https://ardor.run/puffin-vol/"
+      }
     }
   },
   "image": "/assets/images/events/tufted-puffin.jpg",

@@ -3,6 +3,7 @@
   "name": "Lincoln City Half",
   "years": {
     "2024": {
+      "date": "2024-04-13",
       "timing": {
         "raceresultEventId": 283369
       }
@@ -11,7 +12,7 @@
       "timing": {
         "raceresultEventId": 322397
       },
-      "date": "2025-05-09",
+      "date": "2025-06-14",
       "registration": {
         "url": "https://ardor.run/lchalf-reg"
       },

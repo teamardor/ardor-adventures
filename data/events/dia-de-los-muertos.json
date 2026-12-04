@@ -143,6 +143,40 @@
       "volunteer": {
         "url": "https://ardor.run/ddlm-vol/"
       }
+    },
+    "2027": {
+      "date": "2027-10-22",
+      "endDate": "2027-10-24",
+      "edition": "10th Annual",
+      "races": [
+        {
+          "id": "48hr",
+          "name": "48HR"
+        },
+        {
+          "id": "24hr",
+          "name": "24HR"
+        },
+        {
+          "id": "12hr",
+          "name": "12HR"
+        },
+        {
+          "id": "6hr",
+          "name": "6HR"
+        },
+        {
+          "id": "48hr-team-relay",
+          "name": "48HR Team Relay"
+        },
+        {
+          "id": "24hr-team-relay",
+          "name": "24HR Team Relay"
+        }
+      ],
+      "volunteer": {
+        "url": "https://ardor.run/ddlm-vol/"
+      }
     }
   },
   "image": "/assets/images/events/dia-de-los-muertos.jpg",

@@ -21,6 +21,18 @@
       "volunteer": {
         "url": "https://ardor.run/loyalty-vol/"
       }
+    },
+    "2027": {
+      "date": "2027-05-01",
+      "races": [
+        {
+          "id": "1-mile",
+          "name": "1 Mile"
+        }
+      ],
+      "volunteer": {
+        "url": "https://ardor.run/loyalty-vol/"
+      }
     }
   },
   "image": "/assets/images/events/loyalty-days.jpg",
