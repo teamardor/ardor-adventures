@@ -81,6 +81,7 @@
     (() => { const t = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
       document.querySelectorAll('[data-price-change]').forEach((p) => p.classList.toggle('is-later', t > p.dataset.priceChange)); })();
     </script>
+    {{#if y.registration.raceDayExtra}}{{#if event.is.beforeRace}}<p class="race-day-note">Online registration stays open until {{#if y.registration.closes}}{{timeOf y.registration.closes}} on race morning{{else}}race morning{{/if}}. Signing up at the venue on race day costs {{money y.registration.raceDayExtra}} more, so please register online, even from your phone that morning: it keeps the line short and the start on time.</p>{{/if}}{{/if}}
     <p class="text-center mt-4">
       {{#if event.hasPage.course-maps}}<a class="btn btn-outline-dark" href="{{event.url}}course-maps/">Course maps</a>{{/if}}
       {{#if event.hasPage.schedule}}<a class="btn btn-outline-dark" href="{{event.url}}schedule/">Race day schedule</a>{{/if}}

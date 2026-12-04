@@ -84,7 +84,7 @@
       "items": [
         {
           "q": "How much is it?",
-          "a": "5K $55, 10K $60 and Half Marathon $85 through December 15, 2026, then $60, $65 and $95."
+          "a": "Online: 5K $55, 10K $60 and Half Marathon $85 through December 15, 2026, then $60, $65 and $95 until 7:00 AM on race morning. Registering at the venue on race day costs $10 more ($70, $75 and $105). Please register online, even from your phone on race morning: it keeps the line short and the start on time."
         },
         {
           "q": "Can I get a refund?",
@@ -332,7 +332,9 @@
       "registration": {
         "provider": "runsignup",
         "url": "https://ardor.run/resolution-reg",
-        "priceIncrease": "2026-12-16",
+        "closes": "2027-01-02T07:00:00-08:00",
+        "raceDayExtra": 10,
+        "priceIncrease": "2026-12-15",
         "note": "Finisher medal included. Race shirts are an optional $15 add-on: guaranteed if you order by December 14, 2026, then while they last.",
         "shirtDeadline": "2026-12-14"
       },
@@ -459,7 +461,8 @@
             }
           },
           "start": "09:00",
-          "price": 85
+          "price": 85,
+          "priceLater": 95
         },
         {
           "id": "10k",
@@ -805,7 +808,7 @@
     },
     {
       "date": "2026-12-15",
-      "label": "Last day for current prices (all distances go up $5–10 on Dec 16)"
+      "label": "Last day for current prices (every distance goes up $5–10)"
     },
     {
       "date": "2026-12-21",

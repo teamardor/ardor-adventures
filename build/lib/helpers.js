@@ -60,6 +60,8 @@ function createHelpers({ assetUrl }) {
     month: (d) => fmt(d, { month: 'short' }),
     day: (d) => fmt(d, { day: 'numeric' }),
     time,
+    // "2027-01-02T07:00:00-08:00" -> "7:00 AM" (the clock time as written, no time-zone conversion)
+    timeOf: (iso) => { const m = /T(\d{2}):(\d{2})/.exec(iso || ''); if (!m) return ''; const h = +m[1]; return `${h % 12 || 12}:${m[2]} ${h < 12 ? 'AM' : 'PM'}`; },
     money: (n) => (n == null ? '' : `$${Number(n).toFixed(Number(n) % 1 ? 2 : 0)}`),
     join: (arr, sep = ', ') => (Array.isArray(arr) ? arr.join(sep) : ''),
     json: (v) => safe(JSON.stringify(v ?? null).replace(/</g, '\\u003c')),

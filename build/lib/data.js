@@ -228,7 +228,7 @@ function loadEvent(file, ctx) {
     ev.momentumLine = n >= MIN_SHOWN ? `${n.toLocaleString('en-US')} runners registered` : 'Registration is open';
     ev.momentumData = {
       src: liveList ? `/data/live/${ev.slug}/start-list.json` : null, count: n || null, min: MIN_SHOWN,
-      priceUp: ev.is.regOpen ? y.registration?.priceIncrease || null : null, shirt: ev.is.regOpen ? y.registration?.shirtDeadline || null : null,
+      priceUp: ev.is.regOpen && y.registration?.priceIncrease ? addDays(y.registration.priceIncrease, 1) : null, // priceIncrease = last day at the old price shirt: ev.is.regOpen ? y.registration?.shirtDeadline || null : null,
     };
   }
   // Live start list (RunSignup events): the page reads /data/live/<slug>/start-list.json, written every
@@ -238,7 +238,8 @@ function loadEvent(file, ctx) {
     slug: ev.slug, date: y.date || null, live: y.registration?.provider === 'runsignup' || !!y.registration?.liveStartList,
     races: (y.races || []).map((r) => ({ id: r.id, name: r.name, start: r.start || null })),
     regUrl: ev.is.regOpen ? y.registration.url : null,
-    priceIncrease: y.registration?.priceIncrease || null, shirtDeadline: y.registration?.shirtDeadline || null,
+    priceIncrease: y.registration?.priceIncrease ? addDays(y.registration.priceIncrease, 1) : null, // the day the price goes up
+    shirtDeadline: y.registration?.shirtDeadline || null,
     showRr: ev.is.raceWeek || ev.is.raceDay,
   };
   // After the race: a "thank you" landing page (src/partials/event-after-race.html) from the day after the race
@@ -291,7 +292,7 @@ function loadEvent(file, ctx) {
       return n.auto ? null : n;
     }).filter(Boolean);
   }
-  // Price tiers: once registration.priceIncrease has passed, the later price becomes the price
+  // Price tiers: registration.priceIncrease is the LAST day at the current price; from the next day the later price is the price
   if (y.registration?.priceIncrease && now > y.registration.priceIncrease) {
     for (const race of y.races || []) if (race.priceLater != null) { race.price = race.priceLater; delete race.priceLater; }
   }

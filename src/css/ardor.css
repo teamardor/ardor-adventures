@@ -1049,3 +1049,4 @@ a.after-card:hover, a.after-card:focus-visible { transform: translateY(-3px); bo
   .after-next { grid-template-columns: 1fr; text-align: left; }
   .after-next img { width: 100%; height: 160px; }
 }
+.race-day-note { max-width: 44rem; margin: 1.5rem auto 0; text-align: center; color: #3d4652; }
