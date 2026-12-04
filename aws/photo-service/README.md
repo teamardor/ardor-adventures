@@ -9,7 +9,8 @@
 | `Ardor-Identity-Propagator` / `-Worker` | `npm run photos -- ... --match-faces` / SQS | Tags photos with no bib by face, from photos of the same race with exactly one bib (read or hand-tagged); saved as `Source = face` with the match score |
 
 Upload path: `<event-slug>-<raceresultEventId>/<year>/<Location>/<file>.jpg`, e.g. `turkey-trot-420621/2026/Kids-Run/IMG_001.jpg`.
-Locations in use: `Pre-Race`, `Start-Line`, `On-Course`, `Finish-Line`, `Post-Race`, `Champs`, `Kids-Run`.
+Locations in use: `Pre-Race`, `Start-Line`, `On-Course`, `Finish-Line`, `Post-Race`, `Costume`, `Champs`, `Kids-Run`.
+File names: `<event>-<year>-<photographer>-<frame>.jpg`, e.g. `turkey-trot-2026-trishna-0145.jpg` (Turkey Trot 2026's On-Course photos kept their original `IMG_….JPG` names).
 
 ## Adding photos (`npm run photos`)
 Put the photos in one folder per spot (`Finish-Line`, `Kids-Run`, ...), **with no logo on them**, then:

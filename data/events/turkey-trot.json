@@ -448,6 +448,10 @@
             "label": "Post-race"
           },
           {
+            "id": "Costume",
+            "label": "Costumes"
+          },
+          {
             "id": "Champs",
             "label": "Champions"
           }
