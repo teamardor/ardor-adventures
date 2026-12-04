@@ -1119,3 +1119,20 @@ a.after-card:hover, a.after-card:focus-visible { transform: translateY(-3px); bo
   .race-cal__month { grid-template-columns: 1fr; gap: .75rem; }
   .race-cal__title { position: static; }
 }
+
+/* /about: timeline, coast cards, partner groups */
+.timeline { list-style: none; padding: 0; margin: 1.5rem 0 0; border-left: 3px solid var(--aa-gold); }
+.timeline li { position: relative; display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem; padding: 0 0 1.1rem 1.25rem; }
+.timeline li::before { content: ""; position: absolute; left: -9px; top: .35rem; width: 15px; height: 15px; border-radius: 50%; background: #fff; border: 3px solid var(--aa-navy); }
+.timeline__year { font: 700 1.3rem/1.2 "Oswald", sans-serif; color: var(--aa-navy); }
+.timeline li p { margin: .15rem 0 0; }
+.timeline li:last-child::before { background: var(--aa-gold); }
+.coast-card { margin: 0; height: 100%; border-radius: 1rem; overflow: hidden; background: #fff; box-shadow: 0 8px 22px rgba(0, 26, 51, .08); }
+.coast-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.coast-card figcaption { padding: 1.1rem 1.25rem 1.3rem; color: #3d4652; }
+.coast-card figcaption strong { display: block; font: 700 1.25rem "Oswald", sans-serif; color: var(--aa-navy); margin-bottom: .3rem; }
+.partner-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem 1.5rem; }
+.partner-groups h3 { font-size: 1rem; text-transform: uppercase; letter-spacing: .05em; color: var(--aa-muted); margin-bottom: .4rem; }
+.partner-groups ul { list-style: none; padding: 0; margin: 0; }
+.partner-groups li { padding: .3rem 0; border-bottom: 1px solid #e6ebf2; font-weight: 600; color: var(--aa-navy); }
+@media (max-width: 575.98px) { .timeline li { grid-template-columns: 3.6rem 1fr; } }

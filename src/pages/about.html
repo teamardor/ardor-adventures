@@ -18,21 +18,51 @@
 <section class="numbers">
   <div class="container">
     <ul class="numbers__list">
-      <li><strong>{{data.listed.length}}</strong><span>races a year</span></li>
-      <li><strong>1 mi to 48 hr</strong><span>distances and formats</span></li>
-      <li><strong>{{data.runnerSearch.years}}</strong><span>race years of results online</span></li>
+      <li><strong>Since {{data.home.since}}</strong><span>on the Oregon Coast</span></li>
+      <li><strong>{{data.home.racesPerYear}}</strong><span>races a year</span></li>
+      <li><strong>Every photo free</strong><span>search by bib or selfie</span></li>
     </ul>
+  </div>
+</section>
+
+{{#if data.site.about.timeline}}
+<section class="section">
+  <div class="container narrow">
+    <p class="eyebrow">How it started</p>
+    <h2 class="section-title">One turkey trot, then a few more</h2>
+    <ol class="timeline">
+      {{#each data.site.about.timeline}}<li><span class="timeline__year">{{year}}</span><p>{{md text}}</p></li>{{/each}}
+    </ol>
+  </div>
+</section>
+{{/if}}
+
+<section class="section section--tint">
+  <div class="container">
+    <p class="eyebrow text-center">Why here</p>
+    <h2 class="section-title text-center">The Oregon Coast is the course</h2>
+    <div class="row g-4">
+      <div class="col-md-4"><figure class="coast-card"><img src="/assets/images/about/bay-bridge.jpg" alt="Two runners on the bay path with the Yaquina Bay Bridge behind them" loading="lazy"><figcaption><strong>The Yaquina Bay Bridge</strong>Newport's landmark is on many of our courses: you'll run under it, beside it and along the bay below it.</figcaption></figure></div>
+      <div class="col-md-4"><figure class="coast-card"><img src="/assets/images/community/rogue-seals-1.jpg" alt="Plungers wading into the Pacific at Nye Beach" loading="lazy"><figcaption><strong>The beaches and the Pacific</strong>Finish lines on the sand, and a plunge into a 50-degree ocean for anyone brave enough.</figcaption></figure></div>
+      <div class="col-md-4"><figure class="coast-card"><img src="/assets/images/events/run-love-run.jpg" alt="Trail runners on a grassy path with the bay bridge in the distance" loading="lazy"><figcaption><strong>The trails</strong>From the Wilder trails above Yaquina Bay to the old-growth forest at Cape Perpetua.</figcaption></figure></div>
+    </div>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
-    <h2 class="section-title text-center">What we do</h2>
-    <div class="highlights-grid">
-      <div class="feature"><h3>Races for everyone</h3><p>Road, trail and endurance races, holiday runs and kids' runs, with walkers welcome at most events.</p><a class="fw-bold" href="/events/">See all events →</a></div>
-      <div class="feature"><h3>Giving back</h3><p>Our races raise money for local charities, and the groups who volunteer with us earn donations for their causes.</p><a class="fw-bold" href="/get-involved/support-us/">How we give back →</a></div>
-      <div class="feature"><h3>Year-round community</h3><p>Team Ardor runs together every week, and the Rogue Seals plunge into the Pacific every Sunday.</p><a class="fw-bold" href="/community/team-ardor/">Join Team Ardor →</a></div>
-      <div class="feature"><h3>Results and photos</h3><p>Results stay on our site for good, and race photos are searchable by bib number.</p><a class="fw-bold" href="/results/">Find your results →</a></div>
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-5">
+        <p class="eyebrow">Giving back</p>
+        <h2 class="section-title">Every race helps a neighbor</h2>
+        <p>Local schools, teams and nonprofits volunteer at our races, and we donate to their causes in return. Some races also support a cause of their own, like Food Share of Lincoln County at the Turkey Trot.</p>
+        <p>Want your group to volunteer and raise funds? <a href="/get-involved/volunteer/">Here's how it works</a>.</p>
+      </div>
+      <div class="col-lg-7">
+        <div class="partner-groups">
+          {{#each data.community.partners}}<div><h3>{{@key}}</h3><ul>{{#each this}}<li>{{this}}</li>{{/each}}</ul></div>{{/each}}
+        </div>
+      </div>
     </div>
   </div>
 </section>

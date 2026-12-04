@@ -201,7 +201,12 @@
     "version": "3.9.4"
   },
   "photoApi": "https://u6vbjhwx96.execute-api.us-west-2.amazonaws.com",
-  "photoStore": { "region": "us-west-2", "originals": "ardor-photos", "web": "ardor-photos-web", "webUrl": "https://ardor-photos-web.s3.us-west-2.amazonaws.com/" },
+  "photoStore": {
+    "region": "us-west-2",
+    "originals": "ardor-photos",
+    "web": "ardor-photos-web",
+    "webUrl": "https://ardor-photos-web.s3.us-west-2.amazonaws.com/"
+  },
   "contactApi": "https://u6vbjhwx96.execute-api.us-west-2.amazonaws.com/contact",
   "redirectPrefixes": [
     {
@@ -357,11 +362,61 @@
     "note": "Oregon State Parks Whale Watch Weeks (late December, late March). Confirm the dates each year on their site; the banner shows on these days (Pacific time) and switches itself off.",
     "url": "https://stateparks.oregon.gov/index.cfm?do=things-to-do.whale-watching",
     "weeks": [
-      { "from": "12-27", "to": "12-31", "text": "It's Whale Watch Week: gray whales are migrating south past Newport. Look offshore on your cool-down!" }
+      {
+        "from": "12-27",
+        "to": "12-31",
+        "text": "It's Whale Watch Week: gray whales are migrating south past Newport. Look offshore on your cool-down!"
+      }
     ]
   },
   "about": {
-    "note": "showTeam: the Meet the team block on /about (data/staff). Off until there's new team content.",
-    "showTeam": false
+    "note": "showTeam: the Meet the team block on /about (data/staff). Off until there's new team content. timeline: the How it started list on /about (markdown allowed).",
+    "showTeam": false,
+    "timeline": [
+      {
+        "year": "2012",
+        "text": "The first **Newport Turkey Trot**. Where it all started."
+      },
+      {
+        "year": "2014",
+        "text": "**Chakra Blast**, our color run."
+      },
+      {
+        "year": "2015",
+        "text": "The **Resolution Run** and its New Year's plunge, and **Perpetua Fat Ass** on the trails at Cape Perpetua."
+      },
+      {
+        "year": "2016",
+        "text": "The **Celebration Run** on the 4th of July, and the **Twisted Pine Run**."
+      },
+      {
+        "year": "2017",
+        "text": "**Run Love Run**."
+      },
+      {
+        "year": "2018",
+        "text": "**Dia de los Muertos**, our first 48-hour race."
+      },
+      {
+        "year": "2019",
+        "text": "The **Newport Shamrock Run**."
+      },
+      {
+        "year": "2023",
+        "text": "The **Newport Pride Run**."
+      },
+      {
+        "year": "2024",
+        "text": "The **Lincoln City Half** and the **Tufted Puffin** 24-hour."
+      },
+      {
+        "year": "2025",
+        "text": "The **Loyalty Days Run**."
+      },
+      {
+        "year": "2027",
+        "text": "Thirteen races, the new **Otter Plunge**, and Chakra Blast is back."
+      }
+    ]
   }
 }
