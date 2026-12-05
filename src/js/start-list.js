@@ -40,15 +40,14 @@
     var hasTeams = d.runners.some(function (r) { return r[5]; });
 
     // 1. momentum
-    var lead = d.lastYearSamePoint ? Math.round((d.total / d.lastYearSamePoint - 1) * 100) : null;
     var chips = [];
     if (cfg.date && t <= cfg.date) { var n = days(t, cfg.date); chips.push(n === 0 ? 'Race day!' : n + (n === 1 ? ' day' : ' days') + ' to go'); }
     if (cfg.regUrl && cfg.priceIncrease && t < cfg.priceIncrease) { var p = days(t, cfg.priceIncrease); chips.push('Price goes up ' + (p <= 1 ? 'tomorrow' : 'in ' + p + ' days') + ' (' + short(cfg.priceIncrease) + ')'); }
     if (cfg.regUrl && cfg.shirtDeadline && t <= cfg.shirtDeadline) chips.push('Shirt orders close ' + short(cfg.shirtDeadline));
     h.push('<div class="sl-hero"><div class="sl-hero__total"><span class="sl-hero__n">' + num(d.total) + '</span><span class="sl-hero__label">runners registered</span></div>' +
       '<div class="sl-hero__more">' +
-      (lead > 0 ? '<p class="sl-hero__lead"><strong>' + lead + '% ahead</strong> of this time last year (' + num(d.lastYearSamePoint) + ')</p>' : '') +
-      (d.last7Days ? '<p>' + num(d.last7Days) + ' signed up in the last 7 days</p>' : '') +
+      // same wording as the momentum line elsewhere: no comparison with last year on public pages
+      (d.last7Days >= 5 ? '<p class="sl-hero__lead"><strong>' + num(d.last7Days) + ' joined this week</strong></p>' : '') +
       (chips.length ? '<ul class="sl-chips">' + chips.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' : '') +
       (cfg.regUrl ? '<a class="btn btn-gold" href="' + esc(cfg.regUrl) + '" target="_blank" rel="noopener">Join them: register</a>' : '') +
       '</div></div>');
