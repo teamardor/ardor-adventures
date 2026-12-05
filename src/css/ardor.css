@@ -1154,3 +1154,20 @@ a.after-card:hover, a.after-card:focus-visible { transform: translateY(-3px); bo
 .sl-pickbar button { border: 1px solid #c9a24a; background: #fff; border-radius: 2rem; padding: .15rem .7rem; font-size: .85rem; }
 .sl-pickbar__clear { margin-left: auto; }
 #slFind { scroll-margin-top: 7rem; }
+/* "You're in" page (linked from the registration confirmation) */
+.yi-welcome__title { font-family: Oswald, 'Bahnschrift', sans-serif; text-transform: uppercase; color: var(--aa-navy); font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.1; margin-bottom: 1rem; }
+.yi-facts { display: grid; gap: .4rem; margin: 1.25rem 0; padding: 1rem 1.25rem; background: #f4f7fa; border-left: 4px solid #F8B400; border-radius: .4rem; }
+.yi-facts div { display: flex; gap: .75rem; }
+.yi-facts dt { min-width: 4.5rem; font-weight: 700; color: var(--aa-navy); }
+.yi-facts dd { margin: 0; }
+.yi-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.25rem 0 .75rem; }
+.yi-note { color: #4b5b6b; }
+.yi-dates { list-style: none; padding: 0; margin: 0; }
+.yi-dates li { display: flex; gap: 1rem; align-items: baseline; padding: .6rem 0; border-bottom: 1px solid #dfe5ee; }
+.yi-dates time { min-width: 4.5rem; font-family: Oswald, 'Bahnschrift', sans-serif; text-transform: uppercase; color: var(--aa-navy); font-size: 1.1rem; }
+.yi-dates__race time, .yi-dates__race strong { color: #b07d00; }
+.yi-links { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: .5rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+.yi-links a { display: block; height: 100%; padding: .8rem 1rem; background: #fff; border: 1px solid #dfe5ee; border-radius: .5rem; text-decoration: none; color: inherit; }
+.yi-links a:hover { border-color: var(--aa-navy); }
+.yi-links strong { display: block; color: var(--aa-navy); }
+.yi-links span { font-size: .9rem; color: #4b5b6b; }

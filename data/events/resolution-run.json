@@ -853,5 +853,18 @@
   "hidePages": [
     "schedule",
     "sponsors"
-  ]
+  ],
+  "youreIn": {
+    "intro": "Welcome to the 13th Newport Resolution Run & Plunge. Everything you need between now and the finish line (and the water) is on this page, so bookmark it.",
+    "extras": [
+      {
+        "title": "The Otter Plunge, 11:30 AM",
+        "text": "New for 2027: one big group plunge, runners and non-runners together. Bring the family and your bravest friends. Plunge-only sign-up opens soon."
+      },
+      {
+        "title": "Bring your crew",
+        "text": "Running with friends? Join or start a team in your RunSignup registration, then share your team's link from the start list. The more the merrier on the start line (and in the water)."
+      }
+    ]
+  }
 }

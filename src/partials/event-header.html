@@ -14,7 +14,7 @@
     {{else}}
       {{#if y.date}}<p class="event-hero__meta"><span>{{date y.date}}</span></p>{{/if}}
     {{/if}}{{/if}}
-    {{#if ry}}{{#if event.is.beforeRace}}{{> event-cta}}{{/if}}{{else}}{{> event-cta}}{{/if}}
+    {{#unless current.noCta}}{{#if ry}}{{#if event.is.beforeRace}}{{> event-cta}}{{/if}}{{else}}{{> event-cta}}{{/if}}{{/unless}}
   </div>
 </header>
 {{> event-subnav}}

@@ -1,0 +1,91 @@
+<!-- {"noindex": true, "scripts": ["/assets/js/youre-in.js"]} -->
+{{> event-header}}
+
+{{#if event.is.beforeRace}}
+<section class="section">
+  <div class="container narrow">
+    <div class="yi-welcome">
+      <p class="eyebrow">{{#if y.edition}}{{y.edition}} · {{/if}}{{event.name}}</p>
+      <h2 class="yi-welcome__title">See you {{date y.date}}!</h2>
+      {{#if event.youreIn.intro}}<p class="lead-copy">{{md event.youreIn.intro}}</p>{{else}}<p class="lead-copy">Thanks for signing up. Everything you need between now and race morning is on this page: bookmark it, and keep your confirmation email handy.</p>{{/if}}
+      <dl class="yi-facts">
+        <div><dt>When</dt><dd>{{date y.date}}{{#if event.glance.firstStart}}, first start {{time event.glance.firstStart}}{{/if}}</dd></div>
+        {{#if event.finishPlan.venues}}<div><dt>Where</dt><dd>{{#with event.finishPlan.venues}}<a href="{{A.mapUrl}}" target="_blank" rel="noopener">{{A.name}}</a> <small>(Plan A, most years)</small>{{/with}}</dd></div>{{else}}{{#if event.location.name}}<div><dt>Where</dt><dd>{{#if event.location.mapUrl}}<a href="{{event.location.mapUrl}}" target="_blank" rel="noopener">{{event.location.name}}</a>{{else}}{{event.location.name}}{{/if}}</dd></div>{{/if}}{{/if}}
+        {{#if y.races}}<div><dt>Starts</dt><dd>{{#each y.races}}{{name}}{{#if start}} {{time start}}{{/if}}{{#unless @last}} · {{/unless}}{{/each}}</dd></div>{{/if}}
+      </dl>
+      <div class="yi-actions">
+        {{#if event.calendar}}<a class="btn btn-gold" href="{{event.calendar.google}}" target="_blank" rel="noopener">Add to Google Calendar</a>
+        <button type="button" class="btn btn-outline-dark" data-ics data-from="{{event.calendar.from}}" data-to="{{event.calendar.to}}" data-title="{{event.calendar.title}}" data-where="{{event.calendar.where}}" data-details="{{event.calendar.details}}" data-file="{{event.slug}}.ics">Apple / Outlook calendar</button>{{/if}}
+        <button type="button" class="btn btn-outline-dark" data-yi-share data-name="{{event.name}}" data-date="{{date y.date}}" data-url="https://ardoradventures.com{{event.url}}">Tell your friends</button>
+      </div>
+      {{#if event.hasPage.start-list}}<p class="yi-note">Your name shows up on the <a href="{{event.url}}start-list/">start list</a> within about 5 minutes. Running with friends? Tap your team there and send everyone your team's link.</p>{{/if}}
+    </div>
+  </div>
+</section>
+
+{{#if event.keyDatesUpcoming}}
+<section class="section section--tint">
+  <div class="container narrow">
+    <h2 class="section-title">Dates to know</h2>
+    <ol class="yi-dates">
+      {{#each event.keyDatesUpcoming}}<li><time datetime="{{date}}">{{monthDay date}}</time><span>{{label}}</span></li>{{/each}}
+      <li class="yi-dates__race"><time datetime="{{y.date}}">{{monthDay y.date}}</time><span><strong>Race day!</strong></span></li>
+    </ol>
+  </div>
+</section>
+{{/if}}
+
+{{#if event.finishPlan}}
+<section class="section">
+  <div class="container narrow">
+    <h2 class="section-title">Plan A or Plan B?</h2>
+    <p><strong>Plan A{{#if event.finishPlan.labels.A}}: {{event.finishPlan.labels.A}}{{/if}}.</strong> {{md event.finishPlan.textA}}</p>
+    <p><strong>Plan B{{#if event.finishPlan.labels.B}}: {{event.finishPlan.labels.B}}{{/if}}.</strong> {{md event.finishPlan.textB}}</p>
+    <p><strong>We announce the plan {{event.finishPlan.announce}}</strong>, by email and on the <a href="{{event.url}}">race page</a>. {{md event.finishPlan.same}}</p>
+    {{#if event.hasPage.course-maps}}<p><a class="btn btn-outline-dark btn-sm" href="{{event.url}}course-maps/">See both plans on the course maps</a></p>{{/if}}
+  </div>
+</section>
+{{/if}}
+
+{{#if event.checklist}}
+<section class="section section--tint">
+  <div class="container narrow">
+    <h2 class="section-title">{{#if event.checklist.title}}{{event.checklist.title}}{{else}}Plan your race morning{{/if}}</h2>
+    <ul class="ticks ticks--boxes">{{#each event.checklist.items}}<li>{{md this}}</li>{{/each}}</ul>
+  </div>
+</section>
+{{/if}}
+
+{{#if event.youreIn.extras}}
+<section class="section">
+  <div class="container">
+    <div class="row g-4 justify-content-center">
+      {{#each event.youreIn.extras}}<div class="col-md-6 col-lg-5"><div class="feature h-100"><h3 class="h5">{{title}}</h3><p class="mb-0">{{md text}}</p></div></div>{{/each}}
+    </div>
+  </div>
+</section>
+{{/if}}
+
+<section class="section section--tint">
+  <div class="container narrow">
+    <h2 class="section-title">Everything else</h2>
+    <ul class="yi-links">
+      {{#if event.hasPage.course-maps}}<li><a href="{{event.url}}course-maps/"><strong>Course maps</strong><span>Every distance, Plan A and Plan B, with GPX downloads</span></a></li>{{/if}}
+      {{#if event.hasPage.faq}}<li><a href="{{event.url}}faq/"><strong>FAQ</strong><span>Parking, drop bags, dogs, strollers, refunds and transfers</span></a></li>{{/if}}
+      {{#if event.hasPage.start-list}}<li><a href="{{event.url}}start-list/"><strong>Start list</strong><span>Who's running, where they're from, and the teams</span></a></li>{{/if}}
+      {{#if event.hasPage.schedule}}<li><a href="{{event.url}}schedule/"><strong>Schedule</strong><span>Race-day times from pickup to awards</span></a></li>{{/if}}
+      {{#if event.hasPage.results}}<li><a href="{{event.url}}results/"><strong>Past results</strong><span>See how last year's runners did</span></a></li>{{/if}}
+      {{#if event.hasPage.photos}}<li><a href="{{event.url}}photos/"><strong>Photos</strong><span>Free to download, usually within 48 hours of the race</span></a></li>{{/if}}
+      {{#if event.hasPage.volunteer}}<li><a href="{{event.url}}volunteer/"><strong>Volunteer</strong><span>Know someone who'd rather cheer? We'd love their help</span></a></li>{{/if}}
+    </ul>
+    <p class="yi-note">Questions? <a href="/contact/?event={{event.slug}}">Send us a note</a> and a real person in Newport will answer.</p>
+  </div>
+</section>
+{{else}}
+<section class="section">
+  <div class="container narrow">
+    <h2 class="section-title">This one's in the books</h2>
+    <p class="lead-copy">Thanks for running with us.{{#if event.hasPage.results}} <a href="{{event.url}}results/">See the results</a>{{/if}}{{#if event.hasPage.photos}} and <a href="{{event.url}}photos/">find your photos</a>{{/if}}, or <a href="{{event.url}}">see what's next</a>.</p>
+  </div>
+</section>
+{{/if}}

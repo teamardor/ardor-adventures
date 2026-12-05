@@ -31,6 +31,8 @@ const PAGE_TYPES = [
   { id: 'volunteer',   label: 'Volunteer',   path: 'volunteer/',   has: (e, y) => !e.retired && !!(e.volunteer || y.volunteer?.url) },
   { id: 'our-cause',   label: 'Our Cause',   path: 'our-cause/',   has: (e) => !!e.cause?.about },
   { id: 'sponsors',    label: 'Sponsors',    path: 'sponsors/',    has: (e, y) => !!y.sponsors?.length },
+  // For registered runners, not in the event menu: linked from the registration confirmation email
+  { id: 'youre-in',    label: "You're In",   path: 'youre-in/',    has: (e, y) => !!y.registration?.url && !!y.date, inNav: false, noCta: true },
   // Staff tool, not in the event menu: offline sign-out/sign-in kiosk for untimed group runs
   { id: 'check-in',    label: 'Check-In',    path: 'check-in/',    has: (e) => !!e.checkIn, inNav: false },
 ];
@@ -218,6 +220,19 @@ function loadEvent(file, ctx) {
   // Overview extras: upcoming key dates (past ones drop off), registration momentum, schedule folded in
   ev.keyDatesUpcoming = (ev.keyDates || []).filter((k) => k.date >= now && (!y.date || k.date <= y.date));
   if (!ev.keyDatesUpcoming.length || !ev.is.beforeRace) ev.keyDatesUpcoming = null;
+  // "You're in" page (linked from the registration confirmation): add-to-calendar from the race starts,
+  // running from 90 minutes before the first start to 3 hours after the last
+  const calStarts = (y.races || []).map((r) => r.start).filter(Boolean).sort();
+  if (y.date && calStarts.length) {
+    const utc = (iso, addMin) => new Date(Date.parse(iso) + addMin * 60000).toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+    const from = utc(pacificISO(y.date, calStarts[0]), -90), to = utc(pacificISO(y.date, calStarts[calStarts.length - 1]), 180);
+    const where = [ev.location?.name, ev.location?.address || ev.location?.city].filter(Boolean).join(', ');
+    const details = `${y.races.map((r) => r.name).join(', ')}. Everything you need: https://ardoradventures.com${ev.url}youre-in/`;
+    ev.calendar = {
+      from, to, title: ev.name, where, details,
+      google: `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(ev.name)}&dates=${from}/${to}&location=${encodeURIComponent(where)}&details=${encodeURIComponent(details)}`,
+    };
+  }
   // Registration momentum: "155 runners registered · price goes up in 3 days" (or "· 23 joined this week").
   // The build writes the count it knows; site.js (ArdorMomentum) fills in the live count and the second half.
   // Below 25 runners the count is left out ("Registration is open").
