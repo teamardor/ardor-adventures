@@ -953,6 +953,12 @@ img { max-width: 100%; height: auto; }
 .sl-filter button.active { background: var(--aa-navy); border-color: var(--aa-navy); color: #fff; }
 .sl-table td, .sl-table th { vertical-align: middle; }
 .sl-tag { display: inline-block; color: #fff; border-radius: .35rem; padding: .05rem .5rem; font-size: .8rem; font-weight: 600; white-space: nowrap; }
+.sl-back { display: inline-block; background: #fff4d6; color: #6b4a00; border: 1px solid #F8B400; border-radius: 1rem; padding: 0 .45rem; font-size: .72rem; font-weight: 600; white-space: nowrap; vertical-align: .1em; }
+.sl-hero__btns { display: flex; flex-wrap: wrap; gap: .5rem; }
+.sl-share-row { border: 0; background: none; color: #6c7a89; font-size: .75rem; padding: 0 .25rem; opacity: 0; transition: opacity .15s; }
+tr:hover .sl-share-row, .sl-share-row:focus-visible { opacity: 1; }
+@media (hover: none) { .sl-share-row { opacity: .8; } }
+.sl-share-row:hover { color: #003366; text-decoration: underline; }
 .sl-updated { color: var(--aa-muted); font-size: .9rem; margin-top: 1rem; }
 @media (max-width: 575.98px) {
   .sl-hero { grid-template-columns: 1fr; text-align: center; padding: 1.25rem; }

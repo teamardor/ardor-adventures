@@ -23,6 +23,7 @@
     return p.year + '-' + p.month + '-' + p.day;
   };
   var days = function (from, to) { return Math.round((Date.parse(to + 'T00:00:00Z') - Date.parse(from + 'T00:00:00Z')) / 864e5); };
+  var longDate = function (d) { return ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][+d.slice(5, 7) - 1] + ' ' + +d.slice(8, 10); };
   var short = function (d) { return MONTHS[+d.slice(5, 7) - 1] + ' ' + +d.slice(8, 10); };
   var ago = function (iso) {
     var m = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60000));
@@ -33,11 +34,17 @@
       Math.max(2, pct(n, max)) + '%;background:' + color + '"></span></div><div class="sl-bar__n">' + num(n) + (note ? ' <small>' + esc(note) + '</small>' : '') + '</div></div>';
   };
 
-  function render(d) {
+  // last year's finishers, by name (accents, punctuation and case ignored). Runners under 18 show a last initial only,
+  // so they never match. A registration isn't a finish: this uses the results, not last year's sign-ups.
+  var norm = function (s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z ]/g, '').replace(/\s+/g, ' ').trim(); };
+
+  function render(d, finished) {
     var races = d.races.map(function (r) { return { id: r.id, name: r.name, count: r.count, color: COLORS[r.id] || '#003366' }; });
     var raceMax = Math.max.apply(null, races.map(function (r) { return r.count; }).concat(1));
     var t = today(), h = [];
     var hasTeams = d.runners.some(function (r) { return r[5]; });
+    var isBack = function (r) { return finished && !/\.$/.test(r[1]) && finished.has(norm(r[0] + ' ' + r[1])); };
+    var backCount = finished ? d.runners.filter(isBack).length : 0;
 
     // 1. momentum
     var chips = [];
@@ -48,8 +55,10 @@
       '<div class="sl-hero__more">' +
       // same wording as the momentum line elsewhere: no comparison with last year on public pages
       (d.last7Days >= 5 ? '<p class="sl-hero__lead"><strong>' + num(d.last7Days) + ' joined this week</strong></p>' : '') +
+      (backCount >= 5 ? '<p>' + num(backCount) + ' finished it in ' + esc(cfg.lastResults.year) + ' and are back again 👋</p>' : '') +
       (chips.length ? '<ul class="sl-chips">' + chips.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' : '') +
-      (cfg.regUrl ? '<a class="btn btn-gold" href="' + esc(cfg.regUrl) + '" target="_blank" rel="noopener">Join them: register</a>' : '') +
+      '<div class="sl-hero__btns">' + (cfg.regUrl ? '<a class="btn btn-gold" href="' + esc(cfg.regUrl) + '" target="_blank" rel="noopener">Join them: register</a>' : '') +
+      '<button type="button" class="btn btn-outline-light sl-share" data-share="">Share</button></div>' +
       '</div></div>');
 
     // 2. races
@@ -109,11 +118,24 @@
       var shown = all || words.length ? hits : hits.slice(0, PAGE);
       rowsEl.innerHTML = shown.map(function (r) {
         var rc = races[r[4]] || {};
-        return '<tr><td>' + esc(r[0] + ' ' + r[1]) + '</td><td>' + esc([r[2], r[3]].filter(Boolean).join(', ')) + '</td><td><span class="sl-tag" style="background:' + (rc.color || '#003366') + '">' + esc(rc.name || '') + '</span></td>' + (hasTeams ? '<td>' + esc(r[5]) + '</td>' : '') + '</tr>';
+        var back = isBack(r);
+        return '<tr><td>' + esc(r[0] + ' ' + r[1]) + (back ? ' <span class="sl-back" title="Finished it in ' + esc(cfg.lastResults.year) + '">Back again</span>' : '') +
+          ' <button type="button" class="sl-share-row" data-share="' + esc(r[0]) + '" aria-label="Share: ' + esc(r[0] + ' ' + r[1]) + ' is running">Share</button></td><td>' + esc([r[2], r[3]].filter(Boolean).join(', ')) + '</td><td><span class="sl-tag" style="background:' + (rc.color || '#003366') + '">' + esc(rc.name || '') + '</span></td>' + (hasTeams ? '<td>' + esc(r[5]) + '</td>' : '') + '</tr>';
       }).join('') || '<tr><td colspan="' + (hasTeams ? 4 : 3) + '" class="sl-empty">Nothing in this tide pool yet. ' + (cfg.regUrl ? '<a href="' + esc(cfg.regUrl) + '" target="_blank" rel="noopener">Register</a> and it could be you.' : '') + '</td></tr>';
       countEl.textContent = hits.length === d.runners.length ? 'Showing ' + shown.length + ' of ' + num(hits.length) + ' runners' : num(hits.length) + ' match';
       more.hidden = shown.length >= hits.length;
     }
+    // Share: the phone's share sheet (text, Facebook, Instagram...), or copy the link where that isn't available
+    app.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-share]');
+      if (!b) return;
+      var who = b.getAttribute('data-share'), url = location.origin + location.pathname;
+      var text = (who ? who + ' is running ' : "I'm running ") + 'the ' + (cfg.name || 'race') + (cfg.date ? ' on ' + longDate(cfg.date) : '') + '! ' + num(d.total) + ' runners and counting.';
+      if (navigator.share) { navigator.share({ title: cfg.name, text: text, url: url }).catch(function () {}); return; }
+      (navigator.clipboard ? navigator.clipboard.writeText(text + ' ' + url) : Promise.reject()).then(function () {
+        var old = b.textContent; b.textContent = 'Link copied'; setTimeout(function () { b.textContent = old; }, 1800);
+      }).catch(function () { window.prompt('Copy this link:', url); });
+    });
     q.addEventListener('input', draw);
     more.addEventListener('click', function () { all = true; draw(); });
     app.querySelectorAll('.sl-filter button').forEach(function (b) {
@@ -126,8 +148,13 @@
     draw();
   }
 
-  fetch(app.getAttribute('data-src'), { cache: 'no-cache' })
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (d) { if (d && d.total) render(d); })
+  var lastYear = cfg.lastResults ? fetch(cfg.lastResults.url).then(function (r) { return r.ok ? r.json() : null; }).then(function (a) {
+    if (!a || !a.races) return null;
+    var set = new Set();
+    a.races.forEach(function (race) { (race.results || []).forEach(function (x) { if (x.name) set.add(norm(x.name)); }); });
+    return set;
+  }).catch(function () { return null; }) : Promise.resolve(null);
+  Promise.all([fetch(app.getAttribute('data-src'), { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }), lastYear])
+    .then(function (res) { if (res[0] && res[0].total) render(res[0], res[1]); })
     .catch(function () { /* no live data yet: the RACE|RESULT list stays */ });
 })();

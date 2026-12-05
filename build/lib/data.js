@@ -241,6 +241,9 @@ function loadEvent(file, ctx) {
     priceIncrease: y.registration?.priceIncrease ? addDays(y.registration.priceIncrease, 1) : null, // the day the price goes up
     shirtDeadline: y.registration?.shirtDeadline || null,
     showRr: ev.is.raceWeek || ev.is.raceDay,
+    // last year's finishers (saved results archive): the page tags runners who finished it ("Back again")
+    lastResults: (() => { const r = ev.resultYears.find((x) => x.archive && x.year < ev.currentYear); return r ? { url: r.archive, year: r.year } : null; })(),
+    name: ev.name,
   };
   // After the race: a "thank you" landing page (src/partials/event-after-race.html) from the day after the race
   // until next year's registration opens, when the event's data file has an "afterRace" block.
