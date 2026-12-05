@@ -38,6 +38,11 @@
   // so they never match. A registration isn't a finish: this uses the results, not last year's sign-ups.
   var norm = function (s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z ]/g, '').replace(/\s+/g, ' ').trim(); };
 
+  // a team or hometown row that filters the runner list
+  var pickBtn = function (kind, value, n) {
+    return '<button type="button" class="sl-pick" data-pick="' + kind + '" data-v="' + esc(value) + '"><span>' + esc(value) + '</span><b>' + num(n) + '</b></button>';
+  };
+
   function render(d, finished) {
     var races = d.races.map(function (r) { return { id: r.id, name: r.name, count: r.count, color: COLORS[r.id] || '#003366' }; });
     var raceMax = Math.max.apply(null, races.map(function (r) { return r.count; }).concat(1));
@@ -70,7 +75,7 @@
       (d.stateCount > 1 ? 'Runners from <strong>' + d.stateCount + ' states</strong>' : 'Runners from all over Oregon') +
       (d.countryCount > 1 ? ' and <strong>' + d.countryCount + ' countries</strong>' : '') + '</p>';
     if (d.farthest && d.farthest.length) from += '<p>Coming the farthest: <strong>' + d.farthest.map(esc).join('</strong> and <strong>') + '</strong></p>';
-    from += '<ol class="sl-top">' + d.cities.map(function (c) { return '<li><span>' + esc(c[0]) + ', ' + esc(c[1]) + '</span><b>' + num(c[2]) + '</b></li>'; }).join('') + '</ol>';
+    from += '<ol class="sl-top">' + d.cities.map(function (c) { return '<li>' + pickBtn('city', c[0] + ', ' + c[1], c[2]) + '</li>'; }).join('') + '</ol>';
     if (d.locals) from += '<p class="sl-note">' + num(d.locals) + ' from right here in Lincoln County</p>';
     if (d.states.length > 1) from += '<p class="sl-states">' + d.states.map(function (s) { return '<span title="' + esc(s[1]) + '">' + esc(s[0]) + ' ' + num(s[2]) + '</span>'; }).join('') + '</p>';
     h.push(from + '</section>');
@@ -86,18 +91,19 @@
 
     // 5. teams
     if (d.teams.length) {
-      h.push('<section class="sl-card"><h2>Teams</h2><ol class="sl-top sl-top--teams">' + d.teams.slice(0, 8).map(function (x) {
-        return '<li><span>' + esc(x[0]) + '</span><b>' + num(x[1]) + '</b></li>'; }).join('') + '</ol>' +
+      h.push('<section class="sl-card"><h2>Teams</h2><p class="sl-note mb-1">Tap a team to see who’s on it.</p><ol class="sl-top sl-top--teams">' + d.teams.map(function (x, i) {
+        return '<li' + (i >= 8 ? ' hidden' : '') + '>' + pickBtn('team', x[0], x[1]) + '</li>'; }).join('') + '</ol>' +
+        (d.teams.length > 8 ? '<button type="button" class="sl-more-teams">and ' + (d.teams.length - 8) + ' more</button>' : '') +
         (cfg.regUrl ? '<p class="sl-note">Bring your crew: start or join a team when you <a href="' + esc(cfg.regUrl) + '" target="_blank" rel="noopener">register</a>.</p>' : '') + '</section>');
     }
     h.push('</div>');
 
     // 6. find a runner
-    h.push('<section class="sl-find"><h2>Find a runner</h2><div class="sl-find__bar">' +
+    h.push('<section class="sl-find" id="slFind"><h2>Find a runner</h2><div class="sl-find__bar">' +
       '<input type="search" class="form-control" id="slQ" placeholder="Search by name, town or team" aria-label="Search the start list">' +
       '<div class="sl-filter" role="group" aria-label="Distance"><button type="button" class="active" data-r="">All</button>' +
       races.map(function (r, i) { return '<button type="button" data-r="' + i + '">' + esc(r.name) + '</button>'; }).join('') + '</div></div>' +
-      '<div class="table-responsive"><table class="table sl-table"><thead><tr><th>Name</th><th>Hometown</th><th>' + (cfg.untimed ? 'Planning' : 'Race') + '</th>' + (hasTeams ? '<th>Team</th>' : '') + '</tr></thead><tbody id="slRows"></tbody></table></div>' +
+      '<div id="slPick" class="sl-pickbar" hidden></div><div class="table-responsive"><table class="table sl-table"><thead><tr><th>Name</th><th>Hometown</th><th>' + (cfg.untimed ? 'Planning' : 'Race') + '</th>' + (hasTeams ? '<th>Team</th>' : '') + '</tr></thead><tbody id="slRows"></tbody></table></div>' +
       '<p id="slCount" class="sl-note"></p><button type="button" class="btn btn-outline-secondary btn-sm" id="slMore" hidden>Show all</button></section>');
 
     h.push('<p class="sl-updated"><span class="live-dot" aria-hidden="true"></span>Updated ' + esc(ago(d.generated)) + ' from registration. ' + (d.source === 'raceresult' ? 'New sign-ups are added a few times a week.' : 'New sign-ups show up within about 5 minutes.') + '</p>');
@@ -107,26 +113,65 @@
 
     // list: search + distance filter
     var q = document.getElementById('slQ'), rowsEl = document.getElementById('slRows'), countEl = document.getElementById('slCount'), more = document.getElementById('slMore');
-    var race = '', all = false;
+    var race = '', all = false, pick = null, pickEl = document.getElementById('slPick');
+    var matchPick = function (r) { return !pick || (pick.kind === 'team' ? r[5] === pick.v : [r[2], r[3]].filter(Boolean).join(', ') === pick.v); };
+    function setPick(kind, v, scroll) {
+      pick = kind ? { kind: kind, v: v } : null;
+      app.querySelectorAll('.sl-pick').forEach(function (b) { b.classList.toggle('active', !!pick && b.getAttribute('data-pick') === pick.kind && b.getAttribute('data-v') === pick.v); });
+      if (pick) {
+        var n = d.runners.filter(matchPick).length;
+        pickEl.innerHTML = '<strong>' + esc(pick.v) + '</strong> · ' + num(n) + (n === 1 ? ' runner' : ' runners') +
+          (pick.kind === 'team' ? ' <button type="button" class="sl-pickbar__share" data-share-team="' + esc(pick.v) + '">Share this team</button>' : '') +
+          ' <button type="button" class="sl-pickbar__clear" aria-label="Show everyone">Show everyone ×</button>';
+      }
+      pickEl.hidden = !pick;
+      // a team captain can send the link straight to the team: ?team=...
+      var qs = pick ? '?' + pick.kind + '=' + encodeURIComponent(pick.v) : '';
+      history.replaceState(null, '', location.pathname + qs + (pick ? '#slFind' : ''));
+      draw();
+      if (scroll) document.getElementById('slFind').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
     function draw() {
       var words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
       var hits = d.runners.filter(function (r) {
         if (race !== '' && String(r[4]) !== race) return false;
+        if (!matchPick(r)) return false;
         var hay = (r[0] + ' ' + r[1] + ' ' + r[2] + ' ' + r[3] + ' ' + r[5]).toLowerCase();
         return words.every(function (w) { return hay.indexOf(w) >= 0; });
       });
-      var shown = all || words.length ? hits : hits.slice(0, PAGE);
+      var shown = all || words.length || pick ? hits : hits.slice(0, PAGE);
       rowsEl.innerHTML = shown.map(function (r) {
         var rc = races[r[4]] || {};
         var back = isBack(r);
         return '<tr><td>' + esc(r[0] + ' ' + r[1]) + (back ? ' <span class="sl-back" title="Finished it in ' + esc(cfg.lastResults.year) + '">Back again</span>' : '') +
-          ' <button type="button" class="sl-share-row" data-share="' + esc(r[0]) + '" aria-label="Share: ' + esc(r[0] + ' ' + r[1]) + ' is running">Share</button></td><td>' + esc([r[2], r[3]].filter(Boolean).join(', ')) + '</td><td><span class="sl-tag" style="background:' + (rc.color || '#003366') + '">' + esc(rc.name || '') + '</span></td>' + (hasTeams ? '<td>' + esc(r[5]) + '</td>' : '') + '</tr>';
+          ' <button type="button" class="sl-share-row" data-share="' + esc(r[0]) + '" aria-label="Share: ' + esc(r[0] + ' ' + r[1]) + ' is running">Share</button></td><td>' + esc([r[2], r[3]].filter(Boolean).join(', ')) + '</td><td><span class="sl-tag" style="background:' + (rc.color || '#003366') + '">' + esc(rc.name || '') + '</span></td>' + (hasTeams ? '<td>' + (r[5] ? '<button type="button" class="sl-teamlink" data-pick="team" data-v="' + esc(r[5]) + '">' + esc(r[5]) + '</button>' : '') + '</td>' : '') + '</tr>';
       }).join('') || '<tr><td colspan="' + (hasTeams ? 4 : 3) + '" class="sl-empty">Nothing in this tide pool yet. ' + (cfg.regUrl ? '<a href="' + esc(cfg.regUrl) + '" target="_blank" rel="noopener">Register</a> and it could be you.' : '') + '</td></tr>';
-      countEl.textContent = hits.length === d.runners.length ? 'Showing ' + shown.length + ' of ' + num(hits.length) + ' runners' : num(hits.length) + ' match';
+      countEl.textContent = pick && !words.length && race === '' ? '' : hits.length === d.runners.length ? 'Showing ' + shown.length + ' of ' + num(hits.length) + ' runners' : num(hits.length) + ' match';
       more.hidden = shown.length >= hits.length;
     }
     // Share: the phone's share sheet (text, Facebook, Instagram...), or copy the link where that isn't available
     app.addEventListener('click', function (e) {
+      var pb = e.target.closest('[data-pick]');
+      if (pb) {
+        var same = pick && pick.kind === pb.getAttribute('data-pick') && pick.v === pb.getAttribute('data-v');
+        setPick(same ? null : pb.getAttribute('data-pick'), pb.getAttribute('data-v'), !same && !pb.classList.contains('sl-teamlink'));
+        return;
+      }
+      if (e.target.closest('.sl-pickbar__clear')) { setPick(null); return; }
+      if (e.target.closest('.sl-more-teams')) {
+        app.querySelectorAll('.sl-top--teams li[hidden]').forEach(function (li) { li.hidden = false; });
+        e.target.closest('.sl-more-teams').remove(); return;
+      }
+      var tb = e.target.closest('[data-share-team]');
+      if (tb) {
+        var team = tb.getAttribute('data-share-team'), turl = location.origin + location.pathname + '?team=' + encodeURIComponent(team);
+        var ttext = team + (cfg.untimed ? ' is coming to the ' : ' is running the ') + (cfg.name || 'race') + (cfg.date ? ' on ' + longDate(cfg.date) : '') + '! Join us.';
+        if (navigator.share) { navigator.share({ title: team, text: ttext, url: turl }).catch(function () {}); return; }
+        (navigator.clipboard ? navigator.clipboard.writeText(ttext + ' ' + turl) : Promise.reject()).then(function () {
+          tb.textContent = 'Link copied'; setTimeout(function () { tb.textContent = 'Share this team'; }, 1800);
+        }).catch(function () { window.prompt('Copy this link:', turl); });
+        return;
+      }
       var b = e.target.closest('[data-share]');
       if (!b) return;
       var who = b.getAttribute('data-share'), url = location.origin + location.pathname;
@@ -145,7 +190,9 @@
         draw();
       });
     });
-    draw();
+    var params = new URLSearchParams(location.search), want = params.get('team') ? ['team', params.get('team')] : params.get('city') ? ['city', params.get('city')] : null;
+    if (want && d.runners.some(function (r) { return want[0] === 'team' ? r[5] === want[1] : [r[2], r[3]].filter(Boolean).join(', ') === want[1]; })) setPick(want[0], want[1], true);
+    else draw();
   }
 
   var lastYear = cfg.lastResults ? fetch(cfg.lastResults.url).then(function (r) { return r.ok ? r.json() : null; }).then(function (a) {

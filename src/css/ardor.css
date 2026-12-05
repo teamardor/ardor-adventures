@@ -1142,3 +1142,15 @@ a.after-card:hover, a.after-card:focus-visible { transform: translateY(-3px); bo
 .partner-groups ul { list-style: none; padding: 0; margin: 0; }
 .partner-groups li { padding: .3rem 0; border-bottom: 1px solid #e6ebf2; font-weight: 600; color: var(--aa-navy); }
 @media (max-width: 575.98px) { .timeline li { grid-template-columns: 3.6rem 1fr; } }
+/* start list: tap a team or hometown to filter the runner list */
+.sl-pick { display: flex; justify-content: space-between; width: 100%; border: 0; background: none; padding: 0; color: inherit; text-align: left; cursor: pointer; }
+.sl-pick span { text-decoration: underline; text-decoration-color: #c9d1dc; text-underline-offset: .2em; }
+.sl-pick:hover span, .sl-pick.active span { text-decoration-color: currentColor; color: var(--aa-navy); }
+.sl-pick.active { font-weight: 700; }
+.sl-more-teams { border: 0; background: none; padding: .35rem 0 0; color: var(--aa-navy); font-size: .9rem; text-decoration: underline; }
+.sl-teamlink { border: 0; background: none; padding: 0; color: inherit; text-align: left; text-decoration: underline; text-decoration-color: #c9d1dc; text-underline-offset: .2em; }
+.sl-teamlink:hover { color: var(--aa-navy); text-decoration-color: currentColor; }
+.sl-pickbar { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem; background: #fff4d6; border: 1px solid #F8B400; border-radius: .5rem; padding: .5rem .85rem; margin-bottom: .75rem; }
+.sl-pickbar button { border: 1px solid #c9a24a; background: #fff; border-radius: 2rem; padding: .15rem .7rem; font-size: .85rem; }
+.sl-pickbar__clear { margin-left: auto; }
+#slFind { scroll-margin-top: 7rem; }
