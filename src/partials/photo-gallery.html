@@ -6,7 +6,6 @@
     <div class="pg-strip" data-pg-strip>
       {{#each strip}}<button type="button" class="pg-strip__item" data-pg-i="{{@index}}"><img src="{{thumb}}" width="{{w}}" height="{{h}}" alt="{{event.name}} {{year}}" loading="lazy"></button>{{/each}}
     </div>
-    <p class="pg-note">No bibs, no clock, no search box: just browse. {{#if stripCount}}<a href="#pgYears" data-pg-jump="{{stripYear}}">See all {{stripCount}} photos from {{stripYear}}</a>.{{/if}}</p>
   </div>
 </section>
 
