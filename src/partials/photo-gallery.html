@@ -2,7 +2,7 @@
 <section class="section">
   <div class="container">
     <p class="eyebrow">{{#if stripYear}}{{#if stripDate}}{{date stripDate}}{{else}}{{stripYear}}{{/if}}{{else}}From the archive{{/if}}</p>
-    <h2 class="section-title">{{#if stripYear}}{{#if event.photos.stripTitle}}{{event.photos.stripTitle}}{{else}}Last year{{/if}}{{else}}A few favorites{{/if}}</h2>
+    <h2 class="section-title">{{#if stripTitle}}{{stripTitle}}{{else}}{{#if stripYear}}Last year{{else}}A few favorites{{/if}}{{/if}}</h2>
     <div class="pg-strip" data-pg-strip>
       {{#each strip}}<button type="button" class="pg-strip__item" data-pg-i="{{@index}}"><img src="{{thumb}}" width="{{w}}" height="{{h}}" alt="{{event.name}} {{year}}" loading="lazy"></button>{{/each}}
     </div>

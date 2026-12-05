@@ -153,8 +153,22 @@ async function runGallery() {
   // every photo under the folder (loose or in subfolders), in name order: camera names keep the day in order
   const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) =>
     d.isDirectory() ? (d.name.startsWith('_') ? [] : walk(path.join(dir, d.name))) : IMAGE.test(d.name) ? [path.join(dir, d.name)] : []);
-  const files = walk(srcDir).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+  const byName = (a, b) => a.localeCompare(b, 'en', { numeric: true });
+  let files = walk(srcDir).sort(byName);
   if (!files.length) fail(`No photos in ${srcDir}.`);
+  // Tell the day's story in order: sort by when each photo was taken, so two cameras interleave properly.
+  // EXIF holds the last-modified date and, when the camera wrote it, the time taken (always the earlier one).
+  // Galleries whose downloads lost the time taken (only one date left) keep name order.
+  const taken = new Map();
+  for (const f of files) {
+    try {
+      const m = await sharp(f).metadata();
+      const d = (m.exif ? m.exif.toString('latin1').match(/\d{4}:\d\d:\d\d \d\d:\d\d:\d\d/g) : null) || [];
+      if (d.length >= 2) taken.set(f, d.sort()[0]);
+    } catch { /* unreadable: name order */ }
+  }
+  if (taken.size === files.length) files = files.sort((a, b) => taken.get(a).localeCompare(taken.get(b)) || byName(a, b));
+  else if (taken.size) console.log(`  ${files.length - taken.size} photo(s) have no time taken: keeping name order`);
   console.log(`${files.length} photos (browse-only gallery: no tagging)`);
   const used = new Set();
   const items = files.map((src) => {

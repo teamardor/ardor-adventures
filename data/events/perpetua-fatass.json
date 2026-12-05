@@ -124,7 +124,9 @@
             "label": "Photos",
             "url": "https://photos.ardoradventures.com/PFA/2026"
           }
-        ]
+        ],
+        "stripTitle": "Last January: a bluebird day on the Cape",
+        "caption": "The bluebird one: clear skies on the day, grey ones before and after"
       }
     },
     "2027": {
@@ -434,6 +436,20 @@
   "photos": {
     "archiveUrl": "https://photos.ardoradventures.com/PFA",
     "stripTitle": "Last January on the Cape",
-    "yearsTitle": "Januarys at Cape Perpetua"
+    "yearsTitle": "Januarys at Cape Perpetua",
+    "strip": [
+      "2026/PXL_20260110_170804016.jpg",
+      "2026/PXL_20260110_170856750.MP.jpg",
+      "2026/PXL_20260110_170933825.jpg",
+      "2026/PXL_20260110_172412506.jpg",
+      "2026/PXL_20260110_172438772.jpg",
+      "2026/IMG_3100.jpg",
+      "2026/IMG_3117.jpg",
+      "2026/IMG_3131.jpg",
+      "2026/PXL_20260110_182629912.jpg",
+      "2026/PXL_20260110_183344976.jpg",
+      "2026/PXL_20260110_203539818.jpg",
+      "2026/PXL_20260110_203559942.jpg"
+    ]
   }
 }

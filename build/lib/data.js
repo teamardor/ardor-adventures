@@ -401,6 +401,8 @@ function loadEvent(file, ctx) {
       ev.photoGallery = {
         total: moved.reduce((t, x) => t + x.count, 0).toLocaleString('en-US'),
         first: years[years.length - 1].year, hasOld: years.some((x) => x.old),
+        // a year can name its own strip ("photos": { "stripTitle": ... }); otherwise the event's, e.g. "Last January on the Cape"
+        stripTitle: (stripYear && ev.years[stripYear].photos.stripTitle) || ev.photos?.stripTitle || null,
         stripYear, stripDate: stripYear ? ev.years[stripYear].date || null : null, stripCount: stripYear ? nl.count : null,
         strip: picks.map(({ year, p, base }) => ({ year, thumb: `${web}thumb/${base}${p[0]}`, web: `${web}web/${base}${p[0]}`, w: p[1], h: p[2] })),
         years,
