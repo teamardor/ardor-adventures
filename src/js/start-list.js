@@ -51,7 +51,7 @@
     if (cfg.date && t <= cfg.date) { var n = days(t, cfg.date); chips.push(n === 0 ? 'Race day!' : n + (n === 1 ? ' day' : ' days') + ' to go'); }
     if (cfg.regUrl && cfg.priceIncrease && t < cfg.priceIncrease) { var p = days(t, cfg.priceIncrease); chips.push('Price goes up ' + (p <= 1 ? 'tomorrow' : 'in ' + p + ' days') + ' (' + short(cfg.priceIncrease) + ')'); }
     if (cfg.regUrl && cfg.shirtDeadline && t <= cfg.shirtDeadline) chips.push('Shirt orders close ' + short(cfg.shirtDeadline));
-    h.push('<div class="sl-hero"><div class="sl-hero__total"><span class="sl-hero__n">' + num(d.total) + '</span><span class="sl-hero__label">runners registered</span></div>' +
+    h.push('<div class="sl-hero"><div class="sl-hero__total"><span class="sl-hero__n">' + num(d.total) + '</span><span class="sl-hero__label">' + esc(cfg.label || 'runners registered') + '</span></div>' +
       '<div class="sl-hero__more">' +
       // same wording as the momentum line elsewhere: no comparison with last year on public pages
       (d.last7Days >= 5 ? '<p class="sl-hero__lead"><strong>' + num(d.last7Days) + ' joined this week</strong></p>' : '') +
@@ -62,7 +62,7 @@
       '</div></div>');
 
     // 2. races
-    h.push('<div class="sl-grid"><section class="sl-card"><h2>By race</h2>' +
+    h.push('<div class="sl-grid"><section class="sl-card"><h2>' + (cfg.untimed ? 'Planning to run' : 'By race') + '</h2>' +
       races.map(function (r) { return bar(r.name, r.count, raceMax, r.color); }).join('') + '</section>');
 
     // 3. where from
@@ -97,7 +97,7 @@
       '<input type="search" class="form-control" id="slQ" placeholder="Search by name, town or team" aria-label="Search the start list">' +
       '<div class="sl-filter" role="group" aria-label="Distance"><button type="button" class="active" data-r="">All</button>' +
       races.map(function (r, i) { return '<button type="button" data-r="' + i + '">' + esc(r.name) + '</button>'; }).join('') + '</div></div>' +
-      '<div class="table-responsive"><table class="table sl-table"><thead><tr><th>Name</th><th>Hometown</th><th>Race</th>' + (hasTeams ? '<th>Team</th>' : '') + '</tr></thead><tbody id="slRows"></tbody></table></div>' +
+      '<div class="table-responsive"><table class="table sl-table"><thead><tr><th>Name</th><th>Hometown</th><th>' + (cfg.untimed ? 'Planning' : 'Race') + '</th>' + (hasTeams ? '<th>Team</th>' : '') + '</tr></thead><tbody id="slRows"></tbody></table></div>' +
       '<p id="slCount" class="sl-note"></p><button type="button" class="btn btn-outline-secondary btn-sm" id="slMore" hidden>Show all</button></section>');
 
     h.push('<p class="sl-updated"><span class="live-dot" aria-hidden="true"></span>Updated ' + esc(ago(d.generated)) + ' from registration. ' + (d.source === 'raceresult' ? 'New sign-ups are added a few times a week.' : 'New sign-ups show up within about 5 minutes.') + '</p>');
@@ -130,7 +130,7 @@
       var b = e.target.closest('[data-share]');
       if (!b) return;
       var who = b.getAttribute('data-share'), url = location.origin + location.pathname;
-      var text = (who ? who + ' is running ' : "I'm running ") + 'the ' + (cfg.name || 'race') + (cfg.date ? ' on ' + longDate(cfg.date) : '') + '! ' + num(d.total) + ' runners and counting.';
+      var text = (who ? who + (cfg.untimed ? ' is coming to ' : ' is running ') : (cfg.untimed ? "I'm coming to " : "I'm running ")) + 'the ' + (cfg.name || 'race') + (cfg.date ? ' on ' + longDate(cfg.date) : '') + '! ' + num(d.total) + ' runners and counting.';
       if (navigator.share) { navigator.share({ title: cfg.name, text: text, url: url }).catch(function () {}); return; }
       (navigator.clipboard ? navigator.clipboard.writeText(text + ' ' + url) : Promise.reject()).then(function () {
         var old = b.textContent; b.textContent = 'Link copied'; setTimeout(function () { b.textContent = old; }, 1800);

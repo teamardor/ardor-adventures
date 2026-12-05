@@ -2,18 +2,24 @@
 {{> event-header}}
 <section class="section">
   <div class="container">
+    {{#if event.untimed}}
+    <p class="lead-copy">Who's coming to the {{event.currentYear}} {{event.name}}? No bibs, no clock, no results. Pick your distance, sign out at the tablet, and come back for the potluck.</p>
+    {{else}}
     <p class="lead-copy">Who's running the {{event.currentYear}} {{event.name}}? This page updates every few minutes as people register.</p>
+    {{/if}}
     <script type="application/json" id="slConfig">{{json event.startList}}</script>
     <div id="slApp" class="sl" data-src="/data/live/{{event.slug}}/start-list.json" hidden></div>
     {{#if event.startList.showRr}}
     <h2 class="h4 mt-5" id="bibs">Official start list with bibs</h2>
     <div class="rr-box" data-rr-event="{{y.timing.raceresultEventId}}" data-rr-view="participants"><p class="rr-loading">Reeling in the start list…</p></div>
+    {{else}}{{#if event.untimed}}
+    <div id="slFallback"><p class="sl-note">The list is on its way. Check back soon.</p></div>
     {{else}}
     <div id="slFallback">
       <div class="rr-box" data-rr-event="{{y.timing.raceresultEventId}}" data-rr-view="participants"><p class="rr-loading">Reeling in the start list…</p></div>
     </div>
-    {{/if}}
-    <p class="mt-3 small"><a href="https://my.raceresult.com/{{y.timing.raceresultEventId}}/participants" target="_blank" rel="noopener">Open the start list on RACE|RESULT</a></p>
+    {{/if}}{{/if}}
+    {{#unless event.untimed}}<p class="mt-3 small"><a href="https://my.raceresult.com/{{y.timing.raceresultEventId}}/participants" target="_blank" rel="noopener">Open the start list on RACE|RESULT</a></p>{{/unless}}
   </div>
 </section>
 {{> event-footer-cta}}

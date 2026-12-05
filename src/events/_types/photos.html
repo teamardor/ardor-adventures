@@ -1,5 +1,9 @@
-<!-- {"scripts": ["/assets/js/photo-search.js"], "styles": ["/assets/css/photos.css"]} -->
+<!-- {"scripts": ["/assets/js/photo-search.js", "/assets/js/photo-gallery.js"], "styles": ["/assets/css/photos.css"]} -->
 {{> event-header}}
+
+{{#if event.photoGallery}}
+{{> photo-gallery}}
+{{else}}
 
 {{#if event.photoSearch}}
 <section class="section">
@@ -48,4 +52,5 @@
     {{#if event.photos.archiveUrl}}<p class="mt-3"><a class="btn btn-outline-dark" href="{{event.photos.archiveUrl}}" target="_blank" rel="noopener">All {{#if event.shortName}}{{event.shortName}}{{else}}{{event.name}}{{/if}} galleries on photos.ardoradventures.com</a></p>{{/if}}
   </div>
 </section>
+{{/if}}
 {{> event-footer-cta}}

@@ -240,10 +240,12 @@ function loadEvent(file, ctx) {
     regUrl: ev.is.regOpen ? y.registration.url : null,
     priceIncrease: y.registration?.priceIncrease ? addDays(y.registration.priceIncrease, 1) : null, // the day the price goes up
     shirtDeadline: y.registration?.shirtDeadline || null,
-    showRr: ev.is.raceWeek || ev.is.raceDay,
+    showRr: !ev.untimed && (ev.is.raceWeek || ev.is.raceDay),
     // last year's finishers (saved results archive): the page tags runners who finished it ("Back again")
     lastResults: (() => { const r = ev.resultYears.find((x) => x.archive && x.year < ev.currentYear); return r ? { url: r.archive, year: r.year } : null; })(),
     name: ev.name,
+    // untimed events (Perpetua Fatass): bibs exist only because RACE|RESULT needs them, so the page never shows them
+    untimed: !!ev.untimed, label: ev.startListLabel || null,
   };
   // After the race: a "thank you" landing page (src/partials/event-after-race.html) from the day after the race
   // until next year's registration opens, when the event's data file has an "afterRace" block.
@@ -368,6 +370,46 @@ function loadEvent(file, ctx) {
     return galleries.length ? { year: k, galleries } : null;
   }).filter(Boolean);
   if (!ev.photoArchive.length) ev.photoArchive = null;
+  // Browse-only galleries (untimed events, no bibs): years with "provider": "gallery" whose photo list
+  // (data/photos/<slug>/<year>.json, written by `npm run photos`) exists. Years not moved yet stay as links
+  // to their old gallery. The page opens with a strip from the newest year, then one year at a time.
+  const galleryYears = photoYears.filter((k) => ev.years[k].photos.provider === 'gallery');
+  if (galleryYears.length && ctx.site?.photoStore?.webUrl) {
+    // PHOTO_WEB_URL=/_photos/ previews a gallery from local copies before they're uploaded
+    const web = (process.env.PHOTO_WEB_URL || ctx.site.photoStore.webUrl).replace(/\/?$/, '/');
+    const lists = {};
+    for (const k of galleryYears) {
+      const f = path.join(ctx.root, 'data', 'photos', ev.slug, `${k}.json`);
+      if (fs.existsSync(f)) lists[k] = readJson(f);
+    }
+    const years = galleryYears.map((k) => {
+      const ph = ev.years[k].photos, list = lists[k];
+      if (list) return { year: k, count: list.count, list: `/data/photos/${ev.slug}/${k}.json`, caption: ph.caption || null, credit: ph.credit || null };
+      const old = (ph.galleries || [])[0]?.url || ph.url;
+      return old ? { year: k, old } : null;
+    }).filter(Boolean);
+    const moved = years.filter((x) => x.list);
+    if (moved.length) {
+      // the strip: hand-picked ("photos": { "strip": ["2026/IMG_1234.jpg", ...] }) or 12 spread through the newest year
+      const newest = moved[0].year, nl = lists[newest];
+      let picks = (ev.photos?.strip || []).map((s) => { const [yy, ...rest] = s.split('/'); const n = rest.join('/'); const p = lists[yy]?.photos.find((x) => x[0] === n); return p ? { year: yy, p, base: lists[yy].base } : null; }).filter(Boolean);
+      if (!picks.length) {
+        const n = Math.min(12, nl.photos.length);
+        picks = Array.from({ length: n }, (_, i) => ({ year: newest, p: nl.photos[Math.floor((i + 0.5) * nl.photos.length / n)], base: nl.base }));
+      }
+      const stripYear = picks.every((x) => x.year === newest) ? newest : null;
+      ev.photoGallery = {
+        total: moved.reduce((t, x) => t + x.count, 0).toLocaleString('en-US'),
+        first: years[years.length - 1].year, hasOld: years.some((x) => x.old),
+        stripYear, stripDate: stripYear ? ev.years[stripYear].date || null : null, stripCount: stripYear ? nl.count : null,
+        strip: picks.map(({ year, p, base }) => ({ year, thumb: `${web}thumb/${base}${p[0]}`, web: `${web}web/${base}${p[0]}`, w: p[1], h: p[2] })),
+        years,
+        config: { web, name: ev.name, years: years.map((x) => ({ year: x.year, count: x.count || null, list: x.list || null, old: x.old || null, caption: x.caption, credit: x.credit })) },
+      };
+      // the old-gallery links now live in the year buttons
+      ev.photoArchive = null;
+    }
+  }
   // Race cards: link each race to its tab on the course map
   for (const race of y.races || []) if (race.course?.dataUrl) race.courseLink = `${ev.url}course-maps/#map-${race.id}`;
   return ev;

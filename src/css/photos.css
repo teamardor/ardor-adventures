@@ -60,3 +60,26 @@
 .ps-feature strong { font: 600 1.15rem "Oswald", sans-serif; text-transform: uppercase; letter-spacing: .03em; }
 .ps-feature strong::after { content: " \2192"; }
 .ps-feature span { font-size: .85rem; opacity: .85; }
+
+/* Browse-only gallery (untimed events): strip of last year's photos, then one year at a time */
+.pg-strip { display: flex; gap: .6rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .6rem; margin-bottom: .75rem; scrollbar-width: thin; }
+.pg-strip__item { flex: 0 0 auto; padding: 0; border: 0; background: #e8edf2; border-radius: .5rem; overflow: hidden; scroll-snap-align: start; cursor: zoom-in; }
+.pg-strip__item img { display: block; height: 240px; width: auto; transition: transform .25s; }
+.pg-strip__item:hover img, .pg-grid__item:hover img { transform: scale(1.03); }
+@media (max-width: 575.98px) { .pg-strip__item img { height: 190px; } }
+.pg-note { color: #4b5b6b; }
+.pg-years { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 1rem; }
+.pg-year { border: 1px solid #c9d3dd; background: #fff; color: #003366; border-radius: 2rem; padding: .35rem .85rem; font-family: Oswald, 'Bahnschrift', sans-serif; font-size: 1.05rem; text-decoration: none; line-height: 1.3; cursor: pointer; }
+.pg-year small { font-family: system-ui, sans-serif; font-size: .72rem; color: #6c7a89; margin-left: .15rem; }
+.pg-year:hover { border-color: #003366; }
+.pg-year.active { background: #003366; border-color: #003366; color: #fff; }
+.pg-year.active small { color: #F8B400; }
+.pg-year--old { color: #6c7a89; border-style: dashed; }
+.pg-caption { min-height: 1.5rem; margin-bottom: .9rem; }
+.pg-credit { color: #6c7a89; font-size: .9rem; margin-left: .35rem; }
+.pg-grid { columns: 4 220px; column-gap: .6rem; }
+.pg-grid[aria-busy] { opacity: .5; }
+.pg-grid__item { display: block; width: 100%; padding: 0; border: 0; background: #e8edf2; margin: 0 0 .6rem; border-radius: .4rem; overflow: hidden; break-inside: avoid; cursor: zoom-in; }
+.pg-grid__item img { display: block; width: 100%; height: auto; transition: transform .25s; }
+@media (max-width: 575.98px) { .pg-grid { columns: 2; column-gap: .4rem; } .pg-grid__item { margin-bottom: .4rem; } }
+.pg-share { border: 0; background: none; padding: 0; }

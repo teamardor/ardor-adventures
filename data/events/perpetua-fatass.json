@@ -1,9 +1,89 @@
 {
   "slug": "perpetua-fatass",
   "name": "Perpetua Fatass",
+  "untimed": true,
+  "startListLabel": "heading to the Cape",
   "years": {
+    "2015": {
+      "photos": {
+        "provider": "gallery",
+        "galleries": [
+          {
+            "label": "Photos",
+            "url": "https://photos.ardoradventures.com/PFA/2015"
+          }
+        ]
+      }
+    },
+    "2016": {
+      "photos": {
+        "provider": "gallery",
+        "galleries": [
+          {
+            "label": "Photos",
+            "url": "https://photos.ardoradventures.com/PFA/2016"
+          }
+        ]
+      }
+    },
+    "2017": {
+      "photos": {
+        "provider": "gallery",
+        "galleries": [
+          {
+            "label": "Photos",
+            "url": "https://photos.ardoradventures.com/PFA/2017"
+          }
+        ]
+      }
+    },
+    "2018": {
+      "photos": {
+        "provider": "gallery",
+        "galleries": [
+          {
+            "label": "Photos",
+            "url": "https://photos.ardoradventures.com/PFA/2018"
+          }
+        ]
+      }
+    },
+    "2019": {
+      "photos": {
+        "provider": "gallery",
+        "galleries": [
+          {
+            "label": "Photos",
+            "url": "https://photos.ardoradventures.com/PFA/2019"
+          }
+        ]
+      }
+    },
+    "2020": {
+      "photos": {
+        "provider": "gallery",
+        "galleries": [
+          {
+            "label": "Photos",
+            "url": "https://photos.ardoradventures.com/PFA/2020"
+          }
+        ]
+      }
+    },
+    "2021": {
+      "photos": {
+        "provider": "gallery",
+        "galleries": [
+          {
+            "label": "Photos",
+            "url": "https://photos.ardoradventures.com/PFA/2021"
+          }
+        ]
+      }
+    },
     "2022": {
       "photos": {
+        "provider": "gallery",
         "galleries": [
           {
             "label": "Photos",
@@ -14,6 +94,7 @@
     },
     "2024": {
       "photos": {
+        "provider": "gallery",
         "galleries": [
           {
             "label": "Photos",
@@ -24,6 +105,7 @@
     },
     "2025": {
       "photos": {
+        "provider": "gallery",
         "galleries": [
           {
             "label": "Photos",
@@ -36,6 +118,7 @@
       "date": "2026-01-10",
       "edition": "12th Annual",
       "photos": {
+        "provider": "gallery",
         "galleries": [
           {
             "label": "Photos",
@@ -349,6 +432,8 @@
   },
   "courseIntro": "Every route starts and finishes at **Yachats Commons**. Cell service around the Cape is unreliable: **download the GPX before you come** and load it into your watch or phone app. These maps are for planning; it is a self-supported run and you are responsible for your own navigation.",
   "photos": {
-    "archiveUrl": "https://photos.ardoradventures.com/PFA"
+    "archiveUrl": "https://photos.ardoradventures.com/PFA",
+    "stripTitle": "Last January on the Cape",
+    "yearsTitle": "Januarys at Cape Perpetua"
   }
 }

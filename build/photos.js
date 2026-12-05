@@ -8,6 +8,12 @@
 //   add --match-faces to the upload: when tagging is done, photos with no bib get tagged by face
 //   npm run photos -- --event turkey-trot --year 2026 --match-faces           (face matching on its own)
 //
+// Browse-only galleries (untimed events like Perpetua Fatass, no bibs): set "provider": "gallery" on the year's
+// "photos" in data/events/<slug>.json. The folder then holds the photos loose (subfolders are fine too). Nothing
+// is tagged: no bib reading, no face data. Originals are kept private, and the photo list the page reads is
+// written to data/photos/<slug>/<year>.json (commit it with the site).
+//   npm run photos -- D:/LoadPhotos/PFA/2019 --event perpetua-fatass --year 2019 --upload
+//
 // <folder> holds one subfolder per photo spot, named like the spots the tagger knows:
 //   Pre-Race, Start-Line, On-Course, Finish-Line, Plunge, Sauna, Post-Race, Costume, Champs, Kids-Run
 //
@@ -57,6 +63,12 @@ if (!yr) fail(`${ev.name} has no ${year} in data/events/${slug}.json. Add the ye
 const eventId = String(yr.photos?.eventId || yr.timing?.raceresultEventId || slug.replace(/-/g, '') + year);
 const prefix = `${slug}-${eventId}/${year}`;
 const label = `${ev.name.toUpperCase()} ${year}`; // full event name, e.g. NEWPORT TURKEY TROT 2026
+const gallery = yr.photos?.provider === 'gallery';
+if (gallery) {
+  // gallery years are filed by event and year only, never under the tagged ardor-photos bucket
+  if (fromS3 || matchFaces) fail('Gallery years are browse-only: no --from-s3 or --match-faces.');
+}
+const galleryPrefix = `${slug}/${year}`;
 
 const work = path.resolve(folderArg || path.join(ROOT, '.cache', 'photos', `${slug}-${year}`));
 const out = path.join(work, '_out');
@@ -64,7 +76,7 @@ const srcDir = fromS3 ? path.join(work, '_from-s3') : work;
 
 // ---------------------------------------------------------------- main
 (async () => {
-  console.log(`\n${ev.name} ${year}: s3 path ${prefix}/  (event id ${eventId})`);
+  console.log(gallery ? `\n${ev.name} ${year}: gallery ${galleryPrefix}/` : `\n${ev.name} ${year}: s3 path ${prefix}/  (event id ${eventId})`);
   if (facesOnly) return startFaceMatching();
   if (fromS3) {
     console.log(`Downloading originals from s3://${store.originals}/${prefix}/ ...`);
@@ -72,6 +84,7 @@ const srcDir = fromS3 ? path.join(work, '_from-s3') : work;
   }
   if (!fs.existsSync(srcDir)) fail(`Folder not found: ${srcDir}`);
 
+  if (gallery) return runGallery();
   const spots = fs.readdirSync(srcDir, { withFileTypes: true }).filter((d) => d.isDirectory() && !d.name.startsWith('_')).map((d) => d.name);
   const loose = fs.readdirSync(srcDir).filter((f) => IMAGE.test(f));
   if (loose.length) fail(`${loose.length} photo(s) sit loose in ${srcDir}. Put every photo in a spot folder (${SPOTS.join(', ')}).`);
@@ -134,6 +147,74 @@ const srcDir = fromS3 ? path.join(work, '_from-s3') : work;
     startFaceMatching();
   }
 })().catch((e) => fail(e.stack || e.message));
+
+// ---------------------------------------------------------------- browse-only gallery
+async function runGallery() {
+  // every photo under the folder (loose or in subfolders), in name order: camera names keep the day in order
+  const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) =>
+    d.isDirectory() ? (d.name.startsWith('_') ? [] : walk(path.join(dir, d.name))) : IMAGE.test(d.name) ? [path.join(dir, d.name)] : []);
+  const files = walk(srcDir).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+  if (!files.length) fail(`No photos in ${srcDir}.`);
+  console.log(`${files.length} photos (browse-only gallery: no tagging)`);
+  const used = new Set();
+  const items = files.map((src) => {
+    // one flat folder per year: make names unique and web-safe (subfolders become part of the name)
+    let base = path.relative(srcDir, src).replace(/[\\/]+/g, '-').replace(IMAGE, '').replace(/[^A-Za-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '') || 'photo';
+    let name = base + '.jpg', n = 2;
+    while (used.has(name.toLowerCase())) name = `${base}-${n++}.jpg`;
+    used.add(name.toLowerCase());
+    return { src, name };
+  });
+  const dest = (kind, name) => path.join(out, kind, galleryPrefix, name);
+  const marks = new Map();
+  let made = 0, skipped = 0, failed = 0, done = 0;
+  await pool(items, 4, async ({ src, name }) => {
+    try {
+      const todo = ['original', 'web', 'thumb'].filter((k) => !fresh(dest(k, name), src));
+      if (!todo.length) { skipped++; return; }
+      const base = sharp(src, { failOn: 'none' }).rotate();
+      for (const k of todo) {
+        fs.mkdirSync(path.dirname(dest(k, name)), { recursive: true });
+        let img = base.clone().resize(SIZE[k], SIZE[k], { fit: 'inside', withoutEnlargement: true });
+        if (k === 'web') {
+          const { data, info } = await img.toBuffer({ resolveWithObject: true });
+          const mark = await watermark(info.width, info.height, marks);
+          img = sharp(data).composite([{ input: mark.buf, left: info.width - mark.w - mark.pad, top: info.height - mark.h - mark.pad }]);
+        }
+        await img.jpeg({ quality: QUALITY[k], mozjpeg: true, progressive: true }).toFile(dest(k, name));
+      }
+      made++;
+    } catch (e) { failed++; console.error(`  ! ${src}: ${e.message}`); }
+    finally {
+      done++;
+      if (done % 25 === 0 || done === items.length) process.stdout.write(`\r  ${done}/${items.length} processed   `);
+    }
+  });
+  console.log(`\nMade ${made}, already done ${skipped}${failed ? `, FAILED ${failed}` : ''}. Copies are in ${path.join(out, 'web', galleryPrefix)}`);
+  if (failed) fail('Some photos failed. Fix or remove them and run again.');
+
+  // the list the page reads: name, width, height of the thumbnail (for a tidy grid before images load)
+  const photos = [];
+  for (const { name } of items) {
+    const m = await sharp(dest('thumb', name)).metadata();
+    photos.push([name, m.width, m.height]);
+  }
+  const listFile = path.join(ROOT, 'data', 'photos', slug, `${year}.json`);
+  const list = { event: slug, year, count: photos.length, base: `${galleryPrefix}/`, photos };
+  if (!upload) { console.log('\nNothing uploaded. Check the watermarked copies, then run again with --upload.'); return; }
+  if (!store.web) fail('data/site.json needs "photoStore": { "web": ... }.');
+  const cache = ['--cache-control', 'public, max-age=31536000, immutable', '--content-type', 'image/jpeg', '--only-show-errors'];
+  // originals: private (only web/ and thumb/ are public in this bucket) and in a bucket with no tagging trigger
+  console.log(`\nUploading originals to s3://${store.web}/originals/${galleryPrefix}/ (private) ...`);
+  aws(['s3', 'sync', path.join(out, 'original', galleryPrefix), `s3://${store.web}/originals/${galleryPrefix}/`, ...cache, '--storage-class', 'STANDARD_IA']);
+  for (const k of ['thumb', 'web']) {
+    console.log(`Uploading ${k} copies to s3://${store.web}/${k}/${galleryPrefix}/ ...`);
+    aws(['s3', 'sync', path.join(out, k, galleryPrefix), `s3://${store.web}/${k}/${galleryPrefix}/`, ...cache]);
+  }
+  fs.mkdirSync(path.dirname(listFile), { recursive: true });
+  fs.writeFileSync(listFile, JSON.stringify(list) + '\n');
+  console.log(`\nUploaded ${photos.length} photos. Wrote ${path.relative(ROOT, listFile)}: build and commit it to show them on the site.`);
+}
 
 // ---------------------------------------------------------------- watermark: Ardor logo + "EVENT YEAR", bottom right
 async function watermark(w, h, cache) {

@@ -49,6 +49,8 @@ copyDir(path.join(ROOT, 'static'), DIST);
 copyDir(path.join(SRC, 'css'), path.join(DIST, 'assets/css'));
 copyDir(path.join(SRC, 'js'), path.join(DIST, 'assets/js'));
 if (fs.existsSync(path.join(ROOT, 'data', 'courses'))) copyDir(path.join(ROOT, 'data', 'courses'), path.join(DIST, 'data/courses'));
+// browse-only photo galleries: the photo list per year (written by `npm run photos`)
+if (fs.existsSync(path.join(ROOT, 'data', 'photos'))) copyDir(path.join(ROOT, 'data', 'photos'), path.join(DIST, 'data/photos'));
 
 // Cache-busting: {{asset "/assets/css/ardor.css"}} -> /assets/css/ardor.css?v=<hash>
 const hashCache = new Map();

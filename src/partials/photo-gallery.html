@@ -1,0 +1,28 @@
+{{#with event.photoGallery}}
+<section class="section">
+  <div class="container">
+    <p class="eyebrow">{{#if stripYear}}{{#if stripDate}}{{date stripDate}}{{else}}{{stripYear}}{{/if}}{{else}}From the archive{{/if}}</p>
+    <h2 class="section-title">{{#if stripYear}}{{#if event.photos.stripTitle}}{{event.photos.stripTitle}}{{else}}Last year{{/if}}{{else}}A few favorites{{/if}}</h2>
+    <div class="pg-strip" data-pg-strip>
+      {{#each strip}}<button type="button" class="pg-strip__item" data-pg-i="{{@index}}"><img src="{{thumb}}" width="{{w}}" height="{{h}}" alt="{{event.name}} {{year}}" loading="lazy"></button>{{/each}}
+    </div>
+    <p class="pg-note">No bibs, no clock, no search box: just browse. {{#if stripCount}}<a href="#pgYears" data-pg-jump="{{stripYear}}">See all {{stripCount}} photos from {{stripYear}}</a>.{{/if}}</p>
+  </div>
+</section>
+
+<section class="section section--tint" id="pgYears">
+  <div class="container">
+    <p class="eyebrow">Every year since {{first}}</p>
+    <h2 class="section-title">{{#if event.photos.yearsTitle}}{{event.photos.yearsTitle}}{{else}}Pick a year{{/if}}</h2>
+    <div class="pg-years" role="group" aria-label="Year">
+      {{#each years}}{{#if list}}<button type="button" class="pg-year" data-pg-year="{{year}}">{{year}} <small>{{count}}</small></button>{{else}}<a class="pg-year pg-year--old" href="{{old}}" target="_blank" rel="noopener" title="Not moved here yet: opens the old gallery">{{year}} <small>↗</small></a>{{/if}}{{/each}}
+    </div>
+    {{#if hasOld}}<p class="pg-note small">Years marked ↗ are still on our old photo site while we move them here.</p>{{/if}}
+    <p class="pg-caption" data-pg-caption aria-live="polite"></p>
+    <div class="pg-grid" data-pg-grid></div>
+    <p class="pg-note mt-4">Tap a photo to see it full size, then save or share it. Want a photo taken down? <a href="/contact/?topic=photos&amp;event={{../event.slug}}">Send us the link</a>.</p>
+  </div>
+</section>
+<script type="application/json" id="pgConfig">{{json config}}</script>
+<script type="application/json" id="pgStrip">{{json strip}}</script>
+{{/with}}
