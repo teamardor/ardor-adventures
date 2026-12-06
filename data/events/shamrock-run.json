@@ -85,7 +85,11 @@
       "date": "2027-03-13",
       "registration": {
         "url": "https://ardor.run/shamrock-reg",
-        "opens": "2026-12-15"
+        "opens": "2026-12-15",
+        "provider": "runsignup",
+        "closes": "2027-03-13T07:00:00-08:00",
+        "raceDayExtra": 10,
+        "note": "Online registration stays open until 7:00 AM on race morning. Registering at the venue costs $10 more."
       },
       "races": [
         {
@@ -152,7 +156,53 @@
               "Surface": "Road, then Wilder trails (miles 1.75 to 11.45), then road",
               "Aid stations": "Miles 2.2, 5.7, 7.2 and 10.9"
             }
-          }
+          },
+          "start": "09:00",
+          "distanceKm": 21.2,
+          "tiers": [
+            {
+              "until": "2027-01-31",
+              "price": 75
+            },
+            {
+              "until": "2027-02-28",
+              "price": 80
+            },
+            {
+              "until": "2027-03-13",
+              "price": 85
+            }
+          ],
+          "summary": "About ten miles on the Wilder forest trails, with real climbs. The serious race of the morning. Trail shoes recommended.",
+          "tags": [
+            "Chip timed",
+            "Mostly trail"
+          ]
+        },
+        {
+          "id": "half-walk",
+          "name": "Half Marathon Walk",
+          "start": "08:30",
+          "distanceKm": 21.2,
+          "tiers": [
+            {
+              "until": "2027-01-31",
+              "price": 75
+            },
+            {
+              "until": "2027-02-28",
+              "price": 80
+            },
+            {
+              "until": "2027-03-13",
+              "price": 85
+            }
+          ],
+          "summary": "The same Half Marathon course for walkers, 30 minutes ahead of the runners. See the Half Marathon course map.",
+          "tags": [
+            "Chip timed",
+            "Walkers"
+          ]
         },
         {
           "id": "5k",
@@ -183,11 +233,95 @@
             "facts": {
               "Surface": "Paved road"
             }
-          }
+          },
+          "start": "09:30",
+          "distanceKm": 5,
+          "tiers": [
+            {
+              "until": "2027-01-31",
+              "price": 45
+            },
+            {
+              "until": "2027-02-28",
+              "price": 50
+            },
+            {
+              "until": "2027-03-13",
+              "price": 55
+            }
+          ],
+          "summary": "Flat, fast and fully paved under the Yaquina Bay Bridge. Costumes, strollers and walkers welcome.",
+          "tags": [
+            "Chip timed",
+            "Flat",
+            "Walkers welcome"
+          ]
         },
         {
           "id": "kids-run",
-          "name": "Kids Run"
+          "name": "Kids Run",
+          "start": "09:15",
+          "price": 10,
+          "kids": true,
+          "summary": "A short, untimed run for the youngest leprechauns.",
+          "tags": [
+            "Untimed",
+            "Kids"
+          ]
+        }
+      ],
+      "edition": "10th Annual",
+      "volunteer": {
+        "url": "https://ardor.run/shamrock-vol/"
+      },
+      "schedule": [
+        {
+          "group": "Packet Pickup",
+          "items": [
+            {
+              "time": "7:30 AM",
+              "title": "Race-morning pickup & registration",
+              "text": "Under the Yaquina Bay Bridge, until 8:45 AM. There is no early pickup.",
+              "key": true
+            }
+          ]
+        },
+        {
+          "group": "Race Starts",
+          "items": [
+            {
+              "time": "8:30 AM",
+              "title": "Half Marathon Walk",
+              "key": true
+            },
+            {
+              "time": "9:00 AM",
+              "title": "Half Marathon",
+              "text": "Trail shoes recommended.",
+              "key": true
+            },
+            {
+              "time": "9:15 AM",
+              "title": "Kids Run",
+              "key": true
+            },
+            {
+              "time": "9:30 AM",
+              "title": "5K",
+              "text": "Walkers and strollers welcome.",
+              "key": true
+            }
+          ]
+        },
+        {
+          "group": "At the Finish",
+          "items": [
+            {
+              "time": "After the 5K",
+              "title": "Costume contest",
+              "text": "Best dressed wins."
+            }
+          ]
         }
       ]
     }
@@ -195,25 +329,210 @@
   "image": "/assets/images/events/shamrock-run.jpg",
   "highlights": [
     {
-      "title": "Celebrate in style with a festive St. Patrick's Day theme."
+      "title": "Ten years of going green",
+      "text": "The 10th annual Shamrock Run. Wear it, own it, bring a friend."
     },
     {
-      "title": "Back for its 2nd year: our scenic and challenging Half Marathon."
+      "title": "Costume contest",
+      "text": "Best dressed wins. Leprechauns, kilts, tutus and full-body green all welcome."
     },
     {
-      "title": "Possibly green beer—stay tuned for a lucky twist at the finish!"
+      "title": "A real trail Half",
+      "text": "About ten miles on the Wilder forest trails and 1,512 ft of climbing, with a Half Marathon Walk at 8:30 AM."
     },
     {
-      "title": "Green water at the finish line for a fun, festive flair."
-    },
-    {
-      "title": "Prize for the best-dressed participant—show off your Irish spirit!"
+      "title": "Little leprechauns",
+      "text": "A Kids Run for the youngest racers, untimed and all smiles."
     }
   ],
-  "needsReview": "2027: start times, prices, course maps and race details still to move from the old site.",
+  "needsReview": "Confirm: 2027 RACE|RESULT event id (start list page needs it), whether socks are included again, Kids Run distance (1K?) and age range, costume contest time and prize, Half cutoff, awards, RunSignup event names (Half Marathon Walk / Half Marathon / 5K / Kids Run) and the RunSignup race key for the live start list.",
   "theme": {
     "preset": "st-patricks"
   },
-  "comingSoon": true,
-  "courseIntro": "Every race starts and finishes at the **Race Village under the Yaquina Bay Bridge** at South Beach Marina, with free parking at the marina. The Half Marathon spends most of its miles on the Wilder trail system; the 5K is fast, flat and paved."
+  "courseIntro": "Every race starts and finishes at the **Race Village under the Yaquina Bay Bridge** at South Beach Marina, with free parking at the marina. The Half Marathon spends most of its miles on the Wilder trail system; the 5K is fast, flat and paved.",
+  "shortName": "Shamrock Run",
+  "tagline": "Go green on the Oregon Coast: a costumed 5K and Kids Run, and a serious trail Half Marathon",
+  "hero": "/events/shamrock-run/assets/images/hero.jpg",
+  "location": {
+    "name": "Race Village under the Yaquina Bay Bridge",
+    "city": "Newport, OR",
+    "address": "South Beach Marina, 2120 SE Marine Science Dr, Newport, OR 97365",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=South+Beach+Marina+Newport+OR"
+  },
+  "intro": [
+    "The 10th Newport Shamrock Run is two races in one morning. The **5K** and **Kids Run** are a green, costumed party: flat, paved and right under the Yaquina Bay Bridge. The **Half Marathon** is the serious one: 13.2 miles, most of it on the Wilder forest trails, with real climbs. Trail shoes recommended.",
+    "Rather walk 13.1? The **Half Marathon Walk** starts at 8:30 AM, half an hour ahead of the runners."
+  ],
+  "introImage": "/events/shamrock-run/assets/images/costumes.jpg",
+  "introImageAlt": "Three Shamrock Run racers in green glitter glasses and shamrock headbands",
+  "callouts": [
+    {
+      "eyebrow": "The Half Marathon",
+      "title": "Festive at the start, serious on the trail",
+      "text": "Leave the leprechaun hat at the start if you like: the Half spends about ten miles on the Wilder forest trails, with roots, mud in a wet March and steady climbs. It's a true trail half marathon on the Oregon Coast, and a great early-season test.",
+      "image": "/events/shamrock-run/assets/images/half-trail.jpg",
+      "imageAlt": "A runner in a leprechaun suit on the trail through coastal grass",
+      "items": [
+        {
+          "title": "Trail shoes recommended.",
+          "text": "Road to start, Wilder trails from mile 1.75 to 11.45, road to finish."
+        },
+        {
+          "title": "Four aid stations",
+          "text": "at miles 2.2, 5.7, 7.2 and 10.9."
+        },
+        {
+          "title": "Walkers welcome:",
+          "text": "the Half Marathon Walk starts at 8:30 AM."
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "value": "10th",
+      "label": "annual Shamrock Run"
+    },
+    {
+      "auto": "finishers"
+    },
+    {
+      "value": "13.2 mi",
+      "label": "Half, mostly trail"
+    },
+    {
+      "value": "1,512 ft",
+      "label": "of climbing in the Half"
+    }
+  ],
+  "checklist": {
+    "title": "Plan your race morning",
+    "items": [
+      "Pickup is **race morning only**, 7:30 to 8:45 AM under the bridge. Walking the Half? Arrive by **8:00 AM**. Running it? By **8:30 AM**.",
+      "**Free parking** at South Beach Marina, a short walk from the start.",
+      "**Trail shoes** for the Half Marathon.",
+      "Something **green**. Costumes very much encouraged.",
+      "**Layers**: March mornings on the coast start cool and can be wet."
+    ]
+  },
+  "keyDates": [
+    {
+      "date": "2026-12-15",
+      "label": "Registration opens"
+    },
+    {
+      "date": "2027-01-31",
+      "label": "Last day for Early prices (Half $75, 5K $45)"
+    },
+    {
+      "date": "2027-02-28",
+      "label": "Last day for Regular prices (Half $80, 5K $50)"
+    },
+    {
+      "date": "2027-03-09",
+      "label": "Last day to transfer your entry"
+    }
+  ],
+  "gettingThere": {
+    "text": "The Race Village is **under the Yaquina Bay Bridge at South Beach Marina**, on the south side of the bridge. Park free at the marina; volunteers will point you to the start."
+  },
+  "photos": {
+    "note": "Free photos, usually within 48 hours. Search by bib, or browse the Kids Run and the costume parade."
+  },
+  "seo": {
+    "title": "Newport Shamrock Run | Half Marathon, 5K & Kids Run | March 13, 2027",
+    "description": "The 10th Newport Shamrock Run on the Oregon Coast: a festive St. Patrick's 5K and Kids Run under the Yaquina Bay Bridge, and a trail Half Marathon (with a walk option)."
+  },
+  "hidePages": [
+    "schedule",
+    "sponsors"
+  ],
+  "gallery": [
+    "/events/shamrock-run/assets/images/gallery/start.jpg",
+    "/events/shamrock-run/assets/images/gallery/kids.jpg",
+    "/events/shamrock-run/assets/images/gallery/leprechaun.jpg",
+    "/events/shamrock-run/assets/images/gallery/green.jpg",
+    "/events/shamrock-run/assets/images/gallery/finish.jpg",
+    "/events/shamrock-run/assets/images/gallery/not-irish.jpg",
+    "/events/shamrock-run/assets/images/gallery/trail.jpg"
+  ],
+  "youreIn": {
+    "intro": "Welcome to the 10th Newport Shamrock Run. Everything you need between now and the finish line is on this page, so bookmark it. And start planning your costume.",
+    "extras": [
+      {
+        "title": "The costume contest",
+        "text": "Best dressed wins. Green from head to toe, a full leprechaun suit, or a whole team in matching kilts: go for it."
+      },
+      {
+        "title": "Bring your crew",
+        "text": "Running with friends? Join or start a team in your RunSignup registration, then share your team's link from the start list. We're aiming for 250 green runners for the 10th."
+      }
+    ]
+  },
+  "faq": [
+    {
+      "section": "Registration",
+      "items": [
+        {
+          "q": "How much is it?",
+          "a": "Half Marathon (run or walk): **$75** through January 31, **$80** through February 28, then **$85** until 7:00 AM on race morning. 5K: **$45**, **$50**, then **$55**. Kids Run: **$10**. Registering at the venue on race day costs $10 more. Please register online, even from your phone on race morning: it keeps the line short and the start on time."
+        },
+        {
+          "q": "Can I get a refund, transfer or defer?",
+          "a": "Entry fees are non-refundable. Transfers are allowed through **March 9, 2027**. Deferrals to next year are free through March 1 and $15 through March 9; none after that."
+        },
+        {
+          "q": "Is there a shirt?",
+          "a": "Race shirts and other gear are optional add-ons when you register."
+        }
+      ]
+    },
+    {
+      "section": "Race Day",
+      "items": [
+        {
+          "q": "Where do I pick up my bib?",
+          "a": "Race morning only, **7:30 to 8:45 AM** at the Race Village under the Yaquina Bay Bridge. There is no early pickup. You can pick up for a friend with their confirmation email or a photo of their ID."
+        },
+        {
+          "q": "Where do I park?",
+          "a": "Free at South Beach Marina, a short walk from the start."
+        },
+        {
+          "q": "What are the start times?",
+          "a": "Half Marathon Walk **8:30 AM**, Half Marathon **9:00 AM**, Kids Run **9:15 AM**, 5K **9:30 AM**."
+        },
+        {
+          "q": "Is there a costume contest?",
+          "a": "Yes! Best dressed wins. Show up green and loud."
+        }
+      ]
+    },
+    {
+      "section": "The Courses",
+      "items": [
+        {
+          "q": "How hard is the Half?",
+          "a": "It's a true trail half: about ten of its 13.2 miles are on the Wilder forest trails, with climbs, roots and possible mud. Trail shoes recommended. Aid stations at miles 2.2, 5.7, 7.2 and 10.9."
+        },
+        {
+          "q": "Can I walk?",
+          "a": "Yes. Walk the 5K any time, or sign up for the **Half Marathon Walk**, which starts at 8:30 AM."
+        },
+        {
+          "q": "Are strollers allowed?",
+          "a": "Yes in the 5K, which is flat and fully paved. The Half is on trails, so no strollers there."
+        }
+      ]
+    },
+    {
+      "section": "Photos",
+      "items": [
+        {
+          "q": "Are the photos free?",
+          "a": "Yes, free to download, usually within 48 hours. Search by bib number, or browse the Kids Run without a bib."
+        }
+      ]
+    }
+  ]
 }

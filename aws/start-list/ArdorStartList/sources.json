@@ -53,5 +53,35 @@
         "match": "50k"
       }
     ]
+  },
+  {
+    "slug": "shamrock-run",
+    "name": "Newport Shamrock Run",
+    "raceId": 83973,
+    "date": "2027-03-13",
+    "lastYearDate": "2026-03-14",
+    "keyParam": "/ardor/runsignup/race-83973",
+    "races": [
+      {
+        "id": "half-walk",
+        "name": "Half Marathon Walk",
+        "match": "halfmarathonwalk"
+      },
+      {
+        "id": "half-marathon",
+        "name": "Half Marathon",
+        "match": "half"
+      },
+      {
+        "id": "5k",
+        "name": "5K",
+        "match": "5k"
+      },
+      {
+        "id": "kids-run",
+        "name": "Kids Run",
+        "match": "kid"
+      }
+    ]
   }
 ]

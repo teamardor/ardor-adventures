@@ -115,9 +115,10 @@ def events_for(src, race_date):
     for e in race['events']:
         if not e['start_time'].startswith(want + ' '):
             continue
-        for r in src['races']:
-            if r['match'] in e['name'].lower().replace(' ', ''):
-                out.setdefault(r['id'], e['event_id'])
+        # first match wins, so list longer names first ("halfmarathonwalk" before "half")
+        r = next((r for r in src['races'] if r['match'] in e['name'].lower().replace(' ', '')), None)
+        if r:
+            out.setdefault(r['id'], e['event_id'])
     return out
 
 

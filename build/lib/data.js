@@ -102,6 +102,25 @@ function loadEvent(file, ctx) {
 
   const now = ctx.today;
 
+  // Price tiers by date: a race may list "tiers": [{ "until": "2027-01-31", "price": 75 }, ...] (each "until" is the
+  // LAST day at that price). The build picks today's tier, so the price, the later price and the
+  // "price goes up" date (registration.priceIncrease) move on by themselves at the next publish.
+  if ((y.races || []).some((r) => Array.isArray(r.tiers) && r.tiers.length)) {
+    let nextUp = null;
+    for (const race of y.races) {
+      if (!Array.isArray(race.tiers) || !race.tiers.length) continue;
+      const tiers = [...race.tiers].sort((a, b) => a.until.localeCompare(b.until));
+      let i = tiers.findIndex((t) => now <= t.until);
+      if (i < 0) i = tiers.length - 1;
+      race.price = tiers[i].price;
+      race.priceLater = tiers[i + 1] ? tiers[i + 1].price : undefined;
+      if (race.priceLater == null) delete race.priceLater;
+      if (tiers[i + 1] && (!nextUp || tiers[i].until < nextUp)) nextUp = tiers[i].until;
+    }
+    y.registration = y.registration || {};
+    if (nextUp) y.registration.priceIncrease = nextUp; else delete y.registration.priceIncrease;
+  }
+
   // Results: every year that has been raced and has a RACE|RESULT id or an archive file, newest first.
   // Each year gets its own page at /events/<slug>/results/<year>/. Results count as final
   // unless the year says "results": { "final": false } (provisional).

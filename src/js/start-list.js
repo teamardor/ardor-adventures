@@ -9,7 +9,7 @@
   var cfg = JSON.parse(cfgEl.textContent || '{}');
   if (!cfg.live) return;
   // Distance colors are the same at every event (bib bins, signs, tablets, LED)
-  var COLORS = { '5k': '#0a7f3f', '10k': '#c8102e', half: '#6B3FA0', marathon: '#1f2937', '9-miles': '#0369a1', '20k': '#0f766e', '30k': '#b45309', '50k': '#1f2937' };
+  var COLORS = { '5k': '#0a7f3f', '10k': '#c8102e', half: '#6B3FA0', 'half-marathon': '#6B3FA0', 'half-walk': '#9B7BC8', 'kids-run': '#B7791F', marathon: '#1f2937', '9-miles': '#0369a1', '20k': '#0f766e', '30k': '#b45309', '50k': '#1f2937' };
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var PAGE = 50;
 
