@@ -23,5 +23,5 @@
 {{#if event.themeCss}}<style>:root{ {{{event.themeCss}}} }</style>{{/if}}
 {{#if page.rr}}<script src="https://my.raceresult.com/RRPublish/load.js.php?lang=en"></script>{{/if}}
 {{#if event}}<script type="application/ld+json">{{> event-jsonld}}</script>{{/if}}
-{{#if site.analyticsId}}<script async src="https://www.googletagmanager.com/gtag/js?id={{site.analyticsId}}"></script>
-<script>if(!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{site.analyticsId}}');}</script>{{/if}}
+{{#if site.analyticsId}}<script>/* Analytics on the live domain only: test copies (aa:8080, localhost, staging) never count */
+if(/^(www\.)?ardoradventures\.com$/.test(location.hostname)){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id={{site.analyticsId}}';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{site.analyticsId}}');}</script>{{/if}}

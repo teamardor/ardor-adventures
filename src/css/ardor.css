@@ -592,6 +592,7 @@ img { max-width: 100%; height: auto; }
 .plan-compare tbody th { font-weight: 600; color: var(--aa-navy); white-space: nowrap; width: 1%; }
 .plan-compare .is-on { background: color-mix(in srgb, var(--event-primary) 14%, #fff); }
 .split-photo { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius); box-shadow: 0 10px 30px rgba(0, 26, 51, .18); }
+.split-photo[src$=".svg"] { aspect-ratio: auto; max-height: 28rem; object-fit: contain; box-shadow: none; border-radius: 0; }
 .eyebrow { font: 600 .85rem "Oswald", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--event-secondary); margin-bottom: .35rem; }
 .section--dark .eyebrow { color: var(--event-on-dark, var(--aa-gold)); }
 .feature-split { background: linear-gradient(180deg, #fff, var(--event-light)); }

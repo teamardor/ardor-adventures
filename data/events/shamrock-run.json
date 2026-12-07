@@ -176,7 +176,8 @@
           "summary": "About ten miles on the Wilder forest trails, with real climbs. The serious race of the morning. Trail shoes recommended. 3:30 cutoff for full course support.",
           "tags": [
             "Chip timed",
-            "Mostly trail"
+            "Mostly trail",
+            "Finisher medal"
           ]
         },
         {
@@ -201,7 +202,8 @@
           "summary": "The same Half Marathon course for walkers, 30 minutes ahead of the runners. 4:00 cutoff for full course support.",
           "tags": [
             "Chip timed",
-            "Walkers"
+            "Walkers",
+            "Finisher medal"
           ]
         },
         {
@@ -254,7 +256,8 @@
           "tags": [
             "Chip timed",
             "Flat",
-            "Walkers welcome"
+            "Walkers welcome",
+            "Finisher medal"
           ]
         },
         {
@@ -266,7 +269,8 @@
           "summary": "A 1K for our smallest leprechauns, untimed and all smiles. Costumes encouraged.",
           "tags": [
             "Untimed",
-            "Kids"
+            "Kids",
+            "Finisher medal"
           ],
           "distanceKm": 1
         }
@@ -343,8 +347,8 @@
   "image": "/assets/images/events/shamrock-run.jpg",
   "highlights": [
     {
-      "title": "Ten years of going green",
-      "text": "The 10th annual Shamrock Run. Wear it, own it, bring a friend."
+      "title": "A 10th annual medal",
+      "text": "Our first finisher medal: a gold shamrock with the Yaquina Bay Bridge, for every finisher."
     },
     {
       "title": "Costume contest",
@@ -359,7 +363,7 @@
       "text": "A 1K Kids Run for the smallest racers, untimed and all smiles."
     }
   ],
-  "needsReview": "Confirm: socks or a 10th-annual finisher medal, costume contest prize, RunSignup event names (Half Marathon Walk / Half Marathon / 5K / Kids Run) and prices/tiers, and the RunSignup race key for the live start list.",
+  "needsReview": "Confirm: final medal art (concept on the site now), costume contest prize, RunSignup event names (Half Marathon Walk / Half Marathon / 5K / Kids Run) and prices/tiers, and the RunSignup race key for the live start list.",
   "theme": {
     "preset": "st-patricks"
   },
@@ -374,12 +378,29 @@
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=South+Beach+Marina+Newport+OR"
   },
   "intro": [
-    "The 10th Newport Shamrock Run is two races in one morning. The **5K** and **Kids Run** are a green, costumed party: flat, paved and right under the Yaquina Bay Bridge. The **Half Marathon** is the serious one: 13.2 miles, most of it on the Wilder forest trails, with real climbs. Trail shoes recommended.",
+    "The 10th Newport Shamrock Run is two races in one morning. The **5K** and **Kids Run** are a green, costumed party: flat, paved and right under the Yaquina Bay Bridge. The **Half Marathon** is the serious one: 13.2 miles, most of it on the Wilder forest trails, with real climbs. Trail shoes recommended. And for the 10th, **every finisher gets a medal**, a first for this race.",
     "Rather walk 13.1? The **Half Marathon Walk** starts at 8:30 AM, half an hour ahead of the runners."
   ],
   "introImage": "/events/shamrock-run/assets/images/costumes.jpg",
   "introImageAlt": "Three Shamrock Run racers in green glitter glasses and shamrock headbands",
   "callouts": [
+    {
+      "eyebrow": "New for the 10th",
+      "title": "Our first finisher medal",
+      "text": "Ten years in, the Shamrock Run finally gets a medal, and it's one of a kind: a gold **shamrock** with the **Yaquina Bay Bridge** at its heart, made only for 2027. Every finisher gets one: Half runners, Half walkers, 5K and Kids Run.",
+      "image": "/events/shamrock-run/assets/images/medal-10th.svg",
+      "imageAlt": "Concept of the 10th annual finisher medal: a gold and green shamrock with the Yaquina Bay Bridge at its center",
+      "items": [
+        {
+          "title": "Made for this year only.",
+          "text": "The 10th annual design will not be made again."
+        },
+        {
+          "title": "Concept shown.",
+          "text": "Final medal art is coming soon."
+        }
+      ]
+    },
     {
       "eyebrow": "The Half Marathon",
       "title": "Festive at the start, serious on the trail",
@@ -409,7 +430,7 @@
   "numbers": [
     {
       "value": "10th",
-      "label": "annual Shamrock Run"
+      "label": "annual, with our first medal"
     },
     {
       "auto": "finishers"
@@ -459,7 +480,7 @@
   },
   "seo": {
     "title": "Newport Shamrock Run | Half Marathon, 5K & Kids Run | March 13, 2027",
-    "description": "The 10th Newport Shamrock Run on the Oregon Coast: a festive St. Patrick's 5K and Kids Run under the Yaquina Bay Bridge, and a trail Half Marathon (with a walk option)."
+    "description": "The 10th Newport Shamrock Run on the Oregon Coast: a festive St. Patrick's 5K and Kids Run, a trail Half Marathon (run or walk), and our first finisher medal."
   },
   "hidePages": [
     "schedule",
@@ -477,6 +498,10 @@
   "youreIn": {
     "intro": "Welcome to the 10th Newport Shamrock Run. Everything you need between now and the finish line is on this page, so bookmark it. And start planning your costume.",
     "extras": [
+      {
+        "title": "Your 10th annual medal",
+        "text": "It's our first Shamrock Run medal, a gold shamrock with the Yaquina Bay Bridge, and it's made for 2027 only. It's waiting for you at the finish line."
+      },
       {
         "title": "The costume contest",
         "text": "Best dressed wins. Green from head to toe, a full leprechaun suit, or a whole team in matching kilts: go for it."
@@ -498,6 +523,10 @@
         {
           "q": "Can I get a refund, transfer or defer?",
           "a": "Entry fees are non-refundable. Transfers are allowed through **March 9, 2027**. Deferrals to next year are free through March 1 and $15 through March 9; none after that."
+        },
+        {
+          "q": "Is there a medal?",
+          "a": "Yes, for the first time! Every finisher of every race gets the **10th annual finisher medal**: a gold shamrock with the Yaquina Bay Bridge at its center, made for 2027 only."
         },
         {
           "q": "Is there a shirt?",
