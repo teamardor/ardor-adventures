@@ -2,7 +2,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
-const { parseDay } = require('./helpers');
+const { parseDay, time } = require('./helpers');
 const { resolveTheme } = require('./themes');
 
 const readJson = (file) => {
@@ -254,6 +254,14 @@ function loadEvent(file, ctx) {
   };
   // "Online registration opens <date>" while that date is still ahead
   ev.regOpens = y.registration?.opens && now < y.registration.opens ? y.registration.opens : null;
+  // Registration that opens at a set time ("opensTime": "08:00", Pacific): the Register buttons are built
+  // hidden and the browser shows them at that moment, so opening needs no publish.
+  if (ev.regOpens && y.registration.url) {
+    const off = new Date(`${ev.regOpens}T12:00:00Z`).toLocaleString('en-US', { timeZone: 'America/Los_Angeles', timeZoneName: 'shortOffset' }).match(/GMT([+-]\d+)/);
+    const hh = String(Math.abs(+off[1])).padStart(2, '0');
+    ev.regOpensAt = `${ev.regOpens}T${y.registration.opensTime || '00:00'}:00${+off[1] < 0 ? '-' : '+'}${hh}:00`;
+    ev.regOpensTime = y.registration.opensTime ? time(y.registration.opensTime) : null;
+  }
   ev.daysToGo = y.date && now < y.date ? daysBetween(now, y.date) : null;
   ev.isPast = !y.date || now > (y.endDate || y.date);
   ev.recentlyFinished = !!y.date && ev.isPast && daysBetween(y.endDate || y.date, now) <= 21;
@@ -470,6 +478,10 @@ function loadEvent(file, ctx) {
   }
   // Race cards: link each race to its tab on the course map
   for (const race of y.races || []) if (race.course?.dataUrl) race.courseLink = `${ev.url}course-maps/#map-${race.id}`;
+  // a race run on another race's course (Half Marathon Walk) links to that map
+  for (const race of y.races || []) if (!race.courseLink && race.courseOf) race.courseLink = (y.races.find((r) => r.id === race.courseOf) || {}).courseLink;
+  // callouts marked "top" go right under the intro (the big news of the year), the rest further down
+  if (Array.isArray(ev.callouts)) { ev.calloutsTop = ev.callouts.filter((c) => c.top); ev.callouts = ev.callouts.filter((c) => !c.top); }
   return ev;
 }
 

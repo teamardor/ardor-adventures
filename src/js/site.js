@@ -188,4 +188,23 @@
       bar.hidden = true; try { localStorage.setItem(key, '1'); } catch (e) {}
     });
   })();
+
+  // Registration that opens at a set time: buttons are built hidden with data-reg-opens and appear at that
+  // moment (checked every 20 seconds), the "opens" note goes away, and the navbar Register points to the race.
+  (function () {
+    var els = document.querySelectorAll('[data-reg-opens], [data-reg-note]');
+    if (!els.length) return;
+    function check() {
+      var left = 0;
+      els.forEach(function (el) {
+        var at = Date.parse(el.getAttribute('data-reg-opens') || el.getAttribute('data-reg-note'));
+        if (Date.now() < at) { left++; return; }
+        if (el.hasAttribute('data-reg-note')) el.hidden = true;
+        else if (el.hasAttribute('data-reg-href')) { el.href = el.getAttribute('data-reg-href'); el.target = '_blank'; el.rel = 'noopener'; }
+        else el.hidden = false;
+      });
+      if (left) setTimeout(check, 20000);
+    }
+    check();
+  })();
 })();

@@ -1,69 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-labelledby="t">
-  <title id="t">Concept of the 10th annual Newport Shamrock Run finisher medal: a gold shamrock with the Yaquina Bay Bridge at its center</title>
+  <title id="t">Placeholder for the 10th annual finisher medal: design coming soon</title>
   <defs>
-    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#FFE08A"/><stop offset=".45" stop-color="#E7B442"/><stop offset=".7" stop-color="#C98F1E"/><stop offset="1" stop-color="#F6D27A"/>
-    </linearGradient>
-    <linearGradient id="enamel" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#2FA35A"/><stop offset="1" stop-color="#127A3A"/>
-    </linearGradient>
-    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#7FC4E8"/><stop offset="1" stop-color="#1B6FA8"/>
-    </linearGradient>
     <path id="leaf" d="M0 0 C-14 -14 -92 -60 -70 -122 C-56 -160 -10 -158 0 -124 C10 -158 56 -160 70 -122 C92 -60 14 -14 0 0 Z"/>
-    <clipPath id="disc"><circle cx="0" cy="0" r="74"/></clipPath>
   </defs>
-  <!-- ribbon -->
-  <path d="M232 0 h60 l-6 120 h-46 Z" fill="#127A3A"/>
-  <path d="M308 0 h60 l-14 120 h-46 Z" fill="#F4F1E6"/>
-  <path d="M262 0 h20 l-3 120 h-14 Z M326 0 h20 l-5 120 h-14 Z" fill="#E7B442" opacity=".9"/>
-  <g transform="translate(300 330)">
-    <!-- stem -->
-    <path d="M-6 40 C 0 110 30 160 64 196 L 80 184 C 46 150 26 104 18 40 Z" fill="url(#gold)" stroke="#8A6212" stroke-width="3"/>
-    <!-- gold leaves -->
-    <g fill="url(#gold)" stroke="#8A6212" stroke-width="4">
-      <use href="#leaf" transform="rotate(-100) scale(1.32)"/>
-      <use href="#leaf" transform="scale(1.32)"/>
-      <use href="#leaf" transform="rotate(100) scale(1.32)"/>
-    </g>
-    <!-- green enamel -->
-    <g fill="url(#enamel)">
-      <use href="#leaf" transform="rotate(-100) translate(0 -8) scale(1.1)"/>
-      <use href="#leaf" transform="translate(0 -8) scale(1.1)"/>
-      <use href="#leaf" transform="rotate(100) translate(0 -8) scale(1.1)"/>
-    </g>
-    <!-- leaf veins -->
-    <g stroke="#E7B442" stroke-width="3" stroke-linecap="round" opacity=".55" fill="none">
-      <path d="M0 -84 V-150"/><path d="M0 -84 V-150" transform="rotate(-100)"/><path d="M0 -84 V-150" transform="rotate(100)"/>
-    </g>
-    <!-- center disc: Yaquina Bay Bridge over the bay -->
-    <circle r="86" fill="url(#gold)" stroke="#8A6212" stroke-width="4"/>
-    <g clip-path="url(#disc)">
-      <rect x="-80" y="-80" width="160" height="160" fill="url(#sea)"/>
-      <circle cx="40" cy="-30" r="16" fill="#FFE08A" opacity=".9"/>
-      <path d="M-80 18 H80 V80 H-80 Z" fill="#0E4C7A"/>
-      <path d="M-80 26 q10 -5 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" stroke="#BFE3F5" stroke-width="2.5" fill="none"/>
-      <path d="M-80 40 q10 -5 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" stroke="#BFE3F5" stroke-width="2" fill="none" opacity=".6"/>
-      <!-- arch + deck + towers -->
-      <g fill="none" stroke="#F4F1E6" stroke-width="5" stroke-linecap="round">
-        <path d="M-52 16 Q0 -58 52 16"/>
-        <path d="M-80 -4 H80"/>
-      </g>
-      <g stroke="#F4F1E6" stroke-width="2.5">
-        <path d="M-36 -4 V-0 M-24 -4 V-14 M-12 -4 V-22 M0 -4 V-22 M12 -4 V-22 M24 -4 V-14 M36 -4 V0"/>
-        <path d="M-66 -4 V16 M66 -4 V16"/>
-      </g>
-      <path d="M-60 -4 l6 -26 h4 l6 26 M50 -4 l6 -26 h4 l6 26" fill="#F4F1E6"/>
-    </g>
-    <circle r="74" fill="none" stroke="#8A6212" stroke-width="3"/>
-    <!-- lettering -->
-    <g font-family="Oswald, 'Arial Narrow', sans-serif" text-anchor="middle" fill="#3B2A05" font-weight="700">
-      <text y="-118" font-size="34" letter-spacing="2" fill="#FFF7DC" stroke="#0B5C2B" stroke-width="1">10TH</text>
-      <text y="-92" font-size="16" letter-spacing="4" fill="#FFF7DC">ANNUAL</text>
-      <text x="-150" y="-12" font-size="17" letter-spacing="2" fill="#FFF7DC" transform="rotate(-14 -150 -12)">NEWPORT</text>
-      <text x="150" y="-12" font-size="17" letter-spacing="2" fill="#FFF7DC" transform="rotate(14 150 -12)">OREGON</text>
-      <path d="M-128 96 h256 l-14 22 l14 22 h-256 l14 -22 Z" fill="url(#gold)" stroke="#8A6212" stroke-width="3"/>
-      <text y="126" font-size="22" letter-spacing="2" fill="#0B5C2B">SHAMROCK RUN · 2027</text>
-    </g>
+  <g transform="translate(300 300)" fill="#EEF7F0" stroke="#2FA35A" stroke-width="3" stroke-dasharray="10 8">
+    <path d="M-6 40 C 0 110 30 160 64 196 L 80 184 C 46 150 26 104 18 40 Z"/>
+    <use href="#leaf" transform="rotate(-100) scale(1.32)"/>
+    <use href="#leaf" transform="scale(1.32)"/>
+    <use href="#leaf" transform="rotate(100) scale(1.32)"/>
+    <circle r="86" fill="#fff"/>
+  </g>
+  <g font-family="Oswald, 'Arial Narrow', sans-serif" text-anchor="middle" fill="#127A3A" font-weight="700">
+    <text x="300" y="292" font-size="25" letter-spacing="1">10TH ANNUAL</text>
+    <text x="300" y="326" font-size="13" letter-spacing="2" fill="#5b6573">DESIGN COMING SOON</text>
   </g>
 </svg>

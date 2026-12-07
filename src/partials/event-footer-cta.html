@@ -4,6 +4,7 @@
       <h2 class="section-title">Join us{{#if y.date}} on {{date y.date}}{{/if}}</h2>
       <div class="d-flex flex-wrap justify-content-center gap-2">
         {{#if event.is.regOpen}}<a class="btn btn-event btn-lg" href="{{y.registration.url}}" target="_blank" rel="noopener">Register now</a>{{/if}}
+        {{#if event.regOpensAt}}<a class="btn btn-event btn-lg" href="{{y.registration.url}}" target="_blank" rel="noopener" data-reg-opens="{{event.regOpensAt}}" hidden>Register now</a>{{/if}}
         {{#if y.volunteer.url}}<a class="btn btn-outline-dark btn-lg" href="{{event.url}}volunteer/">Volunteer</a>{{/if}}
       </div>
     {{else}}{{#if event.is.raceDay}}

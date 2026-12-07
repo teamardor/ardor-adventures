@@ -43,6 +43,22 @@
 </section>
 {{/if}}
 
+{{#if event.is.beforeRace}}{{#each event.calloutsTop}}
+<section class="section section--tint feature-split">
+  <div class="container">
+    <div class="row g-4 g-lg-5 align-items-center">
+      <div class="col-lg-5"><img class="split-photo" src="{{image}}" alt="{{#if imageAlt}}{{imageAlt}}{{else}}{{title}}{{/if}}" loading="lazy"></div>
+      <div class="col-lg-7">
+        {{#if eyebrow}}<p class="eyebrow">{{eyebrow}}</p>{{/if}}
+        <h2 class="section-title">{{title}}</h2>
+        {{#if text}}<p class="lead-copy">{{md text}}</p>{{/if}}
+        {{#if items}}<ul class="ticks">{{#each items}}<li><strong>{{title}}</strong>{{#if text}} {{md text}}{{/if}}</li>{{/each}}</ul>{{/if}}
+      </div>
+    </div>
+  </div>
+</section>
+{{/each}}{{/if}}
+
 {{#with event.spectrum}}
 <section class="section spectrum">
   <div class="container text-center">

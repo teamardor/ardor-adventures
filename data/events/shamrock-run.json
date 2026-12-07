@@ -85,11 +85,12 @@
       "date": "2027-03-13",
       "registration": {
         "url": "https://ardor.run/shamrock-reg",
-        "opens": "2026-12-15",
+        "opens": "2026-12-07",
         "provider": "runsignup",
         "closes": "2027-03-13T07:00:00-08:00",
         "raceDayExtra": 10,
-        "note": "Online registration stays open until 7:00 AM on race morning. Registering at the venue costs $10 more."
+        "note": "Online registration stays open until 7:00 AM on race morning. Registering at the venue costs $10 more.",
+        "opensTime": "08:00"
       },
       "races": [
         {
@@ -173,7 +174,7 @@
               "price": 85
             }
           ],
-          "summary": "About ten miles on the Wilder forest trails, with real climbs. The serious race of the morning. Trail shoes recommended. 3:30 cutoff for full course support.",
+          "summary": "About ten miles on the Wilder forest trails, with real climbs. The serious race of the morning, with a 3:30 cutoff for full course support.",
           "tags": [
             "Chip timed",
             "Mostly trail",
@@ -199,12 +200,13 @@
               "price": 85
             }
           ],
-          "summary": "The same Half Marathon course for walkers, 30 minutes ahead of the runners. 4:00 cutoff for full course support.",
+          "summary": "The Half Marathon course for walkers, with a 30-minute head start and a 4:00 cutoff for full course support.",
           "tags": [
             "Chip timed",
             "Walkers",
             "Finisher medal"
-          ]
+          ],
+          "courseOf": "half-marathon"
         },
         {
           "id": "5k",
@@ -323,8 +325,7 @@
             },
             {
               "time": "12:30 PM",
-              "title": "Course closes",
-              "text": "Half Marathon cutoffs: 3:30 run, 4:00 walk."
+              "title": "Course closes"
             }
           ]
         },
@@ -347,20 +348,20 @@
   "image": "/assets/images/events/shamrock-run.jpg",
   "highlights": [
     {
-      "title": "A 10th annual medal",
-      "text": "Our first finisher medal: a gold shamrock with the Yaquina Bay Bridge, for every finisher."
+      "title": "Green from head to toe",
+      "text": "Costumes are half the fun. The contest runs at 9:05 AM, right before the Kids Run."
     },
     {
-      "title": "Costume contest",
-      "text": "Right before the Kids Run at 9:05 AM. Leprechauns, kilts, tutus and full-body green all welcome."
+      "title": "A real trail test",
+      "text": "The Half is a true trail half marathon on the Oregon Coast. Run it or walk it."
     },
     {
-      "title": "A real trail Half",
-      "text": "About ten miles on the Wilder forest trails and 1,512 ft of climbing, with a Half Marathon Walk at 8:30 AM."
+      "title": "Bring your crew",
+      "text": "Join or start a team when you register, then share your team link from the start list."
     },
     {
-      "title": "Little leprechauns",
-      "text": "A 1K Kids Run for the smallest racers, untimed and all smiles."
+      "title": "Free photos and results",
+      "text": "Chip timing, results the same morning and free race photos, usually within 48 hours."
     }
   ],
   "needsReview": "Confirm: final medal art (concept on the site now), costume contest prize, RunSignup event names (Half Marathon Walk / Half Marathon / 5K / Kids Run) and prices/tiers, and the RunSignup race key for the live start list.",
@@ -379,7 +380,7 @@
   },
   "intro": [
     "The 10th Newport Shamrock Run is two races in one morning. The **5K** and **Kids Run** are a green, costumed party: flat, paved and right under the Yaquina Bay Bridge. The **Half Marathon** is the serious one: 13.2 miles, most of it on the Wilder forest trails, with real climbs. Trail shoes recommended. And for the 10th, **every finisher gets a medal**, a first for this race.",
-    "Rather walk 13.1? The **Half Marathon Walk** starts at 8:30 AM, half an hour ahead of the runners."
+    "Rather walk 13.1? The **Half Marathon Walk** starts half an hour ahead of the runners."
   ],
   "introImage": "/events/shamrock-run/assets/images/costumes.jpg",
   "introImageAlt": "Three Shamrock Run racers in green glitter glasses and shamrock headbands",
@@ -387,19 +388,20 @@
     {
       "eyebrow": "New for the 10th",
       "title": "Our first finisher medal",
-      "text": "Ten years in, the Shamrock Run finally gets a medal, and it's one of a kind: a gold **shamrock** with the **Yaquina Bay Bridge** at its heart, made only for 2027. Every finisher gets one: Half runners, Half walkers, 5K and Kids Run.",
+      "text": "Ten years in, the Shamrock Run finally gets a medal, and it's one of a kind: **shamrock-shaped**, with a **Newport** design made only for 2027. Every finisher gets one: Half runners, Half walkers, 5K and Kids Run.",
       "image": "/events/shamrock-run/assets/images/medal-10th.svg",
-      "imageAlt": "Concept of the 10th annual finisher medal: a gold and green shamrock with the Yaquina Bay Bridge at its center",
+      "imageAlt": "Placeholder for the 10th annual finisher medal: design coming soon",
       "items": [
         {
           "title": "Made for this year only.",
           "text": "The 10th annual design will not be made again."
         },
         {
-          "title": "Concept shown.",
-          "text": "Final medal art is coming soon."
+          "title": "Design coming soon.",
+          "text": "We'll reveal it here before race day."
         }
-      ]
+      ],
+      "top": true
     },
     {
       "eyebrow": "The Half Marathon",
@@ -419,10 +421,6 @@
         {
           "title": "Cutoffs:",
           "text": "3:30 for runners, 4:00 for walkers, for full course support. The course closes at 12:30 PM."
-        },
-        {
-          "title": "Walkers welcome:",
-          "text": "the Half Marathon Walk starts at 8:30 AM."
         }
       ]
     }
@@ -430,18 +428,18 @@
   "numbers": [
     {
       "value": "10th",
-      "label": "annual, with our first medal"
+      "label": "annual Shamrock Run"
     },
     {
       "auto": "finishers"
     },
     {
-      "value": "13.2 mi",
-      "label": "Half, mostly trail"
+      "value": "4",
+      "label": "races, one green morning"
     },
     {
-      "value": "1,512 ft",
-      "label": "of climbing in the Half"
+      "value": "1st",
+      "label": "finisher medal, this year"
     }
   ],
   "checklist": {
@@ -456,16 +454,16 @@
   },
   "keyDates": [
     {
-      "date": "2026-12-15",
-      "label": "Registration opens"
+      "date": "2026-12-07",
+      "label": "Registration opens at 8:00 AM"
     },
     {
       "date": "2027-01-31",
-      "label": "Last day for Early prices (Half $75, 5K $45)"
+      "label": "Early prices end"
     },
     {
       "date": "2027-02-28",
-      "label": "Last day for Regular prices (Half $80, 5K $50)"
+      "label": "Regular prices end"
     },
     {
       "date": "2027-03-09",
@@ -500,7 +498,7 @@
     "extras": [
       {
         "title": "Your 10th annual medal",
-        "text": "It's our first Shamrock Run medal, a gold shamrock with the Yaquina Bay Bridge, and it's made for 2027 only. It's waiting for you at the finish line."
+        "text": "It's our first Shamrock Run medal: shamrock-shaped, Newport-themed and made for 2027 only. Design reveal coming soon."
       },
       {
         "title": "The costume contest",
@@ -526,7 +524,7 @@
         },
         {
           "q": "Is there a medal?",
-          "a": "Yes, for the first time! Every finisher of every race gets the **10th annual finisher medal**: a gold shamrock with the Yaquina Bay Bridge at its center, made for 2027 only."
+          "a": "Yes, for the first time! Every finisher of every race gets the **10th annual finisher medal**: shamrock-shaped, with a Newport design made for 2027 only. Design reveal coming soon."
         },
         {
           "q": "Is there a shirt?",

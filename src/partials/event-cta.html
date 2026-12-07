@@ -10,6 +10,7 @@
     {{#if y.timing.raceresultEventId}}<a class="btn btn-event btn-lg" href="{{event.url}}results/">{{event.currentYear}} results</a>{{/if}}
     {{#if event.hasPage.photos}}<a class="btn btn-outline-light btn-lg" href="{{event.url}}photos/">Race photos</a>{{/if}}
   {{/if}}
-  {{#if event.regOpens}}<span class="event-cta__opens">Online registration opens {{date event.regOpens}}</span>{{/if}}
+  {{#if event.regOpensAt}}<a class="btn btn-event btn-lg" href="{{y.registration.url}}" target="_blank" rel="noopener" data-reg-opens="{{event.regOpensAt}}" hidden>Register now</a>{{/if}}
+  {{#if event.regOpens}}<span class="event-cta__opens"{{#if event.regOpensAt}} data-reg-note="{{event.regOpensAt}}"{{/if}}>Online registration opens {{date event.regOpens}}{{#if event.regOpensTime}} at {{event.regOpensTime}}{{/if}}</span>{{/if}}
   {{#if event.daysToGo}}<span class="event-cta__countdown" data-countdown="{{y.date}}">{{event.daysToGo}} days to go</span>{{/if}}
 </div>
