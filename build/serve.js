@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // Local preview of dist/ (no dependencies).  node build/serve.js [port]
+// Also serves the course editor at /tools/course-editor/ (this computer only; never deployed).
 'use strict';
 const http = require('http');
 const fs = require('fs');
@@ -19,7 +20,18 @@ const TYPES = {
 const LIVE = process.env.LIVE_ORIGIN || 'https://d2i4vjmtu3f6zo.cloudfront.net';
 
 http.createServer((req, res) => {
-  let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  const url = new URL(req.url, 'http://x');
+  let p = decodeURIComponent(url.pathname);
+  // Course editor (local only): the page lives in build/tools/course-editor/, its save API in build/tools/editor-api.js
+  if (p.startsWith('/api/editor/')) return require('./tools/editor-api')(req, res, url);
+  if (p === '/tools/course-editor') { res.writeHead(301, { Location: p + '/' }); return res.end(); }
+  if (p.startsWith('/tools/course-editor/')) {
+    const TOOL = path.join(__dirname, 'tools', 'course-editor');
+    const tf = path.normalize(path.join(TOOL, p.slice('/tools/course-editor/'.length) || 'index.html'));
+    if (!tf.startsWith(TOOL) || !fs.existsSync(tf) || fs.statSync(tf).isDirectory()) { res.writeHead(404); return res.end('Not found'); }
+    res.writeHead(200, { 'Content-Type': TYPES[path.extname(tf).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-store' });
+    return fs.createReadStream(tf).pipe(res);
+  }
   if (p.startsWith('/data/live/') && !fs.existsSync(path.join(DIST, p))) {
     return require('https').get(LIVE + p, (up) => {
       res.writeHead(up.statusCode, { 'Content-Type': up.headers['content-type'] || TYPES['.json'], 'Cache-Control': 'no-store' });

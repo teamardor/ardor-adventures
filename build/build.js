@@ -12,6 +12,7 @@ const { createEngine } = require('./lib/template');
 const { createHelpers } = require('./lib/helpers');
 const { loadAll, PAGE_TYPES } = require('./lib/data');
 const { validate } = require('./lib/validate');
+const { checkCourses } = require('./lib/course-check');
 
 const ROOT = path.resolve(__dirname, '..');
 const SRC = path.join(ROOT, 'src');
@@ -39,6 +40,13 @@ const copyDir = (from, to) => {
 const data = loadAll(ROOT);
 const { errors, warnings } = validate(data);
 warnings.forEach((w) => console.warn('  warn  ' + w));
+// Course maps (newest year of each event): real problems print; missing maps and unconfirmed courses are counted
+{
+  const found = checkCourses(ROOT, data.events, data.today);
+  found.filter((c) => c.level === 'warn').forEach((c) => console.warn(`  warn  course ${c.slug}/${c.race}: ${c.text}`));
+  const info = found.filter((c) => c.level === 'info');
+  if (info.length) console.log(`  note  course maps: ${info.filter((c) => /no course/.test(c.text)).length} races without a map, ${info.filter((c) => /confirmed/.test(c.text)).length} not confirmed for their year (course editor: /tools/course-editor/)`);
+}
 if (errors.length) { errors.forEach((e) => console.error('  ERROR ' + e)); process.exit(1); }
 
 // ---------------------------------------------------------------- 2. assets

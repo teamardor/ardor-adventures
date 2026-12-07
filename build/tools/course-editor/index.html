@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Course editor | Ardor Adventures</title>
+<link rel="stylesheet" href="editor.css">
+</head>
+<body>
+<header class="ce-top">
+  <strong class="ce-brand">Course editor</strong>
+  <label>Event <select id="ceEvent"></select></label>
+  <label>Race <select id="ceRace"></select></label>
+  <span id="ceStatus" class="ce-status" role="status"></span>
+  <a id="ceView" class="ce-link" target="_blank" rel="noopener">View course page</a>
+</header>
+<main class="ce-main">
+  <aside class="ce-side">
+    <section class="ce-box" id="ceRoute"></section>
+    <section class="ce-box" id="ceChecks"></section>
+    <div id="ceEditing">
+      <section class="ce-box">
+        <h2>Points <small>click the route or the profile to set the cursor</small></h2>
+        <div id="cePoints"></div>
+        <div class="ce-row">
+          <select id="ceNewType"></select>
+          <button type="button" id="ceAddPoint">Add at cursor</button>
+        </div>
+      </section>
+      <section class="ce-box">
+        <h2>Surfaces</h2>
+        <div id="ceSurfaces"></div>
+        <div class="ce-row"><button type="button" id="ceSplit">Split at cursor</button></div>
+      </section>
+      <section class="ce-box">
+        <h2>Summary</h2>
+        <textarea id="ceSummary" rows="3" placeholder="One or two sentences about the course"></textarea>
+        <h2>Facts <small>shown in the table under the map</small></h2>
+        <div id="ceFacts"></div>
+        <div class="ce-row"><button type="button" id="ceAddFact">Add a fact</button></div>
+      </section>
+      <section class="ce-box ce-save">
+        <label class="ce-check"><input type="checkbox" id="ceConfirmed"> <span id="ceConfirmLabel">Course confirmed</span></label>
+        <div class="ce-row">
+          <button type="button" id="ceSave" class="ce-primary">Save</button>
+          <button type="button" id="ceRebuild">Rebuild preview</button>
+        </div>
+        <pre id="ceLog" hidden></pre>
+      </section>
+    </div>
+  </aside>
+  <div class="ce-view">
+    <div id="ceMap" class="ce-map"><p class="ce-empty">Pick a race.</p></div>
+    <div class="ce-profile-wrap"><svg id="ceProfile" class="ce-profile" aria-label="Elevation profile"></svg><div id="ceCursor" class="ce-cursor"></div></div>
+  </div>
+</main>
+<script src="editor.js"></script>
+</body>
+</html>
