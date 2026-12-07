@@ -11,6 +11,19 @@
     {{> photo-search}}
   </div>
 </section>
+{{#with event.photoSearch.strip}}
+<section class="section pt-0">
+  <div class="container">
+    <p class="eyebrow">{{#if year}}{{../event.name}} {{year}}{{else}}From the archive{{/if}}</p>
+    <h2 class="section-title">{{title}}</h2>
+    <div class="pg-strip" data-pg-strip>
+      {{#each items}}<button type="button" class="pg-strip__item" data-pg-i="{{@index}}"><img src="{{thumb}}" width="{{w}}" height="{{h}}" alt="{{../../event.name}} {{year}}" loading="lazy"></button>{{/each}}
+    </div>
+  </div>
+</section>
+<script type="application/json" id="pgConfig">{{json config}}</script>
+<script type="application/json" id="pgStrip">{{json items}}</script>
+{{/with}}
 {{/if}}
 
 <section class="section{{#if event.photoSearch}} section--tint{{/if}}">
@@ -45,6 +58,7 @@
     {{/if}}
     {{#if event.photoArchive}}
     <h2 class="section-title h4 mt-5">Earlier years</h2>
+    {{#if event.photoSearch}}<p class="small text-muted">Not searchable yet: these open our old photo site while we move each year here and tag it by bib.</p>{{/if}}
     <div class="photo-archive">
       {{#each event.photoArchive}}<div class="photo-archive__year"><strong>{{year}}</strong>{{#each galleries}}<a href="{{url}}" target="_blank" rel="noopener">{{label}}</a>{{/each}}</div>{{/each}}
     </div>

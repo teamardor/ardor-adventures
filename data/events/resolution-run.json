@@ -185,7 +185,22 @@
     }
   ],
   "photos": {
-    "note": "Free high-resolution photos, usually posted within 48 hours. More highlights on our [Facebook page](https://www.facebook.com/NewportResolutionRun)."
+    "note": "Free high-resolution photos, usually posted within 48 hours. More highlights on our [Facebook page](https://www.facebook.com/NewportResolutionRun).",
+    "archiveUrl": "https://photos.ardoradventures.com/Newport-Resolution-Run",
+    "strip": [
+      "2026/Plunge/IMG_1887.jpg",
+      "2026/Plunge/IMG_1970.jpg",
+      "2026/On-Course/IMG_1541.jpg",
+      "2026/Plunge/IMG_2237.jpg",
+      "2026/Finish-Line/020A0937.jpg",
+      "2026/On-Course/IMG_1597.jpg",
+      "2026/Plunge/IMG_2127.jpg",
+      "2026/On-Course/IMG_1612.jpg",
+      "2026/Finish-Line/020A0881.jpg",
+      "2026/Plunge/IMG_2296.jpg",
+      "2026/On-Course/IMG_1512.jpg",
+      "2026/Finish-Line/020A1099.jpg"
+    ]
   },
   "gallery": [
     "/events/resolution-run/assets/images/carousel/11.jpg",
@@ -203,8 +218,26 @@
     "2014": {},
     "2015": {},
     "2016": {},
-    "2017": {},
-    "2018": {},
+    "2017": {
+      "photos": {
+        "galleries": [
+          {
+            "label": "Photos",
+            "url": "https://photos.ardoradventures.com/Newport-Resolution-Run/2017"
+          }
+        ]
+      }
+    },
+    "2018": {
+      "photos": {
+        "galleries": [
+          {
+            "label": "Photos",
+            "url": "https://photos.ardoradventures.com/Newport-Resolution-Run/2018"
+          }
+        ]
+      }
+    },
     "2019": {
       "timing": {
         "raceresultEventId": 114522
@@ -213,6 +246,14 @@
     "2020": {
       "timing": {
         "raceresultEventId": 142026
+      },
+      "photos": {
+        "galleries": [
+          {
+            "label": "Photos",
+            "url": "https://photos.ardoradventures.com/Newport-Resolution-Run/2020"
+          }
+        ]
       }
     },
     "2021": {
@@ -222,11 +263,27 @@
     "2022": {
       "timing": {
         "raceresultEventId": 187484
+      },
+      "photos": {
+        "galleries": [
+          {
+            "label": "Photos by Kerry Terrel",
+            "url": "https://photos.ardoradventures.com/Newport-Resolution-Run/2022"
+          }
+        ]
       }
     },
     "2023": {
       "timing": {
         "raceresultEventId": 222571
+      },
+      "photos": {
+        "galleries": [
+          {
+            "label": "Photos",
+            "url": "https://photos.ardoradventures.com/Newport-Resolution-Run/2023"
+          }
+        ]
       }
     },
     "2024": {
@@ -236,6 +293,18 @@
     "2025": {
       "timing": {
         "raceresultEventId": 308394
+      },
+      "photos": {
+        "galleries": [
+          {
+            "label": "Gallery 1",
+            "url": "https://photos.ardoradventures.com/Newport-Resolution-Run/2025"
+          },
+          {
+            "label": "Gallery 2",
+            "url": "https://photos.ardoradventures.com/Newport-Resolution-Run/2025-1"
+          }
+        ]
       }
     },
     "2026": {
@@ -275,8 +344,16 @@
         ],
         "galleries": [
           {
-            "label": "2026 gallery on SmugMug",
-            "url": "https://ardor.run/pics"
+            "label": "Pre-race",
+            "url": "https://photos.ardoradventures.com/Newport-Resolution-Run/2026-Pre-Race-Morning-Vibes"
+          },
+          {
+            "label": "Start and on course",
+            "url": "https://photos.ardoradventures.com/Newport-Resolution-Run/2026"
+          },
+          {
+            "label": "Finish, plunge and sauna",
+            "url": "https://photos.ardoradventures.com/Newport-Resolution-Run/2026-Finish-Line-Plunge-Sauna"
           }
         ]
       },

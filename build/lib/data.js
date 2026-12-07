@@ -435,6 +435,21 @@ function loadEvent(file, ctx) {
         years: Object.fromEntries(years.map((y) => [y.year, { eventId: y.eventId, pending: y.pending, face: y.faceSearch, faceUntil: y.faceUntil, runnersUrl: y.runnersFile }])),
       },
     };
+    // Best-of strip under the search: hand-picked, "photos": { "strip": ["2026/Plunge/IMG_1887.jpg", ...] }
+    // (year/spot/file, as filed by `npm run photos`). Adults only: no minors' faces in the strip.
+    const web = ctx.site.photoStore?.webUrl?.replace(/\/?$/, '/');
+    const picks = web ? (ev.photos?.strip || []).map((s) => {
+      const [yk, ...rest] = s.split('/'); const yy = years.find((x) => x.year === yk);
+      return yy && rest.length ? { year: yk, path: `${ev.slug}-${yy.eventId}/${yk}/${rest.join('/')}` } : null;
+    }).filter(Boolean) : [];
+    if (picks.length) {
+      const stripYear = picks.every((p) => p.year === picks[0].year) ? picks[0].year : null;
+      ev.photoSearch.strip = {
+        title: ev.photos.stripTitle || (stripYear ? `The best of ${stripYear}` : 'A few favorites'), year: stripYear,
+        items: picks.map((p) => ({ year: p.year, thumb: `${web}thumb/${p.path}`, web: `${web}web/${p.path}`, w: 640, h: 427 })),
+        config: { web, name: ev.name, years: [] },
+      };
+    }
   }
   // Earlier years: one or more galleries per year ({ galleries: [{ label, url }] } or a single { url })
   ev.photoArchive = photoYears.filter((k) => !ardorYears.includes(k)).map((k) => {
