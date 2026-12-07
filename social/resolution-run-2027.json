@@ -4,140 +4,470 @@
   "link": "https://ardor.run/resolution-reg",
   "channels": {
     "main": "Ardor Adventures Facebook + Instagram (+ Threads)",
+    "event": "Newport Resolution Run Facebook Page (facebook.com/NewportResolutionRun)",
     "x": "X: short version",
-    "story": "Instagram + Facebook Stories"
+    "story": "Instagram + Facebook Stories (Ardor and Resolution Pages)"
   },
   "hashtags": "#NewportOregon #OregonCoast #ResolutionRun #PolarPlunge #OregonRunning #TrailRunning #NewYearNewMiles",
   "posts": [
     {
       "id": "01-launch",
-      "date": "2026-12-07", "time": "07:30",
-      "channels": ["main", "x", "story"],
+      "date": "2026-12-07",
+      "time": "07:30",
+      "channels": [
+        "main",
+        "event",
+        "x",
+        "story"
+      ],
       "slides": [
-        { "template": "photo", "photo": "carousel/1.jpg", "eyebrow": "Saturday, January 2 · Newport, Oregon", "headline": ["Start 2027", "the rugged way"], "sub": "Half Marathon · 10K · 5K · and an optional Pacific plunge", "cta": "Register · link in bio" },
-        { "template": "list", "photo": "carousel/8.jpg", "title": "Pick your start", "items": [["Half Marathon", "Road and the Wilder forest trails, 1,001 ft of climbing"], ["10K and 5K", "Flat, fast, out and back. Walkers and leashed dogs welcome"], ["The Plunge", "Right past the finish line. Optional, unforgettable"], ["Finisher medal", "For everyone, plus awards for the top 3"]] },
-        { "template": "stat", "photo": "carousel/11.jpg", "number": "{total}", "label": "runners are already in", "lines": ["From {states} states, Hawaii to New Jersey", "{ahead} ahead of this point last year"], "cta": "Join them · link in bio" }
+        {
+          "template": "photo",
+          "photo": "carousel/1.jpg",
+          "eyebrow": "Saturday, January 2 · Newport, Oregon",
+          "headline": [
+            "Start 2027",
+            "the rugged way"
+          ],
+          "sub": "Half Marathon · 10K · 5K · and an optional Pacific plunge",
+          "cta": "Register · link in bio"
+        },
+        {
+          "template": "list",
+          "photo": "carousel/8.jpg",
+          "title": "Pick your start",
+          "items": [
+            [
+              "Half Marathon",
+              "Road and the Wilder forest trails, 1,001 ft of climbing"
+            ],
+            [
+              "10K and 5K",
+              "Flat, fast, out and back. Walkers and leashed dogs welcome"
+            ],
+            [
+              "The Plunge",
+              "Right past the finish line. Optional, unforgettable"
+            ],
+            [
+              "Finisher medal",
+              "For everyone, plus awards for the top 3"
+            ]
+          ]
+        },
+        {
+          "template": "stat",
+          "photo": "carousel/11.jpg",
+          "number": "{total}",
+          "label": "runners are already in",
+          "lines": [
+            "From {states} states, Hawaii to New Jersey",
+            "{ahead} ahead of this point last year"
+          ],
+          "cta": "Join them · link in bio"
+        }
       ],
       "caption": "27 days. One cold, beautiful Pacific plunge. 🌊\n\nThe Newport Resolution Run & Plunge is back on Saturday, January 2: a Half Marathon on road and the Wilder forest trails, a flat and fast 10K and 5K, and an optional plunge right past the finish line.\n\n{total} runners are already in, from {states} states. Start your year with us.\n\nRegister: link in bio · ardor.run/resolution-reg",
       "captionX": "27 days to the Newport Resolution Run & Plunge 🌊 Half, 10K or 5K on the Oregon Coast, then an optional Pacific plunge. Jan 2. {total} runners are in: ardor.run/resolution-reg"
     },
     {
       "id": "02-deadlines",
-      "date": "2026-12-09", "time": "12:00",
-      "channels": ["main", "x", "story"],
+      "date": "2026-12-09",
+      "time": "12:00",
+      "channels": [
+        "main",
+        "event",
+        "x",
+        "story"
+      ],
       "slides": [
-        { "template": "photo", "photo": "carousel/2.jpg", "eyebrow": "Two dates to know", "headline": ["Shirts close Dec 14", "Prices rise Dec 16"], "sub": "Race shirts are a $15 add-on, guaranteed through Monday. Every distance goes up $5 to $10 after Tuesday.", "cta": "Register · link in bio" }
+        {
+          "template": "photo",
+          "photo": "carousel/2.jpg",
+          "eyebrow": "Two dates to know",
+          "headline": [
+            "Shirts close Dec 14",
+            "Prices rise Dec 16"
+          ],
+          "sub": "Race shirts are a $15 add-on, guaranteed through Monday. Every distance goes up $5 to $10 after Tuesday.",
+          "cta": "Register · link in bio"
+        }
       ],
       "caption": "Two dates for your fridge 🗓️\n\n👕 Monday, Dec 14: last day for a guaranteed race shirt ($15 add-on)\n💸 Tuesday, Dec 15: last day at current prices. Every distance goes up $5 to $10 after that.\n\nHalf $85 · 10K $60 · 5K $55, finisher medal included.\n\nRegister: link in bio · ardor.run/resolution-reg",
       "captionX": "Resolution Run deadlines: race shirts guaranteed through Mon Dec 14, current prices through Tue Dec 15 (then +$5 to $10). ardor.run/resolution-reg"
     },
     {
       "id": "03-whos-running",
-      "date": "2026-12-11", "time": "17:00",
-      "channels": ["main", "x"],
+      "date": "2026-12-11",
+      "time": "17:00",
+      "channels": [
+        "main",
+        "event",
+        "x"
+      ],
       "slides": [
-        { "template": "stat", "photo": "carousel/4.jpg", "number": "{total}", "label": "and counting", "lines": ["{half} Half · {tenk} 10K · {fivek} 5K", "Biggest crew so far: {team1} ({team1n})", "Coming the farthest: Hawaii and New Jersey"], "cta": "See who's running · link in bio" }
+        {
+          "template": "stat",
+          "photo": "carousel/4.jpg",
+          "number": "{total}",
+          "label": "and counting",
+          "lines": [
+            "{half} Half · {tenk} 10K · {fivek} 5K",
+            "Biggest crew so far: {team1} ({team1n})",
+            "Coming the farthest: Hawaii and New Jersey"
+          ],
+          "cta": "See who's running · link in bio"
+        }
       ],
       "caption": "Who's running the Resolution Run? 👀\n\n{total} of you so far: {half} in the Half, {tenk} in the 10K and {fivek} in the 5K. The biggest crew is {team1} with {team1n}, and two of you are coming all the way from Hawaii and New Jersey.\n\nRunning with friends? Start a team when you register and claim your spot on the list.\n\nWho's running: ardoradventures.com/events/resolution-run/start-list/",
       "captionX": "{total} runners and counting for the Newport Resolution Run on Jan 2, from Hawaii to New Jersey. Biggest crew: {team1} ({team1n}). Who's running: ardoradventures.com/events/resolution-run/start-list/"
     },
     {
       "id": "04-shirts-last-call",
-      "date": "2026-12-14", "time": "08:00",
-      "channels": ["story", "x"],
+      "date": "2026-12-14",
+      "time": "08:00",
+      "channels": [
+        "story",
+        "event",
+        "x"
+      ],
       "slides": [
-        { "template": "photo", "format": "story", "photo": "carousel/12.jpg", "eyebrow": "Last call", "headline": ["Shirts close", "tonight"], "sub": "Add a Resolution Run shirt to your registration for $15. After tonight, while they last.", "cta": "Link in bio" }
+        {
+          "template": "photo",
+          "format": "story",
+          "photo": "carousel/12.jpg",
+          "eyebrow": "Last call",
+          "headline": [
+            "Shirts close",
+            "tonight"
+          ],
+          "sub": "Add a Resolution Run shirt to your registration for $15. After tonight, while they last.",
+          "cta": "Link in bio"
+        }
       ],
       "caption": "Last call for a guaranteed Resolution Run shirt 👕 Add one for $15 today: link in bio.",
       "captionX": "Last day for a guaranteed Resolution Run shirt: add one to your registration ($15) today. ardor.run/resolution-reg"
     },
     {
       "id": "05-price-last-day",
-      "date": "2026-12-15", "time": "07:30",
-      "channels": ["main", "x", "story"],
+      "date": "2026-12-15",
+      "time": "07:30",
+      "channels": [
+        "main",
+        "event",
+        "x",
+        "story"
+      ],
       "slides": [
-        { "template": "photo", "photo": "carousel/9.jpg", "eyebrow": "Today only", "headline": ["Last day at", "these prices"], "sub": "Half $85 · 10K $60 · 5K $55. Tomorrow every distance goes up $5 to $10.", "cta": "Register · link in bio" }
+        {
+          "template": "photo",
+          "photo": "carousel/9.jpg",
+          "eyebrow": "Today only",
+          "headline": [
+            "Last day at",
+            "these prices"
+          ],
+          "sub": "Half $85 · 10K $60 · 5K $55. Tomorrow every distance goes up $5 to $10.",
+          "cta": "Register · link in bio"
+        }
       ],
       "caption": "Today is the last day at current prices for the Newport Resolution Run & Plunge ⏰\n\nHalf $85 · 10K $60 · 5K $55, finisher medal included. Tomorrow every distance goes up $5 to $10.\n\nRegister: link in bio · ardor.run/resolution-reg",
       "captionX": "Last day at current Resolution Run prices: Half $85, 10K $60, 5K $55. Up $5 to $10 tomorrow. ardor.run/resolution-reg"
     },
     {
       "id": "06-the-plunge",
-      "date": "2026-12-17", "time": "17:00",
-      "channels": ["main", "x"],
+      "date": "2026-12-17",
+      "time": "17:00",
+      "channels": [
+        "main",
+        "event",
+        "x"
+      ],
       "slides": [
-        { "template": "photo", "photo": "carousel/10.jpg", "eyebrow": "The Plunge", "headline": ["Finish line,", "then the Pacific"], "sub": "Optional, right past the finish. Most runners go in, and nobody forgets their first one.", "cta": "Swipe for the plan" },
-        { "template": "list", "photo": "plunge/4.jpg", "title": "Plan A or Plan B", "items": [["Plan A: the Pacific", "Start and finish at South Beach State Park, about 300 feet of sand to the water"], ["Plan B: the marina", "If wind or surf make the ocean unsafe, the race moves to the South Beach Marina boat ramp"], ["Either way", "Gear tent for drop bags, warming tent with changing rooms"], ["We announce it", "Wednesday, December 30, by 6 PM"]] },
-        { "template": "list", "photo": "carousel/7.jpg", "title": "Plunge like a pro", "items": [["Drop bag", "Towel and a full set of dry clothes"], ["Sandals or water shoes", "For the sand and the cold"], ["A bag for wet clothes", "You'll thank us"], ["11:30 AM: the Otter Plunge", "One big group plunge, open to everyone"]] }
+        {
+          "template": "photo",
+          "photo": "carousel/10.jpg",
+          "eyebrow": "The Plunge",
+          "headline": [
+            "Finish line,",
+            "then the Pacific"
+          ],
+          "sub": "Optional, right past the finish. Most runners go in, and nobody forgets their first one.",
+          "cta": "Swipe for the plan"
+        },
+        {
+          "template": "list",
+          "photo": "plunge/4.jpg",
+          "title": "Plan A or Plan B",
+          "items": [
+            [
+              "Plan A: the Pacific",
+              "Start and finish at South Beach State Park, about 300 feet of sand to the water"
+            ],
+            [
+              "Plan B: the marina",
+              "If wind or surf make the ocean unsafe, the race moves to the South Beach Marina boat ramp"
+            ],
+            [
+              "Either way",
+              "Gear tent for drop bags, warming tent with changing rooms"
+            ],
+            [
+              "We announce it",
+              "Wednesday, December 30, by 6 PM"
+            ]
+          ]
+        },
+        {
+          "template": "list",
+          "photo": "carousel/7.jpg",
+          "title": "Plunge like a pro",
+          "items": [
+            [
+              "Drop bag",
+              "Towel and a full set of dry clothes"
+            ],
+            [
+              "Sandals or water shoes",
+              "For the sand and the cold"
+            ],
+            [
+              "A bag for wet clothes",
+              "You'll thank us"
+            ],
+            [
+              "11:30 AM: the Otter Plunge",
+              "One big group plunge, open to everyone"
+            ]
+          ]
+        }
       ],
       "caption": "Finish line, then straight into the Pacific 🌊🥶\n\nThe plunge is optional and right past the finish. Plan A is the ocean at South Beach State Park. If wind or surf make that unsafe, Plan B moves everything to the South Beach Marina boat ramp. We'll announce the plan on Wednesday, Dec 30, by 6 PM.\n\nBring a drop bag with dry clothes and a towel. The warming tent has changing rooms. And at 11:30 the Otter Plunge is one big group plunge, open to everyone.\n\nRegister: link in bio",
       "captionX": "Finish the Newport Resolution Run, then plunge into the Pacific 🌊 Optional, unforgettable. Plan A ocean, Plan B marina, announced Dec 30. ardor.run/resolution-reg"
     },
     {
       "id": "07-courses",
-      "date": "2026-12-19", "time": "09:00",
-      "channels": ["main", "x"],
+      "date": "2026-12-19",
+      "time": "09:00",
+      "channels": [
+        "main",
+        "event",
+        "x"
+      ],
       "slides": [
-        { "template": "photo", "photo": "carousel/8.jpg", "eyebrow": "The courses", "headline": ["Trail grit or", "flat and fast"], "sub": "The Half climbs 1,001 ft through the Wilder trails. The 10K and 5K are flat, paved and fast.", "cta": "Course maps · link in bio" },
-        { "template": "list", "photo": "carousel/3.jpg", "title": "Choose your start", "items": [["Half Marathon · 9:00 AM", "Road and coastal trail, 2:45 cutoff for full course support"], ["10K · 9:20 AM", "Flat out and back. Walkers and leashed dogs welcome"], ["5K · 9:30 AM", "Flat and fast: chase a New Year's PR"], ["3D course maps", "Fly the course before race day on our website"]] }
+        {
+          "template": "photo",
+          "photo": "carousel/8.jpg",
+          "eyebrow": "The courses",
+          "headline": [
+            "Trail grit or",
+            "flat and fast"
+          ],
+          "sub": "The Half climbs 1,001 ft through the Wilder trails. The 10K and 5K are flat, paved and fast.",
+          "cta": "Course maps · link in bio"
+        },
+        {
+          "template": "list",
+          "photo": "carousel/3.jpg",
+          "title": "Choose your start",
+          "items": [
+            [
+              "Half Marathon · 9:00 AM",
+              "Road and coastal trail, 2:45 cutoff for full course support"
+            ],
+            [
+              "10K · 9:20 AM",
+              "Flat out and back. Walkers and leashed dogs welcome"
+            ],
+            [
+              "5K · 9:30 AM",
+              "Flat and fast: chase a New Year's PR"
+            ],
+            [
+              "3D course maps",
+              "Fly the course before race day on our website"
+            ]
+          ]
+        }
       ],
       "caption": "Trail grit or flat and fast? 🌲\n\nThe Half Marathon climbs 1,001 feet through the Wilder forest trails before dropping back to the coast. The 10K and 5K are flat, paved out-and-backs, perfect for a New Year's PR.\n\nFly every course in 3D on our course maps: ardoradventures.com/events/resolution-run/course-maps/",
       "captionX": "Resolution Run courses: a Half with 1,001 ft of Wilder trail climbing, or a flat and fast 10K/5K. Fly them in 3D: ardoradventures.com/events/resolution-run/course-maps/"
     },
     {
       "id": "08-gift",
-      "date": "2026-12-22", "time": "12:00",
-      "channels": ["main", "x", "story"],
+      "date": "2026-12-22",
+      "time": "12:00",
+      "channels": [
+        "main",
+        "event",
+        "x",
+        "story"
+      ],
       "slides": [
-        { "template": "photo", "photo": "carousel/4.jpg", "eyebrow": "Last-minute gift idea", "headline": ["Give a", "fresh start"], "sub": "Register a friend or family member for the Resolution Run, and start 2027 together.", "cta": "Link in bio" }
+        {
+          "template": "photo",
+          "photo": "carousel/4.jpg",
+          "eyebrow": "Last-minute gift idea",
+          "headline": [
+            "Give a",
+            "fresh start"
+          ],
+          "sub": "Register a friend or family member for the Resolution Run, and start 2027 together.",
+          "cta": "Link in bio"
+        }
       ],
       "caption": "Still shopping? 🎁 Give someone a fresh start.\n\nRegister a friend or family member for the Newport Resolution Run & Plunge and start 2027 together on the Oregon Coast. Half, 10K or 5K, with a finisher medal and an optional plunge.\n\nRegister: link in bio · ardor.run/resolution-reg",
       "captionX": "Last-minute gift: a Resolution Run entry 🎁 Start 2027 together on the Oregon Coast, Jan 2. ardor.run/resolution-reg"
     },
     {
       "id": "09-one-week",
-      "date": "2026-12-26", "time": "09:00",
-      "channels": ["main", "x", "story"],
+      "date": "2026-12-26",
+      "time": "09:00",
+      "channels": [
+        "main",
+        "event",
+        "x",
+        "story"
+      ],
       "slides": [
-        { "template": "photo", "photo": "hero.jpg", "eyebrow": "One week to go", "headline": ["See you at", "the start line"], "sub": "Saturday, January 2. Pickup opens at 7:30 AM: there is no early pickup.", "cta": "Swipe: what to bring" },
-        { "template": "list", "photo": "carousel/13.jpg", "title": "What to bring", "items": [["Warm layers", "Hat, gloves and a jacket for the start"], ["Plan A only", "An Oregon State Parks parking permit"], ["Drop bag", "Towel and dry clothes for after the plunge"], ["Arrive early", "Pickup opens 7:30 AM. Half runners by 8:15 AM"]] }
+        {
+          "template": "photo",
+          "photo": "hero.jpg",
+          "eyebrow": "One week to go",
+          "headline": [
+            "See you at",
+            "the start line"
+          ],
+          "sub": "Saturday, January 2. Pickup opens at 7:30 AM: there is no early pickup.",
+          "cta": "Swipe: what to bring"
+        },
+        {
+          "template": "list",
+          "photo": "carousel/13.jpg",
+          "title": "What to bring",
+          "items": [
+            [
+              "Warm layers",
+              "Hat, gloves and a jacket for the start"
+            ],
+            [
+              "Plan A only",
+              "An Oregon State Parks parking permit"
+            ],
+            [
+              "Drop bag",
+              "Towel and dry clothes for after the plunge"
+            ],
+            [
+              "Arrive early",
+              "Pickup opens 7:30 AM. Half runners by 8:15 AM"
+            ]
+          ]
+        }
       ],
       "caption": "One week to go! 🎉\n\nPickup opens at 7:30 AM on race morning (there's no early pickup). Half Marathon at 9:00, 10K at 9:20, 5K at 9:30.\n\nBring warm layers, a drop bag with dry clothes and a towel, and, for Plan A, an Oregon State Parks parking permit.\n\nNot registered yet? Link in bio.",
       "captionX": "One week to the Newport Resolution Run & Plunge 🎉 Pickup 7:30 AM Jan 2, Half 9:00, 10K 9:20, 5K 9:30. ardor.run/resolution-reg"
     },
     {
       "id": "10-plan-announce",
-      "date": "2026-12-30", "time": "18:00",
+      "date": "2026-12-30",
+      "time": "18:00",
       "note": "Two versions: post the one that matches the race-day call.",
-      "channels": ["main", "x", "story"],
+      "channels": [
+        "main",
+        "event",
+        "x",
+        "story"
+      ],
       "variants": {
-        "A": { "slides": [ { "template": "photo", "photo": "carousel/5.jpg", "eyebrow": "It's Plan A", "headline": ["We're plunging", "in the Pacific"], "sub": "Start and finish at South Beach State Park. Bring your State Parks parking permit.", "cta": "Details · link in bio" } ],
-               "caption": "It's Plan A! 🌊 We're plunging in the Pacific.\n\nStart and finish at the South Beach State Park Day Use Area, 5580 SW Coast Hwy. Bring an Oregon State Parks parking permit (or buy a day permit on site). About 300 feet of sand to the finish line at the water.\n\nSee you Saturday!",
-               "captionX": "Resolution Run update: it's Plan A! 🌊 Start and finish at South Beach State Park, plunge in the Pacific. State Parks parking permit required. See you Saturday!" },
-        "B": { "slides": [ { "template": "photo", "photo": "plunge/4.jpg", "eyebrow": "It's Plan B", "headline": ["Plunging at", "the marina"], "sub": "Wind and surf say no to the ocean. Start, finish and plunge at the South Beach Marina boat ramp.", "cta": "Details · link in bio" } ],
-               "caption": "It's Plan B. 🌉 Wind and surf say no to the ocean this year, so we're plunging into Yaquina Bay instead.\n\nStart, finish and plunge at the old boat ramp at South Beach Marina, at the east end of the old Rogue Brewery building. No sand. Volunteers will direct parking. Each course changes a little: see Plan B on the course maps.\n\nSee you Saturday!",
-               "captionX": "Resolution Run update: it's Plan B. Start, finish and plunge at the South Beach Marina boat ramp, under the Yaquina Bay Bridge. See you Saturday!" }
+        "A": {
+          "slides": [
+            {
+              "template": "photo",
+              "photo": "carousel/5.jpg",
+              "eyebrow": "It's Plan A",
+              "headline": [
+                "We're plunging",
+                "in the Pacific"
+              ],
+              "sub": "Start and finish at South Beach State Park. Bring your State Parks parking permit.",
+              "cta": "Details · link in bio"
+            }
+          ],
+          "caption": "It's Plan A! 🌊 We're plunging in the Pacific.\n\nStart and finish at the South Beach State Park Day Use Area, 5580 SW Coast Hwy. Bring an Oregon State Parks parking permit (or buy a day permit on site). About 300 feet of sand to the finish line at the water.\n\nSee you Saturday!",
+          "captionX": "Resolution Run update: it's Plan A! 🌊 Start and finish at South Beach State Park, plunge in the Pacific. State Parks parking permit required. See you Saturday!"
+        },
+        "B": {
+          "slides": [
+            {
+              "template": "photo",
+              "photo": "plunge/4.jpg",
+              "eyebrow": "It's Plan B",
+              "headline": [
+                "Plunging at",
+                "the marina"
+              ],
+              "sub": "Wind and surf say no to the ocean. Start, finish and plunge at the South Beach Marina boat ramp.",
+              "cta": "Details · link in bio"
+            }
+          ],
+          "caption": "It's Plan B. 🌉 Wind and surf say no to the ocean this year, so we're plunging into Yaquina Bay instead.\n\nStart, finish and plunge at the old boat ramp at South Beach Marina, at the east end of the old Rogue Brewery building. No sand. Volunteers will direct parking. Each course changes a little: see Plan B on the course maps.\n\nSee you Saturday!",
+          "captionX": "Resolution Run update: it's Plan B. Start, finish and plunge at the South Beach Marina boat ramp, under the Yaquina Bay Bridge. See you Saturday!"
+        }
       }
     },
     {
       "id": "11-tomorrow",
-      "date": "2027-01-01", "time": "12:00",
-      "channels": ["main", "x", "story"],
+      "date": "2027-01-01",
+      "time": "12:00",
+      "channels": [
+        "main",
+        "event",
+        "x",
+        "story"
+      ],
       "slides": [
-        { "template": "photo", "photo": "carousel/6.jpg", "eyebrow": "Tomorrow", "headline": ["First run", "of 2027"], "sub": "Pickup 7:30 AM · Half 9:00 · 10K 9:20 · 5K 9:30 · Otter Plunge 11:30", "cta": "Last spots · link in bio" }
+        {
+          "template": "photo",
+          "photo": "carousel/6.jpg",
+          "eyebrow": "Tomorrow",
+          "headline": [
+            "First run",
+            "of 2027"
+          ],
+          "sub": "Pickup 7:30 AM · Half 9:00 · 10K 9:20 · 5K 9:30 · Otter Plunge 11:30",
+          "cta": "Last spots · link in bio"
+        }
       ],
       "caption": "Happy New Year! Tomorrow's the first run of 2027 🎆\n\nPickup opens 7:30 AM. Half Marathon 9:00, 10K 9:20, 5K 9:30, and the Otter Plunge for everyone at 11:30.\n\nOnline registration stays open until 7:00 AM tomorrow (it's $10 more at the venue). See you on the coast!",
       "captionX": "Happy New Year! Tomorrow: the Newport Resolution Run & Plunge. Pickup 7:30 AM, Half 9:00, 10K 9:20, 5K 9:30, Otter Plunge 11:30. Online registration open until 7 AM: ardor.run/resolution-reg"
     },
     {
       "id": "12-race-day",
-      "date": "2027-01-02", "time": "07:00",
-      "channels": ["story", "x"],
+      "date": "2027-01-02",
+      "time": "07:00",
+      "channels": [
+        "story",
+        "event",
+        "x"
+      ],
       "slides": [
-        { "template": "photo", "format": "story", "photo": "carousel/1.jpg", "eyebrow": "Race day", "headline": ["Let's go,", "2027"], "sub": "Pickup is open. Half at 9:00, 10K at 9:20, 5K at 9:30. Follow along all morning.", "cta": "Live updates · link in bio" }
+        {
+          "template": "photo",
+          "format": "story",
+          "photo": "carousel/1.jpg",
+          "eyebrow": "Race day",
+          "headline": [
+            "Let's go,",
+            "2027"
+          ],
+          "sub": "Pickup is open. Half at 9:00, 10K at 9:20, 5K at 9:30. Follow along all morning.",
+          "cta": "Live updates · link in bio"
+        }
       ],
       "caption": "It's race day! 🌅 Pickup is open. Follow along all morning.",
       "captionX": "Race day! The Newport Resolution Run & Plunge starts at 9:00. Live results and updates: ardoradventures.com/live/"
     }
-  ]
+  ],
+  "tip": "In Meta Business Suite, pick both Facebook Pages (Ardor Adventures and Newport Resolution Run) plus Instagram in one post: one schedule, every place."
 }
