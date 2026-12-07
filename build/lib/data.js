@@ -583,6 +583,12 @@ function loadAll(root) {
   menu.next = upcoming[0] ? menuItem(upcoming[0]) : null;
   if (upcoming[0]) upcoming[0].isNextRace = true; // its page doesn't need a second Register button in the phone menu
   if (menu.next) menu.next.date = upcoming[0].year.date;
+  // Event-first header ("nav": "event" in the event file): the event's own menu is the top bar, with the Ardor logo
+  // to get home. "More races" at the bottom of its pages keeps the other races in view.
+  for (const e of events) {
+    e.ownNav = e.nav === 'event';
+    if (e.ownNav) e.moreRaces = upcoming.filter((x) => x !== e).slice(0, 3).map((x) => ({ ...menuItem(x), date: x.year.date }));
+  }
   const undated = listed.filter((e) => !lastDate(e));
   if (undated.length) menu.seasons.push({ label: 'Dates coming', events: undated.map(menuItem) });
   // The Live pill and race-day banner are switched on by the visitor's date (navbar script), because the

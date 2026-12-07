@@ -17,7 +17,7 @@
     {{#unless current.noCta}}{{#if ry}}{{#if event.is.beforeRace}}{{> event-cta}}{{/if}}{{else}}{{> event-cta}}{{/if}}{{/unless}}
   </div>
 </header>
-{{> event-subnav}}
+{{#unless event.ownNav}}{{> event-subnav}}{{/unless}}
 {{#unless ry}}{{#unless event.afterRaceView}}{{> event-status}}{{/unless}}{{/unless}}
 {{#if event.retired}}<div class="wip-bar"><div class="container"><strong>{{event.name}} is no longer held.</strong> {{#if event.retiredNote}}{{md event.retiredNote}}{{else}}Thank you to everyone who ran it with us.{{/if}}{{#if event.hasPage.results}} <a href="{{event.url}}results/">Past results</a> stay here.{{/if}} <a href="/events/">See our current events</a>.</div></div>{{/if}}
 {{#if event.comingSoon}}<div class="wip-bar"><div class="container">{{#if event.comingSoonNote}}<strong>Website coming soon.</strong> {{md event.comingSoonNote}}{{else}}<strong>New website in progress.</strong> We're moving {{event.name}} to our new site, so some details are still on the way.{{/if}}{{#if event.hasPage.results}} <a href="{{event.url}}results/">Past results</a> are ready now.{{/if}}</div></div>{{/if}}

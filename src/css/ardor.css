@@ -1195,3 +1195,56 @@ a.after-card:hover, a.after-card:focus-visible { transform: translateY(-3px); bo
 .sl-early { max-width: 36rem; margin: 1.5rem auto; padding: 2rem 1.5rem; text-align: center; border-radius: var(--radius, .75rem); background: var(--event-light, #f3f6f9); }
 .sl-early__title { font-family: Oswald, sans-serif; font-size: 1.6rem; text-transform: uppercase; color: var(--aa-navy, #003366); margin-bottom: .5rem; }
 .sl-early .btn { margin-top: .5rem; }
+
+/* ---------------------------------------------------------------- Event-first header ("nav": "event")
+   The event's own menu is the top bar; the Ardor logo goes home. Phones: logo | event name, Register, menu. */
+.event-nav { border-bottom: 3px solid var(--event-primary, var(--aa-gold)); }
+.event-nav .container { flex-wrap: nowrap; gap: .5rem; }
+.event-nav__brand { display: flex; align-items: center; min-width: 0; flex: 1 1 auto; gap: .75rem; }
+.event-nav__home { flex: 0 0 auto; display: flex; padding-right: .75rem; border-right: 1px solid rgba(255, 255, 255, .3); }
+.event-nav__home img { height: 34px; width: auto; }
+.event-nav__event { color: #fff; text-decoration: none; font: 600 1.2rem/1.1 "Oswald", sans-serif; text-transform: uppercase; letter-spacing: .03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.event-nav__event:hover { color: var(--aa-gold); }
+.event-nav__register { flex: 0 0 auto; padding: .4rem .9rem; font-size: .9rem; }
+.event-nav__live { flex: 0 0 auto; }
+.event-nav__toggler { flex: 0 0 auto; padding: .25rem .5rem; }
+.event-nav__menu-title { color: #fff; font: 600 1.15rem "Oswald", sans-serif; text-transform: uppercase; }
+.event-nav__ardor { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, .2); }
+.event-nav__ardor-title { font: 600 .8rem "Oswald", sans-serif; text-transform: uppercase; letter-spacing: .1em; color: rgba(255, 255, 255, .6); margin-bottom: .5rem; }
+.event-nav__ardor a { display: block; padding: .35rem 0; color: rgba(255, 255, 255, .85); text-decoration: none; }
+.event-nav__ardor a:hover { color: var(--aa-gold); }
+.event-nav .event-nav__links .nav-link.active { color: #fff; }
+@media (max-width: 1199.98px) {
+  .event-nav__links .nav-link { font-size: 1.15rem; padding: .55rem 0; }
+  .event-nav__links .nav-link.active { color: var(--aa-gold) !important; }
+}
+@media (max-width: 575.98px) {
+  .event-nav__home img { height: 24px; }
+  .event-nav__home { padding-right: .55rem; }
+  .event-nav__brand { gap: .55rem; }
+  .event-nav__event { font-size: 1rem; }
+  .event-nav__register { padding: .35rem .7rem; font-size: .8rem; }
+  .event-nav .container { gap: .35rem; }
+}
+@media (min-width: 1200px) {
+  .event-nav__brand { flex: 0 1 auto; }
+  .event-nav .offcanvas { order: 2; flex: 1 1 auto; }
+  .event-nav__live { order: 3; }
+  .event-nav__register { order: 4; margin-left: .5rem; }
+  .event-nav__links { margin-left: auto; align-items: center; }
+  .event-nav .event-nav__links .nav-link { padding: .5rem .65rem !important; font-size: .95rem; }
+  .event-nav .event-nav__links .nav-link.active { box-shadow: inset 0 -3px 0 var(--event-primary, var(--aa-gold)); }
+  .event-nav__more { color: rgba(255, 255, 255, .6) !important; }
+}
+
+/* More Ardor races: bottom of event pages with the event-first header */
+.more-races { background: #f5f7fa; border-top: 1px solid #e3e7ed; padding: 2.25rem 0; }
+.more-races__title { font: 600 1.1rem "Oswald", sans-serif; text-transform: uppercase; letter-spacing: .06em; color: var(--aa-navy); margin-bottom: 1rem; }
+.more-races__list { list-style: none; padding: 0; margin: 0 0 .75rem; display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.more-races__list a { display: flex; gap: .85rem; align-items: center; padding: .75rem .9rem; background: #fff; border-radius: .6rem; border-left: 4px solid var(--c); text-decoration: none; color: var(--aa-ink); height: 100%; }
+.more-races__list a:hover { box-shadow: 0 4px 14px rgba(0, 0, 0, .08); }
+.more-races__date { flex: 0 0 3rem; text-align: center; font: 600 1.4rem/1 "Oswald", sans-serif; color: var(--aa-navy); }
+.more-races__date small { display: block; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--aa-muted); }
+.more-races__list strong { display: block; line-height: 1.2; }
+.more-races__status { font-size: .85rem; color: var(--aa-muted); }
+.more-races__all { font-weight: 600; }

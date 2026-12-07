@@ -84,19 +84,4 @@
     </div>
   </div>
 </nav>
-{{#if data.menu.liveWindows}}
-<div class="live-banner" data-live-banner hidden><div class="container"><span class="live-dot" aria-hidden="true"></span> <strong>Race day:</strong> <span data-live-name></span> is on today. <a href="/live/">Live results &amp; updates</a></div></div>
-<script>
-// The Live pill shows during race week and the banner on race day, by the visitor's date (Pacific),
-// so they switch on without a rebuild.
-(function () {
-  var w = {{{json data.menu.liveWindows}}};
-  var t = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date());
-  var week = w.filter(function (x) { return t >= x.from && t <= x.to; });
-  var day = week.filter(function (x) { return t >= x.day; });
-  document.querySelectorAll('[data-live-pill]').forEach(function (a) { a.hidden = !week.length; });
-  var b = document.querySelector('[data-live-banner]');
-  if (b && day.length && location.pathname !== '/live/') { b.querySelector('[data-live-name]').textContent = day.map(function (x) { return x.name; }).join(' and '); b.hidden = false; }
-})();
-</script>
-{{/if}}
+{{> live-banner}}

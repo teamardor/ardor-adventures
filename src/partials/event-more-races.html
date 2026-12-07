@@ -1,0 +1,16 @@
+{{#if event.moreRaces}}
+<section class="more-races" aria-label="More Ardor races">
+  <div class="container">
+    <h2 class="more-races__title">More Ardor races</h2>
+    <ul class="more-races__list">
+      {{#each event.moreRaces}}
+      <li style="--c:{{color}}"><a href="{{url}}">
+        <span class="more-races__date">{{#if day}}<small>{{month}}</small>{{day}}{{else}}<small>{{month}}</small>&nbsp;{{/if}}</span>
+        <span><strong>{{name}}</strong><span class="more-races__status">{{status}}</span></span>
+      </a></li>
+      {{/each}}
+    </ul>
+    <a class="more-races__all" href="/events/">Full calendar →</a>
+  </div>
+</section>
+{{/if}}

@@ -1,0 +1,53 @@
+<nav class="navbar navbar-expand-xl navbar-dark site-nav event-nav sticky-top" aria-label="{{event.name}}">
+  <div class="container">
+    <div class="event-nav__brand">
+      <a class="event-nav__home" href="/" aria-label="{{site.name}} home"><img src="/assets/images/brand/logo-simple-white.png" alt="{{site.name}}" height="34"></a>
+      <a class="event-nav__event" href="{{event.url}}"{{#if current.isOverview}} aria-current="page"{{/if}}>{{#if event.shortName}}{{event.shortName}}{{else}}{{event.name}}{{/if}}</a>
+    </div>
+    {{#if data.menu.liveWindows}}<a class="live-pill event-nav__live" href="/live/" data-live-pill{{#unless data.menu.live}} hidden{{/unless}}><span class="live-dot" aria-hidden="true"></span>Live</a>{{/if}}
+    {{#if event.is.regOpen}}
+    <a class="btn btn-register event-nav__register" href="{{y.registration.url}}" target="_blank" rel="noopener" aria-label="Register for {{event.name}}">Register</a>
+    {{else}}{{#if event.regOpensAt}}
+    <a class="btn btn-register event-nav__register" href="{{y.registration.url}}" target="_blank" rel="noopener" data-reg-opens="{{event.regOpensAt}}" hidden aria-label="Register for {{event.name}}">Register</a>
+    {{/if}}{{/if}}
+    <button class="navbar-toggler event-nav__toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#siteMenu" aria-controls="siteMenu" aria-label="Open menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="offcanvas offcanvas-end site-menu event-nav__menu" tabindex="-1" id="siteMenu" aria-labelledby="siteMenuLabel">
+      <div class="offcanvas-header">
+        <strong id="siteMenuLabel" class="event-nav__menu-title">{{event.name}}</strong>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close menu"></button>
+      </div>
+      <div class="offcanvas-body">
+        <ul class="navbar-nav event-nav__links">
+          {{#each eventNav}}<li class="nav-item"{{#if gate}}{{#unless active}} data-gate-src="{{gate.src}}" data-gate-min="{{gate.min}}" hidden{{/unless}}{{/if}}><a class="nav-link{{#if active}} active{{/if}}" href="{{url}}"{{#if active}} aria-current="page"{{/if}}>{{label}}</a></li>{{/each}}
+          <li class="nav-item dropdown d-none d-xl-block">
+            <a class="nav-link dropdown-toggle event-nav__more" href="/events/" role="button" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">All events</a>
+            <ul class="dropdown-menu dropdown-menu-end site-dropdown">
+              {{#each event.moreRaces}}<li><a class="dropdown-item" href="{{url}}"><strong>{{name}}</strong><small>{{#if date}}{{dateShort date}} · {{/if}}{{status}}</small></a></li>{{/each}}
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="/events/"><strong>Full calendar</strong></a></li>
+              <li><a class="dropdown-item" href="/results/"><strong>All results</strong></a></li>
+              <li><a class="dropdown-item" href="/community/team-ardor/"><strong>Team Ardor</strong></a></li>
+              <li><a class="dropdown-item" href="/">{{site.name}} home</a></li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="event-nav__ardor d-xl-none">
+          <h2 class="event-nav__ardor-title">{{site.name}}</h2>
+          <ul class="list-unstyled">
+            <li><a href="/events/">All events</a></li>
+            <li><a href="/results/">All results</a></li>
+            <li><a href="/community/team-ardor/">Team Ardor</a></li>
+            <li><a href="/about/">About us</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/">Home</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+{{> live-banner}}
