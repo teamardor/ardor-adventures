@@ -13,7 +13,8 @@
     "archive": "node build/archive-results.js",
     "courses": "node build/course-data.js",
     "photos": "node build/photos.js",
-    "review": "node build/photo-review.js"
+    "review": "node build/photo-review.js",
+    "social": "node build/social.js"
   },
   "devDependencies": {
     "sharp": "^0.35.6"

@@ -74,3 +74,6 @@ export/
 raceday/hub/var/
 raceday/hub/config.json
 aws/start-list/*.zip
+
+# --- Social kits: generated images (re-run node build/social.js <plan>)
+social/out/
