@@ -202,6 +202,17 @@
     return set;
   }).catch(function () { return null; }) : Promise.resolve(null);
   Promise.all([fetch(app.getAttribute('data-src'), { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }), lastYear])
-    .then(function (res) { if (res[0] && res[0].total) render(res[0], res[1]); })
+    .then(function (res) {
+      var d = res[0], min = cfg.min || 1;
+      if (d && d.total >= min) return render(d, res[1]);
+      if (!d || !cfg.min) return; // no live data yet: the RACE|RESULT list stays
+      // Below the minimum: a short "be one of the first" note instead of a thin list (the count stays private too)
+      var fb = document.getElementById('slFallback');
+      if (fb) fb.hidden = true;
+      app.innerHTML = '<div class="sl-early"><p class="sl-early__title">' + (cfg.untimed ? 'Be one of the first to sign up' : 'Be one of the first on the list') + '</p>' +
+        '<p>This page fills in once ' + num(cfg.min) + ' people have signed up: names, hometowns, teams and who&#39;s back again.</p>' +
+        (cfg.regUrl ? '<a class="btn btn-event btn-lg" href="' + esc(cfg.regUrl) + '" target="_blank" rel="noopener">Register now</a>' : '') + '</div>';
+      app.hidden = false;
+    })
     .catch(function () { /* no live data yet: the RACE|RESULT list stays */ });
 })();

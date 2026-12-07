@@ -207,4 +207,13 @@
     }
     check();
   })();
+
+  // "Who's Running" stays out of the event menu until the live list has enough sign-ups (data-gate-min)
+  (function () {
+    var items = document.querySelectorAll('[data-gate-src]');
+    if (!items.length) return;
+    fetch(items[0].getAttribute('data-gate-src'), { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      items.forEach(function (li) { if (d && d.total >= +li.getAttribute('data-gate-min')) li.hidden = false; });
+    }).catch(function () {});
+  })();
 })();

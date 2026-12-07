@@ -118,7 +118,7 @@
     if (pickup) cards.push(['Packet pickup', pickup.time + ': ' + pickup.title + (pickup.text ? '. ' + pickup.text : ''), e.links.schedule, 'Full schedule']);
     if (e.starts && e.starts.length) cards.push(['Start times', e.starts.map(function (s) { return s.name + ' ' + clock(s.at); }).join(' · '), !pickup && e.links.schedule, 'Full schedule']);
     if (e.location) cards.push(['Where', where(e), e.location.mapUrl, 'Open map']);
-    if (e.links.startList) cards.push(['Find your bib', 'Look yourself up on the start list.', e.links.startList, 'Start list']);
+    if (e.links.startList) cards.push(['Find your bib', "Look yourself up on Who's Running.", e.links.startList, "Who's Running"]);
     if (!cards.length) return '';
     return '<section class="section"><div class="container"><h2 class="section-title">Race week: what to know</h2><div class="live-cards">' + cards.map(function (c) {
       return '<div class="live-card"><h3>' + esc(c[0]) + '</h3><p>' + esc(c[1]) + '</p>' + (c[2] ? '<a href="' + esc(c[2]) + '"' + (/^https?:/.test(c[2]) ? ' target="_blank" rel="noopener"' : '') + '>' + esc(c[3]) + ' →</a>' : '') + '</div>';

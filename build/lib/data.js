@@ -25,7 +25,7 @@ const PAGE_TYPES = [
   { id: 'schedule',    label: 'Schedule',    path: 'schedule/',    has: (e, y) => !!y.schedule?.length },
   { id: 'course-maps', label: 'Course Maps', path: 'course-maps/', has: (e, y) => (y.races || []).some((r) => r.course) },
   { id: 'faq',         label: 'FAQ',         path: 'faq/',         has: (e) => !!e.faq?.length },
-  { id: 'start-list',  label: 'Start List',  path: 'start-list/',  has: (e, y, s) => !!y.timing?.raceresultEventId && ['registration', 'race-week', 'race-day'].includes(s) },
+  { id: 'start-list',  label: "Who's Running",  path: 'start-list/',  has: (e, y, s) => !!y.timing?.raceresultEventId && ['registration', 'race-week', 'race-day'].includes(s) },
   { id: 'results',     label: 'Results',     path: 'results/',     has: (e) => e.resultYears.length > 0 },
   { id: 'photos',      label: 'Photos',      path: 'photos/',      has: (e) => !!e.photos?.archiveUrl || Object.values(e.years).some((y) => y.photos) },
   { id: 'volunteer',   label: 'Volunteer',   path: 'volunteer/',   has: (e, y) => !e.retired && !!(e.volunteer || y.volunteer?.url) },
@@ -310,6 +310,8 @@ function loadEvent(file, ctx) {
     name: ev.name,
     // untimed events (Perpetua Fatass): bibs exist only because RACE|RESULT needs them, so the page never shows them
     untimed: !!ev.untimed, label: ev.startListLabel || null,
+    // below this many sign-ups the page shows a "be one of the first" note instead of a thin list (not in race week)
+    min: ev.is.raceWeek || ev.is.raceDay ? 0 : MIN_SHOWN,
   };
   // After the race: a "thank you" landing page (src/partials/event-after-race.html) from the day after the race
   // until next year's registration opens, when the event's data file has an "afterRace" block.
@@ -337,6 +339,13 @@ function loadEvent(file, ctx) {
   const hidden = new Set(ev.hidePages || []);
   ev.pages = PAGE_TYPES.filter((p) => !hidden.has(p.id) && p.has(ev, y, s))
     .map((p) => ({ ...p, has: undefined, label: ev.pageLabels?.[p.id] || p.label, url: ev.url + p.path }));
+  // The start list is "Who's Running" ("Who's Coming" for untimed events). A live list stays out of the event menu
+  // until MIN_SHOWN runners have signed up (site.js checks the live count); race week and race day it always shows.
+  for (const p of ev.pages) {
+    if (p.id !== 'start-list') continue;
+    if (!ev.pageLabels?.[p.id]) p.label = ev.untimed ? "Who's Coming" : "Who's Running";
+    if (ev.startList.live && !ev.is.raceWeek && !ev.is.raceDay) p.gate = { src: `/data/live/${ev.slug}/start-list.json`, min: MIN_SHOWN };
+  }
   ev.hasPage = Object.fromEntries(ev.pages.map((p) => [p.id, true]));
   if (ev.checkIn) {
     const year = (y.date || '').slice(0, 4);

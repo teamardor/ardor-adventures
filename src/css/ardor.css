@@ -1190,3 +1190,8 @@ a.after-card:hover, a.after-card:focus-visible { transform: translateY(-3px); bo
 .price-ladder td.is-now { font-weight: 700; color: var(--aa-dark, #001a33); }
 .price-ladder .is-past { color: #9aa3ad; text-decoration: line-through; }
 .price-ladder thead .is-past { text-decoration: none; opacity: .6; }
+
+/* Who's Running before the minimum sign-ups: a short invitation instead of a thin list */
+.sl-early { max-width: 36rem; margin: 1.5rem auto; padding: 2rem 1.5rem; text-align: center; border-radius: var(--radius, .75rem); background: var(--event-light, #f3f6f9); }
+.sl-early__title { font-family: Oswald, sans-serif; font-size: 1.6rem; text-transform: uppercase; color: var(--aa-navy, #003366); margin-bottom: .5rem; }
+.sl-early .btn { margin-top: .5rem; }
