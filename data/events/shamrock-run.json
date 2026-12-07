@@ -167,11 +167,11 @@
             },
             {
               "until": "2027-02-28",
-              "price": 80
+              "price": 85
             },
             {
               "until": "2027-03-13",
-              "price": 85
+              "price": 90
             }
           ],
           "summary": "About ten miles on the Wilder forest trails, with real climbs. The serious race of the morning, with a 3:30 cutoff for full course support.",
@@ -193,11 +193,11 @@
             },
             {
               "until": "2027-02-28",
-              "price": 80
+              "price": 85
             },
             {
               "until": "2027-03-13",
-              "price": 85
+              "price": 90
             }
           ],
           "summary": "The Half Marathon course for walkers, with a 30-minute head start and a 4:00 cutoff for full course support.",
@@ -516,7 +516,7 @@
       "items": [
         {
           "q": "How much is it?",
-          "a": "Half Marathon (run or walk): **$75** through January 31, **$80** through February 28, then **$85** until 7:00 AM on race morning. 5K: **$45**, **$50**, then **$55**. Kids Run: **$10**. Registering at the venue on race day costs $10 more. Please register online, even from your phone on race morning: it keeps the line short and the start on time."
+          "a": "Half Marathon (run or walk): **$75** through January 31, **$85** through February 28, then **$90** until 7:00 AM on race morning. 5K: **$45**, **$50**, then **$55**. Kids Run: **$10**. Registering at the venue on race day costs $10 more. Please register online, even from your phone on race morning: it keeps the line short and the start on time."
         },
         {
           "q": "Can I get a refund, transfer or defer?",
