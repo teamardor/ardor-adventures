@@ -295,6 +295,31 @@
         "raceresultEventId": 308394
       },
       "photos": {
+        "provider": "ardor",
+        "eventId": 308394,
+        "faceSearch": true,
+        "faceSearchUntil": "2027-01-31",
+        "browseLocations": true,
+        "locations": [
+          {
+            "id": "Plunge",
+            "label": "The plunge",
+            "featured": true,
+            "note": "Every plunge photo, by Kerry Terrel."
+          },
+          {
+            "id": "Pre-Race",
+            "label": "Pre-race"
+          },
+          {
+            "id": "Start-Line",
+            "label": "Start"
+          },
+          {
+            "id": "Finish-Line",
+            "label": "Finish"
+          }
+        ],
         "galleries": [
           {
             "label": "Gallery 1",
@@ -304,7 +329,8 @@
             "label": "Gallery 2",
             "url": "https://photos.ardoradventures.com/Newport-Resolution-Run/2025-1"
           }
-        ]
+        ],
+        "credit": "Alden Reed and Kerry Terrel"
       }
     },
     "2026": {
