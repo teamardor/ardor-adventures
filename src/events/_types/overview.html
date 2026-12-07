@@ -76,6 +76,25 @@
       </div>
       {{/each}}
     </div>
+    {{#if y.priceTable.cols}}{{#if event.is.beforeRace}}
+    <div class="price-ladder" data-price-ladder>
+      <table>
+        <caption>Prices go up as race day gets closer. Register early, pay less.</caption>
+        <thead><tr><th scope="col"><span class="visually-hidden">Race</span></th>{{#each y.priceTable.cols}}<th scope="col" data-until="{{until}}"{{#if from}} data-from="{{from}}"{{/if}}{{#if now}} class="is-now"{{/if}}><span class="price-ladder__tier">{{label}}</span><span class="price-ladder__when">{{#if last}}to race morning{{else}}to {{monthDay until}}{{/if}}</span><span class="price-ladder__now">Now</span></th>{{/each}}</tr></thead>
+        <tbody>{{#each y.priceTable.rows}}<tr><th scope="row">{{name}}</th>{{#each prices}}<td{{#if now}} class="is-now"{{/if}}>{{money price}}</td>{{/each}}</tr>{{/each}}</tbody>
+      </table>
+    </div>
+    <script>
+    // re-mark the current tier by today's date (Pacific), so the ladder is right even between publishes
+    (() => { const t = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
+      const ths = [...document.querySelectorAll('[data-price-ladder] thead th[data-until]')];
+      const k = ths.findIndex((th) => t <= th.dataset.until && (!th.dataset.from || t > th.dataset.from));
+      if (k < 0) return;
+      document.querySelectorAll('[data-price-ladder] tr').forEach((tr) => [...tr.children].slice(1).forEach((c, i) => {
+        c.classList.toggle('is-now', i === k); c.classList.toggle('is-past', i < k); }));
+    })();
+    </script>
+    {{/if}}{{/if}}
     <script>
     // early price runs through the change date; from the next day the later price is the current one
     (() => { const t = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });

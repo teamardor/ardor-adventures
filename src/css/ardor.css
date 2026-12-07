@@ -1171,3 +1171,21 @@ a.after-card:hover, a.after-card:focus-visible { transform: translateY(-3px); bo
 .yi-links a:hover { border-color: var(--aa-navy); }
 .yi-links strong { display: block; color: var(--aa-navy); }
 .yi-links span { font-size: .9rem; color: #4b5b6b; }
+
+/* Price ladder under the race cards: every tier, the current one marked */
+.price-ladder { max-width: 44rem; margin: 2rem auto 0; overflow-x: auto; }
+.price-ladder table { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border-radius: .75rem; box-shadow: 0 1px 3px rgba(0, 26, 51, .12); }
+.price-ladder caption { caption-side: top; text-align: center; padding: 0 0 .6rem; color: #3d4652; }
+.price-ladder th, .price-ladder td { padding: .7rem .8rem; text-align: center; border-bottom: 1px solid #e6e9ee; }
+.price-ladder tbody tr:last-child > * { border-bottom: 0; }
+.price-ladder tbody th { text-align: left; font-weight: 600; }
+.price-ladder td { font-family: Oswald, sans-serif; font-size: 1.2rem; }
+.price-ladder thead th { font-weight: 400; vertical-align: bottom; }
+.price-ladder__tier { display: block; font-family: Oswald, sans-serif; text-transform: uppercase; letter-spacing: .04em; color: var(--aa-navy, #003366); }
+.price-ladder__when { display: block; font-size: .8rem; color: #5b6573; }
+.price-ladder__now { display: none; margin: .3rem auto 0; width: max-content; padding: .05rem .5rem; border-radius: 1rem; font-size: .7rem; font-weight: 700; text-transform: uppercase; background: var(--event-primary, #F8B400); color: var(--event-on-primary, #001a33); }
+.price-ladder .is-now { background: color-mix(in srgb, var(--event-primary, #F8B400) 12%, #fff); }
+.price-ladder thead .is-now .price-ladder__now { display: block; }
+.price-ladder td.is-now { font-weight: 700; color: var(--aa-dark, #001a33); }
+.price-ladder .is-past { color: #9aa3ad; text-decoration: line-through; }
+.price-ladder thead .is-past { text-decoration: none; opacity: .6; }

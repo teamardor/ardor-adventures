@@ -119,6 +119,28 @@ function loadEvent(file, ctx) {
     }
     y.registration = y.registration || {};
     if (nextUp) y.registration.priceIncrease = nextUp; else delete y.registration.priceIncrease;
+
+    // Price ladder for the event home: one column per tier (current one marked, and re-marked in the
+    // browser by date), one row per price list; races with the same tiers share a row (Half run + walk).
+    const dates = [...new Set(y.races.flatMap((r) => (r.tiers || []).map((t) => t.until)))].sort();
+    const names = y.registration.tierLabels || (dates.length === 3 ? ['Early', 'Regular', 'Late'] : dates.length === 2 ? ['Early', 'Regular'] : []);
+    const cols = dates.map((until, k) => ({
+      until, label: names[k] || `Through ${until}`, last: k === dates.length - 1 && until >= (y.date || ''),
+      from: k ? dates[k - 1] : null, now: now <= until && (!k || now > dates[k - 1]),
+    }));
+    const rows = [];
+    for (const race of y.races) {
+      const prices = dates.map((d) => {
+        if (!race.tiers?.length) return race.price;
+        const t = [...race.tiers].sort((a, b) => a.until.localeCompare(b.until)).find((x) => d <= x.until);
+        return t ? t.price : null;
+      });
+      if (prices.every((p) => p == null)) continue;
+      const same = rows.find((r) => r.key === prices.join('|') && race.tiers?.length);
+      if (same) same.names.push(race.name); else rows.push({ key: prices.join('|'), names: [race.name], flat: !race.tiers?.length, prices: prices.map((p, k) => ({ price: p, now: cols[k].now })) });
+    }
+    const label = (n) => (n.length === 2 && n[1] === `${n[0]} Walk` ? `${n[0]} (run or walk)` : n.join(' & '));
+    y.priceTable = { cols, rows: rows.map((r) => ({ ...r, name: label(r.names) })) };
   }
 
   // Results: every year that has been raced and has a RACE|RESULT id or an archive file, newest first.

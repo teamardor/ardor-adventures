@@ -173,7 +173,7 @@
               "price": 85
             }
           ],
-          "summary": "About ten miles on the Wilder forest trails, with real climbs. The serious race of the morning. Trail shoes recommended.",
+          "summary": "About ten miles on the Wilder forest trails, with real climbs. The serious race of the morning. Trail shoes recommended. 3:30 cutoff for full course support.",
           "tags": [
             "Chip timed",
             "Mostly trail"
@@ -198,7 +198,7 @@
               "price": 85
             }
           ],
-          "summary": "The same Half Marathon course for walkers, 30 minutes ahead of the runners. See the Half Marathon course map.",
+          "summary": "The same Half Marathon course for walkers, 30 minutes ahead of the runners. 4:00 cutoff for full course support.",
           "tags": [
             "Chip timed",
             "Walkers"
@@ -263,11 +263,12 @@
           "start": "09:15",
           "price": 10,
           "kids": true,
-          "summary": "A short, untimed run for the youngest leprechauns.",
+          "summary": "A 1K for our smallest leprechauns, untimed and all smiles. Costumes encouraged.",
           "tags": [
             "Untimed",
             "Kids"
-          ]
+          ],
+          "distanceKm": 1
         }
       ],
       "edition": "10th Annual",
@@ -301,6 +302,11 @@
               "key": true
             },
             {
+              "time": "9:05 AM",
+              "title": "Costume contest",
+              "text": "Under the bridge, right before the Kids Run. Best dressed wins."
+            },
+            {
               "time": "9:15 AM",
               "title": "Kids Run",
               "key": true
@@ -310,6 +316,11 @@
               "title": "5K",
               "text": "Walkers and strollers welcome.",
               "key": true
+            },
+            {
+              "time": "12:30 PM",
+              "title": "Course closes",
+              "text": "Half Marathon cutoffs: 3:30 run, 4:00 walk."
             }
           ]
         },
@@ -317,13 +328,16 @@
           "group": "At the Finish",
           "items": [
             {
-              "time": "After the 5K",
-              "title": "Costume contest",
-              "text": "Best dressed wins."
+              "time": "As results finalize",
+              "title": "Awards",
+              "text": "Top 3 women and men in the 5K and the Half Marathon run."
             }
           ]
         }
-      ]
+      ],
+      "timing": {
+        "raceresultEventId": 439297
+      }
     }
   },
   "image": "/assets/images/events/shamrock-run.jpg",
@@ -334,7 +348,7 @@
     },
     {
       "title": "Costume contest",
-      "text": "Best dressed wins. Leprechauns, kilts, tutus and full-body green all welcome."
+      "text": "Right before the Kids Run at 9:05 AM. Leprechauns, kilts, tutus and full-body green all welcome."
     },
     {
       "title": "A real trail Half",
@@ -342,10 +356,10 @@
     },
     {
       "title": "Little leprechauns",
-      "text": "A Kids Run for the youngest racers, untimed and all smiles."
+      "text": "A 1K Kids Run for the smallest racers, untimed and all smiles."
     }
   ],
-  "needsReview": "Confirm: 2027 RACE|RESULT event id (start list page needs it), whether socks are included again, Kids Run distance (1K?) and age range, costume contest time and prize, Half cutoff, awards, RunSignup event names (Half Marathon Walk / Half Marathon / 5K / Kids Run) and the RunSignup race key for the live start list.",
+  "needsReview": "Confirm: socks or a 10th-annual finisher medal, costume contest prize, RunSignup event names (Half Marathon Walk / Half Marathon / 5K / Kids Run) and prices/tiers, and the RunSignup race key for the live start list.",
   "theme": {
     "preset": "st-patricks"
   },
@@ -380,6 +394,10 @@
         {
           "title": "Four aid stations",
           "text": "at miles 2.2, 5.7, 7.2 and 10.9."
+        },
+        {
+          "title": "Cutoffs:",
+          "text": "3:30 for runners, 4:00 for walkers, for full course support. The course closes at 12:30 PM."
         },
         {
           "title": "Walkers welcome:",
@@ -500,11 +518,15 @@
         },
         {
           "q": "What are the start times?",
-          "a": "Half Marathon Walk **8:30 AM**, Half Marathon **9:00 AM**, Kids Run **9:15 AM**, 5K **9:30 AM**."
+          "a": "Half Marathon Walk **8:30 AM**, Half Marathon **9:00 AM**, costume contest **9:05 AM**, Kids Run **9:15 AM**, 5K **9:30 AM**."
         },
         {
           "q": "Is there a costume contest?",
-          "a": "Yes! Best dressed wins. Show up green and loud."
+          "a": "Yes! It runs at **9:05 AM**, right before the Kids Run, under the bridge. Best dressed wins. Show up green and loud."
+        },
+        {
+          "q": "Are there awards?",
+          "a": "Yes: the top 3 women and men in the **5K** and the **Half Marathon** run."
         }
       ]
     },
@@ -513,7 +535,7 @@
       "items": [
         {
           "q": "How hard is the Half?",
-          "a": "It's a true trail half: about ten of its 13.2 miles are on the Wilder forest trails, with climbs, roots and possible mud. Trail shoes recommended. Aid stations at miles 2.2, 5.7, 7.2 and 10.9."
+          "a": "It's a true trail half: about ten of its 13.2 miles are on the Wilder forest trails, with climbs, roots and possible mud. Trail shoes recommended. Aid stations at miles 2.2, 5.7, 7.2 and 10.9. Cutoffs for full course support: **3:30** running, **4:00** walking (the course closes at 12:30 PM)."
         },
         {
           "q": "Can I walk?",
@@ -522,6 +544,10 @@
         {
           "q": "Are strollers allowed?",
           "a": "Yes in the 5K, which is flat and fully paved. The Half is on trails, so no strollers there."
+        },
+        {
+          "q": "How long is the Kids Run?",
+          "a": "**1K**, made for little ones. Untimed, so every kid finishes a winner."
         }
       ]
     },

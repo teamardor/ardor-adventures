@@ -1,0 +1,428 @@
+{
+ "event": "shamrock-run",
+ "name": "Newport Shamrock Run",
+ "year": 2019,
+ "date": null,
+ "raceresultEventId": 120276,
+ "final": true,
+ "archived": "2026-12-07T01:23:26.975Z",
+ "source": "RACE|RESULT",
+ "races": [
+  {
+   "name": "5K",
+   "finishers": 41,
+   "results": [
+    {
+     "place": 1,
+     "bib": "539",
+     "name": "Kyle Spencer",
+     "gender": "M",
+     "division": "Male 10-14",
+     "time": "18:09",
+     "pace": "5:50",
+     "genderPlace": 1
+    },
+    {
+     "place": 2,
+     "bib": "534",
+     "name": "David Larsen",
+     "gender": "M",
+     "division": "Male 45-49",
+     "time": "18:47",
+     "pace": "6:02",
+     "genderPlace": 2
+    },
+    {
+     "place": 3,
+     "bib": "545",
+     "name": "Emilio Gonzalez",
+     "gender": "M",
+     "division": "Male 10-14",
+     "time": "21:52",
+     "pace": "7:02",
+     "genderPlace": 3
+    },
+    {
+     "place": 4,
+     "bib": "538",
+     "name": "John Spencer",
+     "gender": "M",
+     "division": "Male 45-49",
+     "time": "21:58",
+     "pace": "7:03",
+     "genderPlace": 4
+    },
+    {
+     "place": 5,
+     "bib": "535",
+     "name": "Kelly Hewitt",
+     "gender": "F",
+     "division": "Female 35-39",
+     "time": "21:58",
+     "pace": "7:04",
+     "genderPlace": 1
+    },
+    {
+     "place": 6,
+     "bib": "180",
+     "name": "Jeff McKay",
+     "gender": "M",
+     "division": "Male 55-59",
+     "time": "23:43",
+     "pace": "7:37",
+     "genderPlace": 5
+    },
+    {
+     "place": 7,
+     "bib": "551",
+     "name": "Greg Jones",
+     "gender": "M",
+     "division": "Male 35-39",
+     "time": "24:22",
+     "pace": "7:50",
+     "genderPlace": 6
+    },
+    {
+     "place": 8,
+     "bib": "117",
+     "name": "Steve Ott",
+     "gender": "M",
+     "division": "Male 35-39",
+     "time": "24:40",
+     "pace": "7:56",
+     "genderPlace": 7
+    },
+    {
+     "place": 9,
+     "bib": "544",
+     "name": "Roberto Gonzalez",
+     "gender": "M",
+     "division": "Male 40-44",
+     "time": "25:21",
+     "pace": "8:09",
+     "genderPlace": 8
+    },
+    {
+     "place": 10,
+     "bib": "185",
+     "name": "Roger Agosto",
+     "gender": "M",
+     "division": "Male 30-34",
+     "time": "25:53",
+     "pace": "8:19",
+     "genderPlace": 9
+    },
+    {
+     "place": 11,
+     "bib": "532",
+     "name": "Eli Jones",
+     "gender": "M",
+     "division": "Male 10-14",
+     "time": "26:07",
+     "pace": "8:24",
+     "genderPlace": 10
+    },
+    {
+     "place": 12,
+     "bib": "104",
+     "name": "Karla Bird",
+     "gender": "F",
+     "division": "Female 60-64",
+     "time": "26:09",
+     "pace": "8:24",
+     "genderPlace": 2
+    },
+    {
+     "place": 13,
+     "bib": "513",
+     "name": "Britney O’Connell",
+     "gender": "F",
+     "division": "Female 35-39",
+     "time": "27:10",
+     "pace": "8:44",
+     "genderPlace": 3
+    },
+    {
+     "place": 14,
+     "bib": "548",
+     "name": "Meredith Matherly",
+     "gender": "F",
+     "division": "Female 30-34",
+     "time": "27:38",
+     "pace": "8:53",
+     "genderPlace": 4
+    },
+    {
+     "place": 15,
+     "bib": "107",
+     "name": "Hudson Hamilton",
+     "gender": "M",
+     "division": "Male 45-49",
+     "time": "29:22",
+     "pace": "9:26",
+     "genderPlace": 11
+    },
+    {
+     "place": 16,
+     "bib": "509",
+     "name": "Mike Downing",
+     "gender": "M",
+     "division": "Male 35-39",
+     "time": "30:29",
+     "pace": "9:48",
+     "genderPlace": 12
+    },
+    {
+     "place": 17,
+     "bib": "526",
+     "name": "Jeff Ashley",
+     "gender": "M",
+     "division": "Male 55-59",
+     "time": "30:30",
+     "pace": "9:48",
+     "genderPlace": 13
+    },
+    {
+     "place": 18,
+     "bib": "528",
+     "name": "Brian Arnold",
+     "gender": "M",
+     "division": "Male 35-39",
+     "time": "30:42",
+     "pace": "9:52",
+     "genderPlace": 14
+    },
+    {
+     "place": 19,
+     "bib": "542",
+     "name": "Michael Buonaccorsi",
+     "gender": "M",
+     "division": "Male 40-44",
+     "time": "31:11",
+     "pace": "10:02",
+     "genderPlace": 15
+    },
+    {
+     "place": 20,
+     "bib": "184",
+     "name": "Tina McAlpine",
+     "gender": "F",
+     "division": "Female 45-49",
+     "time": "31:41",
+     "pace": "10:11",
+     "genderPlace": 5
+    },
+    {
+     "place": 21,
+     "bib": "508",
+     "name": "Janet Cummiskey",
+     "gender": "F",
+     "division": "Female 45-49",
+     "time": "31:42",
+     "pace": "10:11",
+     "genderPlace": 6
+    },
+    {
+     "place": 22,
+     "bib": "550",
+     "name": "Danielle Hepler",
+     "gender": "F",
+     "division": "Female 25-29",
+     "time": "32:09",
+     "pace": "10:20",
+     "genderPlace": 7
+    },
+    {
+     "place": 23,
+     "bib": "530",
+     "name": "Elise Jordan",
+     "gender": "F",
+     "division": "Female 30-34",
+     "time": "32:30",
+     "pace": "10:27",
+     "genderPlace": 8
+    },
+    {
+     "place": 24,
+     "bib": "525",
+     "name": "Tracie Ashley",
+     "gender": "F",
+     "division": "Female 45-49",
+     "time": "32:33",
+     "pace": "10:28",
+     "genderPlace": 9
+    },
+    {
+     "place": 25,
+     "bib": "503",
+     "name": "Lindsay Slater",
+     "gender": "F",
+     "division": "Female 40-44",
+     "time": "33:26",
+     "pace": "10:45",
+     "genderPlace": 10
+    },
+    {
+     "place": 26,
+     "bib": "543",
+     "name": "Noelle Buonaccorsi",
+     "gender": "F",
+     "division": "Female 40-44",
+     "time": "33:51",
+     "pace": "10:53",
+     "genderPlace": 11
+    },
+    {
+     "place": 27,
+     "bib": "531",
+     "name": "Amy Jones",
+     "gender": "F",
+     "division": "Female 30-34",
+     "time": "36:05",
+     "pace": "11:36",
+     "genderPlace": 12
+    },
+    {
+     "place": 28,
+     "bib": "536",
+     "name": "Christopher Dahlvig",
+     "gender": "M",
+     "division": "Male 45-49",
+     "time": "38:43",
+     "pace": "12:27",
+     "genderPlace": 16
+    },
+    {
+     "place": 29,
+     "bib": "533",
+     "name": "Jill Brunelle",
+     "gender": "F",
+     "division": "Female 40-44",
+     "time": "38:43",
+     "pace": "12:27",
+     "genderPlace": 13
+    },
+    {
+     "place": 30,
+     "bib": "516",
+     "name": "Haley Emerson",
+     "gender": "F",
+     "division": "Female 20-24",
+     "time": "39:51",
+     "pace": "12:49",
+     "genderPlace": 14
+    },
+    {
+     "place": 31,
+     "bib": "182",
+     "name": "Cynthia Park",
+     "gender": "F",
+     "division": "Female 45-49",
+     "time": "39:57",
+     "pace": "12:51",
+     "genderPlace": 15
+    },
+    {
+     "place": 32,
+     "bib": "183",
+     "name": "Kenneth Park",
+     "gender": "M",
+     "division": "Male 50-54",
+     "time": "40:09",
+     "pace": "12:55",
+     "genderPlace": 17
+    },
+    {
+     "place": 33,
+     "bib": "540",
+     "name": "Nancy Eggert",
+     "gender": "F",
+     "division": "Female 60-64",
+     "time": "41:28",
+     "pace": "13:20",
+     "genderPlace": 16
+    },
+    {
+     "place": 34,
+     "bib": "527",
+     "name": "Nancy Webb",
+     "gender": "F",
+     "division": "Female 55-59",
+     "time": "42:51",
+     "pace": "13:47",
+     "genderPlace": 17
+    },
+    {
+     "place": 35,
+     "bib": "529",
+     "name": "Holly Gosda",
+     "gender": "F",
+     "division": "Female 50-54",
+     "time": "42:51",
+     "pace": "13:47",
+     "genderPlace": 18
+    },
+    {
+     "place": 36,
+     "bib": "547",
+     "name": "Patty Riley",
+     "gender": "F",
+     "division": "Female 50-54",
+     "time": "45:59",
+     "pace": "14:47",
+     "genderPlace": 19
+    },
+    {
+     "place": 37,
+     "bib": "546",
+     "name": "Annette Settlemire",
+     "gender": "F",
+     "division": "Female 50-54",
+     "time": "45:59",
+     "pace": "14:48",
+     "genderPlace": 20
+    },
+    {
+     "place": 38,
+     "bib": "549",
+     "name": "MIchelle Ness",
+     "gender": "F",
+     "division": "Female 55-59",
+     "time": "46:00",
+     "pace": "14:48",
+     "genderPlace": 21
+    },
+    {
+     "place": 39,
+     "bib": "537",
+     "name": "Jolyn Dahlvig",
+     "gender": "F",
+     "division": "Female 45-49",
+     "time": "49:34",
+     "pace": "15:57",
+     "genderPlace": 22
+    },
+    {
+     "place": 40,
+     "bib": "163",
+     "name": "Katie Bighill",
+     "gender": "F",
+     "division": "Female 35-39",
+     "time": "52:48",
+     "pace": "16:59",
+     "genderPlace": 23
+    },
+    {
+     "place": 41,
+     "bib": "149",
+     "name": "Tami Sibley",
+     "gender": "F",
+     "division": "Female 35-39",
+     "time": "52:50",
+     "pace": "17:00",
+     "genderPlace": 24
+    }
+   ]
+  }
+ ]
+}
