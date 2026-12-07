@@ -244,7 +244,7 @@ img { max-width: 100%; height: auto; }
 .year-tabs ul { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: 0; }
 .year-tabs a { display: inline-block; padding: .3rem .85rem; border-radius: 2rem; border: 1px solid #cfd6df; text-decoration: none; font-weight: 700; color: var(--aa-navy); }
 .year-tabs a:hover { border-color: var(--aa-navy); }
-.year-tabs a.active { background: var(--event-primary); border-color: var(--event-primary); color: var(--aa-navy-dark); }
+.year-tabs a.active { background: var(--event-primary); border-color: var(--event-primary); color: var(--event-on-primary, var(--aa-navy-dark)); }
 .results-tip { color: var(--aa-muted); font-size: .95rem; margin-bottom: 1rem; }
 .results-notice { background: #fff8e1; border-left: 4px solid #ffc107; border-radius: .5rem; padding: .75rem 1rem; }
 
@@ -1198,7 +1198,8 @@ a.after-card:hover, a.after-card:focus-visible { transform: translateY(-3px); bo
 
 /* ---------------------------------------------------------------- Event-first header ("nav": "event")
    The event's own menu is the top bar; the Ardor logo goes home. Phones: logo | event name, Register, menu. */
-.event-nav { border-bottom: 3px solid var(--event-primary, var(--aa-gold)); }
+.event-nav { background: var(--event-bar, var(--aa-navy)); border-bottom: 3px solid var(--event-bar-line, var(--aa-gold)); }
+.event-page .section-title { color: var(--event-ink, var(--aa-navy)); }
 .event-nav .container { flex-wrap: nowrap; gap: .5rem; }
 .event-nav__brand { display: flex; align-items: center; min-width: 0; flex: 1 1 auto; gap: .75rem; }
 .event-nav__home { flex: 0 0 auto; display: flex; padding-right: .75rem; border-right: 1px solid rgba(255, 255, 255, .3); }
@@ -1208,6 +1209,7 @@ a.after-card:hover, a.after-card:focus-visible { transform: translateY(-3px); bo
 .event-nav__register { flex: 0 0 auto; padding: .4rem .9rem; font-size: .9rem; }
 .event-nav__live { flex: 0 0 auto; }
 .event-nav__toggler { flex: 0 0 auto; padding: .25rem .5rem; }
+.event-nav__menu { background: var(--event-bar, var(--aa-navy-dark)); }
 .event-nav__menu-title { color: #fff; font: 600 1.15rem "Oswald", sans-serif; text-transform: uppercase; }
 .event-nav__ardor { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, .2); }
 .event-nav__ardor-title { font: 600 .8rem "Oswald", sans-serif; text-transform: uppercase; letter-spacing: .1em; color: rgba(255, 255, 255, .6); margin-bottom: .5rem; }
@@ -1222,7 +1224,7 @@ a.after-card:hover, a.after-card:focus-visible { transform: translateY(-3px); bo
   .event-nav__home img { height: 24px; }
   .event-nav__home { padding-right: .55rem; }
   .event-nav__brand { gap: .55rem; }
-  .event-nav__event { font-size: 1rem; }
+  .event-nav__event { font-size: .95rem; line-height: 1.05; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
   .event-nav__register { padding: .35rem .7rem; font-size: .8rem; }
   .event-nav .container { gap: .35rem; }
 }
@@ -1233,7 +1235,7 @@ a.after-card:hover, a.after-card:focus-visible { transform: translateY(-3px); bo
   .event-nav__register { order: 4; margin-left: .5rem; }
   .event-nav__links { margin-left: auto; align-items: center; }
   .event-nav .event-nav__links .nav-link { padding: .5rem .65rem !important; font-size: .95rem; }
-  .event-nav .event-nav__links .nav-link.active { box-shadow: inset 0 -3px 0 var(--event-primary, var(--aa-gold)); }
+  .event-nav .event-nav__links .nav-link.active { box-shadow: inset 0 -3px 0 var(--event-bar-line, var(--aa-gold)); }
   .event-nav__more { color: rgba(255, 255, 255, .6) !important; }
 }
 

@@ -15,6 +15,14 @@ function luminance(hex) {
     .reduce((acc, v, i) => acc + v * [0.2126, 0.7152, 0.0722][i], 0);
 }
 function contrast(a, b) { const [x, y] = [luminance(a), luminance(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); }
+// Mix towards black in 5% steps until ok(colour) holds
+function darken(hex, ok) {
+  for (let i = 0; i <= 20; i++) {
+    const c = '#' + rgb(hex).map((v) => Math.round(v * (1 - i * 0.05)).toString(16).padStart(2, '0')).join('');
+    if (ok(c)) return c;
+  }
+  return '#000000';
+}
 
 // ---------------------------------------------------------------- motifs (60 x 60 tiles)
 const MULTI = { rainbow: ['#E40303', '#FF8C00', '#FFED00', '#008026', '#004DFF', '#750787'], splash: ['#E53935', '#FB8C00', '#FDD835', '#43A047', '#1E88E5', '#3949AB', '#8E24AA'] };
@@ -64,10 +72,19 @@ function resolveTheme(input, presets, where) {
   // Coloured text on the dark hero: first of primary / accent / light that is readable, else white.
   t.onDark = [t.primary, t.accent, t.light].find((c) => contrast(c, NAVY_DARK) >= 4.5) || '#ffffff';
 
+  // Event-first header: the top bar is the theme's dark colour (darkened until white text reads at 7:1),
+  // underlined in the first of primary / accent / gold that stands out against it (3:1).
+  t.bar = darken(t.secondary, (c) => contrast(c, '#ffffff') >= 7);
+  t.barLine = [t.primary, t.accent, '#F8B400'].find((c) => contrast(c, t.bar) >= 3) || '#ffffff';
+  // Coloured headings on white and on the light tint: the dark colour, darkened until it reads at 4.5:1 on both.
+  t.ink = darken(t.secondary, (c) => contrast(c, '#ffffff') >= 4.5 && contrast(c, t.light) >= 4.5);
+  if (t.bar !== t.secondary.toLowerCase()) warnings.push(`${where}: theme.secondary ${t.secondary} darkened to ${t.bar} for the top bar`);
+
   const [r, g, b] = rgb(t.secondary);
   const vars = {
     '--event-primary': t.primary, '--event-secondary': t.secondary, '--event-accent': t.accent, '--event-light': t.light,
     '--event-on-primary': t.onPrimary, '--event-on-dark': t.onDark, '--event-secondary-rgb': `${r}, ${g}, ${b}`,
+    '--event-bar': t.bar, '--event-bar-line': t.barLine, '--event-ink': t.ink,
   };
   if (t.motif && MOTIFS[t.motif]) {
     const op = { rainbow: [0.45, 0.4], splash: [0.22, 0.12] }[t.motif] || [0.1, 0.09];

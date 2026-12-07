@@ -10,7 +10,7 @@
 <meta property="og:description" content="{{page.description}}">
 <meta property="og:url" content="{{page.canonical}}">
 {{#if page.ogImage}}<meta property="og:image" content="{{site.url}}{{page.ogImage}}">{{/if}}
-<meta name="theme-color" content="#003366">
+<meta name="theme-color" content="{{#if event.ownNav}}{{#if event.theme.bar}}{{event.theme.bar}}{{else}}#003366{{/if}}{{else}}#003366{{/if}}">
 <link rel="icon" href="/assets/images/brand/favicon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="/assets/images/brand/aa-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
