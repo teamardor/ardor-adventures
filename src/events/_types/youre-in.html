@@ -11,7 +11,7 @@
       <dl class="yi-facts">
         <div><dt>When</dt><dd>{{date y.date}}{{#if event.glance.firstStart}}, first start {{time event.glance.firstStart}}{{/if}}</dd></div>
         {{#if event.finishPlan.venues}}<div><dt>Where</dt><dd>{{#with event.finishPlan.venues}}<a href="{{A.mapUrl}}" target="_blank" rel="noopener">{{A.name}}</a> <small>(Plan A, most years)</small>{{/with}}</dd></div>{{else}}{{#if event.location.name}}<div><dt>Where</dt><dd>{{#if event.location.mapUrl}}<a href="{{event.location.mapUrl}}" target="_blank" rel="noopener">{{event.location.name}}</a>{{else}}{{event.location.name}}{{/if}}</dd></div>{{/if}}{{/if}}
-        {{#if y.races}}<div><dt>Starts</dt><dd>{{#each y.races}}{{name}}{{#if start}} {{time start}}{{/if}}{{#unless @last}} · {{/unless}}{{/each}}</dd></div>{{/if}}
+        {{#if y.races}}<div><dt>Starts</dt><dd>{{#each y.races}}{{name}}{{#if start}} {{time start}}{{/if}}{{#unless @last}} · {{/unless}}{{/each}}{{#if event.youreIn.extraStart}} · {{event.youreIn.extraStart}}{{/if}}</dd></div>{{/if}}
       </dl>
       <div class="yi-actions">
         {{#if event.calendar}}<a class="btn btn-gold" href="{{event.calendar.google}}" target="_blank" rel="noopener">Add to Google Calendar</a>
@@ -22,6 +22,17 @@
     </div>
   </div>
 </section>
+
+{{#with event.youreIn.spotlight}}
+<section class="section section--tint">
+  <div class="container narrow">
+    {{#if eyebrow}}<p class="eyebrow">{{eyebrow}}</p>{{/if}}
+    <h2 class="section-title">{{title}}</h2>
+    {{#if text}}<p class="lead-copy">{{md text}}</p>{{/if}}
+    {{#if items}}<ul class="ticks">{{#each items}}<li>{{md this}}</li>{{/each}}</ul>{{/if}}
+  </div>
+</section>
+{{/with}}
 
 {{#if event.keyDatesUpcoming}}
 <section class="section section--tint">

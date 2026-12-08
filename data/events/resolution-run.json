@@ -910,10 +910,11 @@
     "title": "Plan your race morning",
     "items": [
       "Pickup opens at **7:30 AM** on race day (there is no early pickup). Running the Half? Arrive by **8:15 AM**.",
+      "**Only plunging?** Check in from **10:30 AM** instead, and be at the finish by **11:45 AM**.",
       "Plan A only: an **Oregon State Parks parking permit** (annual pass, or buy a day permit on site)",
       "A **drop bag** with a towel and a full set of **dry clothes**: leave it in the gear tent",
       "**Warm layers**: hat, gloves and a jacket for the start",
-      "**Sandals or water shoes** if you plan to plunge",
+      "**Sandals or water shoes** for the plunge (the sand is cold)",
       "A **bag for wet clothes**"
     ]
   },
@@ -974,17 +975,31 @@
     "sponsors"
   ],
   "youreIn": {
-    "intro": "Welcome to the 13th Newport Resolution Run & Plunge. Everything you need between now and the finish line (and the water) is on this page, so bookmark it.",
+    "intro": "Welcome to the 13th Newport Resolution Run & Plunge, whether you're running, plunging or both. Everything you need between now and the finish line (and the water) is on this page, so bookmark it.",
     "extras": [
       {
-        "title": "The Otter Plunge, 12:00 noon",
-        "text": "New for 2027: one big group plunge, runners and non-runners together. Bring the family and your bravest friends. $5 of every registration goes to the [Elakha Alliance](/events/resolution-run/our-cause/) to bring sea otters back to Oregon."
+        "title": "Running and plunging?",
+        "text": "Your own plunge happens right after you cross the finish line. Stick around afterward and join everyone for the group Otter Plunge at noon: the more, the merrier (and the louder)."
       },
       {
         "title": "Bring your crew",
-        "text": "Running with friends? Join or start a team in your RunSignup registration, then share your team's link from Who's Running. The more the merrier on the start line (and in the water)."
+        "text": "Running with friends? Join or start a team in your RunSignup registration, then share your team's link from Who's Running. Not-running friends and family can sign up for the Otter Plunge on its own."
       }
-    ]
+    ],
+    "extraStart": "Otter Plunge 12:00 PM",
+    "spotlight": {
+      "eyebrow": "Signed up for the Otter Plunge?",
+      "title": "Your plunge, start to finish",
+      "text": "One big group plunge into the Pacific at **12:00 noon**, runners and non-runners together. $5 of your registration goes to the [Elakha Alliance](/events/resolution-run/our-cause/) to bring sea otters back to the Oregon coast.",
+      "items": [
+        "**Check in from 10:30 AM** at the registration tent at the start/finish. Only plunging? No need to come for the 7:30 pickup.",
+        "**Your 2027 Otter Plunge pin** comes with your sign-up: pick it up when you check in.",
+        "**Gather at the finish by 11:45 AM.** We go in together on the count at noon. Go in only as far as you're comfortable, and follow the staff.",
+        "**Under 12?** Plunge with a parent or guardian beside you in the water.",
+        "**Plan B moves the plunge too.** If wind or surf make the ocean unsafe, we all plunge at the South Beach Marina boat ramp instead. We announce the plan on Wednesday, December 30, by 6 PM.",
+        "**Warm up after** in the warming tent with changing rooms, right by the finish, and stop by the Elakha Alliance tent to learn about the otters."
+      ]
+    }
   },
   "cause": {
     "name": "Elakha Alliance",
