@@ -1,17 +1,76 @@
 # Race-day hub
 
-A small app on the **hub laptop** (not the timing laptop). Tablets, the big screen and the finish-line
-name display open its pages over the venue Wi-Fi. It needs no internet.
+A small app on the **Hub PC** (not the timing laptop). Tablets, the big screen and the finish-line
+name display open its pages over the venue network. It needs no internet.
 
 ```
-Timing laptop (RR14 only)  ──LAN──▶  Hub laptop (this app, port 8800)  ──Wi-Fi──▶  4 tablets  /tablet
-   Simple API lists  ◀── reads every 10 s                                         Big screen /screen
-   bib changes       ◀── sends each check-in                                      Ground LED /names
-   announcer exporter ──▶ /api/passing?bib=…                                      Your phone /control
+                 M2000 hotspot (internet)
+                        │ Wi-Fi
+                        ▼
+Timing laptop (RR14 only) ── Ethernet ──▶ venue network (router + Wi-Fi, no internet)
+  RR14 Web Forwarding                         │
+  to the internet                             ├── Hub PC (this app, port 8800)
+                                              ├── 4 tablets          /tablet
+                                              ├── big screen         /screen
+                                              ├── ground LED         /names
+                                              ├── label printers A, B
+                                              └── your phone         /control
 ```
+
+- **Only the timing laptop uses the internet**, and only to forward results. Nothing else touches the hotspot's data.
+- **The Hub PC reads RR14 on the timing laptop** over the cable (Simple API lists every 10 s). RR14's announcer exporter calls the Hub PC on each read.
+- **Everything else talks only to the Hub PC.**
 
 RR14 stays the timing master. If the hub goes down, timing doesn't notice. If RR14 stops answering,
 check-in keeps working and bib changes wait in a queue.
+
+## Venue network
+
+### Addresses
+
+Use **192.168.50.x** for the venue network. The M2000 uses its own range (usually 192.168.1.x or 192.168.0.x).
+The timing laptop sits on both networks at once, and two networks with the same range confuse Windows.
+
+| Address | Device | How |
+|---|---|---|
+| 192.168.50.1 | venue router / Wi-Fi | its own setting |
+| 192.168.50.2 | timing laptop (Ethernet) | set by hand, **no gateway** (below) |
+| 192.168.50.10 | Hub PC | reserved in the router |
+| 192.168.50.21–24 | tablets 1–4 | reserved in the router |
+| 192.168.50.31 | big screen player | reserved |
+| 192.168.50.32 | ground LED player | reserved |
+| 192.168.50.51, .52 | label printers A, B | reserved, or set on the printer |
+
+Turn off **client (AP) isolation** on the venue Wi-Fi, so tablets can reach the Hub PC.
+
+### Timing laptop: keep the internet on the hotspot
+
+Windows prefers a cable over Wi-Fi. If the venue router hands the laptop a gateway, Windows sends internet
+traffic down the cable to a network with no internet, and **RR14 Web Forwarding stops**. To prevent it:
+
+1. Ethernet adapter → IPv4 → **Use the following IP address**: 192.168.50.2, mask 255.255.255.0.
+   Leave **Default gateway and DNS empty.**
+2. Wi-Fi to the M2000 stays automatic. It is then the laptop's only way out.
+3. Check: `route print -4` shows one `0.0.0.0` line, through the M2000.
+4. Allow RR14's web server (and RustDesk, port 21118) through Windows Firewall from **192.168.50.0/24 only**.
+
+### Hub PC and the "no internet" network
+
+- Windows calls a network with no internet **Unidentified** and treats it as **Public**, where the firewall
+  blocks the hub. Allow Node on **Public** and Private, limited to 192.168.50.0/24, or set the network to Private.
+- Tablets show "Wi-Fi has no internet". Tap **Stay connected** and **Don't ask again**, or they may drop it.
+
+### RR14 links on the Hub PC
+
+RR14 gives Simple API links that start with `http://localhost/…`. On the Hub PC, **replace `localhost` with
+`192.168.50.2`** (the timing laptop). The hub warns at startup if a link still says localhost.
+The announcer exporter on the timing laptop calls `http://192.168.50.10:8800/api/passing?bib=[Bib]`.
+
+### Remote help (RustDesk)
+
+- **On site:** connect by IP, no internet needed: Hub PC 192.168.50.10, timing laptop 192.168.50.2.
+  Turn on **Enable direct IP access** on both (Settings → Security), with a permanent password.
+- **From home:** only the timing laptop is online, so connect to it by its RustDesk ID, then from it to the Hub PC by IP.
 
 ## Pages
 
@@ -37,32 +96,32 @@ and last year's finishes replay 30× fast. Everything resets each time it starts
 
 ## Race-day setup
 
-### Hub laptop (once)
+### Hub PC (once)
 1. Install **Node.js 20 LTS** and Git. Clone the repo, then `cd raceday/hub` and `npm install`.
 2. Copy `config.example.json` to `config.json`. It is not in Git, because it holds the Simple API keys. Then set:
    - `staffPin`;
    - `event` (name, slug, year, date);
    - `races`: names exactly as in RR14, `start`, `bibs` [first, last] for each pile, and `color`.
-3. Windows: allow Node through the firewall on **Private** networks. Pause Windows Update for race week, and set power to never sleep.
-4. Start it with `npm start`. It prints the address for the tablets, e.g. `http://192.168.1.20:8800/tablet`.
+3. Windows: allow Node through the firewall (see **Venue network**). Pause Windows Update for race week, and set power to never sleep.
+4. Start it with `npm start`. It prints the address for the tablets, e.g. `http://192.168.50.10:8800/tablet`.
 
 ### RR14 (each event)
-1. **Simple API, list "Hub participants":** ID, Bib, FirstName, LastName, Contest, Gender, Age, City, plus a shirt size field if you have one. Copy its JSON link into `rr.participantsUrl`.
-2. **Simple API, list "Hub results":** Bib, Name, Contest (or Race), Gender, ChipTime, GunTime, Pace, OverallPlace, GenderPlace, AgeGroup, AgeGroupPlace, City/CityState. Copy its JSON link into `rr.resultsUrl`.
+1. **Simple API, list "Hub participants":** ID, Bib, FirstName, LastName, Contest, Gender, Age, City, plus a shirt size field if you have one. Copy its JSON link into `rr.participantsUrl`, with `localhost` changed to `192.168.50.2`.
+2. **Simple API, list "Hub results":** Bib, Name, Contest (or Race), Gender, ChipTime, GunTime, Pace, OverallPlace, GenderPlace, AgeGroup, AgeGroupPlace, City/CityState. Copy its JSON link into `rr.resultsUrl` (same change).
    Any of these column names work (see `ALIASES` in `server.js`).
 3. **Announcer names:** add an exporter on the announcer timing point (the 5000S after the start) that calls
-   `http://<hub-ip>:8800/api/passing?bib=[Bib]` on each read.
+   `http://192.168.50.10:8800/api/passing?bib=[Bib]` on each read.
 4. **Bib changes from check-in:** `rr.bibChangeUrl` is empty until we confirm how RR14 takes a bib change over the network.
    Until then, `/control` → **Download CSV for RR14 import** gives ID, old (virtual) bib and new bib for every check-in.
 
 ### Tablets (Galaxy Tab A11+)
-1. Join the venue Wi-Fi, open Chrome at `http://<hub-ip>:8800/tablet`, then ⋮ → **Add to home screen**.
+1. Join the venue Wi-Fi, open Chrome at `http://192.168.50.10:8800/tablet`, then ⋮ → **Add to home screen**.
 2. Open it from the home screen. It runs full screen, with no address bar.
 3. Settings → Security → **App pinning** on, then pin the app, so runners can't leave it.
 4. Display: screen timeout 30 minutes, brightness high.
 
 ### Big screen and finish-line LED
-- A laptop or Raspberry Pi with Chrome in kiosk mode: `chrome --kiosk http://<hub-ip>:8800/screen` (or `/names`).
+- A laptop or Raspberry Pi with Chrome in kiosk mode: `chrome --kiosk http://192.168.50.10:8800/screen` (or `/names`).
 - Course flyovers: put `half.mp4`, `10k.mp4` and `5k.mp4` in `raceday/hub/media/` (not in Git). Names are set in `config.json` → `screen.courseVideos`.
 
 ### Printing
@@ -70,7 +129,7 @@ Tablets never print directly. Every print goes through the hub.
 
 ```
 Tablets 1–2 ──▶ hub ──▶ label printer A      Tablets 3–4 ──▶ hub ──▶ label printer B
-All 4 tablets (results) ──▶ hub ──▶ results printer (USB on the hub laptop)
+All 4 tablets (results) ──▶ hub ──▶ results printer (USB on the Hub PC)
 ```
 
 **Name labels (Brother QL-820NWB, 62 mm DK-22212 white film):**
@@ -87,7 +146,7 @@ The hub sends the label straight to the printer (port 9100), so no Windows drive
 
 In practice mode the two printers are pretend ones: labels are saved as PNGs in `var/practice/labels/`.
 
-**Result receipts:** "Print my result" prints a plain-text receipt on the **hub laptop's default printer**. Your current printer is USB-only, so it sits next to the hub laptop. Turn it off with `printer.results: false`.
+**Result receipts:** "Print my result" prints a plain-text receipt on the **Hub PC's default printer**. Your current printer is USB-only, so it sits next to the Hub PC. Turn it off with `printer.results: false`.
 
 ## Check-in rules (what the tablet enforces)
 - The runner picks their name. A runner whose bib is already in their race's range is shown as checked in.

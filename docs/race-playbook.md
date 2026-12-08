@@ -62,7 +62,7 @@ The race-day hub (`raceday/hub/`, setup in its README) runs check-in, the result
 - [ ] Charge the tablets. Course flyover videos go in `raceday/hub/media/`.
 
 ### Setup (about 90 minutes before pickup)
-- [ ] Trailer power up, then the hotspot/bridge, the timing laptop and the hub laptop (`npm start`).
+- [ ] Trailer power up, then the venue router, the M2000, the timing laptop (Wi-Fi to the M2000, cable to the venue network) and the Hub PC (`npm start`).
 - [ ] `/control` on your phone: RR14 should show "read a few seconds ago", with the registered count right.
 - [ ] Tablets: open the home-screen app and check it shows **Check-in**. Bib piles go next to the tablets, color by distance, lowest number on top.
 - [ ] Big screen on `/screen`, ground LED on `/names`. Send a test name from `/control`.

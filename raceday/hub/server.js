@@ -1,4 +1,4 @@
-// Ardor race-day hub. Runs on the hub laptop; tablets, the big screen and the announcer display
+// Ardor race-day hub. Runs on the Hub PC; tablets, the big screen and the announcer display
 // open its pages over the venue Wi-Fi. No internet needed.
 //
 //   node server.js           uses config.json (copy config.example.json, add the RR14 Simple API links)
@@ -363,6 +363,10 @@ server.listen(cfg.port || 8800, '0.0.0.0', () => {
   log(`race-day hub on http://localhost:${cfg.port || 8800}  (${MOCK ? 'PRACTICE MODE' : cfgFile})`);
   const nets = require('os').networkInterfaces();
   for (const list of Object.values(nets)) for (const n of list) if (n.family === 'IPv4' && !n.internal) log(`  tablets: http://${n.address}:${cfg.port || 8800}/tablet`);
+  // RR14 runs on the timing laptop, so its links must name that laptop, not this PC (see README: Venue network)
+  if (!MOCK) for (const k of ['participantsUrl', 'resultsUrl', 'bibChangeUrl']) {
+    try { if (/^(localhost|127\.)/.test(new URL(cfg.rr[k]).hostname)) log(`  WARNING: rr.${k} says ${new URL(cfg.rr[k]).hostname}. Use the timing laptop's address (192.168.50.2) instead.`); } catch { /* empty or not a link */ }
+  }
 });
 if (MOCK) startMock();
 else { pollRR(); setInterval(pollRR, (cfg.rr.pollSeconds || 10) * 1000); setInterval(sendCheckins, 15000); }
