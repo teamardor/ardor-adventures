@@ -7,7 +7,7 @@ name display open its pages over the venue network. It needs no internet.
                  M2000 hotspot (internet)
                         │ Wi-Fi
                         ▼
-Timing laptop (RR14 only) ── Ethernet ──▶ venue network (router + Wi-Fi, no internet)
+Timing laptop (RR14 only) ── Ethernet ──▶ venue network (switch + Wi-Fi, no router, no internet)
   RR14 Web Forwarding                         │
   to the internet                             ├── Hub PC (this app, port 8800)
                                               ├── 4 tablets          /tablet
@@ -28,24 +28,31 @@ check-in keeps working and bib changes wait in a queue.
 
 ### Addresses
 
-Use **192.168.50.x** for the venue network. The M2000 uses its own range (usually 192.168.1.x or 192.168.0.x).
+There is **no router**: every device has its address **typed in by hand**, with no gateway and no DNS.
+Use **192.168.50.x** for the venue network (if your devices already use another range, keep it, as long as it differs from the M2000's). The M2000 uses its own range (usually 192.168.1.x or 192.168.0.x).
 The timing laptop sits on both networks at once, and two networks with the same range confuse Windows.
 
 | Address | Device | How |
 |---|---|---|
-| 192.168.50.1 | venue router / Wi-Fi | its own setting |
-| 192.168.50.2 | timing laptop (Ethernet) | set by hand, **no gateway** (below) |
-| 192.168.50.10 | Hub PC | reserved in the router |
-| 192.168.50.21–24 | tablets 1–4 | reserved in the router |
-| 192.168.50.31 | big screen player | reserved |
-| 192.168.50.32 | ground LED player | reserved |
-| 192.168.50.51, .52 | label printers A, B | reserved, or set on the printer |
+| 192.168.50.2 | timing laptop (Ethernet) | by hand, **no gateway** (below) |
+| 192.168.50.10 | Hub PC | by hand, no gateway |
+| 192.168.50.21–24 | tablets 1–4 | by hand (below) |
+| 192.168.50.31 | big screen player | by hand |
+| 192.168.50.32 | ground LED player | by hand |
+| 192.168.50.51, .52 | label printers A, B | on the printer's own menu |
 
-Turn off **client (AP) isolation** on the venue Wi-Fi, so tablets can reach the Hub PC.
+Subnet mask 255.255.255.0 everywhere. Keep this table taped inside the trailer: with no router, nothing hands out
+addresses, so two devices given the same address knock each other off.
+
+Turn off **client (AP) isolation** on the Wi-Fi access point, so tablets can reach the Hub PC.
+
+**Tablets (Galaxy Tab A11+):** Settings → Connections → Wi-Fi → ⚙ on the venue network → View more →
+IP settings **Static**: IP 192.168.50.21 (…22, 23, 24), prefix length 24, and leave Gateway and DNS empty
+(if Android insists on a gateway, enter 192.168.50.1: nothing is there, which is fine).
 
 ### Timing laptop: keep the internet on the hotspot
 
-Windows prefers a cable over Wi-Fi. If the venue router hands the laptop a gateway, Windows sends internet
+Windows prefers a cable over Wi-Fi. If the laptop's Ethernet has a gateway set, Windows sends internet
 traffic down the cable to a network with no internet, and **RR14 Web Forwarding stops**. To prevent it:
 
 1. Ethernet adapter → IPv4 → **Use the following IP address**: 192.168.50.2, mask 255.255.255.0.
@@ -133,8 +140,8 @@ All 4 tablets (results) ──▶ hub ──▶ results printer (USB on the Hub 
 ```
 
 **Name labels (Brother QL-820NWB, 62 mm DK-22212 white film):**
-1. Put each printer on the venue network: Wi-Fi, or a cable to the router.
-2. Give each one a **fixed IP address**, set on the printer's own menu or reserved in the router.
+1. Put each printer on the venue network: Wi-Fi, or a cable to the switch.
+2. Give each one a **fixed IP address** on the printer's own menu (see **Venue network**).
 3. In `config.json`, set `labels.enabled: true`, the printer IPs under `labels.printers`, and which printer each kiosk uses under `labels.kiosks`.
 4. Open each tablet once as `/tablet?kiosk=1` … `?kiosk=4`. It remembers its number and shows "Kiosk 2" in the corner.
 5. In `/control` → **Label printers**, check the printers show OK. **Show label** previews the design.
