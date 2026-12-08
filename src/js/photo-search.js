@@ -28,6 +28,7 @@
     clear();
     if (!q) return;
     history.replaceState(null, '', '?' + (year && year !== String(cfg.year) ? 'year=' + year + '&' : '') + 'find=' + encodeURIComponent(q));
+    if (window.aaTrack) window.aaTrack('photo_search', { method: /^\d+$/.test(q) ? 'bib' : 'name', event_slug: (location.pathname.match(/^\/events\/([^/]+)\//) || [])[1] || '' });
     if (/^\d+$/.test(q)) {
       var hit = runners.filter(function (r) { return r.bib === q; })[0];
       return showRunner(hit || { bib: q, name: '' });

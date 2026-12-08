@@ -1067,6 +1067,8 @@ a.after-card:hover, a.after-card:focus-visible { transform: translateY(-3px); bo
 .home-next__name a { color: #fff; text-decoration: none; }
 .home-next__name a:hover { text-decoration: underline; }
 .home-next__momentum { padding: 0; color: rgba(255, 255, 255, .92); }
+.home-next__cause { margin: 0 0 .35rem; color: rgba(255, 255, 255, .92); max-width: 36rem; }
+.home-next__cause a { color: #F8B400; }
 .just-done { display: grid; grid-template-columns: 45% 1fr; border-radius: 1rem; overflow: hidden; background: #fff; text-decoration: none; color: var(--aa-ink);
   box-shadow: 0 8px 22px rgba(0, 26, 51, .08); transition: transform .15s; }
 .just-done:hover { transform: translateY(-3px); color: var(--aa-ink); }
@@ -1250,3 +1252,8 @@ a.after-card:hover, a.after-card:focus-visible { transform: translateY(-3px); bo
 .more-races__list strong { display: block; line-height: 1.2; }
 .more-races__status { font-size: .85rem; color: var(--aa-muted); }
 .more-races__all { font-weight: 600; }
+
+/* Our Cause: partner logo beside the intro (centred above it on phones) */
+.cause-logo { display: block; width: 140px; margin: 0 auto 1rem; }
+.cause-logo img { width: 100%; height: auto; }
+@media (min-width: 768px) { .cause-logo { float: right; width: 170px; margin: 0 0 1rem 2rem; } }

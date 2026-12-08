@@ -208,6 +208,45 @@
     check();
   })();
 
+  // Analytics: name the clicks that matter (register, donate, volunteer, sponsor) so Google Analytics can count them
+  // per event and per spot on the page. gtag only exists on the live domain; elsewhere ?ga-debug logs to the console.
+  // Never send names, emails or search words: only which event, what kind of action and where it was clicked.
+  var debug = /[?&]ga-debug\b/.test(location.search);
+  window.aaTrack = function (name, params) {
+    if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
+    if (debug) console.log('[aaTrack]', name, params || {});
+  };
+  (function () {
+    var here = (location.pathname.match(/^\/events\/([^/]+)\//) || [])[1] || '';
+    function kind(a) {
+      var t = a.getAttribute('data-track');
+      if (t) return t;
+      var u;
+      try { u = new URL(a.href, location.href); } catch (e) { return ''; }
+      var h = u.hostname.replace(/^www\./, ''), p = u.pathname;
+      if (/(^|\.)(runsignup|ultrasignup)\.com$/.test(h) || (h === 'ardor.run' && /-reg\b/.test(p))) return 'register';
+      if (/donate/i.test(p)) return 'donate';
+      if ((h === 'ardor.run' && /-vol\b/.test(p)) || /signupgenius\.com$/.test(h) || /\/volunteer\/$/.test(p)) return 'volunteer';
+      if (/\/get-involved\/support-us\/$/.test(p) || /topic=sponsor/.test(u.search)) return 'sponsor';
+      return '';
+    }
+    var names = { register: 'register_click', donate: 'donate_click', volunteer: 'volunteer_click', sponsor: 'sponsor_interest', partner: 'partner_click' };
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var k = kind(a);
+      if (!names[k]) return;
+      var spot = a.closest('[data-place]');
+      var slug = a.getAttribute('data-event') || here || ((a.href.match(/ardor\.run\/([a-z0-9]+)-/) || [])[1] || '');
+      window.aaTrack(names[k], {
+        event_slug: slug,
+        placement: spot ? spot.getAttribute('data-place') : (a.closest('header, .site-nav') ? 'menu' : a.closest('footer') ? 'footer' : 'page'),
+        link_text: (a.textContent || '').trim().slice(0, 40),
+        link_domain: a.hostname,
+      });
+    });
+  })();
+
   // "Who's Running" stays out of the event menu until the live list has enough sign-ups (data-gate-min)
   (function () {
     var items = document.querySelectorAll('[data-gate-src]');

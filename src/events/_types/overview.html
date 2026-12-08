@@ -53,6 +53,7 @@
         <h2 class="section-title">{{title}}</h2>
         {{#if text}}<p class="lead-copy">{{md text}}</p>{{/if}}
         {{#if items}}<ul class="ticks">{{#each items}}<li><strong>{{title}}</strong>{{#if text}} {{md text}}{{/if}}</li>{{/each}}</ul>{{/if}}
+        {{#if buttons}}<div class="d-flex flex-wrap gap-2 mt-3" data-place="callout">{{#each buttons}}<a class="btn btn-lg {{#if outline}}btn-outline-dark{{else}}btn-event{{/if}}" href="{{url}}"{{#if track}} data-track="{{track}}"{{/if}}{{#if external}} target="_blank" rel="noopener"{{/if}}>{{label}}</a>{{/each}}</div>{{/if}}
       </div>
     </div>
   </div>
@@ -253,6 +254,7 @@
         {{/if}}
         {{/with}}{{/if}}
         {{#if items}}<ul class="ticks">{{#each items}}<li><strong>{{title}}</strong>{{#if text}} {{md text}}{{/if}}</li>{{/each}}</ul>{{/if}}
+        {{#if buttons}}<div class="d-flex flex-wrap gap-2 mt-3" data-place="callout">{{#each buttons}}<a class="btn btn-lg {{#if outline}}btn-outline-dark{{else}}btn-event{{/if}}" href="{{url}}"{{#if track}} data-track="{{track}}"{{/if}}{{#if external}} target="_blank" rel="noopener"{{/if}}>{{label}}</a>{{/each}}</div>{{/if}}
       </div>
     </div>
   </div>

@@ -24,4 +24,8 @@
 {{#if page.rr}}<script src="https://my.raceresult.com/RRPublish/load.js.php?lang=en"></script>{{/if}}
 {{#if event}}<script type="application/ld+json">{{> event-jsonld}}</script>{{/if}}
 {{#if site.analyticsId}}<script>/* Analytics on the live domain only: test copies (aa:8080, localhost, staging) never count */
-if(/^(www\.)?ardoradventures\.com$/.test(location.hostname)){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id={{site.analyticsId}}';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{site.analyticsId}}');}</script>{{/if}}
+if(/^(www\.)?ardoradventures\.com$/.test(location.hostname)){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id={{site.analyticsId}}';document.head.appendChild(g);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());
+/* Staff browsers: open any page once with ?staff=1 (?staff=0 undoes it) and GA's "Internal Traffic" filter leaves these visits out */
+try{var st=location.search.match(/[?&]staff=([01])\b/);if(st)localStorage.setItem('aaStaff',st[1]);}catch(e){}
+var staff=false;try{staff=localStorage.getItem('aaStaff')==='1';}catch(e){}
+gtag('config','{{site.analyticsId}}',staff?{traffic_type:'internal'}:{});}</script>{{/if}}

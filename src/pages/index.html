@@ -7,6 +7,7 @@
     <div class="home-next">
       <p class="home-next__label">Next up · {{date year.date}}</p>
       <p class="home-next__name"><a href="{{url}}">{{name}}</a></p>
+      {{#if cause.homeLine}}<p class="home-next__cause"><span aria-hidden="true">🦦</span> {{md cause.homeLine}} <a href="{{url}}our-cause/">Learn more</a></p>{{/if}}
       {{#if momentumLine}}<p class="momentum home-next__momentum" data-momentum data-src="{{momentumData.src}}" data-count="{{momentumData.count}}" data-min="{{momentumData.min}}" data-price-up="{{momentumData.priceUp}}" data-shirt="{{momentumData.shirt}}"><span class="momentum__dot" aria-hidden="true"></span><span data-momentum-text>{{momentumLine}}</span></p>{{/if}}
     </div>
     <div class="d-flex flex-wrap gap-2">

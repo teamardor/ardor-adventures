@@ -71,10 +71,22 @@
     },
     {
       "eyebrow": "New for 2027",
-      "title": "The Otter Plunge: everyone in, together",
-      "text": "Not running? Bring the family and your bravest friends. At **11:30 AM** we all go in together for one big group plunge, runners and non-runners alike. Plunge-only sign-up opens soon.",
+      "title": "The Otter Plunge: everyone in, at noon",
+      "text": "Not running? Bring the family and your bravest friends. At **12:00 noon** we all go in together for one big group plunge, runners and non-runners alike. Every plunger gets the 2027 Otter Plunge pin, and $5 of every registration goes to the **Elakha Alliance**, bringing sea otters back to the Oregon coast.",
       "image": "/events/resolution-run/assets/images/carousel/12.jpg",
-      "imageAlt": "A group of plungers cheering waist-deep in the Pacific"
+      "imageAlt": "A group of plungers cheering waist-deep in the Pacific",
+      "buttons": [
+        {
+          "label": "Sign up for the Otter Plunge",
+          "url": "https://ardor.run/resolution-reg",
+          "external": true
+        },
+        {
+          "label": "Why otters?",
+          "url": "/events/resolution-run/our-cause/",
+          "outline": true
+        }
+      ]
     }
   ],
   "courseIntro": "The 5K and 10K are flat, fast road out-and-backs; the Half Marathon mixes pavement with the Wilder Trail system. **Plan A** starts and finishes at South Beach State Park, with about 300 feet of sand before the finish at the water. **Plan B** (if wind or surf make the ocean unsafe) starts and finishes at the old boat ramp at South Beach Marina, and each course changes a little. We announce the plan on Wednesday, December 30, by 6 PM.",
@@ -97,6 +109,10 @@
         {
           "q": "Is there a medal and shirt?",
           "a": "Every finisher gets a medal. Race shirts are an optional $15 add-on: order by **December 14, 2026** to guarantee yours. After that, we sell our extras while they last."
+        },
+        {
+          "q": "Does my registration support a cause?",
+          "a": "Yes. **$5 from every registration** goes to the [Elakha Alliance](/events/resolution-run/our-cause/), which is working to bring sea otters back to the Oregon coast. You can add a donation when you register, too."
         }
       ]
     },
@@ -109,7 +125,7 @@
         },
         {
           "q": "Is the plunge a group plunge?",
-          "a": "Your own plunge happens the moment you cross the finish line. New for 2027, the **Otter Plunge** at 11:30 AM is one big group plunge, open to runners and non-runners."
+          "a": "Your own plunge happens the moment you cross the finish line. New for 2027, the **Otter Plunge** at **12:00 noon** is one big group plunge, open to runners and non-runners."
         },
         {
           "q": "Is there packet pickup before race day?",
@@ -141,7 +157,7 @@
         },
         {
           "q": "Can non-runners plunge?",
-          "a": "Yes, at the **Otter Plunge**: one big group plunge at 11:30 AM, open to everyone. Plunge-only sign-up opens soon."
+          "a": "Yes, at the **Otter Plunge**: one big group plunge at **12:00 noon**, open to everyone. Sign up on the registration page; every plunger gets the 2027 Otter Plunge pin."
         }
       ]
     },
@@ -212,7 +228,7 @@
     "/events/resolution-run/assets/images/carousel/9.jpg",
     "/events/resolution-run/assets/images/carousel/10.jpg"
   ],
-  "needsReview": "Otter Plunge: confirm 11:30 AM, price and the RunSignup \"Plunge Only\" link (copy says sign-up opens soon). Momentum line: update \"momentum.registered\" (145 on 2026-12-01). Plan B GPX files for each distance. Half trail section miles (mapped 3.17 to 10.02 vs 5.5-mile stretch on the old site).",
+  "needsReview": "BEFORE PUBLISHING: Elakha should approve the Our Cause wording; add the plunge paragraph to the RunSignup waiver (see the local campaign notes). Otter Plunge is live on RunSignup (event 1254945). Plan B GPX files for each distance. Half trail section miles (mapped 3.17 to 10.02 vs 5.5-mile stretch on the old site).",
   "years": {
     "2013": {},
     "2014": {},
@@ -801,9 +817,9 @@
               "text": "Optional, right past the finish line."
             },
             {
-              "time": "11:30 AM",
+              "time": "12:00 PM",
               "title": "The Otter Plunge",
-              "text": "One big group plunge, open to everyone.",
+              "text": "One big group plunge, open to everyone. In support of the Elakha Alliance.",
               "key": true
             },
             {
@@ -923,9 +939,9 @@
     }
   ],
   "momentum": {
-    "registered": 151,
+    "registered": 163,
     "lastYear": 112,
-    "asOf": "2026-12-02"
+    "asOf": "2026-12-07"
   },
   "photoStrip": {
     "eyebrow": "The plunge",
@@ -961,13 +977,85 @@
     "intro": "Welcome to the 13th Newport Resolution Run & Plunge. Everything you need between now and the finish line (and the water) is on this page, so bookmark it.",
     "extras": [
       {
-        "title": "The Otter Plunge, 11:30 AM",
-        "text": "New for 2027: one big group plunge, runners and non-runners together. Bring the family and your bravest friends. Plunge-only sign-up opens soon."
+        "title": "The Otter Plunge, 12:00 noon",
+        "text": "New for 2027: one big group plunge, runners and non-runners together. Bring the family and your bravest friends. $5 of every registration goes to the [Elakha Alliance](/events/resolution-run/our-cause/) to bring sea otters back to Oregon."
       },
       {
         "title": "Bring your crew",
         "text": "Running with friends? Join or start a team in your RunSignup registration, then share your team's link from Who's Running. The more the merrier on the start line (and in the water)."
       }
     ]
+  },
+  "cause": {
+    "name": "Elakha Alliance",
+    "url": "https://www.elakhaalliance.org/",
+    "donateUrl": "https://www.elakhaalliance.org/donate/",
+    "summary": "**$5 from every registration** goes to the **Elakha Alliance**, working to bring sea otters back to the Oregon coast.",
+    "homeLine": "New for 2027: the **Otter Plunge** at noon, and $5 of every registration goes to the **Elakha Alliance** to bring sea otters home.",
+    "eyebrow": "Our 2027 partner",
+    "title": "Bring the sea otters home",
+    "about": [
+      "Sea otters once lived all along the Oregon coast. Hunted for their fur, they disappeared, and the last one known here was killed in 1906 at Otter Rock, a few miles up the road from our finish line.",
+      "In their own words: *“The Elakha Alliance is an Oregon-based nonprofit dedicated to making Oregon’s marine and coastal ecosystems and communities more robust and resilient by restoring a healthy population of sea otters to the Oregon coast. Sea otters are a keystone species that help maintain healthy, resilient marine ecosystems by supporting kelp forests, eelgrass habitats, and the diverse communities of wildlife that depend on them. Through science, education, community engagement, and collaboration with Tribal, state, and federal partners, the Elakha Alliance is working to bring sea otters back to Oregon and build a more resilient future for our ocean, coast, and communities.”*",
+      "For 2027 they are our partner. **$5 from every registration**, runners and Otter Plunge alike, goes to Elakha. Start your year in the Pacific and help bring its otters home."
+    ],
+    "stats": [
+      {
+        "value": "$5",
+        "label": "from every registration goes to Elakha"
+      },
+      {
+        "value": "1906",
+        "label": "last wild sea otter in Oregon, at Otter Rock"
+      },
+      {
+        "value": "2018",
+        "label": "Elakha Alliance founded on the coast"
+      },
+      {
+        "value": "Noon",
+        "label": "the Otter Plunge: everyone in"
+      }
+    ],
+    "feature": {
+      "eyebrow": "Plunge for the otters",
+      "title": "The Otter Plunge, 12:00 noon",
+      "text": "One big group plunge into the Pacific, runners and non-runners together. Bring the family and your bravest friends.",
+      "items": [
+        {
+          "title": "Every plunger gets the pin.",
+          "text": "The 2027 Otter Plunge enamel pin comes with every Otter Plunge sign-up."
+        },
+        {
+          "title": "Running too?",
+          "text": "Your finish-line plunge is part of the race. Stick around and join the group plunge at noon."
+        },
+        {
+          "title": "Every sign-up counts.",
+          "text": "$5 of every registration goes to the Elakha Alliance."
+        }
+      ],
+      "image": "/events/resolution-run/assets/images/carousel/12.jpg",
+      "imageAlt": "A group of plungers cheering waist-deep in the Pacific",
+      "ctaLabel": "Sign up for the Otter Plunge",
+      "ctaUrl": "https://ardor.run/resolution-reg"
+    },
+    "raceDay": [
+      {
+        "title": "Visit the Elakha tent",
+        "text": "Find them at the start/finish. Learn the plan to bring sea otters back, and pick up some otter swag: every purchase supports their work."
+      },
+      {
+        "title": "Plunge at noon",
+        "text": "The Otter Plunge goes in at **12:00 noon**, after the last Half Marathoners are home. Cheer from the sand, or better, jump in."
+      },
+      {
+        "title": "Share it",
+        "text": "Tag your photos **#NewportResolutionRun** and the Elakha Alliance so more of the coast hears about the otters."
+      }
+    ],
+    "registerLabel": "Register: run or plunge",
+    "donateNote": "Your donation helps the Elakha Alliance restore sea otters to the Oregon coast: science and research, community outreach and education, habitat monitoring, Tribal and community partnerships, and building public support for sea otter restoration. Add a donation when you register, or give to Elakha directly (tax-deductible) any time. Our goal: **$5,000** for the otters.",
+    "logo": "/events/resolution-run/assets/images/partners/elakha-alliance.png"
   }
 }

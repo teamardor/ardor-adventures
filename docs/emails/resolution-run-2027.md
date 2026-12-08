@@ -1,4 +1,6 @@
-# Resolution Run 2027: runner emails
+# Resolution Run 2027: runner emails (older draft)
+
+> Superseded by `docs/email/resolution-run-2027.md`, which has the Elakha and Otter Plunge copy.
 
 Four short emails for registered runners. Send from RunSignup (Participants → Email) or EmailOctopus.
 Write as yourself, keep them short, and promise only what's certain.
@@ -24,7 +26,7 @@ Thanks for signing up for the 13th Newport Resolution Run & Plunge. Two quick da
 - **Monday, December 14:** last day to add a race shirt ($15) and be sure of your size. Add it from your RunSignup confirmation email or the registration page. After that, extras are first come, first served.
 - **Tuesday, December 15:** last day of early prices for the 5K and 10K. If you have a friend who's on the fence, now's the time.
 
-**New this year: the Otter Plunge.** At 11:30 AM we all go in together, runners, families and friends who didn't run. {{Plunge-only sign-up link and price [CONFIRM]}}
+**New this year: the Otter Plunge.** At 12:00 noon we all go in together, runners, families and friends who didn't run. {{Plunge-only sign-up link and price [CONFIRM]}}
 
 **[CONFIRM] Running for something.** This year we're supporting the Elakha Alliance, who are working to bring sea otters back to the Oregon coast. We give ${{5}} for every runner, and you can add a donation when you register or here: {{donation link}}. {{Matching sponsor line, if confirmed}}
 
@@ -50,7 +52,7 @@ Saturday is almost here. Here's everything in one place.
 **Race morning**
 - **7:30 AM:** pickup opens at the start/finish. There's no early pickup. Running the Half? Please be there by 8:15.
 - **9:00 AM:** Half Marathon · **9:20 AM:** 10K · **9:30 AM:** 5K
-- **11:30 AM:** the Otter Plunge, everyone in together
+- **12:00 noon:** the Otter Plunge, everyone in together
 - Awards for the top 3 women and men in each race after the races
 
 [CHECK-IN] {{One or two lines on how check-in works, e.g. "Look up your bib number before you come: ..."}}

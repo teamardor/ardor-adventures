@@ -1,10 +1,11 @@
 # Newport Resolution Run & Plunge 2027: runner emails
 
-Five emails for registered runners. All of them link to one page, so details only ever change in one place:
+Five emails for registered runners, plus email 0, the Elakha and Otter Plunge announcement for everyone else. All of them link to one page, so details only ever change in one place:
 **https://ardoradventures.com/events/resolution-run/youre-in/**
 
 | # | Send | Who | Where to set it up |
 |---|---|---|---|
+| 0 | **Wed, Dec 9** (ASAP) | Past Resolution runners not yet registered, plus your general list | RunSignup: email previous participants, or EmailOctopus |
 | 1 | Instantly, on registration | Each new runner | RunSignup: race confirmation email |
 | 2 | Fri, Dec 11, 9 AM | All registered runners | RunSignup: email participants (schedule it) |
 | 3 | Wed, Dec 30, 6 PM | All registered runners | RunSignup: email participants (fill in Plan A or B that afternoon) |
@@ -12,6 +13,33 @@ Five emails for registered runners. All of them link to one page, so details onl
 | 5 | Sat, Jan 2, evening | All registered runners | RunSignup: email participants (after results are final) |
 
 Keep them short. Sign them from you, not "the Ardor Adventures team".
+
+---
+
+## 0. Announcement: Elakha + the Otter Plunge (Wed, Dec 9)
+
+For everyone who **isn't registered yet**: past Resolution runners (2023 to 2026) and your general list. Registered runners hear about it in email 2.
+
+**Subject:** Run (or plunge) to bring sea otters home
+**Preview:** New for 2027: the Otter Plunge, and $5 of every sign-up goes to the Elakha Alliance.
+
+Hi {first name},
+
+The Newport Resolution Run & Plunge is back on **Saturday, January 2**, and this year it's running for something.
+
+**We've partnered with the Elakha Alliance**, a Siletz-based nonprofit working to bring sea otters back to the Oregon coast. The last wild one here was killed in 1906 at Otter Rock, just up the road from our finish. **$5 from every registration goes to Elakha.**
+
+**New: the Otter Plunge at noon.** One big group plunge into the Pacific, runners and non-runners together. Every plunger gets the 2027 Otter Plunge pin. Bring the family and your bravest friends.
+
+- Half Marathon, 10K or 5K, then the plunge: [register](https://ardor.run/resolution-reg?utm_source=email&utm_medium=email&utm_campaign=resolution-2027-elakha)
+- Just the plunge: [sign up for the Otter Plunge](https://ardor.run/resolution-reg?utm_source=email&utm_medium=email&utm_campaign=resolution-2027-elakha)
+- Why otters? [Read about Elakha](https://ardoradventures.com/events/resolution-run/our-cause/?utm_source=email&utm_medium=email&utm_campaign=resolution-2027-elakha)
+
+Prices go up after **Tuesday, December 15**, and race shirts close Monday the 14th.
+
+See you on the coast (and in the water),
+Ed
+Ardor Adventures · Newport, Oregon
 
 ---
 
@@ -30,6 +58,8 @@ Three quick things:
 - **Want a race shirt?** Add one ($15) to your registration by **December 14** to guarantee yours.
 - **Running with friends?** Join or start a team in your registration. Your name shows up on the [start list](https://ardoradventures.com/events/resolution-run/start-list/) within about 5 minutes.
 - **Pickup is on race day only**, from 7:30 AM. Running the Half? Arrive by 8:15.
+
+$5 of your registration goes to the **Elakha Alliance**, working to bring sea otters back to the Oregon coast. [Why otters?](https://ardoradventures.com/events/resolution-run/our-cause/?utm_source=runsignup&utm_medium=email&utm_campaign=resolution-2027-confirm)
 
 See you at the start (and in the water),
 Ed
@@ -50,7 +80,9 @@ Two quick ones before race month gets busy:
 
 **2. Prices go up after Tuesday, December 15.** If you've got a friend who keeps saying "maybe," now's the time. Start a team in your registration and send them your team's link from the [start list](https://ardoradventures.com/events/resolution-run/start-list/).
 
-{N} runners are already in, from {N} states.
+**3. The Otter Plunge is open to everyone.** At noon we all go in together. Not-running friends and family can sign up for the plunge on its own, and every plunger gets the 2027 Otter Plunge pin. [Sign them up](https://ardor.run/resolution-reg?utm_source=runsignup&utm_medium=email&utm_campaign=resolution-2027-shirts)
+
+{N} runners are already in, from {N} states, and every one of you is sending $5 to the [Elakha Alliance](https://ardoradventures.com/events/resolution-run/our-cause/?utm_source=runsignup&utm_medium=email&utm_campaign=resolution-2027-shirts) to help bring sea otters home.
 
 Everything else: [your race page](https://ardoradventures.com/events/resolution-run/youre-in/)
 
@@ -78,7 +110,7 @@ Three days to go! Here's what you need.
 - 9:00 AM: Half Marathon (arrive by 8:15)
 - 9:20 AM: 10K
 - 9:30 AM: 5K
-- 11:30 AM: the **Otter Plunge**: everyone in together. Bring your family and your bravest friends.
+- 12:00 noon: the **Otter Plunge**: everyone in together. Bring your family and your bravest friends. Visit the Elakha Alliance tent while you're there.
 
 **Bring:** a drop bag with a towel and a full set of dry clothes, warm layers for the start, sandals or water shoes if you're plunging, and a bag for wet clothes. The gear tent and the warming tent (with changing rooms) are right at the start/finish.
 

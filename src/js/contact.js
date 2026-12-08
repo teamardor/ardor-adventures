@@ -32,6 +32,7 @@
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) throw new Error(d.error || 'failed'); return d; }); })
       .then(function () {
         form.hidden = true;
+        if (window.aaTrack) window.aaTrack('generate_lead', { topic: body.topic, event_name: body.event || '' });
         var done = document.querySelector('.contact-done');
         done.hidden = false; done.focus();
       })

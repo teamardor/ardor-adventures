@@ -4,7 +4,7 @@
   var input = document.getElementById('runnerSearch');
   var out = document.getElementById('runnerResults');
   if (!input || !out) return;
-  var index = null, loading = null;
+  var index = null, loading = null, counted = false;
   var fold = function (s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
 
   function load() {
@@ -24,6 +24,7 @@
     out.innerHTML = '';
     if (!words.length || input.value.trim().length < 3) { out.hidden = true; return; }
     out.hidden = false;
+    if (!counted && window.aaTrack) { counted = true; window.aaTrack('results_search', { search_type: 'runner' }); }
     if (!index) { out.append(el('p', 'text-body-secondary', 'Searching…')); return; }
     var hits = index.rows.filter(function (row) {
       var name = row[7];
