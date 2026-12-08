@@ -2,53 +2,413 @@
   "slug": "super-el-nino",
   "name": "Super El Niño Endurance Run",
   "shortName": "Super El Niño",
-  "tagline": "Six hours. Whatever the Pacific throws at you.",
+  "tagline": "Six hours. One winter. Whatever the Pacific brings.",
+  "image": "/assets/images/events/super-el-nino.jpg",
+  "hero": "/events/super-el-nino/assets/images/hero.jpg",
   "oneTime": true,
+  "theme": {
+    "preset": "storm-warning"
+  },
   "location": {
-    "city": "Newport, OR"
+    "name": "Wilder trails, South Beach",
+    "city": "Newport, OR",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=44.60271,-124.04254"
+  },
+  "coast": {
+    "place": "South Beach",
+    "tideStation": "9435380",
+    "lat": 44.6027,
+    "lng": -124.0425
   },
   "intro": [
-    "A one-time, 6-hour endurance run built around the extra rain a Super El Niño winter brings to the Oregon Coast. Run as many laps as you can in six hours, rain or shine (probably rain)."
+    "The strongest El Niño in years is parking itself over the Pacific this winter, and on the Oregon Coast that usually means rain. Lots of it. So we're putting on a race for it, once.",
+    "Six hours on one trail loop of about 1.4 miles at Wilder. Run, walk or both. Every lap brings you back through the hub: food, hot drinks, your drop bag and your people. Your result is how many laps you finish by 3:00 PM. **Built for this winter only: it won't come back.**"
   ],
   "highlights": [
     {
-      "title": "Six hours, your pace",
-      "text": "Run, walk or both. Your total distance in six hours is your result."
+      "title": "Six hours, one loop",
+      "text": "A trail loop of about 1.4 miles at Wilder. Run, walk, stop for a hot drink and go again. Your result is the laps you finish by 3:00 PM."
     },
     {
-      "title": "Weather included",
-      "text": "Built for a wet El Niño winter. Rain is a feature, not a bug."
+      "title": "The hub, every lap",
+      "text": "Every lap ends at the hub: aid table, hot drinks, warming tents, your drop bag and your crew cheering. Never more than 1.4 miles from dry socks."
     },
     {
-      "title": "One time only",
-      "text": "This event is for 2027 only."
+      "title": "Live, lap by lap",
+      "text": "Chip timing on every lap. Family can follow your laps live online, and the hub screen shows the clock and the standings."
+    },
+    {
+      "title": "One winter only",
+      "text": "Built for the 2026–27 Super El Niño. We record the day's weather with the results, and then this race is done for good."
+    }
+  ],
+  "numbers": [
+    {
+      "value": "6:00:00",
+      "label": "on a clock that counts up from 9 AM"
+    },
+    {
+      "value": "~1.4 mi",
+      "label": "trail loop, back to the hub every lap"
+    },
+    {
+      "value": "1",
+      "label": "time only, ever"
+    },
+    {
+      "value": "50K",
+      "label": "for anyone with 22 laps in their legs"
+    }
+  ],
+  "callouts": [
+    {
+      "eyebrow": "Weather and safety",
+      "title": "We run in bad weather. We don't run in unsafe weather.",
+      "text": "Sideways rain, cold, mud and big wind are the point: we've run an endurance race in 50 mph gusts before. We stop only for things that can really hurt someone, and we decide those with clear rules, not race-morning nerves.",
+      "items": [
+        {
+          "title": "We run through:",
+          "text": "Rain (any amount, including atmospheric-river rain), cold, mud, puddles and strong, gusty wind."
+        },
+        {
+          "title": "We stop for lightning.",
+          "text": "Hear thunder or see lightning and we sound the horn: everyone walks back to the hub. We restart 30 minutes after the last rumble."
+        },
+        {
+          "title": "We stop if trees start coming down.",
+          "text": "Under the trees, the danger is falling limbs, not wind on you. On a High Wind Warning day we walk the loop before the start and keep marshals out on it. If trees or big limbs are coming down on the course, or a stretch floods or washes out, we pause, reroute or end the race."
+        },
+        {
+          "title": "You'll hear by Thursday.",
+          "text": "We post the weather plan by **Thursday, January 28, at 6 PM**, by email and on this page, and check again on race morning."
+        },
+        {
+          "title": "Cold is the quiet risk.",
+          "text": "Six hours wet at 40°F wears anyone down. Change at the hub, eat, warm up in the warming tents. If our medical crew thinks you're too cold to go back out, we'll hold you in a warming tent until you aren't."
+        },
+        {
+          "title": "If we stop for good.",
+          "text": "Results stand on the laps finished when the horn sounded, and everyone with a lap is a finisher with a Storm Plate."
+        }
+      ]
+    },
+    {
+      "eyebrow": "The finisher award",
+      "title": "The Storm Plate",
+      "text": "No little round medal for this one. Every finisher gets the **Storm Plate**: a big, heavy cast-metal plate built like a marine storm-warning sign, made only for this race and never again. It's sized for the weather, not for your shelf. Run one lap or thirty: if you finish a lap, it's yours. Register by **January 10** to be sure it's waiting for you at the finish. *(Concept art: the final plate may differ a little.)*",
+      "image": "/events/super-el-nino/assets/images/storm-plate.png",
+      "imageAlt": "Concept art of the Storm Plate: a gunmetal plate with an orange SUPER EL NIÑO warning band, rain lines and the Wilder loop"
+    },
+    {
+      "eyebrow": "The Storm Log",
+      "title": "We'll write down the weather you ran in",
+      "text": "On race day we record the official conditions: temperature, rain total and peak wind gust. They go up on the hub screen as the day goes on, and they stay with the results on this site for good, next to every runner's laps. Ten years from now, you'll be able to show exactly what you ran through."
+    }
+  ],
+  "courseIntro": "One trail loop of about 1.4 miles on the Wilder trail system in South Beach, run as many times as you like for six hours. Every lap starts and ends at the hub, where the timing mat, aid table and drop bags are. **The map is provisional:** we're wheel-measuring the loop and will update the route and lap distance here.",
+  "faq": [
+    {
+      "section": "Registration",
+      "items": [
+        {
+          "q": "How much is it?",
+          "a": "$110 through December 31, 2026, then $120 through January 24, 2027, and $130 in race week. Registration is online only."
+        },
+        {
+          "q": "What do I get?",
+          "a": "Chip timing on every lap, the hub with aid and warming tents every lap, a spot for your drop bag, the **Storm Plate** (an oversized cast-metal finisher award made only for this race), and your name in the Storm Log for good."
+        },
+        {
+          "q": "Is there a hoodie or shirt?",
+          "a": "Yes, as optional add-ons: a heavyweight charcoal **BUILT FOR JANUARY.** hoodie ($55) and a long-sleeve shirt ($30). We print them to order, so **order by January 10, 2027**: there are no extras on race day."
+        },
+        {
+          "q": "When do I get my Storm Plate?",
+          "a": "Register by **January 10, 2027** and your Storm Plate is waiting for you at the finish. We order a second batch for everyone who signs up after that: if they don't arrive in time, we'll mail yours after the race."
+        },
+        {
+          "q": "Is there a runner limit?",
+          "a": "Yes: **200 runners**. Once we hit it, registration closes."
+        },
+        {
+          "q": "Can I get a refund?",
+          "a": "There are no refunds. Cancel 30 or more days before race day for a 50% credit toward a future Ardor Adventures event. No credit within 30 days of race day."
+        },
+        {
+          "q": "Can I transfer my entry?",
+          "a": "Yes, until January 23, 2027, for a $10 transfer fee."
+        },
+        {
+          "q": "What if you cancel the race?",
+          "a": "If we have to cancel, you get a **75% credit** toward any future Ardor Adventures race, and you can still pick up your **Storm Plate**: it's made for this race, so it's yours either way. The other 25% covers what we will already have spent: finisher awards, timing, tents and food."
+        },
+        {
+          "q": "Is this really one time only?",
+          "a": "Yes. It's built around this winter's Super El Niño. Once it's run, it's done."
+        }
+      ]
+    },
+    {
+      "section": "How it works",
+      "items": [
+        {
+          "q": "How does a six-hour race work?",
+          "a": "We start together at 9:00 AM and the clock counts up from 0:00:00. You run (or walk) the loop as many times as you want until it stops at **6:00:00** (3:00 PM). Every time you cross the mat at the hub, a lap counts. Most laps wins; your result is your total distance."
+        },
+        {
+          "q": "What counts as a lap?",
+          "a": "A full loop that ends on the mat by **3:00:00 PM**. Partial laps don't count. You can start a new lap any time before 3:00, but if you finish it after 3:00, it doesn't count. Walk it in and enjoy it."
+        },
+        {
+          "q": "Can I stop and rest?",
+          "a": "Yes, as often as you like. The clock keeps running. Sit, eat, change, go again. If you're done for the day, tell the timing tent so we don't come looking for you on the trail."
+        },
+        {
+          "q": "Do I have to run all six hours?",
+          "a": "No. Run two laps or twenty-two: it's your day. Finish one lap and you're a finisher."
+        },
+        {
+          "q": "How far is a marathon or a 50K?",
+          "a": "With the loop at about 1.43 miles: **19 laps** is a marathon (27.1 miles) and **22 laps** is a 50K (31.4 miles). We'll confirm the lap counts once the course is wheel-measured."
+        },
+        {
+          "q": "What are the awards?",
+          "a": "Top 3 women and top 3 men by laps. If two runners have the same laps, the one who finished their last lap first places ahead."
+        },
+        {
+          "q": "Can I walk?",
+          "a": "Yes. Walkers are welcome: there's no pace you have to keep. Just remember laps only count when they end on the mat by 3:00 PM."
+        },
+        {
+          "q": "Can my crew help me?",
+          "a": "Yes, in the hub. Crew can hand you food, clothes and encouragement there. On the trail, please run on your own: no pacers on the loop."
+        },
+        {
+          "q": "Can I bring my dog?",
+          "a": "Not for this one. It's a narrow trail with runners passing each other all day, so please leave dogs at home."
+        }
+      ]
+    },
+    {
+      "section": "Weather",
+      "items": [
+        {
+          "q": "What if it storms?",
+          "a": "We run in extreme rain, cold and big wind. We stop for lightning, and for trees or big limbs coming down on the course or a flooded trail. On a High Wind Warning day we walk the loop before the start and keep marshals on it. You'll hear the plan by **Thursday, January 28, at 6 PM** by email and on this page."
+        },
+        {
+          "q": "What if you stop the race partway?",
+          "a": "We sound the horn: walk back to the hub by the loop. If we can restart, we will. If we can't, results stand on the laps finished when we stopped, and every runner who finished a lap is a finisher."
+        },
+        {
+          "q": "What if it's sunny?",
+          "a": "Then it's a lovely six hours on a coastal trail in January. The race works in any weather; the El Niño just made us want to do it this winter."
+        },
+        {
+          "q": "What should I wear?",
+          "a": "A waterproof jacket with a hood, layers you can add and take off at the hub, hat and gloves, and trail shoes with grip. Pack a full change of dry clothes (two, if you can) in your drop bag."
+        }
+      ]
+    },
+    {
+      "section": "Race Day",
+      "items": [
+        {
+          "q": "When is check-in?",
+          "a": "Check-in opens at **7:30 AM** at the hub. Be there by 8:30 AM: the runner briefing is at 8:45 AM and we start at 9:00 AM sharp."
+        },
+        {
+          "q": "Where do I park?",
+          "a": "Near the Wilder gate and on the nearby streets. Please leave driveways and the gate clear."
+        },
+        {
+          "q": "Are there restrooms?",
+          "a": "Yes: porta-potties at the hub."
+        },
+        {
+          "q": "Is there somewhere to warm up?",
+          "a": "Yes: warming tents at the hub, all day."
+        },
+        {
+          "q": "Where do I leave my things?",
+          "a": "In the drop-bag area at the hub. You pass it every lap."
+        },
+        {
+          "q": "What's at the aid table?",
+          "a": "Water, electrolyte drink, ultra snacks and hot drinks. Please bring your own cup or bottle: there's a spot at the aid station to label it and leave it between laps."
+        },
+        {
+          "q": "How can family follow along?",
+          "a": "Live results on our [Live page](/live/) on race day, updated every lap. Or come and cheer at the hub: everyone comes through every 1.4 miles."
+        }
+      ]
     }
   ],
   "years": {
     "2027": {
       "date": "2027-01-30",
+      "registration": {
+        "provider": "runsignup",
+        "closes": "2027-01-29T20:00:00-08:00",
+        "note": "Online registration only, capped at 200 runners. The Storm Plate finisher award is included. Optional add-ons: the BUILT FOR JANUARY. hoodie ($55) and long-sleeve shirt ($30), printed to order: order by January 10, 2027.",
+        "shirtDeadline": "2027-01-10"
+      },
       "races": [
         {
           "id": "6hr",
           "name": "6 Hour",
-          "start": "10:00",
-          "summary": "As many laps as you can in six hours.",
+          "timed": true,
+          "start": "09:00",
+          "summary": "As many laps of the ~1.4-mile Wilder trail loop as you can finish by 3:00 PM.",
           "tags": [
             "Chip timed",
-            "Lap course"
-          ]
+            "Trail loop",
+            "Walkers welcome"
+          ],
+          "tiers": [
+            {
+              "until": "2026-12-31",
+              "price": 110
+            },
+            {
+              "until": "2027-01-24",
+              "price": 120
+            },
+            {
+              "until": "2027-01-30",
+              "price": 130
+            }
+          ],
+          "course": {
+            "summary": "Provisional: one loop of the Wilder trails, starting and ending at the hub. We're wheel-measuring it and will update the route and lap distance.",
+            "facts": {
+              "Surface": "Forest trail (expect mud)",
+              "Aid": "At the hub, every lap",
+              "Laps count until": "3:00:00 PM",
+              "Status": "Provisional route"
+            },
+            "gpx": "/events/super-el-nino/assets/maps/loop.gpx",
+            "surfaces": [
+              {
+                "from": 0,
+                "to": 1.43,
+                "type": "trail"
+              }
+            ],
+            "points": [
+              {
+                "type": "start",
+                "at": "start",
+                "name": "The hub: start, timing mat and aid",
+                "note": "Every lap starts and ends here. Aid table, hot drinks, drop bags and the big screen."
+              },
+              {
+                "type": "finish",
+                "at": "finish",
+                "name": "Lap ends at the hub",
+                "note": "Cross the mat, your lap counts. Go again?"
+              }
+            ]
+          }
         }
       ],
-      "registration": {
-        "opens": "2026-12-07"
-      }
+      "schedule": [
+        {
+          "group": "Race Morning",
+          "items": [
+            {
+              "time": "7:30 AM",
+              "title": "Check-in opens",
+              "text": "At the hub. Bib and chip on race day only.",
+              "key": true
+            },
+            {
+              "time": "8:45 AM",
+              "title": "Runner briefing",
+              "text": "The course, the weather plan and the horn. Don't miss it."
+            },
+            {
+              "time": "9:00 AM",
+              "title": "Start: the clock starts at 0:00:00",
+              "text": "Everyone starts together. The clock counts up to 6:00:00.",
+              "key": true
+            }
+          ]
+        },
+        {
+          "group": "Afternoon",
+          "items": [
+            {
+              "time": "3:00 PM",
+              "title": "The horn",
+              "text": "The clock stops at 6:00:00. Laps finished after that don't count. Walk your last one in.",
+              "key": true
+            },
+            {
+              "time": "3:30 PM",
+              "title": "Awards and the Storm Log",
+              "text": "Top 3 women and men by laps, and the official weather you ran through."
+            }
+          ]
+        }
+      ]
     }
   },
-  "needsReview": "Location, loop course and lap distance, price, registration link, theme and image.",
-  "theme": {
-    "preset": "pacific-storm"
+  "checklist": {
+    "title": "Pack for six hours of January",
+    "items": [
+      "Check-in opens at **7:30 AM** at the hub. Be there by **8:30 AM**; the briefing is at 8:45.",
+      "A **waterproof jacket with a hood**, plus layers you can swap at the hub",
+      "A **drop bag** with a full set of **dry clothes** (two if you can), extra socks and a towel",
+      "**Hat and gloves**, and a spare pair of each",
+      "**Trail shoes with grip**: Wilder gets muddy",
+      "**Your own cup or bottle**: label it and leave it at the aid station between laps",
+      "A **bag for wet clothes**, and something dry to drive home in"
+    ]
   },
+  "gettingThere": {
+    "text": "The race is on the **Wilder trail system in South Beach**, just south of the Yaquina Bay Bridge. **Park near the Wilder gate and on the nearby streets**, and please leave driveways and the gate clear. The hub (timing, aid, porta-potties and warming tents) is at the start of the loop, pinned on the course map."
+  },
+  "keyDates": [
+    {
+      "date": "2026-12-31",
+      "label": "Last day at the $110 launch price"
+    },
+    {
+      "date": "2027-01-10",
+      "label": "Last day to order a hoodie or long-sleeve, and to be sure of your Storm Plate on race day"
+    },
+    {
+      "date": "2027-01-23",
+      "label": "Last day to transfer your entry"
+    },
+    {
+      "date": "2027-01-24",
+      "label": "Last day before race-week pricing"
+    },
+    {
+      "date": "2027-01-28",
+      "label": "Weather plan posted by 6 PM"
+    }
+  ],
+  "youreIn": {
+    "intro": "You're in for the one and only Super El Niño Endurance Run. Six hours, one loop, whatever the Pacific brings. Everything you need between now and the horn is on this page, so bookmark it.",
+    "extras": [
+      {
+        "title": "Watch the forecast with us",
+        "text": "We post the weather plan by **Thursday, January 28, at 6 PM**. Rain and wind are part of the fun; lightning and falling trees are not, and we'll tell you if anything changes."
+      },
+      {
+        "title": "Bring your crew",
+        "text": "Crew and family are welcome in the hub all day: they'll see you every lap, and can follow your laps live on our [Live page](/live/) from home."
+      }
+    ]
+  },
+  "seo": {
+    "title": "Super El Niño Endurance Run | 6-Hour Trail Loop Race | Newport, Oregon | January 30, 2027",
+    "description": "A one-time, six-hour trail loop race on the Wilder trails in Newport, Oregon, on January 30, 2027. As many laps of a 1.4-mile loop as you can run in six hours, whatever this winter's Super El Niño brings."
+  },
+  "needsReview": "BEFORE PUBLISHING: RunSignup listing and registration.url (add url, then remove comingSoon); RunSignup prices $110/$120/$130, cap 200, add-ons hoodie $55 and long-sleeve $30 closing Jan 10 and the 75% cancellation credit in its refund policy; transfer deadline Jan 23 ($10), online-only, Jan 29 8 PM close; Storm Plate ordered (week of Dec 14), and how cancelled runners pick it up; hub location; wheel-measured loop (replace loop.gpx, run npm run courses, update 1.43 mi, lap milestones and surfaces); hub big-screen lap standings and Storm Log display (raceday hub work). See docs/super-el-nino-2027.md.",
   "comingSoon": true,
-  "comingSoonNote": "This is a brand-new event: course, price and registration details are on the way.",
-  "listed": false
+  "comingSoonNote": "Registration opens soon. The course is being measured, so the lap distance may change a little."
 }

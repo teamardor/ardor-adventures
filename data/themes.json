@@ -23,6 +23,14 @@
     "light": "#E8F4F5",
     "motif": "rain"
   },
+  "storm-warning": {
+    "label": "Storm warning",
+    "primary": "#3D5A73",
+    "secondary": "#161C22",
+    "accent": "#F26B1D",
+    "light": "#ECEFF2",
+    "motif": "rain"
+  },
   "valentines": {
     "label": "Valentine's",
     "primary": "#D7263D",

@@ -1,0 +1,80 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="GPS Visualizer Sandbox https://www.gpsvisualizer.com/draw/" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+	<trk>
+		<name>Super El Nino</name>
+		<desc>Length: 2.295 km (1.426 mi)</desc>
+		<trkseg>
+			<trkpt lat="44.6027138" lon="-124.0425402"></trkpt>
+			<trkpt lat="44.6026164" lon="-124.0425965"></trkpt>
+			<trkpt lat="44.6025209" lon="-124.0425885"></trkpt>
+			<trkpt lat="44.6023261" lon="-124.0426207"></trkpt>
+			<trkpt lat="44.602181" lon="-124.0426475"></trkpt>
+			<trkpt lat="44.6020282" lon="-124.0425885"></trkpt>
+			<trkpt lat="44.6019556" lon="-124.0425456"></trkpt>
+			<trkpt lat="44.6017303" lon="-124.042626"></trkpt>
+			<trkpt lat="44.6013941" lon="-124.0427494"></trkpt>
+			<trkpt lat="44.6009549" lon="-124.042964"></trkpt>
+			<trkpt lat="44.6005577" lon="-124.0430498"></trkpt>
+			<trkpt lat="44.600275" lon="-124.0430713"></trkpt>
+			<trkpt lat="44.6001757" lon="-124.0428352"></trkpt>
+			<trkpt lat="44.5999542" lon="-124.0425992"></trkpt>
+			<trkpt lat="44.5998549" lon="-124.0424597"></trkpt>
+			<trkpt lat="44.5998549" lon="-124.0422452"></trkpt>
+			<trkpt lat="44.599809" lon="-124.0419447"></trkpt>
+			<trkpt lat="44.5993659" lon="-124.0420842"></trkpt>
+			<trkpt lat="44.5990451" lon="-124.0422237"></trkpt>
+			<trkpt lat="44.5985638" lon="-124.0425778"></trkpt>
+			<trkpt lat="44.5982048" lon="-124.0430605"></trkpt>
+			<trkpt lat="44.5979374" lon="-124.0438008"></trkpt>
+			<trkpt lat="44.5979832" lon="-124.0443266"></trkpt>
+			<trkpt lat="44.5980978" lon="-124.0447557"></trkpt>
+			<trkpt lat="44.5979374" lon="-124.0448845"></trkpt>
+			<trkpt lat="44.5977158" lon="-124.045099"></trkpt>
+			<trkpt lat="44.597563" lon="-124.0450454"></trkpt>
+			<trkpt lat="44.5974255" lon="-124.0450025"></trkpt>
+			<trkpt lat="44.597204" lon="-124.0450668"></trkpt>
+			<trkpt lat="44.596906" lon="-124.045099"></trkpt>
+			<trkpt lat="44.5965928" lon="-124.045099"></trkpt>
+			<trkpt lat="44.5962949" lon="-124.0451419"></trkpt>
+			<trkpt lat="44.5960216" lon="-124.0452919"></trkpt>
+			<trkpt lat="44.595716" lon="-124.0453885"></trkpt>
+			<trkpt lat="44.5951354" lon="-124.0454743"></trkpt>
+			<trkpt lat="44.5950284" lon="-124.0453563"></trkpt>
+			<trkpt lat="44.5950743" lon="-124.0450451"></trkpt>
+			<trkpt lat="44.5951125" lon="-124.0445409"></trkpt>
+			<trkpt lat="44.5951583" lon="-124.0443585"></trkpt>
+			<trkpt lat="44.5955938" lon="-124.0444551"></trkpt>
+			<trkpt lat="44.5959299" lon="-124.0442405"></trkpt>
+			<trkpt lat="44.5961973" lon="-124.0439937"></trkpt>
+			<trkpt lat="44.5964036" lon="-124.0436719"></trkpt>
+			<trkpt lat="44.596373" lon="-124.0433607"></trkpt>
+			<trkpt lat="44.5963577" lon="-124.042953"></trkpt>
+			<trkpt lat="44.5962966" lon="-124.042438"></trkpt>
+			<trkpt lat="44.5964571" lon="-124.0419445"></trkpt>
+			<trkpt lat="44.5967321" lon="-124.041805"></trkpt>
+			<trkpt lat="44.597053" lon="-124.041848"></trkpt>
+			<trkpt lat="44.5972974" lon="-124.0418909"></trkpt>
+			<trkpt lat="44.5975801" lon="-124.0419016"></trkpt>
+			<trkpt lat="44.5978245" lon="-124.0417299"></trkpt>
+			<trkpt lat="44.5980494" lon="-124.041513"></trkpt>
+			<trkpt lat="44.598355" lon="-124.0415238"></trkpt>
+			<trkpt lat="44.5988286" lon="-124.0414272"></trkpt>
+			<trkpt lat="44.5991495" lon="-124.0414272"></trkpt>
+			<trkpt lat="44.5995391" lon="-124.0415881"></trkpt>
+			<trkpt lat="44.5996766" lon="-124.0416954"></trkpt>
+			<trkpt lat="44.6000815" lon="-124.0415452"></trkpt>
+			<trkpt lat="44.6004023" lon="-124.0412126"></trkpt>
+			<trkpt lat="44.6007533" lon="-124.0409883"></trkpt>
+			<trkpt lat="44.6012345" lon="-124.0407093"></trkpt>
+			<trkpt lat="44.6017845" lon="-124.0406235"></trkpt>
+			<trkpt lat="44.6019908" lon="-124.0408166"></trkpt>
+			<trkpt lat="44.6020824" lon="-124.0410955"></trkpt>
+			<trkpt lat="44.6022581" lon="-124.0417178"></trkpt>
+			<trkpt lat="44.6024338" lon="-124.0421148"></trkpt>
+			<trkpt lat="44.6026706" lon="-124.0423079"></trkpt>
+			<trkpt lat="44.6026951" lon="-124.0423758"></trkpt>
+			<trkpt lat="44.6027219" lon="-124.0424509"></trkpt>
+			<trkpt lat="44.6027219" lon="-124.0425072"></trkpt>
+		</trkseg>
+	</trk>
+</gpx>
