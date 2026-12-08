@@ -19,26 +19,70 @@
     "title": "Get blasted with every color",
     "text": "Each color station on the course is named for one of the seven chakras. Hit them all and you'll cross the finish line wearing the whole spectrum.",
     "colors": [
-      { "name": "Root", "color": "#E53935" },
-      { "name": "Sacral", "color": "#FB8C00" },
-      { "name": "Solar Plexus", "color": "#FDD835" },
-      { "name": "Heart", "color": "#43A047" },
-      { "name": "Throat", "color": "#1E88E5" },
-      { "name": "Third Eye", "color": "#3949AB" },
-      { "name": "Crown", "color": "#8E24AA" }
+      {
+        "name": "Root",
+        "color": "#E53935"
+      },
+      {
+        "name": "Sacral",
+        "color": "#FB8C00"
+      },
+      {
+        "name": "Solar Plexus",
+        "color": "#FDD835"
+      },
+      {
+        "name": "Heart",
+        "color": "#43A047"
+      },
+      {
+        "name": "Throat",
+        "color": "#1E88E5"
+      },
+      {
+        "name": "Third Eye",
+        "color": "#3949AB"
+      },
+      {
+        "name": "Crown",
+        "color": "#8E24AA"
+      }
     ]
   },
   "highlights": [
-    { "title": "Color stations", "text": "Clouds of color along the course, plus a giant color blast at the finish." },
-    { "title": "Untimed and all ages", "text": "No clock, no pressure. Walk, run, dance or push a stroller." },
-    { "title": "On the Oregon Coast", "text": "Color clouds, ocean air and a beach full of rainbow-covered runners." },
-    { "title": "Wear white", "text": "The whiter you start, the more colorful you finish." }
+    {
+      "title": "Color stations",
+      "text": "Clouds of color along the course, plus a giant color blast at the finish."
+    },
+    {
+      "title": "Untimed and all ages",
+      "text": "No clock, no pressure. Walk, run, dance or push a stroller."
+    },
+    {
+      "title": "On the Oregon Coast",
+      "text": "Color clouds, ocean air and a beach full of rainbow-covered runners."
+    },
+    {
+      "title": "Wear white",
+      "text": "The whiter you start, the more colorful you finish."
+    }
   ],
   "numbers": [
-    { "auto": "since" },
-    { "value": "7", "label": "colors" },
-    { "value": "0", "label": "clocks" },
-    { "value": "12", "label": "years since the last blast" }
+    {
+      "auto": "since"
+    },
+    {
+      "value": "7",
+      "label": "colors"
+    },
+    {
+      "value": "0",
+      "label": "clocks"
+    },
+    {
+      "value": "12",
+      "label": "years since the last blast"
+    }
   ],
   "gallery": [
     "/events/chakra-blast/assets/images/gallery/1.jpg",
@@ -54,10 +98,22 @@
     {
       "section": "The basics",
       "items": [
-        { "q": "When is it?", "a": "Saturday, May 29, 2027, on Memorial Day weekend. Online registration opens February 1, 2027." },
-        { "q": "Is it timed?", "a": "No. Chakra Blast is untimed: there are no results, just color." },
-        { "q": "Who can join?", "a": "Everyone. Walkers, runners, kids and strollers are all welcome." },
-        { "q": "What should I wear?", "a": "Something white you don't mind keeping colorful, sunglasses to keep powder out of your eyes, and shoes you're happy to get dusty." }
+        {
+          "q": "When is it?",
+          "a": "Saturday, May 29, 2027, on Memorial Day weekend. Online registration opens February 1, 2027."
+        },
+        {
+          "q": "Is it timed?",
+          "a": "No. Chakra Blast is untimed: there are no results, just color."
+        },
+        {
+          "q": "Who can join?",
+          "a": "Everyone. Walkers, runners, kids and strollers are all welcome."
+        },
+        {
+          "q": "What should I wear?",
+          "a": "Something white you don't mind keeping colorful, sunglasses to keep powder out of your eyes, and shoes you're happy to get dusty."
+        }
       ]
     }
   ],
@@ -95,5 +151,6 @@
     "accent": "#FDD835",
     "light": "#FCE4F1",
     "heroStyle": "spectrum"
-  }
+  },
+  "comingSoon": true
 }

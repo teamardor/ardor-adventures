@@ -189,6 +189,19 @@
     });
   })();
 
+  // "Welcome to our new website" note (data/site.json newSiteNotice): shows until its end date (Pacific), and "Hide" keeps it hidden.
+  (function () {
+    var bar = document.querySelector('.notice-bar');
+    if (!bar) return;
+    var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date());
+    if (today > bar.getAttribute('data-until')) return;
+    try { if (localStorage.getItem('newSiteNoticeHidden')) return; } catch (e) {}
+    bar.hidden = false;
+    bar.querySelector('.whale-bar__close').addEventListener('click', function () {
+      bar.hidden = true; try { localStorage.setItem('newSiteNoticeHidden', '1'); } catch (e) {}
+    });
+  })();
+
   // Registration that opens at a set time: buttons are built hidden with data-reg-opens and appear at that
   // moment (checked every 20 seconds), the "opens" note goes away, and the navbar Register points to the race.
   (function () {

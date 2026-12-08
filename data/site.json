@@ -418,5 +418,12 @@
         "text": "Thirteen races, the new **Otter Plunge** with the **Elakha Alliance**, and Chakra Blast is back."
       }
     ]
+  },
+  "newSiteNotice": {
+    "note": "Slim 'new website' line on every page except events that show their own 'moving' strip. Shows until 'until' (Pacific date); visitors can hide it. Extend the date or remove this block when the migration is done.",
+    "text": "Welcome to our new website! A few race pages are still moving over.",
+    "linkText": "Missing something? Tell us",
+    "url": "/contact/?topic=other",
+    "until": "2027-01-15"
   }
 }

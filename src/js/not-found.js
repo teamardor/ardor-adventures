@@ -1,5 +1,9 @@
 // 404 page: "Meanwhile in Newport" tide line from NOAA (station 9435380, South Beach, Yaquina Bay).
 // Free public API, no key; if it doesn't answer, the line just stays hidden.
+// Count each missing page in Analytics (the address people tried is the event's page location), so old
+// bookmarks and links that still get used show up in reports and can be redirected.
+if (window.aaTrack) window.aaTrack('page_not_found', { missing_path: location.pathname.slice(0, 100) });
+
 (function () {
   'use strict';
   var el = document.getElementById('tideLine');
