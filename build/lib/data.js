@@ -35,7 +35,39 @@ const PAGE_TYPES = [
   { id: 'youre-in',    label: "You're In",   path: 'youre-in/',    has: (e, y) => !!y.registration?.url && !!y.date, inNav: false, noCta: true },
   // Staff tool, not in the event menu: offline sign-out/sign-in kiosk for untimed group runs
   { id: 'check-in',    label: 'Check-In',    path: 'check-in/',    has: (e) => !!e.checkIn, inNav: false },
+  // For finishers, not in the event menu: the post-race survey, linked from the day-after email
+  { id: 'survey',      label: 'How did we do?',     path: 'survey/',      has: (e) => !!e.survey, inNav: false, noCta: true },
 ];
+
+// Post-race survey: the shared core questions from data/surveys.json plus the event's own choices and
+// questions from years.<year>.survey. Answer values are option ids, so they compare across events and years.
+function buildSurvey(ev, y, yearKey, core) {
+  const s = y.survey;
+  if (!s || !core) return null;
+  const name = ev.shortName || ev.name;
+  const opt = (o) => ({ value: o.id, label: o.label });
+  const questions = [];
+  for (const q of core.core) {
+    if (q.type === 'race') {
+      const options = [...(y.races || []).map((r) => ({ value: r.id, label: r.name })), ...(s.raceOptions || []).map(opt)];
+      if (options.length > 1) questions.push({ id: q.id, type: 'choice', label: q.label, options });
+      continue;
+    }
+    const extra = { reason: s.reasonOptions, heard: s.heardOptions }[q.id] || [];
+    questions.push({ ...q, options: q.options ? [...q.options, ...extra, ...(q.other ? [q.other] : [])].map(opt) : undefined });
+  }
+  for (const q of s.questions || []) questions.push({ ...q, options: q.options ? q.options.map(opt) : undefined });
+  return {
+    id: `${ev.slug}-${yearKey}`, year: yearKey,
+    opens: s.opens || y.date, closes: s.closes || (y.date ? addDays(y.date, 8) : null),
+    intro: s.intro || null, extraThanks: s.thanks || null,
+    questions: questions.map((q, i) => ({
+      ...q, num: i + 1, label: String(q.label).replace(/\{event\}/g, name),
+      isScale: q.type === 'scale', isChoice: q.type === 'choice', isText: q.type === 'text',
+      scale: q.type === 'scale' ? Array.from({ length: 11 }, (_, v) => ({ v })) : undefined,
+    })),
+  };
+}
 
 // Winners per race from an archive: top 3 women and men (or top 3 overall when the list has
 // no gender). Kids races get a finisher count only: no podium for minors.
@@ -336,6 +368,7 @@ function loadEvent(file, ctx) {
   ev.raceMorning = ev.coast?.tideStation && y.date && (ev.is.beforeRace || ev.is.raceDay)
     ? { place: ev.coast.place || null, station: ev.coast.tideStation, lat: ev.coast.lat, lng: ev.coast.lng, date: y.date } : null;
   ev.scheduleInline = (ev.hidePages || []).includes('schedule') && !!y.schedule?.length;
+  ev.survey = buildSurvey(ev, y, ev.currentYear, ctx.surveys);
   const hidden = new Set(ev.hidePages || []);
   ev.pages = PAGE_TYPES.filter((p) => !hidden.has(p.id) && p.has(ev, y, s))
     .map((p) => ({ ...p, has: undefined, label: ev.pageLabels?.[p.id] || p.label, url: ev.url + p.path }));
@@ -524,7 +557,9 @@ function loadAll(root) {
   const sponsors = readJson(path.join(dataDir, 'sponsors.json'));
   const themesFile = path.join(dataDir, 'themes.json');
   const themes = fs.existsSync(themesFile) ? readJson(themesFile) : {};
-  const ctx = { root, sponsors, themes, site, today: today() };
+  const surveysFile = path.join(dataDir, 'surveys.json');
+  const surveys = fs.existsSync(surveysFile) ? readJson(surveysFile) : null;
+  const ctx = { root, sponsors, themes, site, surveys, today: today() };
   const events = fs.readdirSync(path.join(dataDir, 'events'))
     .filter((f) => f.endsWith('.json'))
     .map((f) => loadEvent(path.join(dataDir, 'events', f), ctx));
@@ -699,4 +734,4 @@ function buildLiveFeed(upcoming, latestResults, events) {
   };
 }
 
-module.exports = { loadAll, PAGE_TYPES, addDays };
+module.exports = { loadAll, PAGE_TYPES, addDays, buildSurvey };

@@ -835,7 +835,82 @@
         "port-of-newport",
         "south-beach-state-park",
         "wilder"
-      ]
+      ],
+      "survey": {
+        "closes": "2027-01-10",
+        "raceOptions": [
+          {
+            "id": "plunge-only",
+            "label": "Just the Otter Plunge"
+          },
+          {
+            "id": "cheer",
+            "label": "I came to cheer or volunteer"
+          }
+        ],
+        "reasonOptions": [
+          {
+            "id": "newyear",
+            "label": "A good way to start the new year"
+          },
+          {
+            "id": "plunge",
+            "label": "The Otter Plunge"
+          },
+          {
+            "id": "cause",
+            "label": "Supporting the Elakha Alliance and sea otters"
+          }
+        ],
+        "questions": [
+          {
+            "id": "plunge",
+            "type": "choice",
+            "label": "The Otter Plunge: how did it go?",
+            "options": [
+              {
+                "id": "loved",
+                "label": "I plunged and loved it"
+              },
+              {
+                "id": "once",
+                "label": "I plunged. Once was enough!"
+              },
+              {
+                "id": "watched",
+                "label": "I stayed and watched"
+              },
+              {
+                "id": "left",
+                "label": "I didn't stay for it"
+              }
+            ]
+          },
+          {
+            "id": "cause",
+            "type": "choice",
+            "label": "Did our partnership with the Elakha Alliance matter to you?",
+            "options": [
+              {
+                "id": "why",
+                "label": "It's part of why I signed up"
+              },
+              {
+                "id": "bonus",
+                "label": "A nice bonus"
+              },
+              {
+                "id": "neutral",
+                "label": "It didn't matter either way"
+              },
+              {
+                "id": "unaware",
+                "label": "I didn't know about it"
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   "seo": {

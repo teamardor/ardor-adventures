@@ -14,7 +14,8 @@
     "courses": "node build/course-data.js",
     "photos": "node build/photos.js",
     "review": "node build/photo-review.js",
-    "social": "node build/social.js"
+    "social": "node build/social.js",
+    "survey": "node build/survey-report.js"
   },
   "devDependencies": {
     "sharp": "^0.35.6"

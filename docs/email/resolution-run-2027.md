@@ -1,6 +1,6 @@
 # Newport Resolution Run & Plunge 2027: runner emails
 
-Five emails for registered runners, plus email 0, the Elakha and Otter Plunge announcement for everyone else. All of them link to one page, so details only ever change in one place:
+Seven emails for registered runners, plus email 0, the Elakha and Otter Plunge announcement for everyone else. All of them link to one page, so details only ever change in one place:
 **https://ardoradventures.com/events/resolution-run/youre-in/**
 
 | # | Send | Who | Where to set it up |
@@ -11,6 +11,8 @@ Five emails for registered runners, plus email 0, the Elakha and Otter Plunge an
 | 3 | Wed, Dec 30, 6 PM | All registered runners | RunSignup: email participants (fill in Plan A or B that afternoon) |
 | 4 | Fri, Jan 1, 4 PM | All registered runners | RunSignup: email participants (schedule it) |
 | 5 | Sat, Jan 2, evening | All registered runners | RunSignup: email participants (after results are final) |
+| 6 | Sun, Jan 3, 9 AM | All registered runners | RunSignup: email participants (schedule it) |
+| 7 | Wed, Jan 6, 6 PM | All registered runners | RunSignup: email participants (schedule it) |
 
 Keep them short. Sign them from you, not "the Ardor Adventures team".
 
@@ -155,4 +157,46 @@ Thank you to our volunteers, the City of Newport, the Port of Newport, South Bea
 Next up: {next race and date}. And Resolution 2028 is already on the calendar for **{date}**.
 
 Happy New Year,
+Ed
+
+---
+
+## 6. How did we do? (Sun, Jan 3, 9 AM)
+
+The post-race survey: see [docs/surveys.md](../surveys.md). Check that production has the survey page before scheduling.
+
+**Subject:** 2 minutes: how did we do?
+**Preview:** 8 quick questions about Saturday. I read every answer.
+
+Hi {first name},
+
+Thank you again for starting your year with us at South Beach.
+
+Would you give me two minutes? I'd love to know what you thought of Saturday: what we should never change, and what we could do better. It's 8 quick questions, anonymous, and I read every answer.
+
+👉 [Tell us how we did](https://ardoradventures.com/events/resolution-run/survey/?utm_source=runsignup&utm_medium=email&utm_campaign=resolution-2027-survey)
+
+It's open until Sunday, January 10.
+
+Thank you,
+Ed
+Ardor Adventures · Newport, Oregon
+
+---
+
+## 7. Survey reminder (Wed, Jan 6, 6 PM)
+
+**Subject:** Last few days: how was Resolution?
+**Preview:** Two minutes, open until Sunday.
+
+Hi {first name},
+
+If you've already answered our survey, thank you! You can ignore this one.
+
+If not, I'd still love to hear from you. Your answers decide what we keep and what we change for 2028, and the short ones help as much as the long ones.
+
+👉 [2 minutes: how did we do?](https://ardoradventures.com/events/resolution-run/survey/?utm_source=runsignup&utm_medium=email&utm_campaign=resolution-2027-survey-reminder)
+
+Open until Sunday, January 10.
+
 Ed

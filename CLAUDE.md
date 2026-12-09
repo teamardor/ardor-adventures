@@ -22,6 +22,7 @@ npm run dev       # build + serve at http://127.0.0.1:8080/ (use 127.0.0.1, not 
 npm run check     # build + fail on broken links; run before every commit
 npm run archive   # save RACE|RESULT results as JSON (see README)
 npm run social -- <plan>   # social kit images from social/<plan>.json
+npm run survey -- <slug> <year>   # post-race survey summary (private, docs/marketing/surveys/)
 ```
 
 | Where | What |
@@ -35,7 +36,7 @@ npm run social -- <plan>   # social kit images from social/<plan>.json
 | `src/pages/`, `src/partials/`, `src/layouts/` | Site pages and shared layout |
 | `src/css/ardor.css`, `src/js/` | Styles and scripts (`site.js` holds analytics click tracking) |
 | `static/` | Images, GPX, vendor files, copied as-is |
-| `aws/` | API code: contact form, photo search, start lists |
+| `aws/` | API code: contact form, survey, photo search, start lists |
 | `raceday/hub/` | Race-day hub (check-in, kiosk, big screen); see its README |
 | `docs/` | Playbooks and plans (see below) |
 
@@ -86,6 +87,7 @@ Work through events by race date. Remove `comingSoon` when an event's pages are 
 - `docs/race-playbook.md`: countdown checklist per race (website, registration, email, race day, after).
 - `docs/automation-roadmap.md`: 2027 automation plan (photos, video, approval inbox).
 - `docs/aws-hosting-plan.md`: how hosting works, with rollback.
+- `docs/surveys.md`: post-race survey for every event (questions, sending, `npm run survey` reports into git-ignored `docs/marketing/surveys/`).
 - `docs/course-maps.md`, `docs/team-ardor-calendar.md`, `docs/venue/`, `docs/medals/`, `docs/email/`.
 
 ## Private material (git-ignored, on the owner's workstation only)

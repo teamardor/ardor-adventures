@@ -208,6 +208,7 @@
     "webUrl": "https://ardor-photos-web.s3.us-west-2.amazonaws.com/"
   },
   "contactApi": "https://u6vbjhwx96.execute-api.us-west-2.amazonaws.com/contact",
+  "surveyApi": "https://u6vbjhwx96.execute-api.us-west-2.amazonaws.com/survey",
   "redirectPrefixes": [
     {
       "from": "/events/turkey-trot-old/",

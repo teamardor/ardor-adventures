@@ -1,0 +1,60 @@
+{
+  "_about": "Post-race survey: the core questions every event asks, so answers compare across events and years. Change wording sparingly: a changed question breaks the comparison. Events add choices and 1-2 questions of their own in years.<year>.survey (see docs/surveys.md).",
+  "core": [
+    {
+      "id": "recommend",
+      "type": "scale",
+      "label": "How likely are you to recommend {event} to a friend?",
+      "low": "Not likely",
+      "high": "Very likely",
+      "required": true
+    },
+    {
+      "id": "race",
+      "type": "race",
+      "label": "What did you do?"
+    },
+    {
+      "id": "reason",
+      "type": "choice",
+      "label": "What's the main reason you came?",
+      "help": "Pick the one that mattered most.",
+      "options": [
+        { "id": "tradition", "label": "It's my tradition: I come back every year" },
+        { "id": "place", "label": "The place: Newport and the Oregon Coast" },
+        { "id": "people", "label": "Friends, family or my team were going" },
+        { "id": "goal", "label": "A training goal or a PR" },
+        { "id": "fun", "label": "Something fun to do, or to try something new" }
+      ],
+      "other": { "id": "other", "label": "Something else" }
+    },
+    {
+      "id": "heard",
+      "type": "choice",
+      "label": "How did you first hear about this race?",
+      "options": [
+        { "id": "before", "label": "I've done it before" },
+        { "id": "friend", "label": "A friend, family member or teammate" },
+        { "id": "social", "label": "Facebook or Instagram" },
+        { "id": "email", "label": "An email from Ardor Adventures" },
+        { "id": "runsignup", "label": "RunSignup or a race calendar" },
+        { "id": "search", "label": "Searching online" },
+        { "id": "local", "label": "A poster, flyer or local news" },
+        { "id": "club", "label": "A running club or group" }
+      ],
+      "other": { "id": "other", "label": "Somewhere else" }
+    },
+    {
+      "id": "keep",
+      "type": "text",
+      "label": "What's one thing we should never change?",
+      "placeholder": "The thing you'd miss"
+    },
+    {
+      "id": "change",
+      "type": "text",
+      "label": "What's one thing we should change or add?",
+      "placeholder": "Big or small, we read every answer"
+    }
+  ]
+}

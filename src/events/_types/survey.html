@@ -1,0 +1,84 @@
+<!-- {"noindex": true, "scripts": ["/assets/js/survey.js"]} -->
+{{> event-header}}
+
+<section class="section">
+  <div class="container narrow">
+    {{#with event.survey}}
+    <div class="form-card survey" data-survey="{{id}}" data-slug="{{../event.slug}}" data-api="{{../site.surveyApi}}" data-opens="{{opens}}" data-closes="{{closes}}">
+      <p class="eyebrow">{{../event.name}} {{year}}</p>
+
+      <div class="survey-state" data-state="before" hidden>
+        <h2 class="section-title h3">See you at the start line first</h2>
+        <p class="lead-copy">This short survey opens after the race, on {{date opens}}.</p>
+        <a class="btn btn-outline-dark" href="{{../event.url}}">Back to the race page</a>
+      </div>
+
+      <div class="survey-state" data-state="closed" hidden>
+        <h2 class="section-title h3">This survey has closed</h2>
+        <p class="lead-copy">Thank you to everyone who answered. Still have something to tell us? We'd love to hear it.</p>
+        <a class="btn btn-outline-dark" href="/contact/?topic=race&amp;event={{../event.slug}}">Send us a note</a>
+      </div>
+
+      <div class="survey-state" data-state="done" hidden tabindex="-1">
+        <svg class="survey-otter" viewBox="0 0 220 110" aria-hidden="true" focusable="false">
+          <path d="M0 70q18-10 36 0t37 0 36 0 37 0 37 0 37 0V110H0Z" fill="#5E9CAE" opacity=".35"/>
+          <ellipse cx="110" cy="68" rx="52" ry="13" fill="#7a5230"/>
+          <circle cx="160" cy="58" r="15" fill="#8b5e36"/>
+          <circle cx="164" cy="55" r="9" fill="#d9c3a5"/>
+          <circle cx="161" cy="52" r="1.8" fill="#1b1b1b"/><circle cx="168" cy="52" r="1.8" fill="#1b1b1b"/>
+          <ellipse cx="165" cy="57" rx="2.2" ry="1.5" fill="#1b1b1b"/>
+          <circle cx="151" cy="45" r="3.5" fill="#8b5e36"/>
+          <ellipse cx="128" cy="57" rx="7" ry="4" fill="#8b5e36"/>
+          <path d="M0 78q18-10 36 0t37 0 36 0 37 0 37 0 37 0V110H0Z" fill="#1D4F91" opacity=".18"/>
+        </svg>
+        <h2 class="section-title h3">Thank you!</h2>
+        <p class="lead-copy">I read every answer, and they shape next year's race. {{#if extraThanks}}{{md extraThanks}}{{/if}}</p>
+        <div class="d-flex flex-wrap gap-2">
+          {{#if ../event.hasPage.results}}<a class="btn btn-outline-dark" href="{{../event.url}}results/">Results</a>{{/if}}
+          {{#if ../event.hasPage.photos}}<a class="btn btn-outline-dark" href="{{../event.url}}photos/">Photos</a>{{/if}}
+          <a class="btn btn-outline-dark" href="/events/">What's next</a>
+        </div>
+      </div>
+
+      <form class="survey-form" data-state="open" novalidate>
+        <h2 class="section-title h3">Tell us about your race</h2>
+        <p class="lead-copy">{{#if intro}}{{md intro}}{{else}}{{questions.length}} quick questions, about two minutes. Only the first one is required. Your answers are anonymous.{{/if}}</p>
+        <p class="survey-test" hidden><strong>Test mode:</strong> answers sent from this site are marked as tests and left out of the results.</p>
+
+        {{#each questions}}
+        <fieldset class="survey-q" data-q="{{id}}"{{#if required}} data-required{{/if}}>
+          <legend class="survey-q__label"><span class="survey-q__num">{{num}}</span> {{label}}{{#unless required}}{{#unless isText}} <span class="text-body-secondary small">(optional)</span>{{/unless}}{{/unless}}</legend>
+          {{#if help}}<p class="survey-q__help">{{help}}</p>{{/if}}
+          {{#if isScale}}
+          <div class="survey-scale" role="radiogroup">
+            {{#each scale}}<label class="survey-scale__opt"><input type="radio" name="{{../id}}" value="{{v}}"><span>{{v}}</span></label>{{/each}}
+          </div>
+          <div class="survey-scale__ends"><span>0 · {{low}}</span><span>{{high}} · 10</span></div>
+          {{/if}}
+          {{#if isChoice}}
+          <div class="survey-choices">
+            {{#each options}}<label class="survey-choice"><input type="radio" name="{{../id}}" value="{{value}}"><span>{{label}}</span></label>{{/each}}
+          </div>
+          {{/if}}
+          {{#if isText}}
+          <textarea class="form-control" name="{{id}}" rows="3" maxlength="1000" placeholder="{{placeholder}}" aria-label="{{label}}"></textarea>
+          {{/if}}
+        </fieldset>
+        {{/each}}
+
+        <fieldset class="survey-q">
+          <legend class="survey-q__label">Want a reply? <span class="text-body-secondary small">(optional)</span></legend>
+          <p class="survey-q__help">Leave your email only if you'd like us to get back to you. We'll use it for that and nothing else.</p>
+          <input class="form-control" type="email" name="email" maxlength="200" autocomplete="email" placeholder="you@example.com" aria-label="Email for a reply">
+        </fieldset>
+
+        <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="d-flex flex-wrap align-items-center gap-3 mt-3">
+          <button class="btn btn-event btn-lg" type="submit">Send my answers</button>
+          <p class="form-status mb-0" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+    {{/with}}
+  </div>
+</section>

@@ -77,3 +77,4 @@ The race-day hub (`raceday/hub/`, setup in its README) runs check-in, the result
 
 ### After
 - [ ] Download the check-in CSV from `/control` for the records.
+- [ ] Post-race survey ([docs/surveys.md](surveys.md)): before race day, add `survey` to the event year and to the AWS `SURVEYS` setting, and publish. Email the link the day after the race at 9 AM, remind 3 days later; it closes 8 days after the race. Then `npm run survey -- <slug> <year> --invited N` and read the summary within a week.
