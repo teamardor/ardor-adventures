@@ -834,7 +834,7 @@
         "city-of-newport",
         "port-of-newport",
         "south-beach-state-park",
-        "wilder"
+        { "id": "wilder", "tier": "Trail host" }
       ],
       "survey": {
         "closes": "2027-01-10",

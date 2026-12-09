@@ -246,6 +246,7 @@
   ],
   "years": {
     "2027": {
+      "sponsors": [{ "id": "wilder", "tier": "Trail host" }],
       "date": "2027-01-30",
       "registration": {
         "provider": "runsignup",

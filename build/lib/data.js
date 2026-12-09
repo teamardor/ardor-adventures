@@ -131,6 +131,8 @@ function loadEvent(file, ctx) {
     const id = typeof s === 'string' ? s : s.id;
     return { ...ctx.sponsors[id], id, tier: typeof s === 'object' ? s.tier : undefined };
   });
+  // the landowner whose trails we run on gets a thank-you on the course page (sponsors.json "hostNote")
+  y.trailHost = y.sponsorList.find((sp) => sp.tier === 'Trail host' && sp.hostNote) || null;
 
   const now = ctx.today;
 

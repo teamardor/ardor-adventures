@@ -124,6 +124,13 @@
       </div>
     </article>
     {{/if}}{{/each}}
+
+    {{#with y.trailHost}}
+    <aside class="trail-host">
+      {{#if url}}<a href="{{url}}" target="_blank" rel="noopener">{{/if}}<img src="{{logo}}" alt="{{name}}" loading="lazy">{{#if url}}</a>{{/if}}
+      <div><p class="trail-host__tag">{{tier}}</p><p>{{hostNote}}</p></div>
+    </aside>
+    {{/with}}
   </div>
 </section>
 {{> event-footer-cta}}

@@ -76,6 +76,7 @@
       }
     },
     "2027": {
+      "sponsors": [{ "id": "wilder", "tier": "Trail host" }],
       "date": "2027-07-04",
       "races": [
         {
