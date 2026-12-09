@@ -249,6 +249,7 @@
       "date": "2027-01-30",
       "registration": {
         "provider": "runsignup",
+        "url": "https://ardor.run/elnino-reg",
         "closes": "2027-01-29T20:00:00-08:00",
         "note": "Online registration only, capped at 200 runners. The Storm Plate finisher award is included. Optional add-ons: the BUILT FOR JANUARY. hoodie ($55) and long-sleeve shirt ($30), printed to order: order by January 10, 2027.",
         "shirtDeadline": "2027-01-10"
@@ -408,7 +409,5 @@
     "title": "Super El Niño Endurance Run | 6-Hour Trail Loop Race | Newport, Oregon | January 30, 2027",
     "description": "A one-time, six-hour trail loop race on the Wilder trails in Newport, Oregon, on January 30, 2027. As many laps of a 1.4-mile loop as you can run in six hours, whatever this winter's Super El Niño brings."
   },
-  "needsReview": "BEFORE PUBLISHING: RunSignup listing and registration.url (add url, then remove comingSoon); RunSignup prices $110/$120/$130, cap 200, add-ons hoodie $55 and long-sleeve $30 closing Jan 10 and the 75% cancellation credit in its refund policy; transfer deadline Jan 23 ($10), online-only, Jan 29 8 PM close; Storm Plate ordered (week of Dec 14), and how cancelled runners pick it up; hub location; wheel-measured loop (replace loop.gpx, run npm run courses, update 1.43 mi, lap milestones and surfaces); hub big-screen lap standings and Storm Log display (raceday hub work). See docs/super-el-nino-2027.md.",
-  "comingSoon": true,
-  "comingSoonNote": "Registration opens soon. The course is being measured, so the lap distance may change a little."
+  "needsReview": "RunSignup is live (race 221987, via ardor.run/elnino-reg). Still to confirm: RunSignup prices $110/$120/$130, cap 200, add-ons hoodie $55 and long-sleeve $30 closing Jan 10 and the 75% cancellation credit in its refund policy; transfer deadline Jan 23 ($10), online-only, Jan 29 8 PM close; Storm Plate ordered (week of Dec 14), and how cancelled runners pick it up; hub location; wheel-measured loop (replace loop.gpx, run npm run courses, update 1.43 mi, lap milestones and surfaces); hub big-screen lap standings and Storm Log display (raceday hub work). See docs/super-el-nino-2027.md."
 }
