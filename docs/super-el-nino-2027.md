@@ -53,11 +53,11 @@ Why trees and not wind speed: 50 mph in the open at Día de los Muertos is wind 
 3. **The hub as refuge.** Go out into January, come back every 1.4 miles to a warm, loud hub (warming tents, hot drinks, food, music, the big screen), then decide to go again. Runners label their own cups and leave them at the aid station. On the site we promise aid, hot drinks, warming tents and porta-potties; soup and noodles stay surprises.
 4. **Finisher award: an oversized Storm Plate.** Every finisher gets it (ordering the week of Dec 14). My recommendation, building on the earlier brief: not a round medal but a big rectangular cast-metal plate shaped like a marine storm-warning placard.
    - Size: about 5 × 3.5 in (outrageous for a medal, still wearable on a wide ribbon), heavy die-cast zinc, antique gunmetal finish.
-   - Front: a warning-orange enamel band across the top reading SUPER EL NIÑO, then 6 HOUR ENDURANCE RUN, NEWPORT, OREGON · JAN 30 2027, with slanted raised rain lines and the outline of the Wilder loop.
-   - Back: ONE WINTER. SIX HOURS. ONE LOOP AT A TIME. · FINISHER · ONE TIME ONLY, plus a blank plate area so runners can engrave their laps.
+   - Front: a warning-orange enamel band across the top reading SUPER EL NIÑO, then 6 HOUR ENDURANCE RUN, WHATEVER THE PACIFIC BRINGS, NEWPORT, OREGON · JAN 30 2027, with slanted raised rain lines and the outline of the Wilder loop.
+   - Back: ONE WINTER. SIX HOURS. ONE LOOP AT A TIME. · FINISHER · ONE TIME ONLY · 2027 and the Ardor logo. No laps box (decided 2026-12-09): left blank it would look unfinished. The metal below the orange line stays smooth, so a plate can still be laser engraved later.
    - Ribbon: charcoal with an orange stripe.
    - Lead time: custom die-cast usually takes 3–5 weeks plus shipping. Order by Dec 18 and ask for delivery by **Jan 22**; skip extras that add weeks (spinners, cut-outs).
-   - The site calls it the Storm Plate (decided 2026-12-08). Mockup: `docs/medals/super-el-nino-storm-plate.svg`.
+   - The site calls it the Storm Plate (decided 2026-12-08). Mockup: `docs/medals/super-el-nino-2027/plate-both.png`, made by `docs/medals/make-storm-plate.js`.
 5. **Add-ons (decided 2026-12-08):** heavyweight charcoal hoodie, back print "BUILT FOR JANUARY." ($55), and a long-sleeve shirt ($30). Printed to order, no extras: RunSignup add-ons close **January 21** (changed 2026-12-09: a local printer with fast turnaround), order goes to the local printer January 22 for delivery by about January 28. Prices are my suggestion; change them in the event file and RunSignup together.
 
 ## Ordering Storm Plates without leftovers

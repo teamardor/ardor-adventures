@@ -40,7 +40,7 @@ const defs = `<defs>
   <linearGradient id="raised" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${METAL_LT}"/><stop offset="1" stop-color="${METAL}"/></linearGradient>
   <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A9AFB6"/><stop offset="1" stop-color="#4A4F55"/></linearGradient>
   <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .18 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
-  <clipPath id="field"><rect x="34" y="126" width="432" height="150" rx="6"/></clipPath>
+  <clipPath id="backrain"><rect x="14" y="42" width="472" height="154"/></clipPath>
 </defs>`;
 
 // plate body: rim, slot for the ribbon, four rivets, cast grain
@@ -65,36 +65,32 @@ const front = `<svg xmlns="http://www.w3.org/2000/svg" width="${W * 2}" height="
   <text x="282" y="99" text-anchor="middle" font-family="${FONT}" font-weight="700" font-size="44" letter-spacing="1" fill="${BLACK}">SUPER EL NIÑO</text>
   <!-- black recessed field: rain lines, the Wilder loop, raised lettering -->
   <rect x="34" y="126" width="432" height="150" rx="6" fill="${BLACK}" stroke="${METAL_LT}" stroke-width="2"/>
-  <g clip-path="url(#field)">${rain(34, 466, 126, 276, 22)}</g>
+  <!-- rain falls in the open corner only, clear of the lettering, so the casting stays readable -->
+  <g stroke="${METAL}" stroke-width="2.6" stroke-linecap="round" opacity=".7">${[0, 1, 2, 3, 4, 5].map((i) => `<line x1="${246 + i * 17}" y1="142" x2="${261 + i * 17}" y2="187"/>`).join('')}</g>
   <rect x="368" y="138" width="86" height="126" rx="4" fill="${BLACK}" stroke="${METAL}" stroke-width="1"/>
   <path d="${loopPath(376, 146, 70, 110)}" fill="none" stroke="${ORANGE}" stroke-width="3.2" stroke-linejoin="round"/>
-  <circle cx="0" cy="0" r="0"/>
   <g font-family="${FONT}" fill="url(#raised)" font-weight="700">
     <text x="52" y="186" font-size="46" letter-spacing="1">6 HOUR</text>
     <text x="52" y="226" font-size="34" letter-spacing="1">ENDURANCE RUN</text>
+    <text x="52" y="258" font-size="18.5" letter-spacing=".9">WHATEVER THE PACIFIC BRINGS</text>
   </g>
-  <text x="52" y="258" font-family="${MONO}" font-size="17" fill="${METAL_LT}" letter-spacing="1">00:00:00 → 06:00:00</text>
   <!-- bottom line: raised on the bare metal -->
   <text x="250" y="312" text-anchor="middle" font-family="${MONO}" font-weight="700" font-size="19" letter-spacing="2" fill="url(#raised)">NEWPORT, OREGON · JAN 30 2027</text>
 </svg>`;
 
 const back = `<svg xmlns="http://www.w3.org/2000/svg" width="${W * 2}" height="${H * 2}" viewBox="0 0 ${W} ${H}">${defs}${body}
-  <g opacity=".35">${rain(10, 490, 40, 330, 30)}</g>
-  <g font-family="${FONT}" font-weight="700" fill="url(#raised)" font-size="36" letter-spacing="1">
-    <text x="44" y="96">ONE WINTER.</text>
-    <text x="44" y="142">SIX HOURS.</text>
-    <text x="44" y="188">ONE LOOP AT A TIME.</text>
+  <!-- rain only above the orange line; below it the metal is smooth, so it can be laser engraved later
+       without an empty box that looks unfinished -->
+  <g opacity=".35" clip-path="url(#backrain)">${rain(10, 490, 40, 330, 30)}</g>
+  <g font-family="${FONT}" font-weight="700" fill="url(#raised)" font-size="38" letter-spacing="1">
+    <text x="44" y="90">ONE WINTER.</text>
+    <text x="44" y="136">SIX HOURS.</text>
+    <text x="44" y="182">ONE LOOP AT A TIME.</text>
   </g>
-  <rect x="44" y="206" width="236" height="6" fill="${ORANGE}"/>
-  <!-- blank recessed plate to engrave laps -->
-  <rect x="300" y="222" width="160" height="62" rx="5" fill="#2A2E33" stroke="${METAL_LT}" stroke-width="2"/>
-  <text x="312" y="244" font-family="${MONO}" font-size="13" fill="${METAL_LT}" letter-spacing="1">LAPS</text>
-  <line x1="312" y1="272" x2="448" y2="272" stroke="${METAL}" stroke-width="1.2" stroke-dasharray="3 4"/>
-  <g font-family="${MONO}" font-weight="700" fill="url(#raised)" font-size="16" letter-spacing="2">
-    <text x="44" y="246">FINISHER</text>
-    <text x="44" y="270">ONE TIME ONLY · 2027</text>
-  </g>
-  ${logo(190, 312, 120, METAL_LT)}
+  <rect x="44" y="202" width="412" height="6" fill="${ORANGE}"/>
+  <text x="44" y="258" font-family="${FONT}" font-weight="700" fill="url(#raised)" font-size="42" letter-spacing="2">FINISHER</text>
+  <text x="45" y="285" font-family="${MONO}" font-weight="700" fill="url(#raised)" font-size="15" letter-spacing="1.2">ONE TIME ONLY · 2027</text>
+  ${logo(316, 257, 140, METAL_LT)}
 </svg>`;
 
 (async () => {
