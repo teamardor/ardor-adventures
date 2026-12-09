@@ -65,8 +65,8 @@ Brand: navy `#003366`, dark `#001a33`, gold `#F8B400`, Oswald headings. Each eve
 | Turkey Trot | Nov 2027 | Done (pilot event) |
 | Resolution Run & Otter Plunge | 2027-01-02 | Done; partner Elakha Alliance (Our Cause page) |
 | Perpetua Fat Ass | 2027-01-09 | Done; Yachats theme planned |
-| **Super El Niño Endurance Run** | 2027-01-30 | **Next build**, pending venue confirmation; `comingSoon` |
-| Run Love Run | 2027-02-13 | About 90%; final review |
+| Super El Niño Endurance Run | 2027-01-30 | Done; registration open (RunSignup). Loop is provisional until wheel-measured; plan in `docs/super-el-nino-2027.md` |
+| **Run Love Run** | 2027-02-13 | **Next**: about 90%; final review |
 | Seafood & Wine 5K | 2027-02-28 | comingSoon |
 | Shamrock Run | 2027-03-13 | Done (course map polish later, all events) |
 | Loyalty Days, Lincoln City Half, Chakra Blast | May 2027 | comingSoon |
