@@ -27,6 +27,7 @@ After any event-file change: push, check staging, then Actions → **Publish to 
 - [ ] **Event file:** replace `keyDates` with this year's (see *Standard key dates* below). Past dates drop off the site automatically.
 - [ ] **Event file:** check `schedule`, `faq` and `checklist` for last year's details: dates, times, the beneficiary, anything new.
 - [ ] **RunSignup:** open registration and match the prices and deadlines to the event file.
+- [ ] **RunSignup:** add our Google Analytics ID (`G-6P0QWN603F`) to the race, so registrations show up in Analytics next to the site's Register clicks. Easy to miss on a new race.
 - [ ] **RR14:** create the event and put its ID in `years.<year>.timing.raceresultEventId`.
 
 ### 60 days out
