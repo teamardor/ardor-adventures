@@ -70,6 +70,27 @@
           </div>
         </div>
         <div class="col-lg-7 order-lg-1">
+          {{#if course.sectionRows}}
+          <h3 class="h5">The loop, section by section</h3>
+          {{#if course.distanceNote}}<p class="small text-muted mb-2">{{course.distanceNote}}</p>{{/if}}
+          <div class="table-responsive">
+          <table class="table table-sm key-points course-sections">
+            <thead><tr><th scope="col">Section</th><th scope="col">Mile</th><th scope="col">Up</th><th scope="col">Down</th></tr></thead>
+            <tbody>{{#each course.sectionRows}}<tr><td><strong>{{name}}</strong>{{#if note}}<br><small>{{note}}</small>{{/if}}</td><td class="text-nowrap">{{from}}–{{to}}</td><td class="text-nowrap">{{up}}</td><td class="text-nowrap">{{down}}</td></tr>{{/each}}</tbody>
+          </table>
+          </div>
+          {{/if}}
+          {{#if course.milestoneRows}}
+          <h3 class="h5">Milestones</h3>
+          <div class="table-responsive">
+          <table class="table table-sm key-points course-milestones">
+            <thead><tr><th scope="col">Milestone</th><th scope="col">Laps</th><th scope="col">Miles</th><th scope="col">Climb</th><th scope="col">Pace</th></tr></thead>
+            <tbody>{{#each course.milestoneRows}}<tr><td><strong>{{label}}</strong></td><td>{{laps}}</td><td class="text-nowrap">{{distance}}</td><td class="text-nowrap">{{climb}}</td><td class="text-nowrap">{{pace}}</td></tr>{{/each}}</tbody>
+          </table>
+          </div>
+          {{#with course.lapStats}}<p class="small text-muted">One lap is {{distance}} mi with {{gain}} ft of climbing. A lap counts when you finish it inside the {{hours}} hours. Pace is the average you need over all {{hours}} hours, aid stops included.</p>{{/with}}
+          {{/if}}
+          {{#unless course.sectionRows}}
           {{#if course.keyPoints}}
           <h3 class="h5">Key points{{#if course.planB}} (Plan A){{/if}}</h3>
           <table class="table table-sm key-points">
@@ -79,6 +100,7 @@
           {{else}}
           {{#if course.image}}<img class="course__map" src="{{course.image}}" alt="{{name}} course map" loading="lazy">{{else}}<div class="course__map course__map--empty">Map coming soon</div>{{/if}}
           {{/if}}
+          {{/unless}}
           {{#if course.planB}}{{#with course.planB}}
           <div class="course__planb">
             <h3 class="h5">Plan B course</h3>

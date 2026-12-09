@@ -224,6 +224,42 @@ function loadEvent(file, ctx) {
     const pb = race.course.planB;
     const pointsA = (race.course.points || []).filter((pt) => !(pb && pt.plan === 'B'));
     race.course.keyPoints = keyPointsFor(pointsA, c, { planLabels: !pb });
+    // Loop sections: course.sections [{name, to, note}] in order, each starting where the last ended.
+    // Distance and climb come from the measured course, so they follow a new GPX by themselves.
+    if (race.course.sections?.length) {
+      const prof = c.profile || [];
+      let from = 0;
+      race.course.sectionRows = race.course.sections.map((sec) => {
+        const to = Math.min(sec.to ?? c.distanceMi, c.distanceMi);
+        let up = 0, down = 0;
+        for (let i = 1; i < prof.length; i++) {
+          const [m0, e0] = prof[i - 1], [m1, e1] = prof[i];
+          if (m1 <= from || m0 >= to) continue;
+          const d = e1 - e0; if (d > 0) up += d; else down -= d;
+        }
+        const row = { name: sec.name, note: sec.note || null, from: from.toFixed(2), to: to.toFixed(2), length: `${(to - from).toFixed(2)} mi`, up, down };
+        from = to;
+        return row;
+      });
+      // the profile is finer than the smoothed totals: scale so the sections add up to the course's gain and loss
+      const sum = (k) => race.course.sectionRows.reduce((t, r) => t + r[k], 0) || 1;
+      const ku = c.gainFt / sum('up'), kd = c.lossFt / sum('down');
+      for (const r of race.course.sectionRows) { r.up = `${Math.round(r.up * ku)} ft`; r.down = `${Math.round(r.down * kd)} ft`; }
+    }
+    // Lap milestones for timed loop races: course.lapMilestones ["10k", "half", "marathon", "50k", ...]
+    // -> laps needed, distance, climb and the average pace that gets there by the cutoff.
+    if (race.course.lapMilestones?.length) {
+      const MS = { '5k': ['5K', 3.107], '10k': ['10K', 6.214], half: ['Half', 13.109], marathon: ['Marathon', 26.219], '50k': ['50K', 31.069], '50mi': ['50 miles', 50] };
+      const hours = race.course.lapHours || 6;
+      const pace = (min) => { const sec = Math.round(min * 60); return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}/mi`; };
+      race.course.milestoneRows = race.course.lapMilestones.filter((id) => MS[id]).map((id) => {
+        const [label, mi] = MS[id];
+        const laps = Math.ceil(mi / c.distanceMi - 1e-9);
+        const dist = laps * c.distanceMi;
+        return { label, laps, distance: dist.toFixed(1), climb: `${Math.round(laps * c.gainFt).toLocaleString('en-US')} ft`, pace: pace((hours * 60) / dist) };
+      });
+      race.course.lapStats = { distance: c.distanceMi.toFixed(2), gain: c.gainFt, hours };
+    }
     let planB = null;
     if (pb) {
       const id = `${race.id}-planb`;
@@ -372,6 +408,11 @@ function loadEvent(file, ctx) {
   const hidden = new Set(ev.hidePages || []);
   ev.pages = PAGE_TYPES.filter((p) => !hidden.has(p.id) && p.has(ev, y, s))
     .map((p) => ({ ...p, has: undefined, label: ev.pageLabels?.[p.id] || p.label, url: ev.url + p.path }));
+  // One course on the page (no Plan B or variants): "Course Map", not "Course Maps"
+  const courseRaces = (y.races || []).filter((r) => r.course);
+  const cmPage = ev.pages.find((p) => p.id === 'course-maps');
+  if (cmPage && !ev.pageLabels?.['course-maps'] && courseRaces.length === 1 && !courseRaces[0].course.planB && !courseRaces[0].course.variants?.length) cmPage.label = 'Course Map';
+  ev.courseMapLabel = cmPage?.label || 'Course Maps';
   // The start list is "Who's Running" ("Who's Coming" for untimed events). A live list stays out of the event menu
   // until MIN_SHOWN runners have signed up (site.js checks the live count); race week and race day it always shows.
   for (const p of ev.pages) {

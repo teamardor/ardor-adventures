@@ -105,7 +105,7 @@
       "text": "On race day we record the official conditions: temperature, rain total and peak wind gust. They go up on the hub screen as the day goes on, and they stay with the results on this site for good, next to every runner's laps. Ten years from now, you'll be able to show exactly what you ran through."
     }
   ],
-  "courseIntro": "One trail loop of about 1.4 miles on the Wilder trail system in South Beach, run as many times as you like for six hours. Every lap starts and ends at the hub, where the timing mat, aid table and drop bags are. **The map is provisional:** we're wheel-measuring the loop and will update the route and lap distance here.",
+  "courseIntro": "One trail loop of about 1.4 miles on the Wilder trail system in South Beach, run as many times as you like for six hours. Every lap starts and ends at the hub, where the timing mat, aid table and drop bags are. **These numbers are from GPS.** We're wheel-measuring the loop, which is more accurate, so the lap distance, section miles and milestone laps may change slightly. We'll update them here.",
   "faq": [
     {
       "section": "Registration",
@@ -169,7 +169,7 @@
         },
         {
           "q": "How far is a marathon or a 50K?",
-          "a": "With the loop at about 1.43 miles: **19 laps** is a marathon (27.1 miles) and **22 laps** is a 50K (31.4 miles). We'll confirm the lap counts once the course is wheel-measured."
+          "a": "With the loop at about 1.42 miles: **10 laps** is a half marathon, **19 laps** is a marathon (27.1 miles) and **22 laps** is a 50K (31.3 miles). The [course map](/events/super-el-nino/course-maps/) has the full table, with the climb and the pace each one takes. We'll confirm the lap counts once the course is wheel-measured."
         },
         {
           "q": "What are the awards?",
@@ -283,19 +283,27 @@
           "course": {
             "summary": "Provisional: one loop of the Wilder trails, starting and ending at the hub. We're wheel-measuring it and will update the route and lap distance.",
             "facts": {
-              "Surface": "Forest trail (expect mud)",
+              "Surface": "Forest trail (expect mud) and packed gravel road",
               "Aid": "At the hub, every lap",
               "Laps count until": "3:00:00 PM",
               "Status": "Provisional route"
             },
             "gpx": "/events/super-el-nino/assets/maps/loop.gpx",
             "surfaces": [
-              {
-                "from": 0,
-                "to": 1.43,
-                "type": "trail"
-              }
+              { "from": 0, "to": 0.24, "type": "trail" },
+              { "from": 0.24, "to": 0.46, "type": "gravel" },
+              { "from": 0.46, "to": 1.31, "type": "trail" },
+              { "from": 1.31, "to": 1.43, "type": "gravel" }
             ],
+            "sections": [
+              { "name": "My Humps Trail", "to": 0.24 },
+              { "name": "210 Road", "to": 0.46, "note": "Packed gravel forest road, smooth and runnable" },
+              { "name": "Ballfield Trail", "to": 0.73 },
+              { "name": "Leprechaun Trail", "to": 1.31 },
+              { "name": "200 Road", "note": "Packed gravel, downhill back to the hub" }
+            ],
+            "lapMilestones": ["half", "marathon", "50k"],
+            "lapHours": 6, "distanceNote": "From GPS for now. A wheel measurement is coming, so these may change slightly.",
             "points": [
               {
                 "type": "start",

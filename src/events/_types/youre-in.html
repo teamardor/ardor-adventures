@@ -81,7 +81,7 @@
   <div class="container narrow">
     <h2 class="section-title">Everything else</h2>
     <ul class="yi-links">
-      {{#if event.hasPage.course-maps}}<li><a href="{{event.url}}course-maps/"><strong>Course maps</strong><span>Every distance, Plan A and Plan B, with GPX downloads</span></a></li>{{/if}}
+      {{#if event.hasPage.course-maps}}<li><a href="{{event.url}}course-maps/"><strong>{{event.courseMapLabel}}</strong><span>{{#if event.finishPlan}}Every distance, Plan A and Plan B, with GPX downloads{{else}}The route, the climbs and a GPX download{{/if}}</span></a></li>{{/if}}
       {{#if event.hasPage.faq}}<li><a href="{{event.url}}faq/"><strong>FAQ</strong><span>Parking, drop bags, dogs, strollers, refunds and transfers</span></a></li>{{/if}}
       {{#if event.hasPage.start-list}}<li><a href="{{event.url}}start-list/"><strong>Who's Running</strong><span>Names, hometowns and the teams</span></a></li>{{/if}}
       {{#if event.hasPage.schedule}}<li><a href="{{event.url}}schedule/"><strong>Schedule</strong><span>Race-day times from pickup to awards</span></a></li>{{/if}}
