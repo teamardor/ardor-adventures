@@ -22,7 +22,7 @@ Sunset on January 30 is about 5:15 PM, and under the trees on a dark rainy after
 - Finisher = at least one lap. Result = laps × lap distance.
 - Ties: the runner who finished their last lap first places ahead.
 - Milestones at 1.43 mi: 10 laps = 14.3 mi, **19 = marathon** (27.1), **22 = 50K** (31.4), 25 = 35.7, 30 = 42.9. Recheck after measuring.
-- Awards: top 3 women and top 3 men by laps (same as Resolution). Milestone shout-outs at awards (surprise, not promised).
+- Awards (decided 2026-12-09): top 3 women and top 3 men by laps, whatever the field size. Ties: whoever finished their last lap first. Milestone shout-outs at awards (surprise, not promised).
 - Cap: **200** (the course can handle it; decided 2026-12-08). Plan the budget on 75–100.
 - No dogs, no pacers on the loop. Crew welcome in the hub.
 
@@ -31,7 +31,7 @@ Rule: **we run in bad weather; we don't run in unsafe weather.** We've run Día 
 
 | Condition | Call |
 |---|---|
-| Rain, any amount (atmospheric river included); cold; mud; strong gusty wind | Run |
+| Rain, any amount (atmospheric river included); cold; puddles; strong gusty wind | Run |
 | Thunder heard or lightning seen | Horn, everyone back to the hub by the loop. Restart 30 min after the last thunder. The only automatic stop. |
 | Wind Advisory or High Wind Warning for the central Oregon coast | Not a cancel by itself. Walk the loop at 7:00 AM for hanging limbs and leaning trees; marshals on the loop all day with radios; RD rechecks every hour |
 | Trees or big limbs actually coming down on or over the loop | Pause (horn), clear or reroute; end the race if it keeps happening |
@@ -58,7 +58,7 @@ Why trees and not wind speed: 50 mph in the open at Día de los Muertos is wind 
    - Ribbon: charcoal with an orange stripe.
    - Lead time: custom die-cast usually takes 3–5 weeks plus shipping. Order by Dec 18 and ask for delivery by **Jan 22**; skip extras that add weeks (spinners, cut-outs).
    - The site calls it the Storm Plate (decided 2026-12-08). Mockup: `docs/medals/super-el-nino-storm-plate.svg`.
-5. **Add-ons (decided 2026-12-08):** heavyweight charcoal hoodie, back print "BUILT FOR JANUARY." ($55), and a long-sleeve shirt ($30). Printed to order, no extras: RunSignup add-ons close **January 10**, order goes to the printer January 11 for delivery by about January 27. Prices are my suggestion; change them in the event file and RunSignup together.
+5. **Add-ons (decided 2026-12-08):** heavyweight charcoal hoodie, back print "BUILT FOR JANUARY." ($55), and a long-sleeve shirt ($30). Printed to order, no extras: RunSignup add-ons close **January 21** (changed 2026-12-09: a local printer with fast turnaround), order goes to the local printer January 22 for delivery by about January 28. Prices are my suggestion; change them in the event file and RunSignup together.
 
 ## Ordering Storm Plates without leftovers
 Cap 200, but don't order 200. Two batches from the same mold:

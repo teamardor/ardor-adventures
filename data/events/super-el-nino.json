@@ -64,11 +64,11 @@
     {
       "eyebrow": "Weather and safety",
       "title": "We run in bad weather. We don't run in unsafe weather.",
-      "text": "Sideways rain, cold, mud and big wind are the point: we've run an endurance race in 50 mph gusts before. We stop only for things that can really hurt someone, and we decide those with clear rules, not race-morning nerves.",
+      "text": "Sideways rain, cold and big wind are the point: we've run an endurance race in 50 mph gusts before. We stop only for things that can really hurt someone, and we decide those with clear rules, not race-morning nerves.",
       "items": [
         {
           "title": "We run through:",
-          "text": "Rain (any amount, including atmospheric-river rain), cold, mud, puddles and strong, gusty wind."
+          "text": "Rain (any amount, including atmospheric-river rain), cold, puddles and strong, gusty wind."
         },
         {
           "title": "We stop for lightning.",
@@ -120,7 +120,7 @@
         },
         {
           "q": "Is there a hoodie or shirt?",
-          "a": "Yes, as optional add-ons: a heavyweight charcoal **BUILT FOR JANUARY.** hoodie ($55) and a long-sleeve shirt ($30). We print them to order, so **order by January 10, 2027**: there are no extras on race day."
+          "a": "Yes, as optional add-ons: a heavyweight charcoal **BUILT FOR JANUARY.** hoodie ($55) and a long-sleeve shirt ($30). We print them to order, so **order by January 21, 2027**: there are no extras on race day."
         },
         {
           "q": "When do I get my Storm Plate?",
@@ -173,7 +173,7 @@
         },
         {
           "q": "What are the awards?",
-          "a": "Top 3 women and top 3 men by laps. If two runners have the same laps, the one who finished their last lap first places ahead."
+          "a": "Awards go to the **top 3 women and top 3 men** by laps. If two runners have the same laps, the one who finished their last lap first places ahead."
         },
         {
           "q": "Can I walk?",
@@ -251,8 +251,8 @@
         "provider": "runsignup",
         "url": "https://ardor.run/elnino-reg",
         "closes": "2027-01-29T20:00:00-08:00",
-        "note": "Online registration only, capped at 200 runners. The Storm Plate finisher award is included. Optional add-ons: the BUILT FOR JANUARY. hoodie ($55) and long-sleeve shirt ($30), printed to order: order by January 10, 2027.",
-        "shirtDeadline": "2027-01-10"
+        "note": "Online registration only, capped at 200 runners. The Storm Plate finisher award is included. Optional add-ons: the BUILT FOR JANUARY. hoodie ($55) and long-sleeve shirt ($30), printed to order: order by January 21, 2027.",
+        "shirtDeadline": "2027-01-21"
       },
       "races": [
         {
@@ -283,7 +283,7 @@
           "course": {
             "summary": "Provisional: one loop of the Wilder trails, starting and ending at the hub. We're wheel-measuring it and will update the route and lap distance.",
             "facts": {
-              "Surface": "Forest trail (expect mud) and packed gravel road",
+              "Surface": "Forest trail that drains well, packed gravel road and one open grassy stretch",
               "Aid": "At the hub, every lap",
               "Laps count until": "3:00:00 PM",
               "Status": "Provisional route"
@@ -298,7 +298,7 @@
             "sections": [
               { "name": "My Humps Trail", "to": 0.24 },
               { "name": "210 Road", "to": 0.46, "note": "Packed gravel forest road, smooth and runnable" },
-              { "name": "Ballfield Trail", "to": 0.73 },
+              { "name": "Ballfield Trail", "to": 0.73, "note": "Open and grassy; the one spot that can get soft in heavy rain" },
               { "name": "Leprechaun Trail", "to": 1.31 },
               { "name": "200 Road", "note": "Packed gravel, downhill back to the hub" }
             ],
@@ -356,7 +356,7 @@
             {
               "time": "3:30 PM",
               "title": "Awards and the Storm Log",
-              "text": "Top 3 women and men by laps, and the official weather you ran through."
+              "text": "Top 3 women and top 3 men by laps, and the official weather you ran through."
             }
           ]
         }
@@ -370,7 +370,7 @@
       "A **waterproof jacket with a hood**, plus layers you can swap at the hub",
       "A **drop bag** with a full set of **dry clothes** (two if you can), extra socks and a towel",
       "**Hat and gloves**, and a spare pair of each",
-      "**Trail shoes with grip**: Wilder gets muddy",
+      "**Trail shoes with grip**: the forest trail drains well even in heavy rain, but the open grass on Ballfield can get soft",
       "**Your own cup or bottle**: label it and leave it at the aid station between laps",
       "A **bag for wet clothes**, and something dry to drive home in"
     ]
@@ -385,7 +385,11 @@
     },
     {
       "date": "2027-01-10",
-      "label": "Last day to order a hoodie or long-sleeve, and to be sure of your Storm Plate on race day"
+      "label": "Register by today to be sure your Storm Plate is waiting at the finish"
+    },
+    {
+      "date": "2027-01-21",
+      "label": "Last day to order a hoodie or long-sleeve"
     },
     {
       "date": "2027-01-23",
@@ -417,5 +421,5 @@
     "title": "Super El Niño Endurance Run | 6-Hour Trail Loop Race | Newport, Oregon | January 30, 2027",
     "description": "A one-time, six-hour trail loop race on the Wilder trails in Newport, Oregon, on January 30, 2027. As many laps of a 1.4-mile loop as you can run in six hours, whatever this winter's Super El Niño brings."
   },
-  "needsReview": "RunSignup is live (race 221987, via ardor.run/elnino-reg). Still to confirm: RunSignup prices $110/$120/$130, cap 200, add-ons hoodie $55 and long-sleeve $30 closing Jan 10 and the 75% cancellation credit in its refund policy; transfer deadline Jan 23 ($10), online-only, Jan 29 8 PM close; Storm Plate ordered (week of Dec 14), and how cancelled runners pick it up; hub location; wheel-measured loop (replace loop.gpx, run npm run courses, update 1.43 mi, lap milestones and surfaces); hub big-screen lap standings and Storm Log display (raceday hub work). See docs/super-el-nino-2027.md."
+  "needsReview": "RunSignup is live (race 221987, via ardor.run/elnino-reg). Still to confirm: RunSignup prices $110/$120/$130, cap 200, add-ons hoodie $55 and long-sleeve $30 closing Jan 21 and the 75% cancellation credit in its refund policy; transfer deadline Jan 23 ($10), online-only, Jan 29 8 PM close; Storm Plate ordered (week of Dec 14), and how cancelled runners pick it up; hub location; wheel-measured loop (replace loop.gpx, run npm run courses, update 1.43 mi, lap milestones and surfaces); hub big-screen lap standings and Storm Log display (raceday hub work). See docs/super-el-nino-2027.md."
 }
