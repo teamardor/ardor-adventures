@@ -230,7 +230,18 @@
 <section class="section feature-split">
   <div class="container">
     <div class="row g-4 g-lg-5 align-items-center">
-      <div class="col-lg-6"><img class="split-photo" src="{{image}}" alt="{{#if imageAlt}}{{imageAlt}}{{else}}{{title}}{{/if}}" loading="lazy"></div>
+      <div class="col-lg-6">{{#if imageBack}}
+        <div class="flip" data-flip>
+          <div class="flip__stage">
+            <img class="is-on" data-flip-side="front" src="{{image}}" alt="{{#if imageAlt}}{{imageAlt}}{{else}}{{title}}, front{{/if}}" loading="lazy">
+            <img data-flip-side="back" src="{{imageBack}}" alt="{{#if imageBackAlt}}{{imageBackAlt}}{{else}}{{title}}, back{{/if}}" loading="lazy">
+          </div>
+          <div class="flip__switch" role="group" aria-label="Choose a side: {{title}}">
+            <button type="button" class="flip__btn" data-flip-to="front" aria-pressed="true">Front</button>
+            <button type="button" class="flip__btn" data-flip-to="back" aria-pressed="false">Back</button>
+          </div>
+        </div>
+      {{else}}<img class="split-photo" src="{{image}}" alt="{{#if imageAlt}}{{imageAlt}}{{else}}{{title}}{{/if}}" loading="lazy">{{/if}}</div>
       <div class="col-lg-6">
         {{#if eyebrow}}<p class="eyebrow">{{eyebrow}}</p>{{/if}}
         <h2 class="section-title">{{title}}</h2>

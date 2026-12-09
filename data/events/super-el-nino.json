@@ -97,7 +97,9 @@
       "title": "The Storm Plate",
       "text": "No little round medal for this one. Every finisher gets the **Storm Plate**: a big, heavy cast-metal plate built like a marine storm-warning sign, made only for this race and never again. It's sized for the weather, not for your shelf. Run one lap or thirty: if you finish a lap, it's yours. Register by **January 10** to be sure it's waiting for you at the finish. *(Concept art: the final plate may differ a little.)*",
       "image": "/events/super-el-nino/assets/images/storm-plate.png",
-      "imageAlt": "Concept art of the Storm Plate: a gunmetal plate with an orange SUPER EL NIÑO warning band, rain lines and the Wilder loop"
+      "imageAlt": "Concept art of the front of the Storm Plate: a gunmetal plate with an orange SUPER EL NIÑO warning band, the words 6 Hour Endurance Run, Whatever the Pacific brings, and the Wilder loop",
+      "imageBack": "/events/super-el-nino/assets/images/storm-plate-back.png",
+      "imageBackAlt": "Concept art of the back of the Storm Plate: One winter. Six hours. One loop at a time. Finisher, one time only, 2027, with the Ardor Adventures logo"
     },
     {
       "eyebrow": "The Storm Log",

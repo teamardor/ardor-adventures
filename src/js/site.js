@@ -260,6 +260,19 @@
     });
   })();
 
+  // Two-sided picture (medal, plate): the Front / Back buttons, or a tap on the picture, switch sides
+  document.querySelectorAll('[data-flip]').forEach(function (box) {
+    function show(side) {
+      box.querySelectorAll('[data-flip-side]').forEach(function (img) { img.classList.toggle('is-on', img.getAttribute('data-flip-side') === side); });
+      box.querySelectorAll('[data-flip-to]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-flip-to') === side)); });
+    }
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-flip-to]');
+      if (b) show(b.getAttribute('data-flip-to'));
+      else if (e.target.matches('[data-flip-side]')) show(e.target.getAttribute('data-flip-side') === 'front' ? 'back' : 'front');
+    });
+  });
+
   // "Who's Running" stays out of the event menu until the live list has enough sign-ups (data-gate-min)
   (function () {
     var items = document.querySelectorAll('[data-gate-src]');
