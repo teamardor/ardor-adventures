@@ -51,12 +51,20 @@
     </div>
     {{/if}}
 
+    {{!-- With a Plan A and Plan B, each race shows one plan at a time: the one picked on the map (data-plan-view) --}}
+    <div data-plan-view="{{#if event.courseMap.finishPlan.currentIsB}}B{{else}}A{{/if}}">
+    <noscript><style>[data-plan-view] [data-plan-only] { display: block !important; } .course__plan-now button { display: none; }</style></noscript>
     {{#each y.races}}{{#if course}}
     <article class="course" id="{{id}}">
       <div class="row g-4">
         <div class="col-lg-5 order-lg-2">
           <h2>{{name}}</h2>
           {{#if start}}<p class="race-card__start">Start: <strong>{{time start}}</strong></p>{{/if}}
+          {{#if course.planB}}
+          <p class="course__plan-now" data-plan-only="A"><strong>Plan A</strong> <button type="button" data-plan-set="B" data-race="{{id}}">See Plan B</button></p>
+          <p class="course__plan-now" data-plan-only="B"><strong>Plan B</strong> <button type="button" data-plan-set="A" data-race="{{id}}">See Plan A</button></p>
+          {{/if}}
+          <div{{#if course.planB}} data-plan-only="A"{{/if}}>
           {{#if course.summary}}<p>{{md course.summary}}</p>{{/if}}
           <dl class="facts">
             {{#with course.stats}}
@@ -74,11 +82,33 @@
           <div class="d-flex flex-wrap gap-2">
             {{#if course.dataUrl}}<a class="btn btn-event" href="{{#if course.mapHash}}{{course.mapHash}}{{else}}#map-{{id}}{{/if}}" data-cmap-jump="{{id}}">View on the map</a>{{/if}}
             {{#if course.interactiveUrl}}<a class="btn btn-event" href="{{course.interactiveUrl}}" target="_blank" rel="noopener">Interactive map</a>{{/if}}
-            {{#if course.gpx}}{{#unless course.gpxMissing}}<a class="btn btn-outline-dark" href="{{course.gpx}}" download>Download GPX</a>{{/unless}}{{/if}}
+            {{#if course.gpx}}{{#unless course.gpxMissing}}<a class="btn btn-outline-dark" href="{{course.gpx}}" download="{{course.gpxName}}">Download GPX{{#if course.planB}} (Plan A){{/if}}</a>{{/unless}}{{/if}}
             {{#if course.sheetUrl}}<a class="btn btn-outline-dark" href="{{course.sheetUrl}}">Print map</a>{{/if}}
           </div>
+          </div>
+          {{#with course.planB}}
+          <div data-plan-only="B">
+            {{#if summary}}<p>{{md summary}}</p>{{/if}}
+            {{#if pending}}<p class="course__planb-pending">Plan B course map coming soon.</p>{{else}}
+            {{#with stats}}
+            <dl class="facts">
+              <dt>Distance (GPS)</dt><dd>{{distance}}</dd>
+              <dt>Elevation gain</dt><dd>{{gain}}</dd>
+              <dt>High point</dt><dd>{{high}}</dd>
+              <dt>Steepest stretch</dt><dd>{{steepest}}</dd>
+            </dl>
+            {{/with}}
+            <div class="d-flex flex-wrap gap-2">
+              <a class="btn btn-event" href="#map-{{../id}}-planb" data-cmap-jump="{{../id}}-planb">View on the map</a>
+              {{#if gpx}}{{#unless gpxMissing}}<a class="btn btn-outline-dark" href="{{gpx}}" download="{{gpxName}}">Download GPX (Plan B)</a>{{/unless}}{{/if}}
+              {{#if sheetUrl}}<a class="btn btn-outline-dark" href="{{sheetUrl}}">Print map</a>{{/if}}
+            </div>
+            {{/if}}
+          </div>
+          {{/with}}
         </div>
         <div class="col-lg-7 order-lg-1">
+          <div{{#if course.planB}} data-plan-only="A"{{/if}}>
           {{#if course.sectionRows}}
           <h3 class="h5">The loop, section by section</h3>
           {{#if course.distanceNote}}<p class="small text-muted mb-2">{{course.distanceNote}}</p>{{/if}}
@@ -110,30 +140,23 @@
           {{#if course.image}}<img class="course__map" src="{{course.image}}" alt="{{name}} course map" loading="lazy">{{else}}<div class="course__map course__map--empty">Map coming soon</div>{{/if}}
           {{/if}}
           {{/unless}}
-          {{#if course.planB}}{{#with course.planB}}
-          <div class="course__planb">
-            <h3 class="h5">Plan B course</h3>
-            {{#if summary}}<p>{{md summary}}</p>{{/if}}
-            {{#if pending}}<p class="course__planb-pending">Plan B course map coming soon.</p>{{else}}
-            {{#with stats}}<p class="course__planb-stats">{{distance}} · {{gain}} climb · high point {{high}}</p>{{/with}}
-            <div class="d-flex flex-wrap gap-2 mb-3">
-              <a class="btn btn-sm btn-event" href="#map-{{../id}}-planb" data-cmap-jump="{{../id}}-planb">View Plan B on the map</a>
-              {{#if gpx}}{{#unless gpxMissing}}<a class="btn btn-sm btn-outline-dark" href="{{gpx}}" download>Plan B GPX</a>{{/unless}}{{/if}}
-              {{#if sheetUrl}}<a class="btn btn-sm btn-outline-dark" href="{{sheetUrl}}">Print map</a>{{/if}}
-            </div>
-            {{/if}}
+          </div>
+          {{#with course.planB}}
+          <div data-plan-only="B">
             {{#if keyPoints}}
+            <h3 class="h5">Key points (Plan B)</h3>
             <table class="table table-sm key-points">
               <thead><tr><th scope="col">Mile</th><th scope="col">What</th><th scope="col">Notes</th></tr></thead>
               <tbody>{{#each keyPoints}}<tr><td>{{mileLabel}}</td><td>{{name}}</td><td>{{note}}{{#if dirUrl}} <a class="key-points__dir" href="{{dirUrl}}" target="_blank" rel="noopener">Directions</a>{{/if}}</td></tr>{{/each}}</tbody>
             </table>
             {{/if}}
           </div>
-          {{/with}}{{/if}}
+          {{/with}}
         </div>
       </div>
     </article>
     {{/if}}{{/each}}
+    </div>
 
     {{#with y.trailHost}}
     <aside class="trail-host">

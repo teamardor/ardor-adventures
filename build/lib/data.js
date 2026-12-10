@@ -306,7 +306,8 @@ function loadEvent(file, ctx) {
     const m = mapRaces.find((r) => r.id === race.id); if (!m || !race.course) continue;
     m.confirmed = race.course.confirmed === yearKeys[yearKeys.length - 1];
     race.course.mapHash = m.hash; race.course.sheetUrl = m.sheetUrl || null;
-    if (m.planB && race.course.planB) { m.planB.confirmed = race.course.planB.confirmed === yearKeys[yearKeys.length - 1]; race.course.planB.mapHash = m.planB.hash; race.course.planB.sheetUrl = m.planB.sheetUrl || null; }
+    race.course.gpxName = `${ev.slug}-${m.sheetId}.gpx`; // what the runner's download is called: resolution-run-10k-plan-a.gpx
+    if (m.planB && race.course.planB) { m.planB.confirmed = race.course.planB.confirmed === yearKeys[yearKeys.length - 1]; race.course.planB.mapHash = m.planB.hash; race.course.planB.sheetUrl = m.planB.sheetUrl || null; race.course.planB.gpxName = `${ev.slug}-${m.planB.sheetId}.gpx`; }
   }
   ev.courseMap = mapRaces.length ? { slug: ev.slug, races: mapRaces, finishPlan: fp, hasPlans } : null;
 

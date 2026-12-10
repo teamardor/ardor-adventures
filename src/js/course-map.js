@@ -97,7 +97,17 @@
       b.disabled = p === 'B' && !state.base.planB;
     });
     Array.prototype.forEach.call(root.querySelectorAll('[data-cmap-plan-note]'), function (n) { n.hidden = n.dataset.cmapPlanNote !== plan; });
+    // the race details below show the same plan
+    var view = document.querySelector('[data-plan-view]'); if (view) view.setAttribute('data-plan-view', state.plan);
   }
+  // "See Plan B" in the race details: switch the map too, and keep that race where it is on the screen
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-plan-set]'); if (!b) return;
+    var art = b.closest('article'), top = art.getBoundingClientRect().top;
+    state.plan = b.dataset.planSet; selectRace(b.dataset.race, true);
+    window.scrollBy({ top: art.getBoundingClientRect().top - top, behavior: 'instant' });
+    var other = art.querySelector('[data-plan-only="' + state.plan + '"] [data-plan-set]'); if (other) other.focus({ preventScroll: true });
+  });
 
   // Every race and plan has its own link: #map-10k-plana, #map-10k-planb (#map-10k follows the race-day plan)
   function hashOf(r) { return r.hash || '#map-' + r.id; }

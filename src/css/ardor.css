@@ -502,9 +502,12 @@ img { max-width: 100%; height: auto; }
 .cmap__pending[hidden] { display: none; }
 .cmap__pending span { font-size: .9rem; color: var(--aa-muted); }
 .cmap.is-pending .cmap__profile-wrap, .cmap.is-pending .cmap__stats, .cmap.is-pending [data-cmap-fly], .cmap.is-pending .cmap__help { display: none; }
-.course__planb { margin-top: 1.5rem; padding-top: 1rem; border-top: 2px dashed #dfe5ec; }
+/* race details follow the plan picked on the map */
+[data-plan-view="A"] [data-plan-only="B"], [data-plan-view="B"] [data-plan-only="A"] { display: none; }
+.course__plan-now { display: flex; align-items: center; gap: .75rem; }
+.course__plan-now strong { font: 600 .9rem "Oswald", sans-serif; letter-spacing: .06em; text-transform: uppercase; background: var(--aa-navy); color: #fff; border-radius: 2rem; padding: .2rem .75rem; }
+.course__plan-now button { border: 0; background: none; padding: .35rem 0; font-weight: 700; text-decoration: underline; color: var(--aa-navy); }
 .course__planb-pending { color: var(--aa-muted); font-style: italic; }
-.course__planb-stats { color: var(--aa-muted); }
 /* Trail host thank-you at the foot of the course page */
 .trail-host { display: flex; gap: 1.5rem; align-items: center; margin: 2.5rem auto 0; max-width: 760px; padding: 1.25rem 1.5rem; background: var(--event-light, #f4f6f8); border-left: 4px solid var(--event-primary); border-radius: .5rem; }
 .trail-host > a, .trail-host > img { flex: 0 0 160px; }
