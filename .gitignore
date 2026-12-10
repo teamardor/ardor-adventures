@@ -73,6 +73,8 @@ export/
 # --- Race-day hub: runtime data (participants, check-ins, walk-ups) and local config with Simple API keys
 raceday/hub/var/
 raceday/hub/config.json
+# Course flyover files: made by `npm run flyover -- <event>`, copied to the Hub PC
+raceday/hub/media/
 aws/start-list/*.zip
 
 # --- Social kits: generated images (re-run node build/social.js <plan>)

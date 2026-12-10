@@ -1,0 +1,14 @@
+<!-- {"layout": "paper", "bodyClass": "pp-course", "scripts": ["/assets/js/paper.js"]} -->
+<nav class="pp-bar"><a href="{{event.url}}course-maps/{{sheet.mapHash}}">← Interactive map</a><button type="button" data-print>Print this page</button></nav>
+<main class="pp-sheet">
+  <header class="pp-head">
+    <div><p class="pp-event">{{event.name}}</p><h1>{{sheet.raceName}}{{#if sheet.plan}} <span class="pp-plan pp-plan--{{sheet.plan}}">Plan {{sheet.plan}}</span>{{/if}}</h1></div>
+    <p class="pp-when">{{date y.date}}{{#if sheet.start}}<br><strong>Start {{time sheet.start}}</strong>{{/if}}</p>
+  </header>
+  {{#if sheet.plan}}<p class="pp-note">{{#if sheet.planName}}<strong>{{sheet.planName}}.</strong> {{/if}}{{#if event.finishPlan.current}}Race day is Plan {{event.finishPlan.current}}.{{else}}We announce Plan A or B on {{event.finishPlan.announce}}.{{/if}}{{#unless sheet.confirmed}} Course not yet confirmed for this year.{{/unless}}</p>{{else}}{{#unless sheet.confirmed}}<p class="pp-note">Course not yet confirmed for this year.</p>{{/unless}}{{/if}}
+  <div class="pp-map">{{{sheet.map}}}</div>
+  <p class="pp-key">{{#each sheet.surfaces}}<span><i style="background:{{color}}"></i>{{name}}</span>{{/each}}<span>▸ direction of travel</span><span class="pp-credit">Map data © OpenStreetMap contributors. Elevation: USGS.</span></p>
+  <div class="pp-facts"><p><strong>{{sheet.distance}}</strong> by GPS</p><p><strong>{{sheet.gain}}</strong> of climbing</p><p><strong>{{sheet.high}}</strong> high point</p><div>{{{sheet.profile}}}</div></div>
+  <ol class="pp-points">{{#each sheet.points}}<li><span class="pp-mile">{{mile}}</span>{{{icon}}}<span><strong>{{name}}</strong>{{#if note}}<br>{{note}}{{/if}}</span></li>{{/each}}</ol>
+  <footer class="pp-foot">ardoradventures.com{{event.url}}course-maps/</footer>
+</main>

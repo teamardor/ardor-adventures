@@ -3,6 +3,7 @@
 // /screen?names=1 also flashes "Here comes <name>" from the announcer timing point.
 (function () {
   var stage = document.getElementById('stage'), ticker = document.getElementById('ticker');
+  var flying = null, flyReady = null, flyBox = document.createElement('div'); flyBox.style.cssText = 'position:absolute;inset:0';
   var cfg, board = { races: [], latest: [] }, anns = [], i = 0, timer = null;
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var get = function (u) { return fetch(u, { cache: 'no-store' }).then(function (r) { return r.json(); }); };
@@ -29,7 +30,8 @@
     if (racing) board.races.filter(function (r) { return r.finishers; }).forEach(function (r) { s.push(leaderSlide(r)); });
     if (racing && board.latest.length) s.push(finishersSlide());
     if (!racing || s.length < 3) {
-      cfg.races.forEach(function (r) { if (cfg.screen.videos[r.name]) s.push(videoSlide(r)); });
+      var close = ns && hm(ns.start) - pacific() < 300; // last 5 minutes before a start: keep the countdown coming round, no flyovers
+      if (!close) cfg.races.forEach(function (r) { var c = courseSlide(r); if (c) s.push(c); });
       s.push(startsSlide());
     }
     anns.forEach(function (a) { if (s.length > 4) s.push(annSlide(a)); }); // announcements come round twice in a long loop
@@ -43,6 +45,19 @@
   function annSlide(a) { return { html: '<div class="slide"><div class="ann-bar"></div><div class="eyebrow">Announcement</div><div class="ann">' + esc(a.text) + '</div></div>', secs: cfg.screen.announceSeconds || 10 }; }
   function startsSlide() {
     return { html: '<div class="slide"><h2>Start times</h2><div class="sched">' + cfg.races.map(function (r) { return '<div style="--c:' + esc(r.color) + '"><strong>' + esc(r.name) + '</strong><span>' + clock12(r.start) + '</span></div>'; }).join('') + '</div></div>' };
+  }
+  // A race's course: flown live from the files on the Hub PC; if this computer can't, the recorded video of the same
+  // course; if there is none, no slide. Never the other plan's course.
+  var flyLive = true;
+  function courseSlide(r) {
+    var F = cfg.screen.flyover;
+    if (F) {
+      var c = F.courses.filter(function (x) { return x.race === r.name && (!F.hasPlans || x.plan === cfg.plan); })[0];
+      if (c && flyLive && window.Flyover) return { fly: c.id, race: r, html: '<div class="slide fly"></div>' };
+      if (c && F.videos[c.id]) return { video: true, html: '<div class="slide course fly"><video muted playsinline preload="auto" src="' + esc(F.videos[c.id]) + '"></video></div>' };
+      if (F.hasPlans) return null;
+    }
+    return cfg.screen.videos[r.name] ? videoSlide(r) : null;
   }
   function videoSlide(r) {
     return { video: true, html: '<div class="slide course" style="--c:' + esc(r.color) + '"><video muted playsinline preload="auto" src="' + esc(cfg.screen.videos[r.name]) + '"></video><div class="label"><strong>' + esc(r.name) + ' course</strong><span>Starts at ' + clock12(r.start) + '</span></div></div>' };
@@ -63,12 +78,23 @@
     clearTimeout(timer);
     var list = slides(); if (!list.length && !forced) return;
     var s = forced || list[i % list.length]; if (!forced) i++;
-    var old = stage.querySelector('.slide');
+    var old = [].slice.call(stage.querySelectorAll('.slide'));
     stage.insertAdjacentHTML('beforeend', s.html);
     var el = stage.lastElementChild;
-    requestAnimationFrame(function () { el.classList.add('on'); if (old) { old.classList.remove('on'); setTimeout(function () { old.remove(); }, 900); } });
+    requestAnimationFrame(function () { el.classList.add('on'); old.forEach(function (o) { o.classList.remove('on'); setTimeout(function () { o.remove(); }, 900); }); });
     tick();
-    if (s.video) {
+    if (flying) { flying.stop(); flying = null; }
+    if (s.fly) {
+      el.appendChild(flyBox);
+      var mine = timer = setTimeout(function () { flyLive = false; show(); }, 20000); // files never loaded: move on
+      var fail = function (e) { if (timer !== mine) return; console.warn('flyover:', e.message); flyLive = false; show(courseSlide(s.race) || undefined); };
+      flyReady = flyReady || window.Flyover.open(flyBox, cfg.screen.flyover.base); // loaded once, then reused
+      flyReady.then(function (f) {
+        if (timer !== mine) return; // another slide came up meanwhile
+        clearTimeout(mine); flying = f; timer = mine = setTimeout(show, f.seconds(s.fly) * 1000 + 8000);
+        f.play(s.fly, function () { if (timer === mine) show(); }, fail);
+      }).catch(fail);
+    } else if (s.video) {
       var v = el.querySelector('video'); var next = function () { if (v.dataset.done) return; v.dataset.done = 1; show(); };
       v.addEventListener('ended', next); v.addEventListener('error', next);
       v.play().catch(next);
@@ -110,6 +136,7 @@
   }).then(function (b) { board = b; renderTicker(); show(); setInterval(tick, 1000); });
   var es = new EventSource('/api/stream');
   es.addEventListener('board', function () { get('/api/board').then(function (b) { board = b; renderTicker(); }); });
+  es.addEventListener('plan', function (e) { cfg.plan = JSON.parse(e.data).plan; if (stage.querySelector('.fly')) show(); }); // plan changed: drop the old course now
   es.addEventListener('announce', function (e) {
     var known = anns.map(function (a) { return a.id; });
     anns = JSON.parse(e.data);

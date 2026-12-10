@@ -228,7 +228,7 @@
     "/events/resolution-run/assets/images/carousel/9.jpg",
     "/events/resolution-run/assets/images/carousel/10.jpg"
   ],
-  "needsReview": "BEFORE PUBLISHING: Elakha should approve the Our Cause wording; add the plunge paragraph to the RunSignup waiver (see the local campaign notes). Otter Plunge is live on RunSignup (event 1254945). Plan B GPX files for each distance. Half trail section miles (mapped 3.17 to 10.02 vs 5.5-mile stretch on the old site).",
+  "needsReview": "BEFORE PUBLISHING: Elakha should approve the Our Cause wording; add the plunge paragraph to the RunSignup waiver (see the local campaign notes). Otter Plunge is live on RunSignup (event 1254945).",
   "years": {
     "2013": {},
     "2014": {},
@@ -474,8 +474,8 @@
             "summary": "Blends paved sections with coastal trails, elevation changes, and epic Oregon views.",
             "facts": {
               "Surface": "Road, then Wilder trails, then road",
-              "Aid stations": "Miles 2.1, 3.8, 8.1 and 10.9",
-              "Restrooms": "Start, miles 1.6 and 11.4, finish",
+              "Aid stations": "Miles 3, 5.9 and 10.1",
+              "Restrooms": "Start, miles 1.7 and 11.4, finish",
               "Cutoff": "2:45 for full course support"
             },
             "image": "/events/resolution-run/assets/images/routes/half-route-map.jpg",
@@ -484,22 +484,22 @@
             "surfaces": [
               {
                 "from": 0,
-                "to": 3.17,
+                "to": 3.16,
                 "type": "road"
               },
               {
-                "from": 3.17,
-                "to": 10.02,
+                "from": 3.16,
+                "to": 10.01,
                 "type": "trail"
               },
               {
-                "from": 10.02,
-                "to": 13.11,
+                "from": 10.01,
+                "to": 13.2,
                 "type": "road"
               },
               {
-                "from": 13.11,
-                "to": 13.2,
+                "from": 13.2,
+                "to": 13.26,
                 "type": "sand"
               }
             ],
@@ -511,37 +511,26 @@
                 "note": "South Beach State Park Day Use Area."
               },
               {
-                "type": "restroom",
-                "mile": 1.6,
-                "name": "Restrooms"
-              },
-              {
                 "type": "aid",
-                "mile": 2.1,
+                "mile": 3.01,
                 "name": "Aid station",
                 "note": "Water, Tailwind and GU."
               },
               {
                 "type": "aid",
-                "mile": 3.8,
+                "mile": 5.91,
                 "name": "Aid station",
                 "note": "Water, Tailwind and GU."
               },
               {
                 "type": "aid",
-                "mile": 8.1,
-                "name": "Aid station",
-                "note": "Water, Tailwind and GU."
-              },
-              {
-                "type": "aid",
-                "mile": 10.9,
+                "mile": 10.12,
                 "name": "Aid station",
                 "note": "Water, Tailwind and GU."
               },
               {
                 "type": "restroom",
-                "mile": 11.4,
+                "mile": 11.42,
                 "name": "Restrooms"
               },
               {
@@ -551,33 +540,80 @@
                 "note": "About 300 feet of sand to the finish line at the shoreline, then plunge straight in."
               },
               {
-                "type": "plunge",
-                "plan": "B",
-                "name": "Finish & South Beach Marina Plunge (Plan B)",
-                "lng": -124.0499,
-                "lat": 44.620161,
-                "note": "Old boat ramp, east end of the old Rogue Brewery building."
+                "type": "restroom",
+                "mile": 1.7,
+                "name": "Restrooms"
               }
             ],
             "planB": {
-              "summary": "Used if wind or surf make the ocean unsafe: the race starts and finishes at the old boat ramp at South Beach Marina, with no sand, and the course changes a little.",
+              "summary": "Used if wind or surf make the ocean unsafe. Start and finish at the old boat ramp at South Beach Marina, straight out to the Wilder trails for about 10 miles, and back the same way. No sand.",
               "points": [
                 {
                   "type": "start",
+                  "at": "start",
                   "name": "Start (Plan B)",
-                  "lng": -124.0499,
-                  "lat": 44.620161,
                   "note": "Old boat ramp at South Beach Marina."
                 },
                 {
-                  "type": "plunge",
+                  "type": "aid",
+                  "mile": 1.37,
+                  "name": "Aid station",
+                  "note": "Water, Tailwind and GU"
+                },
+                {
+                  "type": "aid",
+                  "mile": 3.77,
+                  "name": "Aid station",
+                  "note": "Water, Tailwind and GU"
+                },
+                {
+                  "type": "aid",
+                  "mile": 7.35,
+                  "name": "Aid station",
+                  "note": "Water, Tailwind and Gels"
+                },
+                {
+                  "type": "finish",
+                  "at": "finish",
                   "name": "Finish & South Beach Marina Plunge (Plan B)",
-                  "lng": -124.0499,
-                  "lat": 44.620161,
-                  "note": "Old boat ramp, east end of the old Rogue Brewery building. No sand."
+                  "note": "Old boat ramp, east end of the old Rogue Brewery building. No sand.",
+                  "photo": "/events/resolution-run/assets/images/plunge/3.jpg",
+                  "photoAlt": "A runner in the bay at the old boat ramp"
+                },
+                {
+                  "type": "restroom",
+                  "lng": -124.050114,
+                  "lat": 44.620839,
+                  "name": "Restrooms"
+                },
+                {
+                  "type": "parking",
+                  "lng": -124.049235,
+                  "lat": 44.62057,
+                  "name": "Parking"
                 }
-              ]
-            }
+              ],
+              "gpx": "/events/resolution-run/assets/maps/half-planb-2027.gpx",
+              "surfaces": [
+                {
+                  "from": 0,
+                  "to": 1.5,
+                  "type": "road"
+                },
+                {
+                  "from": 1.5,
+                  "to": 11.55,
+                  "type": "trail"
+                },
+                {
+                  "from": 11.55,
+                  "to": 13.08,
+                  "type": "road"
+                }
+              ],
+              "confirmed": "2027"
+            },
+            "confirmed": "2027"
           },
           "start": "09:00",
           "price": 85,
@@ -597,8 +633,8 @@
             "summary": "Coastal scenery, a boardwalk segment, and a pass beneath the Yaquina Bay Bridge.",
             "facts": {
               "Surface": "Paved, boardwalk, sand finish",
-              "Aid stations": "Miles 2.1 and 3.9",
-              "Restrooms": "Start, miles 1.6 and 4.4, finish"
+              "Aid stations": "Mile 3, just before the turnaround",
+              "Restrooms": "Start, miles 1.7 and 4.4, finish"
             },
             "image": "/events/resolution-run/assets/images/routes/10k-route-map.jpg",
             "gpx": "/events/resolution-run/assets/maps/10k.gpx",
@@ -624,24 +660,18 @@
               },
               {
                 "type": "restroom",
-                "mile": 1.6,
+                "mile": 1.67,
                 "name": "Restrooms"
               },
               {
-                "type": "aid",
-                "mile": 2.1,
-                "name": "Aid station",
-                "note": "Water, Tailwind and GU."
-              },
-              {
                 "type": "turnaround",
-                "mile": 3.1,
+                "mile": 3.04,
                 "name": "Turnaround",
                 "note": "Near Idaho Point."
               },
               {
                 "type": "aid",
-                "mile": 3.9,
+                "mile": 3.01,
                 "name": "Aid station",
                 "note": "Water, Tailwind and GU."
               },
@@ -655,35 +685,85 @@
                 "at": "finish",
                 "name": "Finish & Pacific Ocean Plunge (Plan A)",
                 "note": "About 300 feet of sand to the finish line at the shoreline, then plunge straight in."
-              },
-              {
-                "type": "plunge",
-                "plan": "B",
-                "name": "Finish & South Beach Marina Plunge (Plan B)",
-                "lng": -124.0499,
-                "lat": 44.620161,
-                "note": "Old boat ramp, east end of the old Rogue Brewery building."
               }
             ],
             "planB": {
-              "summary": "Used if wind or surf make the ocean unsafe: the race starts and finishes at the old boat ramp at South Beach Marina, with no sand, and the course changes a little.",
+              "summary": "Used if wind or surf make the ocean unsafe. Start and finish at the old boat ramp at South Beach Marina: a short out-and-back on Marine Science Drive, out and back along the jetty, then the bay road to Idaho Point and back. All paved, no sand.",
               "points": [
                 {
                   "type": "start",
+                  "at": "start",
                   "name": "Start (Plan B)",
-                  "lng": -124.0499,
-                  "lat": 44.620161,
                   "note": "Old boat ramp at South Beach Marina."
                 },
                 {
-                  "type": "plunge",
+                  "type": "turnaround",
+                  "mile": 0.4,
+                  "name": "First turnaround",
+                  "note": "On Marine Science Drive, by Hatfield Marine Science Center."
+                },
+                {
+                  "type": "turnaround",
+                  "mile": 1.81,
+                  "name": "Second turnaround",
+                  "note": "On the path past the end of the jetty road."
+                },
+                {
+                  "type": "aid",
+                  "mile": 4.19,
+                  "name": "Aid station",
+                  "note": "Water, Tailwind and Gel"
+                },
+                {
+                  "type": "turnaround",
+                  "mile": 4.52,
+                  "name": "Third turnaround",
+                  "note": "On the bay road, near Idaho Point."
+                },
+                {
+                  "type": "aid",
+                  "mile": 4.84,
+                  "name": "Aid station",
+                  "note": "Water, Tailwind and Gel"
+                },
+                {
+                  "type": "finish",
+                  "at": "finish",
                   "name": "Finish & South Beach Marina Plunge (Plan B)",
-                  "lng": -124.0499,
-                  "lat": 44.620161,
-                  "note": "Old boat ramp, east end of the old Rogue Brewery building. No sand."
+                  "note": "Old boat ramp, east end of the old Rogue Brewery building. No sand.",
+                  "photo": "/events/resolution-run/assets/images/plunge/3.jpg",
+                  "photoAlt": "A runner in the bay at the old boat ramp"
+                },
+                {
+                  "type": "restroom",
+                  "lng": -124.05009,
+                  "lat": 44.620843,
+                  "name": "Restrooms"
+                },
+                {
+                  "type": "restroom",
+                  "lng": -124.052743,
+                  "lat": 44.619331,
+                  "name": "Restrooms"
+                },
+                {
+                  "type": "parking",
+                  "lng": -124.049227,
+                  "lat": 44.620583,
+                  "name": "Parking"
                 }
-              ]
-            }
+              ],
+              "gpx": "/events/resolution-run/assets/maps/10k-planb-2027.gpx",
+              "surfaces": [
+                {
+                  "from": 0,
+                  "to": 6.21,
+                  "type": "road"
+                }
+              ],
+              "confirmed": "2027"
+            },
+            "confirmed": "2027"
           },
           "start": "09:20",
           "price": 60,
@@ -729,7 +809,7 @@
               },
               {
                 "type": "turnaround",
-                "mile": 1.55,
+                "mile": 1.48,
                 "name": "Turnaround",
                 "note": "Just before the Yaquina Bay Bridge."
               },
@@ -738,35 +818,61 @@
                 "at": "finish",
                 "name": "Finish & Pacific Ocean Plunge (Plan A)",
                 "note": "About 300 feet of sand to the finish line at the shoreline, then plunge straight in."
-              },
-              {
-                "type": "plunge",
-                "plan": "B",
-                "name": "Finish & South Beach Marina Plunge (Plan B)",
-                "lng": -124.0499,
-                "lat": 44.620161,
-                "note": "Old boat ramp, east end of the old Rogue Brewery building."
               }
             ],
             "planB": {
-              "summary": "Used if wind or surf make the ocean unsafe: the race starts and finishes at the old boat ramp at South Beach Marina, with no sand, and the course changes a little.",
+              "summary": "Used if wind or surf make the ocean unsafe. Start and finish at the old boat ramp at South Beach Marina: a short out-and-back on Marine Science Drive, then out and back along the jetty. All paved, no sand.",
               "points": [
                 {
                   "type": "start",
+                  "at": "start",
                   "name": "Start (Plan B)",
-                  "lng": -124.0499,
-                  "lat": 44.620161,
                   "note": "Old boat ramp at South Beach Marina."
                 },
                 {
-                  "type": "plunge",
+                  "type": "turnaround",
+                  "mile": 0.45,
+                  "name": "First turnaround",
+                  "note": "On Marine Science Drive, by Hatfield Marine Science Center."
+                },
+                {
+                  "type": "turnaround",
+                  "mile": 1.89,
+                  "name": "Second turnaround",
+                  "note": "On the path past the end of the jetty road."
+                },
+                {
+                  "type": "finish",
+                  "at": "finish",
                   "name": "Finish & South Beach Marina Plunge (Plan B)",
-                  "lng": -124.0499,
-                  "lat": 44.620161,
-                  "note": "Old boat ramp, east end of the old Rogue Brewery building. No sand."
+                  "note": "Old boat ramp, east end of the old Rogue Brewery building. No sand.",
+                  "photo": "/events/resolution-run/assets/images/plunge/3.jpg",
+                  "photoAlt": "A runner in the bay at the old boat ramp"
+                },
+                {
+                  "type": "parking",
+                  "lng": -124.049342,
+                  "lat": 44.620147,
+                  "name": "Parking"
+                },
+                {
+                  "type": "restroom",
+                  "lng": -124.050093,
+                  "lat": 44.62084,
+                  "name": "Restrooms"
                 }
-              ]
-            }
+              ],
+              "gpx": "/events/resolution-run/assets/maps/5k-planb-2027.gpx",
+              "surfaces": [
+                {
+                  "from": 0,
+                  "to": 3.11,
+                  "type": "road"
+                }
+              ],
+              "confirmed": "2027"
+            },
+            "confirmed": "2027"
           },
           "start": "09:30",
           "price": 55,
@@ -834,7 +940,10 @@
         "city-of-newport",
         "port-of-newport",
         "south-beach-state-park",
-        { "id": "wilder", "tier": "Trail host" }
+        {
+          "id": "wilder",
+          "tier": "Trail host"
+        }
       ],
       "survey": {
         "closes": "2027-01-10",
@@ -908,6 +1017,513 @@
                 "label": "I didn't know about it"
               }
             ]
+          }
+        ]
+      },
+      "crew": {
+        "approved": false,
+        "emergency": "Call 911 first if someone is seriously hurt or in trouble in the water. Read them the location on this card. Then tell the operations lead.",
+        "paces": {
+          "half": [
+            5.5,
+            19
+          ],
+          "10k": [
+            5.5,
+            18
+          ],
+          "5k": [
+            6,
+            24
+          ]
+        },
+        "stations": [
+          {
+            "id": "parking",
+            "type": "venue",
+            "role": "Parking",
+            "at": {
+              "lng": -124.06468,
+              "lat": 44.60066
+            },
+            "approx": true,
+            "where": "Where the road enters the Day Use lot.",
+            "atB": {
+              "lng": -124.04925,
+              "lat": 44.62065
+            },
+            "approxB": true,
+            "whereB": "Entrance to the marina lot beside the old boat ramp.",
+            "shift": "7:00 AM to 9:30 AM, then help at the finish",
+            "people": "3 (2 at least)",
+            "jobs": [
+              "Fill the rows farthest from the tents last, and keep one lane open for an ambulance.",
+              "Point people to check-in."
+            ],
+            "jobsA": [
+              "Remind drivers about the State Parks permit."
+            ]
+          },
+          {
+            "id": "check-in",
+            "type": "venue",
+            "role": "Check-in and registration",
+            "at": {
+              "lng": -124.06534,
+              "lat": 44.60105
+            },
+            "approx": true,
+            "where": "South of the restrooms, facing the lot.",
+            "atB": {
+              "lng": -124.0496,
+              "lat": 44.6198
+            },
+            "approxB": true,
+            "whereB": "By the old boat ramp. Plan B site layout still to draw.",
+            "shift": "7:15 AM to 12:30 PM",
+            "people": "3 (2 at least)",
+            "jobs": [
+              "Greet runners by name and hand over bibs.",
+              "Walk-ups go to the registration tent.",
+              "From 11:15 AM: sign people in for the Otter Plunge, then walk them down."
+            ]
+          },
+          {
+            "id": "bags",
+            "type": "venue",
+            "role": "Bag drop",
+            "at": {
+              "lng": -124.0656,
+              "lat": 44.60096
+            },
+            "approx": true,
+            "where": "Behind check-in.",
+            "atB": {
+              "lng": -124.0499,
+              "lat": 44.61975
+            },
+            "approxB": true,
+            "whereB": "Next to check-in.",
+            "shift": "7:30 AM to 12:30 PM",
+            "people": "2 (1 at least)",
+            "jobs": [
+              "Tag each bag with the bib number and line them up in order.",
+              "Give a bag back only to the matching bib."
+            ]
+          },
+          {
+            "id": "warming",
+            "type": "venue",
+            "role": "Warming tent",
+            "at": {
+              "lng": -124.0658,
+              "lat": 44.60112
+            },
+            "approx": true,
+            "where": "Near the beach path.",
+            "atB": {
+              "lng": -124.0502,
+              "lat": 44.6198
+            },
+            "approxB": true,
+            "whereB": "Near the boat ramp.",
+            "shift": "9:30 AM to 1:00 PM",
+            "people": "3 (2 at least)",
+            "jobs": [
+              "Hot drinks and blankets for plungers first.",
+              "Keep the changing rooms dry and one side free for the medics.",
+              "Anyone shivering hard, confused or slurring goes straight to the medics."
+            ]
+          },
+          {
+            "id": "finish",
+            "type": "finish",
+            "role": "Finish line and medals",
+            "at": {
+              "race": "half",
+              "at": "finish"
+            },
+            "where": "On the sand at the finish line.",
+            "atB": {
+              "lng": -124.0499,
+              "lat": 44.620161
+            },
+            "whereB": "At the old boat ramp.",
+            "shift": "9:30 AM to 12:45 PM",
+            "people": "3 (2 at least)",
+            "jobs": [
+              "Hand each runner a medal and say their name: it is on the bib.",
+              "Keep the lane clear. Runners still finish while the Otter Plunge goes in at noon."
+            ]
+          },
+          {
+            "id": "medical",
+            "type": "medical",
+            "role": "Medics",
+            "offCourse": true,
+            "at": {
+              "lng": -124.0664,
+              "lat": 44.60109
+            },
+            "approx": true,
+            "where": "Top of the beach path, between the finish and the warming tent. An ambulance can reach the Day Use lot; from there it is on foot.",
+            "atB": {
+              "lng": -124.05,
+              "lat": 44.61998
+            },
+            "approxB": true,
+            "whereB": "Beside the boat ramp. An ambulance can drive to the marina lot.",
+            "shift": "8:45 AM to 12:45 PM",
+            "people": "2 medics",
+            "jobs": [
+              "Cover the finish, the plunge and the warming tent.",
+              "One medic stays here whenever people are in the water."
+            ]
+          },
+          {
+            "id": "water",
+            "type": "plunge",
+            "role": "Water safety and the plunge",
+            "at": {
+              "lng": -124.06795,
+              "lat": 44.60103
+            },
+            "approx": true,
+            "where": "At the waterline, past the finish.",
+            "atB": {
+              "lng": -124.04996,
+              "lat": 44.6203
+            },
+            "approxB": true,
+            "whereB": "In the water and on the edge at the old boat ramp.",
+            "shift": "9:40 AM to 12:45 PM. Otter Plunge at 12:00 PM",
+            "people": "3 water rescue",
+            "jobs": [
+              "Two ready to go in, one watching and counting.",
+              "The water lead can stop the plunge at any time, without asking anyone.",
+              "No water team or no medics: no plunge."
+            ]
+          },
+          {
+            "id": "road-aid",
+            "type": "aid",
+            "role": "Bay road aid station",
+            "at": {
+              "lng": -124.03688,
+              "lat": 44.6114
+            },
+            "reachM": 60,
+            "where": "On the bay road, just before the 10K turnaround. Half runners pass twice.",
+            "shift": "8:30 AM until the sweep passes, about 12:15 PM",
+            "people": "3 (2 at least)",
+            "jobs": [
+              "Pour water and Tailwind before 9:10 AM. GU on its own table end.",
+              "Hold cups out and call what is in them.",
+              "Stay until the sweep has come back through. Then pick up every cup."
+            ],
+            "whereB": "On the bay road at the trail entrance, SE Leeks High Road. Half and 10K runners pass twice.",
+            "shiftB": "8:30 AM until the sweep passes, about 12:45 PM",
+            "atB": {
+              "lng": -124.03489,
+              "lat": 44.611415
+            }
+          },
+          {
+            "id": "trail-aid",
+            "type": "aid",
+            "role": "Trail aid station",
+            "at": {
+              "lng": -124.03589,
+              "lat": 44.58783
+            },
+            "reachM": 80,
+            "where": "Wilder trails, on the south loop. Half Marathon only.",
+            "shift": "8:30 AM until the sweep passes, about 11:00 AM",
+            "people": "3 (2 at least)",
+            "jobs": [
+              "Set up water, Tailwind and GU before 9:20 AM.",
+              "Write down each bib the first time it passes, and tick it when it comes back.",
+              "Stay until the sweep has come back through."
+            ],
+            "whereB": "Same table as Plan A. Half Marathon only.",
+            "shiftB": "8:30 AM until the sweep passes, about 11:20 AM",
+            "atB": {
+              "lng": -124.035809,
+              "lat": 44.587841
+            }
+          },
+          {
+            "id": "turn-5k",
+            "type": "marshal",
+            "role": "5K turnaround",
+            "at": {
+              "race": "5k",
+              "mile": 1.48
+            },
+            "atB": {
+              "race": "5k",
+              "mile": 1.89
+            },
+            "where": "On the path just before the Yaquina Bay Bridge.",
+            "shift": "9:15 AM to 10:30 AM",
+            "people": "1 (a cone and sign if short)",
+            "jobs": [],
+            "whereB": "On the path past the end of the jetty road.",
+            "roleB": "Second turnaround, jetty path",
+            "shiftB": "9:25 AM to 10:30 AM",
+            "jobsA": [
+              "5K runners turn here. 10K and Half runners go straight on.",
+              "Call it out early: \"5K turn around, 10K and Half straight.\""
+            ],
+            "jobsB": [
+              "5K and 10K runners both turn here, around the same cone."
+            ]
+          },
+          {
+            "id": "marine-dr",
+            "type": "marshal",
+            "role": "Corner: Marine Science Drive",
+            "at": {
+              "lng": -124.05018,
+              "lat": 44.61907
+            },
+            "reachM": 50,
+            "approxB": true,
+            "approx": true,
+            "where": "SE Ferry Slip Road at SE Marine Science Drive.",
+            "shift": "8:45 AM until the sweep passes, about 12:35 PM",
+            "people": "1",
+            "jobs": [
+              "Cars have the right of way. Stop runners, not traffic."
+            ],
+            "jobsA": [
+              "Out: turn onto Ferry Slip Road. Back: turn toward the bridge."
+            ],
+            "jobsB": [
+              "Half: straight on to Ferry Slip Road.",
+              "5K and 10K: first left, out to the turnaround on Marine Science Drive. Then back past here to the jetty path.",
+              "Coming back from the jetty: 10K turns onto Ferry Slip Road, 5K heads for the finish."
+            ],
+            "shiftB": "8:45 AM until the sweep passes, about 1:10 PM"
+          },
+          {
+            "id": "se-35th",
+            "type": "marshal",
+            "role": "Corner: SE 35th Street",
+            "at": {
+              "lng": -124.04887,
+              "lat": 44.61288
+            },
+            "reachM": 50,
+            "approx": true,
+            "approxB": true,
+            "where": "SE Ferry Slip Road at SE 35th Street.",
+            "shift": "8:45 AM until the sweep passes, about 12:25 PM",
+            "people": "1",
+            "jobs": [
+              "Cars have the right of way. Stop runners, not traffic.",
+              "Out: turn left onto 35th. Back: turn right onto Ferry Slip Road."
+            ],
+            "shiftB": "8:45 AM until the sweep passes, about 1:00 PM"
+          },
+          {
+            "id": "turn-10k",
+            "type": "marshal",
+            "role": "10K turnaround",
+            "at": {
+              "race": "10k",
+              "mile": 3.04
+            },
+            "atB": {
+              "race": "10k",
+              "mile": 4.52
+            },
+            "where": "On the bay road, just before the trail entrance.",
+            "shift": "9:15 AM to 10:45 AM",
+            "people": "1",
+            "jobs": [],
+            "whereB": "On the bay road near Idaho Point, past the trail entrance.",
+            "roleB": "10K turnaround, Idaho Point",
+            "shiftB": "9:40 AM to 11:00 AM",
+            "jobsA": [
+              "10K runners turn here. Half runners go straight on to the trail."
+            ],
+            "jobsB": [
+              "10K runners turn here, around the cone."
+            ]
+          },
+          {
+            "id": "trail-entry",
+            "type": "marshal",
+            "role": "Trail entrance",
+            "at": {
+              "race": "half",
+              "mile": 3.14
+            },
+            "atB": {
+              "race": "half",
+              "mile": 1.4
+            },
+            "where": "SE 35th Street at SE Leeks High Road, where the Half leaves the bay road. Always staffed.",
+            "shift": "8:45 AM until the sweep passes, about 12:10 PM",
+            "people": "1",
+            "jobs": [
+              "Half runners turn right here, up to the trails, and come back the same way: left onto the bay road, toward home.",
+              "Count Half runners in and out, and tell the course lead when the sweep has gone in."
+            ],
+            "whereB": "Same corner as Plan A. Always staffed.",
+            "jobsB": [
+              "10K runners go straight on to Idaho Point."
+            ],
+            "shiftB": "8:45 AM until the sweep passes, about 12:45 PM"
+          },
+          {
+            "id": "turn-north",
+            "type": "marshal",
+            "role": "First turnaround, Marine Science Drive",
+            "plans": [
+              "B"
+            ],
+            "at": {
+              "race": "10k",
+              "mile": 0.4
+            },
+            "where": "On Marine Science Drive, by Hatfield Marine Science Center.",
+            "shift": "9:10 AM to 9:45 AM, then help at the finish",
+            "people": "1",
+            "jobs": [
+              "5K and 10K runners both turn here, around the cone. The Half does not come this way."
+            ]
+          },
+          {
+            "id": "overflow-turn",
+            "type": "venue",
+            "role": "Overflow parking turn",
+            "plans": [
+              "A"
+            ],
+            "at": {
+              "lng": -124.06383,
+              "lat": 44.60065
+            },
+            "where": "Where the drive to the overflow lot turns north off the park road.",
+            "shift": "7:00 AM to 9:30 AM, then help at the finish",
+            "people": "1",
+            "jobs": [
+              "Send cars north to the overflow lot once the Day Use lot is full.",
+              "People walking in from overflow cross right here. Stop cars and let them through.",
+              "Keep the road open for an ambulance."
+            ]
+          },
+          {
+            "id": "sweep",
+            "type": "sweep",
+            "role": "Sweep",
+            "where": "Behind the last Half runner, from the start.",
+            "shift": "9:00 AM until the last runner is in",
+            "people": "1 or 2",
+            "jobs": [
+              "Stay behind the last runner. Never leave anyone on the trail.",
+              "Tell each station when you pass, so they can pack up."
+            ]
+          },
+          {
+            "id": "sg-path",
+            "type": "sign",
+            "role": "Start and beach path split",
+            "plans": [
+              "A"
+            ],
+            "at": {
+              "lng": -124.06537,
+              "lat": 44.60172
+            },
+            "where": "Out: north on the path. Back: down to the beach."
+          },
+          {
+            "id": "sg-l1a",
+            "type": "sign",
+            "role": "First loop, way in and out",
+            "at": {
+              "race": "half",
+              "mile": 3.89
+            },
+            "atB": {
+              "race": "half",
+              "mile": 2.22
+            },
+            "approxB": true,
+            "where": "Out: keep right. Back from the left-hand trail."
+          },
+          {
+            "id": "sg-l1b",
+            "type": "sign",
+            "role": "First loop, far end",
+            "at": {
+              "race": "half",
+              "mile": 4.09
+            },
+            "atB": {
+              "race": "half",
+              "mile": 2.42
+            },
+            "approxB": true,
+            "where": "Out: on to the west loop. Back: on toward the trail entrance.",
+            "whereB": "Out: on to Leprechaun Trail, no west loop. Back: on to the trail entrance."
+          },
+          {
+            "id": "sg-l2",
+            "type": "sign",
+            "role": "West loop rejoins",
+            "at": {
+              "race": "half",
+              "mile": 4.71
+            },
+            "where": "Out: turn right, toward the far loops. Back: turn right, toward home.",
+            "plans": [
+              "A"
+            ]
+          },
+          {
+            "id": "sg-l3",
+            "type": "sign",
+            "role": "Far loops",
+            "at": {
+              "race": "half",
+              "mile": 5.27
+            },
+            "atB": {
+              "race": "half",
+              "mile": 3.14
+            },
+            "approxB": true,
+            "where": "Out: south loop first, then the Cougar Trail loop. Back: straight on for home."
+          },
+          {
+            "id": "sg-b1",
+            "type": "sign",
+            "role": "Peewee's Trail loop",
+            "plans": [
+              "B"
+            ],
+            "at": {
+              "race": "half",
+              "mile": 3.96
+            },
+            "where": "First time: on to the loop. Second time: on to Logjammin' Trail."
+          },
+          {
+            "id": "sg-b2",
+            "type": "sign",
+            "role": "230 Road and 300 Road",
+            "plans": [
+              "B"
+            ],
+            "at": {
+              "race": "half",
+              "mile": 5.38
+            },
+            "where": "First time: south around the 300 Road loop. Second time: north to the Cougar Trail."
           }
         ]
       }
@@ -1147,5 +1763,54 @@
     "registerLabel": "Register: run or plunge",
     "donateNote": "Your donation helps the Elakha Alliance restore sea otters to the Oregon coast: science and research, community outreach and education, habitat monitoring, Tribal and community partnerships, and building public support for sea otter restoration. Add a donation when you register, or give to Elakha directly (tax-deductible) any time. Our goal: **$5,000** for the otters.",
     "logo": "/events/resolution-run/assets/images/partners/elakha-alliance.png"
-  }
+  },
+  "mapLabels": [
+    {
+      "text": "Pacific Ocean",
+      "lng": -124.0742,
+      "lat": 44.6045,
+      "water": true
+    },
+    {
+      "text": "Yaquina Bay",
+      "lng": -124.04,
+      "lat": 44.6222,
+      "water": true
+    },
+    {
+      "text": "Yaquina Bay Bridge",
+      "lng": -124.0592,
+      "lat": 44.6226
+    },
+    {
+      "text": "South Beach State Park",
+      "lng": -124.0618,
+      "lat": 44.6052
+    },
+    {
+      "text": "South Beach Marina",
+      "lng": -124.0535,
+      "lat": 44.6222
+    },
+    {
+      "text": "Hatfield Marine Science Center",
+      "lng": -124.0455,
+      "lat": 44.6232
+    },
+    {
+      "text": "Oregon Coast Aquarium",
+      "lng": -124.0472,
+      "lat": 44.6177
+    },
+    {
+      "text": "Wilder",
+      "lng": -124.0455,
+      "lat": 44.6035
+    },
+    {
+      "text": "Idaho Point",
+      "lng": -124.027,
+      "lat": 44.6146
+    }
+  ]
 }

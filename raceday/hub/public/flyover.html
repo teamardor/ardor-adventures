@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course flyover</title>
+<link rel="stylesheet" href="/static/hub.css">
+<style>
+  /* The course flyover alone, full screen, looping through every race in the chosen plan.
+     /flyover             follows the plan set in /control
+     /flyover?plan=B      always Plan B        /flyover?race=5K   one race over and over
+     /flyover?record=1    records the fallback videos (on the Hub PC itself) */
+  body { background: var(--navy-dark); color: #fff; overflow: hidden; }
+  #box { position: fixed; inset: 0; }
+  #msg { position: fixed; inset: 0; display: grid; place-content: center; text-align: center; padding: 5vw; font: 600 3vw/1.3 var(--head); z-index: 2; }
+  #rec { position: fixed; right: 1rem; top: 1rem; z-index: 3; background: var(--bad); padding: .5rem 1rem; border-radius: .5rem; font-weight: 700; }
+</style>
+</head>
+<body>
+<div id="box"></div><div id="msg">Loading the course…</div><div id="rec" hidden></div>
+<script src="/static/flyover.js"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), msg = document.getElementById('msg'), box = document.getElementById('box'), rec = document.getElementById('rec');
+  var say = function (t) { msg.textContent = t; msg.hidden = !t; };
+  var config = function () { return fetch('/api/config', { cache: 'no-store' }).then(function (r) { return r.json(); }); };
+  config().then(function (cfg) {
+    var fly = cfg.screen.flyover;
+    if (!fly) { say('No flyover for this event yet. At home: npm run flyover -- ' + cfg.event.slug); return; }
+    var plan = /^[AB]$/i.test(q.get('plan') || '') ? q.get('plan').toUpperCase() : cfg.plan;
+    if (q.get('record')) box.style.cssText = 'position:fixed;left:0;top:0;right:auto;bottom:auto;width:1920px;height:1080px;transform-origin:0 0;transform:scale(' + Math.min(innerWidth / 1920, innerHeight / 1080) + ')';
+    return Flyover.open(box, fly.base).then(function (f) {
+      if (q.get('record')) return record(f);
+      var i = 0;
+      var next = function () {
+        var list = f.courses(plan).filter(function (c) { return !q.get('race') || c.race.toLowerCase() === q.get('race').toLowerCase(); });
+        if (!list.length) { f.stop(); say('Plan ' + plan + ' has no course flyover yet.'); return; }
+        say(''); f.play(list[i++ % list.length].id, next, function (e) { video(fly, list, e); });
+      };
+      next();
+      if (!q.get('plan')) new EventSource('/api/stream').addEventListener('plan', function (e) { plan = JSON.parse(e.data).plan; i = 0; next(); });
+    });
+  }).catch(function (e) { config().then(function (cfg) { video(cfg.screen.flyover, null, e); }); });
+
+  // this computer can't draw it: play the recorded videos instead
+  function video(fly, list, why) {
+    var plan = null, files = fly && fly.videos || {};
+    config().then(function (cfg) {
+      plan = /^[AB]$/i.test(q.get('plan') || '') ? q.get('plan').toUpperCase() : cfg.plan;
+      var urls = (fly ? fly.courses : []).filter(function (c) { return !c.plan || c.plan === plan; }).map(function (c) { return files[c.id]; }).filter(Boolean);
+      if (!urls.length) { say('This computer can’t draw the flyover (' + why.message + ') and there are no videos yet.'); return; }
+      say(''); box.textContent = ''; var v = document.createElement('video'), i = 0; v.muted = true; v.style.cssText = 'width:100%;height:100%;object-fit:contain'; box.appendChild(v);
+      var go = function () { v.src = urls[i++ % urls.length]; v.play(); }; v.addEventListener('ended', go); v.addEventListener('error', function () { setTimeout(go, 3000); }); go();
+    });
+  }
+
+  // Record every course (both plans) as a video and hand it to the hub, which keeps it next to the flyover files
+  function record(f) {
+    var ids = f.data.courses.map(function (c) { return c.id; }).filter(function (id) { return q.get('record') === '1' || q.get('record') === id; }), type = ['video/mp4;codecs=avc1.640028', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'].filter(function (t) { return window.MediaRecorder && MediaRecorder.isTypeSupported(t); })[0];
+    if (!type) { say('This browser can’t record video. Use Chrome.'); return; }
+    say(''); rec.hidden = false; window.recorded = [];
+    var one = function (n) {
+      if (n === ids.length) { rec.textContent = 'All videos saved'; window.recordDone = true; return; }
+      var id = ids[n], out = document.createElement('canvas'); out.width = 1920; out.height = 1080; var x = out.getContext('2d'), chunks = [];
+      f.drawAt(id, 0);
+      var m = new MediaRecorder(out.captureStream(30), { mimeType: type, videoBitsPerSecond: 12e6 }); m.ondataavailable = function (e) { if (e.data.size) chunks.push(e.data); };
+      m.onstop = function () {
+        var ext = /mp4/.test(type) ? 'mp4' : 'webm'; rec.textContent = 'Saving ' + id + '…';
+        fetch('/api/local/flyover-video?id=' + id + '&ext=' + ext, { method: 'PUT', headers: { 'Content-Type': 'application/octet-stream', 'X-Hub': '1' }, body: new Blob(chunks) }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error); window.recorded.push(id + '.' + ext); one(n + 1); }); }).catch(function (e) { rec.textContent = 'Not saved: ' + e.message; window.recordDone = e.message; });
+      };
+      m.start(1000);
+      f.play(id, function () { m.stop(); }, null, function (t, a, b) { x.drawImage(a, 0, 0, 1920, 1080); x.drawImage(b, 0, 0, 1920, 1080); rec.textContent = 'Recording ' + (n + 1) + ' of ' + ids.length + ': ' + id + ', ' + Math.round(t) + ' of ' + Math.round(f.seconds(id)) + ' s. Keep this window in front.'; });
+    };
+    one(0);
+  }
+})();
+</script>
+</body>
+</html>

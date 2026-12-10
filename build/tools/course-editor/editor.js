@@ -77,7 +77,7 @@
     if (S.dirty && !confirm('You have unsaved changes. Leave them?')) return;
     var slug = $('ceEvent').value, race = $('ceRace').value;
     history.replaceState(null, '', '#' + slug + '/' + race);
-    $('ceView').href = '/events/' + slug + '/course-maps/#map-' + race;
+    $('ceView').href = '/events/' + slug + '/course-maps/#map-' + race; // works for "<race>-planb" too
     status('Loading…');
     return api('/course?slug=' + encodeURIComponent(slug) + '&race=' + encodeURIComponent(race)).then(function (info) { setInfo(info); status(''); }).catch(function (e) { status(e.message, 'err'); });
   }
@@ -86,7 +86,7 @@
     var c = info.course || {};
     S.points = (c.points || []).map(function (p) {
       var mode = p.at ? p.at : (p.lng != null && p.lat != null) ? 'free' : 'mile';
-      return { type: p.type, name: p.name || '', note: p.note || '', mode: mode, mile: p.mile != null ? p.mile : '', lng: p.lng, lat: p.lat };
+      return { type: p.type, name: p.name || '', note: p.note || '', mode: mode, mile: p.mile != null ? p.mile : '', lng: p.lng, lat: p.lat, photo: p.photo || '', photoAlt: p.photoAlt || '', plan: p.plan };
     });
     S.surfaces = (c.surfaces || []).map(function (s) { return { from: s.from, to: s.to, type: s.type }; }).sort(function (a, b) { return a.from - b.from; });
     if (!S.surfaces.length && data()) S.surfaces = [{ from: 0, to: round(dist()), type: 'road' }];
@@ -146,10 +146,11 @@
         : el('input', { value: p.mode === 'free' ? (p.lat != null ? round6(p.lat) + ', ' + round6(p.lng) : 'drag the marker') : '', disabled: 'disabled' });
       var note = el('textarea', { rows: '1', placeholder: 'Note (e.g. Water, Tailwind, gels)', oninput: function () { p.note = note.value; touch(); } });
       note.value = p.note;
+      var photo = el('input', { value: p.photo, placeholder: 'Photo: /events/…/photo.jpg (optional)', oninput: function () { p.photo = photo.value.trim(); touch(); } });
       var row = el('div', { class: 'ce-pt' + (i === S.active ? ' is-active' : ''), onclick: function () { if (S.active !== i) { S.active = i; highlight(); } } }, [
         el('div', { class: 'ce-pt__head' }, [typeSel, name, del]),
         el('div', { class: 'ce-pt__pos' }, [mode, where]),
-        note,
+        note, photo,
       ]);
       box.appendChild(row);
     });
@@ -311,7 +312,7 @@
         summary: $('ceSummary').value,
         surfaces: S.surfaces.map(function (s) { return { from: round(s.from), to: round(s.to), type: s.type }; }),
         points: S.points.map(function (p) {
-          var o = { type: p.type, name: p.name, note: p.note };
+          var o = { type: p.type, name: p.name, note: p.note, photo: p.photo, photoAlt: p.photoAlt, plan: p.plan };
           if (p.mode === 'start' || p.mode === 'finish') o.at = p.mode; else if (p.mode === 'free') { o.lng = p.lng; o.lat = p.lat; } else o.mile = Number(p.mile);
           return o;
         }),

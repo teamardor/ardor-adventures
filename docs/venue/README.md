@@ -23,7 +23,7 @@ The trailer stays in the lot in front of the restrooms.
 
 | Where | What |
 |---|---|
-| Overflow lot | S1 "Runners →" at its exit. A blue flag where the path meets the road. Walk about 4 min. |
+| Overflow lot (lot, driving and walking routes: `south-beach-overflow.gpx`) | S1 "Runners →" at its exit. A blue flag where the path meets the road. Walk about 4 min. |
 | Main lot south end | S2 map board. |
 | Main lot | Orange and blue flags about 30 ft apart, leading to the tents. **START** at the north end; courses go north. **Trailer** in front of the restrooms (timing, hub, power). |
 | North of the restrooms | **Runners only.** The way back from the north to the beach path. No tents, no spectators. |

@@ -39,6 +39,8 @@
       <p class="note" id="rrNote"></p></section>
     <section><h2>Tablets show</h2><div class="seg" id="mode"><button data-m="auto">Automatic</button><button data-m="checkin">Check-in</button><button data-m="results">Results</button></div>
       <p class="note">Automatic: check-in until 15 minutes after the last start, then results.</p></section>
+    <section id="planSec" hidden><h2>Race plan</h2><div class="seg" id="plan"><button data-p="A">Plan A</button><button data-p="B">Plan B</button></div>
+      <p class="note" id="planNote"></p></section>
     <section><h2>Announcement on the big screen</h2><textarea id="ann" rows="2" maxlength="200" placeholder="e.g. The 5K start is delayed 10 minutes."></textarea>
       <div class="row"><select id="mins"><option value="15">for 15 min</option><option value="30" selected>for 30 min</option><option value="60">for 1 hour</option><option value="240">all day</option></select><button class="b" id="post">Post it</button></div>
       <div id="anns"></div></section>
@@ -66,6 +68,12 @@
       $('rrWarn').innerHTML = s.rr.error ? '<p class="warn">RR14 is not answering: ' + esc(s.rr.error) + '. Check-in keeps working; changes wait in the queue.</p>' : '';
       $('rrNote').innerHTML = s.mock ? '<b>Practice mode</b>: last year’s runners, finishes replaying fast.' : 'RR14 runners read ' + age(s.rr.participantsAt) + ', results ' + age(s.rr.resultsAt) + '.';
       document.querySelectorAll('#mode button').forEach(function (b) { b.classList.toggle('on', b.dataset.m === s.modeSetting); });
+      var F = s.flyover; $('planSec').hidden = !(F && F.hasPlans);
+      if (F && F.hasPlans) {
+        document.querySelectorAll('#plan button').forEach(function (b) { b.classList.toggle('on', b.dataset.p === s.plan); b.textContent = 'Plan ' + b.dataset.p + (F.planNames && F.planNames[b.dataset.p] ? ': ' + F.planNames[b.dataset.p] : ''); });
+        var here = F.courses.filter(function (c) { return c.plan === s.plan; });
+        $('planNote').innerHTML = here.length ? 'The big screen flies: ' + esc(here.map(function (c) { return c.race; }).join(', ')) + '.' : '<b>No Plan ' + s.plan + ' courses on this PC</b>, so the big screen skips the flyover.';
+      }
       $('anns').innerHTML = s.announcements.filter(function (a) { return a.until > Date.now(); }).map(function (a) { return '<div class="row"><span style="flex:1">' + esc(a.text) + '</span><button class="b2" data-del="' + a.id + '">Remove</button></div>'; }).join('');
       $('waiting').innerHTML = s.bibChange ? (s.waiting ? '<span class="warn">' + s.waiting + ' bib changes waiting to reach RR14 (retrying).</span>' : '<span class="ok">All bib changes are in RR14.</span>')
         : '<span class="note">Bib changes are not sent to RR14 automatically yet: import the CSV in RR14, or type them in.</span>';
@@ -83,6 +91,7 @@
   }
   $('go').addEventListener('click', function () { pin = $('pin').value; load(); });
   $('mode').addEventListener('click', function (e) { var m = e.target.dataset.m; if (m) call('/api/staff/mode', { method: 'POST', body: JSON.stringify({ mode: m }) }).then(load); });
+  $('plan').addEventListener('click', function (e) { var p = e.target.dataset.p; if (p && confirm('Switch the big screen to Plan ' + p + '?')) call('/api/staff/plan', { method: 'POST', body: JSON.stringify({ plan: p }) }).then(load); });
   $('post').addEventListener('click', function () { call('/api/staff/announce', { method: 'POST', body: JSON.stringify({ text: $('ann').value, minutes: $('mins').value }) }).then(function () { $('ann').value = ''; load(); }); });
   document.addEventListener('click', function (e) {
     var d = e.target.dataset;

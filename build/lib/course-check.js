@@ -25,6 +25,9 @@ function advertisedMi(race) {
 const days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
 const hashOf = (file) => crypto.createHash('sha1').update(fs.readFileSync(file)).digest('hex').slice(0, 12);
 
+// A race's Plan B course, shaped like a race of its own (its files are named <race>-planb)
+const planBRace = (race) => (race.course?.planB ? { id: `${race.id}-planb`, name: `${race.name} (Plan B)`, distanceKm: race.distanceKm || advertisedMi(race) * M_PER_MI / M_PER_KM || null, course: race.course.planB } : null);
+
 // One race's problems: [{ level: 'warn' | 'info', text }]
 function checkRace(root, ev, year, y, race, today) {
   const out = [];
@@ -35,7 +38,10 @@ function checkRace(root, ev, year, y, race, today) {
     return out;
   }
   const src = c && (c.route || c.gpx);
-  if (!src) { add('info', 'no course map yet'); return out; }
+  if (!src) {
+    const soon = /-planb$/.test(race.id) && y.date && today && days(today, y.date) >= 0 && days(today, y.date) <= CONFIRM_DAYS;
+    add(soon ? 'warn' : 'info', soon ? `no course map yet: Plan B needs its own route (race day in ${days(today, y.date)} days)` : 'no course map yet'); return out;
+  }
   const file = path.join(root, 'static', src);
   if (!fs.existsSync(file)) { add('warn', `route file missing: static${src}`); return out; }
   const dataFile = path.join(root, 'data', 'courses', ev.slug, `${race.id}.json`);
@@ -78,11 +84,11 @@ function checkCourses(root, events, today) {
     const year = years[years.length - 1];
     const y = ev.years[year];
     if (!y || !y.races || (y.date && today && y.date < today)) continue; // already raced: nothing to fix now
-    for (const race of y.races) {
+    for (const race of y.races.flatMap((r) => [r, planBRace(r)]).filter(Boolean)) {
       for (const p of checkRace(root, ev, year, y, race, today)) out.push({ slug: ev.slug, name: ev.name, year, race: race.id, raceName: race.name, ...p });
     }
   }
   return out;
 }
 
-module.exports = { checkCourses, checkRace, advertisedMi, hashOf };
+module.exports = { checkCourses, checkRace, planBRace, advertisedMi, hashOf };

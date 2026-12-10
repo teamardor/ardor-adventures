@@ -1,0 +1,41 @@
+<!-- {"layout": "paper", "bodyClass": "pp-crew", "scripts": ["/assets/js/paper.js"]} -->
+<nav class="pp-bar">
+  <strong>{{event.shortName}} crew map</strong>
+  {{#if crew.hasPlans}}<span class="pp-switch" role="group" aria-label="Plan">{{#each crew.plans}}<button type="button" data-plan="{{lower}}" aria-pressed="false">Plan {{plan}}{{#if current}} ✓{{/if}}</button>{{/each}}</span>{{/if}}
+  <button type="button" data-print="overview">Print overview</button><button type="button" data-print="cards">Print all cards</button>
+</nav>
+{{#each crew.plans}}
+<div class="pp-plan-block" data-plan-block="{{lower}}">
+  <main class="pp-sheet" data-part="overview">
+    <header class="pp-head">
+      <div><p class="pp-event">{{../event.name}}</p><h1>Crew map{{#if ../crew.hasPlans}} <span class="pp-plan pp-plan--{{plan}}">Plan {{plan}}</span>{{/if}}</h1></div>
+      <p class="pp-when">{{date ../y.date}}{{#if venue.name}}<br><strong>{{venue.name}}</strong>{{/if}}</p>
+    </header>
+    {{#if ../crew.draft}}<p class="pp-draft"><strong>Draft.</strong> Stations, times and numbers of people are proposals until the race director approves them.</p>{{/if}}
+    {{#if hasMissing}}<p class="pp-draft"><strong>Waiting for the Plan {{plan}} route:</strong> {{missing}}. The map shows only the stations whose spot we know.</p>{{/if}}
+    <div class="pp-map">{{{overview}}}</div>
+    <p class="pp-key">{{#each races}}<span><i style="background:{{color}}"></i>{{name}}, {{time start}}</span>{{/each}}<span>S1, S2… are signs with nobody there</span><span class="pp-credit">Map data © OpenStreetMap contributors.</span></p>
+    {{#if siteMap}}<section class="pp-site" id="site-{{lower}}"><h2>Race site close-up</h2><div class="pp-map">{{{siteMap}}}</div></section>{{/if}}
+    <section class="pp-roster"><h2>Stations</h2>
+    <table><thead><tr><th>#</th><th>Station</th><th>Where</th><th>Be there</th><th>People</th></tr></thead>
+    <tbody>{{#each staffed}}<tr><td><b class="pp-num" style="background:{{color}}">{{n}}</b></td><td><a href="#{{key}}"><strong>{{role}}</strong></a></td><td>{{where}}{{#if waiting}} <em>Spot waits for the Plan B route.</em>{{/if}}{{#if approx}} <em>Exact spot to confirm.</em>{{/if}}</td><td>{{shift}}</td><td>{{people}}</td></tr>{{/each}}</tbody></table>
+    {{#if hasSigns}}<h2>Signs to put up</h2>
+    <table><tbody>{{#each signs}}<tr><td><b class="pp-num" style="background:{{color}}">{{n}}</b></td><td><strong>{{role}}</strong></td><td>{{where}}</td><td>{{#each runners}}{{race}} mile {{miles}}<br>{{/each}}</td><td class="pp-ll">{{#if dirUrl}}<a href="{{dirUrl}}" target="_blank" rel="noopener">{{coords}}</a>{{/if}}</td></tr>{{/each}}</tbody></table>{{/if}}
+    </section>
+  </main>
+  {{#each staffed}}
+  <article class="pp-sheet pp-card" id="{{key}}" data-part="card" style="--c:{{color}}">
+    <header class="pp-card__head"><b>{{n}}</b><div><p>{{typeName}}{{#if ../../crew.hasPlans}} · Plan {{plan}}{{/if}}</p><h2>{{role}}</h2></div><button type="button" data-print="one">Print card</button></header>
+    {{#if ../../crew.draft}}<p class="pp-draft"><strong>Draft</strong>, not approved yet.</p>{{/if}}
+    <dl class="pp-card__facts"><dt>Where</dt><dd>{{where}}{{#if waiting}} <em>The spot waits for the Plan B route.</em>{{/if}}{{#if approx}} <em>Exact spot to confirm.</em>{{/if}}{{#if offRoute}} <em>The Plan B route doesn't pass this spot: check it.</em>{{/if}}</dd><dt>Be there</dt><dd>{{shift}}</dd>{{#if people}}<dt>People</dt><dd>{{people}}</dd>{{/if}}</dl>
+    {{#if map}}<div class="pp-map">{{{map}}}</div><p class="pp-key"><span><strong>Location:</strong> {{coords}}</span>{{#if dirUrl}}<a class="pp-screen" href="{{dirUrl}}" target="_blank" rel="noopener">Directions</a>{{/if}}<span class="pp-credit">Map data © OpenStreetMap contributors.</span></p>{{/if}}
+    <div class="pp-card__cols">
+      <section><h3>What to do</h3><ul>{{#each jobs}}<li>{{this}}</li>{{/each}}</ul></section>
+      {{#if hasRunners}}<section><h3>Runners here (about)</h3><table><thead><tr><th>Race</th><th>Mile</th><th>First</th><th>Last</th></tr></thead><tbody>{{#each runners}}<tr><td><i style="background:{{color}}"></i>{{race}}</td><td>{{miles}}</td><td>{{first}}</td><td>{{last}}</td></tr>{{/each}}</tbody></table></section>{{/if}}
+    </div>
+    {{#if ../../crew.emergency}}<p class="pp-911">{{../../crew.emergency}}</p>{{/if}}
+    <div class="pp-write"><span>Your name</span><span>Radio channel</span><span>Captain's phone</span></div>
+  </article>
+  {{/each}}
+</div>
+{{/each}}

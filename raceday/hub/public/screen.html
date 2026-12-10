@@ -30,6 +30,8 @@
   .course .label { position: absolute; left: 3.5vw; bottom: 3vw; padding: 1vw 1.6vw; background: rgba(0, 26, 51, .8); border-left: .8vw solid var(--c); }
   .course .label strong { font: 600 3.2vw var(--head); text-transform: uppercase; display: block; }
   .course .label span { font-size: 1.6vw; }
+  .slide.fly { padding: 0; background: var(--navy-dark); }
+  .slide.fly video { object-fit: contain; }
   .sched { display: grid; grid-template-columns: repeat(auto-fit, minmax(22vw, 1fr)); gap: 1.5vw; }
   .sched div { padding: 1.6vw; border-radius: 1vw; background: rgba(255, 255, 255, .08); border-top: .6vw solid var(--c); }
   .sched strong { display: block; font: 600 3vw var(--head); text-transform: uppercase; }
@@ -63,6 +65,7 @@
   <footer class="ticker" id="ticker" hidden></footer>
 </div>
 <div class="approach" id="approach" hidden><div class="go">Here comes</div><div class="who" id="who"></div><div class="what" id="what"></div></div>
+<script src="/static/flyover.js"></script>
 <script src="/static/screen.js"></script>
 </body>
 </html>

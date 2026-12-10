@@ -69,6 +69,7 @@ const state = {
   checkins: readJson(path.join(VAR, 'checkins.json'), []), // {id, name, race, oldBib, bib, at, status: pending|sent|manual, tries}
   announcements: readJson(path.join(VAR, 'announcements.json'), []),
   mode: readJson(path.join(VAR, 'mode.json'), { mode: 'auto' }).mode,
+  plan: readJson(path.join(VAR, 'plan.json'), { plan: null }).plan, // 'A' | 'B' picked in /control
   rr: { participantsAt: null, resultsAt: null, error: null },
 };
 const saveCheckins = () => writeJson(path.join(VAR, 'checkins.json'), state.checkins);
@@ -87,6 +88,18 @@ const isReal = (p) => { const b = currentBib(p); const r = raceOf(p.race); retur
 function bibOwner(bib) {
   for (const p of state.participants.values()) if (currentBib(p) === bib) return p;
   return null;
+}
+
+// ------------------------------------------------------------------ course flyover (made at home by `npm run flyover`)
+const FLY = path.join(ROOT, 'media', 'flyover', cfg.event.slug);
+const flyData = () => readJson(path.join(FLY, 'flyover.json'), null);
+// Plan A or B: the choice in /control, else config.json, else what the website had when the files were made
+const planNow = () => state.plan || cfg.event.plan || flyData()?.plan || 'A';
+function flyover() {
+  const d = flyData(); if (!d || cfg.screen?.flyover === false) return null;
+  const videos = {};
+  for (const c of d.courses) for (const ext of ['mp4', 'webm']) if (!videos[c.id] && fs.existsSync(path.join(FLY, 'video', `${c.id}.${c.version}.${ext}`))) videos[c.id] = `/media/flyover/${cfg.event.slug}/video/${c.id}.${c.version}.${ext}`;
+  return { base: `/media/flyover/${cfg.event.slug}/`, hasPlans: d.hasPlans, planNames: d.planNames, courses: d.courses.map((c) => ({ id: c.id, race: raceOf(c.race)?.name || c.race, plan: c.plan })), videos };
 }
 
 // past years at this event, for "Welcome back! Your 4th Resolution Run"
@@ -232,8 +245,16 @@ setInterval(() => { for (const c of clients) c.write(': ping\n\n'); }, 20000);
 // ------------------------------------------------------------------ http
 const PUBLIC = path.join(ROOT, 'public');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.mp4': 'video/mp4', '.webm': 'video/webm', '.json': 'application/json' };
-const PAGES = { '/': 'index.html', '/tablet': 'tablet.html', '/screen': 'screen.html', '/names': 'names.html', '/control': 'control.html' };
-const send = (res, code, body, type = 'application/json') => { res.writeHead(code, { 'Content-Type': type, 'Cache-Control': 'no-store' }); res.end(type === 'application/json' ? JSON.stringify(body) : body); };
+const PAGES = { '/': 'index.html', '/tablet': 'tablet.html', '/screen': 'screen.html', '/names': 'names.html', '/control': 'control.html', '/flyover': 'flyover.html' };
+const send = (res, code, body, type = 'application/json') => { res.writeHead(code, { 'Content-Type': type, 'Cache-Control': 'no-store' }); res.end(type === 'application/json' && !Buffer.isBuffer(body) ? JSON.stringify(body) : body); };
+// videos in pieces (Range), so the browser can start them straight away
+function sendVideo(req, res, f) {
+  const size = fs.statSync(f).size, m = /bytes=(\d*)-(\d*)/.exec(req.headers.range || '');
+  const from = m && m[1] ? +m[1] : 0, to = m && m[2] ? Math.min(+m[2], size - 1) : size - 1;
+  if (from > to) { res.writeHead(416, { 'Content-Range': `bytes */${size}` }); return res.end(); }
+  res.writeHead(m ? 206 : 200, { 'Content-Type': TYPES[path.extname(f)], 'Content-Length': to - from + 1, 'Accept-Ranges': 'bytes', 'Cache-Control': 'no-cache', ...(m ? { 'Content-Range': `bytes ${from}-${to}/${size}` } : {}) });
+  const s = fs.createReadStream(f, { start: from, end: to }); s.on('error', () => res.destroy()); res.on('close', () => s.destroy()); s.pipe(res);
+}
 const body = (req) => new Promise((resolve) => { let s = ''; req.on('data', (c) => { s += c; if (s.length > 1e5) req.destroy(); }); req.on('end', () => { try { resolve(s ? JSON.parse(s) : {}); } catch { resolve({}); } }); });
 const staff = (req) => cfg.staffPin && req.headers['x-pin'] === String(cfg.staffPin);
 const printedAt = new Map();
@@ -247,13 +268,14 @@ const server = http.createServer(async (req, res) => {
       const base = p.startsWith('/media/') ? path.join(ROOT, 'media') : PUBLIC;
       const f = path.join(base, path.normalize(p.replace(/^\/(static|media)\//, '')).replace(/^(\.\.[\\/])+/, ''));
       if (!f.startsWith(base) || !fs.existsSync(f)) return send(res, 404, { error: 'not found' });
+      if (/\.(mp4|webm)$/.test(f)) return sendVideo(req, res, f);
       return send(res, 200, fs.readFileSync(f), TYPES[path.extname(f)] || 'application/octet-stream');
     }
 
     // ---- public (tablets, screens)
     if (p === '/api/config') {
-      return send(res, 200, { event: cfg.event, races: cfg.races.map(({ name, short, start, color, bibs }) => ({ name, short, start, color, bibs })), mode: mode(), mock: MOCK, printEnabled: !!cfg.printer?.results,
-        screen: { ...cfg.screen, videos: Object.fromEntries(Object.entries(cfg.screen?.courseVideos || {}).filter(([, f]) => fs.existsSync(path.join(ROOT, 'media', f))).map(([k, f]) => [k, '/media/' + f])) },
+      return send(res, 200, { event: cfg.event, races: cfg.races.map(({ name, short, start, color, bibs }) => ({ name, short, start, color, bibs })), mode: mode(), plan: planNow(), mock: MOCK, printEnabled: !!cfg.printer?.results,
+        screen: { ...cfg.screen, flyover: flyover(), videos: Object.fromEntries(Object.entries(cfg.screen?.courseVideos || {}).filter(([, f]) => fs.existsSync(path.join(ROOT, 'media', f))).map(([k, f]) => [k, '/media/' + f])) },
         announcements: activeAnnouncements() });
     }
     if (p === '/api/stream') {
@@ -323,12 +345,29 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, { ok: !!pt });
     }
 
+    // ---- on the Hub PC only: /flyover?record=1 saves the fallback videos here
+    if (p === '/api/local/flyover-video' && req.method === 'PUT') {
+      const here = /^(::1|127\.0\.0\.1|::ffff:127\.0\.0\.1)$/.test(req.socket.remoteAddress || '');
+      if (!here || req.headers['x-hub'] !== '1') return send(res, 403, { error: 'Record on the Hub PC itself' });
+      const id = u.searchParams.get('id'), ext = u.searchParams.get('ext');
+      const course = flyData()?.courses.find((c) => c.id === id);
+      if (!course || !['mp4', 'webm'].includes(ext)) return send(res, 400, { error: 'unknown course' });
+      const dir = path.join(FLY, 'video'), tmp = path.join(dir, `${id}.part`); fs.mkdirSync(dir, { recursive: true });
+      const out = fs.createWriteStream(tmp); let size = 0;
+      req.on('data', (c) => { size += c.length; if (size > 4e8) req.destroy(); });
+      await new Promise((ok, no) => { req.pipe(out); out.on('finish', ok); out.on('error', no); req.on('error', no); });
+      for (const f of fs.readdirSync(dir)) if (f.startsWith(`${id}.`) && !f.endsWith('.part')) fs.rmSync(path.join(dir, f), { force: true }); // older recordings of this course
+      fs.renameSync(tmp, path.join(dir, `${id}.${course.version}.${ext}`)); log(`flyover video: ${id}.${ext}, ${(size / 1e6).toFixed(0)} MB`);
+      return send(res, 200, { ok: true });
+    }
+
     // ---- staff (control page, X-Pin header)
     if (p.startsWith('/api/staff/')) {
       if (!staff(req)) return send(res, 401, { error: 'PIN needed' });
-      if (p === '/api/staff/status') return send(res, 200, { mode: mode(), modeSetting: state.mode, rr: state.rr, mock: MOCK, participants: state.participants.size, checkedIn: checkedInCount(), finishers: state.results.length,
+      if (p === '/api/staff/status') return send(res, 200, { mode: mode(), modeSetting: state.mode, plan: planNow(), flyover: flyover(), rr: state.rr, mock: MOCK, participants: state.participants.size, checkedIn: checkedInCount(), finishers: state.results.length,
         checkins: state.checkins.slice(-200).reverse(), waiting: state.checkins.filter((c) => c.status === 'pending' || c.status === 'manual').length, announcements: state.announcements, bibChange: !!cfg.rr.bibChangeUrl, labels: labels.status() });
       if (p === '/api/staff/mode' && req.method === 'POST') { const b = await body(req); if (['auto', 'checkin', 'results'].includes(b.mode)) { state.mode = b.mode; writeJson(path.join(VAR, 'mode.json'), { mode: b.mode }); broadcast('mode', { mode: mode() }); } return send(res, 200, { mode: mode() }); }
+      if (p === '/api/staff/plan' && req.method === 'POST') { const b = await body(req); if (['A', 'B'].includes(b.plan)) { state.plan = b.plan; writeJson(path.join(VAR, 'plan.json'), { plan: b.plan }); log(`plan ${b.plan}`); broadcast('plan', { plan: b.plan }); } return send(res, 200, { plan: planNow() }); }
       if (p === '/api/staff/announce' && req.method === 'POST') {
         const b = await body(req); const text = String(b.text || '').trim().slice(0, 200);
         if (!text) return send(res, 400, { error: 'Type a message' });

@@ -30,6 +30,7 @@
   var hasPlans = !!root.querySelector('[data-cmap-plan]');
   var defaultPlan = (cfg.finishPlan && cfg.finishPlan.current) || 'A';
   if (hasPlans) state.plan = defaultPlan;
+  var btnPrint = $('[data-cmap-print]'), cardEl = $('.cmap__card');
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---------------------------------------------------------------- helpers
@@ -85,7 +86,7 @@
   function planEntry(base, plan) {
     if (plan !== 'B' || !base.planB) return base;
     var b = base.planB;
-    return { id: b.id, name: base.name + ' (Plan B)', dataUrl: b.dataUrl, gpx: b.gpx, surfaces: b.surfaces || [], points: b.points || [], start: base.start, pending: !b.dataUrl, plan: 'B' };
+    return { id: b.id, name: base.name + ' (Plan B)', dataUrl: b.dataUrl, gpx: b.gpx, surfaces: b.surfaces || [], points: b.points || [], start: base.start, pending: !b.dataUrl, plan: 'B', hash: b.hash, sheetUrl: b.sheetUrl };
   }
   var planBtns = root.querySelectorAll('[data-cmap-plan]');
   Array.prototype.forEach.call(planBtns, function (b) { b.addEventListener('click', function () { state.plan = b.dataset.cmapPlan; selectRace(state.base.id, true); }); });
@@ -98,17 +99,21 @@
     Array.prototype.forEach.call(root.querySelectorAll('[data-cmap-plan-note]'), function (n) { n.hidden = n.dataset.cmapPlanNote !== plan; });
   }
 
-  // id: a race id, or "<race>-planb" for its Plan B route
+  // Every race and plan has its own link: #map-10k-plana, #map-10k-planb (#map-10k follows the race-day plan)
+  function hashOf(r) { return r.hash || '#map-' + r.id; }
+  // id: a race id, or "<race>-plana" / "<race>-planb" for exactly that plan
   function selectRace(id, push) {
-    var m = hasPlans && /^(.+)-planb$/.exec(id || '');
-    if (m) { id = m[1]; state.plan = 'B'; }
+    var m = hasPlans && /^(.+)-plan([ab])$/.exec(id || '');
+    if (m) { id = m[1]; state.plan = m[2].toUpperCase(); }
     var base = cfg.races.filter(function (x) { return x.id === id; })[0] || cfg.races[0];
     var r = planEntry(base, state.plan);
     stopFlyover();
     state.base = base; state.race = r;
     Array.prototype.forEach.call(tabs, function (b) { var on = b.dataset.cmapRace === base.id; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', String(on)); });
     if (hasPlans) showPlan();
-    if (push && history.replaceState) history.replaceState(null, '', '#map-' + r.id);
+    if (push && history.replaceState) history.replaceState(null, '', hashOf(r));
+    closeCard();
+    if (btnPrint) { btnPrint.hidden = !r.sheetUrl; if (r.sheetUrl) btnPrint.href = r.sheetUrl; }
     root.classList.toggle('is-pending', !!r.pending);
     var pend = $('.cmap__pending'); if (pend) pend.hidden = !r.pending;
     if (r.pending) {
@@ -235,9 +240,9 @@
     mapEl.classList.add('is-starting');
     loadMapbox().then(function () {
       window.mapboxgl.accessToken = cfg.token;
-      var map = state.map = new window.mapboxgl.Map({ container: mapEl.querySelector('.cmap__canvas'), style: cfg.style, center: data() ? pointAt(0) : [-124.06, 44.6], zoom: 13, pitch: 0, cooperativeGestures: true, attributionControl: true });
+      var map = state.map = new window.mapboxgl.Map({ container: mapEl.querySelector('.cmap__canvas'), style: cfg.style, center: data() ? pointAt(0) : [-124.06, 44.6], zoom: 13, pitch: 0, cooperativeGestures: !root.classList.contains('is-full'), attributionControl: true });
+      map.on('click', function () { closeCard(); });
       map.addControl(new window.mapboxgl.NavigationControl({ visualizePitch: true }), 'top-right');
-      map.addControl(new window.mapboxgl.FullscreenControl({ container: root.querySelector('.cmap__stage') }), 'top-right');
       var geo = new window.mapboxgl.GeolocateControl({ positionOptions: { enableHighAccuracy: true }, trackUserLocation: true, showUserHeading: true });
       map.addControl(geo, 'top-right');
       geo.on('geolocate', function (e) { whereAmI([e.coords.longitude, e.coords.latitude]); });
@@ -290,7 +295,7 @@
       var b = new window.mapboxgl.LngLatBounds();
       c.forEach(function (q) { b.extend([q[0], q[1]]); });
       (race().points || []).forEach(function (pt) { var ll = pointLngLat(pt); if (ll) b.extend(ll); });
-      map.fitBounds(b, { padding: { top: 50, bottom: 50, left: 40, right: 60 }, duration: reduceMotion ? 0 : 800, pitch: state.is3d ? 55 : 0, maxZoom: 16 });
+      map.fitBounds(b, { padding: { top: 50, bottom: 66, left: 44, right: 60 }, duration: reduceMotion ? 0 : 800, pitch: state.is3d ? 55 : 0, maxZoom: 16 });
     }
   }
   // Plan B with no route yet: just the pins that have their own position (finish, plunge)
@@ -309,17 +314,37 @@
     var node = iconEl(pt.type);
     if (pt.plan) node.classList.add(plan && plan !== pt.plan ? 'is-inactive' : 'is-plan');
     node.setAttribute('role', 'img'); node.setAttribute('aria-label', pt.name || TYPE_LABEL[pt.type]);
-    var html = el('div', { class: 'cmap__pop' });
-    html.append(el('strong', null, pt.name || TYPE_LABEL[pt.type]));
-    var mi = data() ? pointMile(pt) : null;
-    if (mi != null && pt.plan !== 'B') html.append(el('span', null, 'Mile ' + fmtMi(mi)));
-    if (pt.note) html.append(el('p', null, pt.note));
-    if (DIRECTIONS[pt.type]) {
-      var a = el('a', { href: 'https://www.google.com/maps/dir/?api=1&destination=' + ll[1].toFixed(6) + ',' + ll[0].toFixed(6), target: '_blank', rel: 'noopener' }, 'Directions (Google Maps)');
-      a.className = 'cmap__dir'; html.append(a);
-    }
-    var popup = new window.mapboxgl.Popup({ offset: 16, closeButton: false }).setDOMContent(html);
-    return new window.mapboxgl.Marker({ element: node }).setLngLat(ll).setPopup(popup).addTo(state.map);
+    node.setAttribute('role', 'button'); node.setAttribute('tabindex', '0');
+    node.addEventListener('click', function (e) { e.stopPropagation(); openCard(pt, ll, node); });
+    node.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCard(pt, ll, node); } });
+    return new window.mapboxgl.Marker({ element: node }).setLngLat(ll).addTo(state.map);
+  }
+
+  // ---------------------------------------------------------------- point card (photo, note, directions)
+  var cardNode = null;
+  function openCard(pt, ll, node) {
+    if (!cardEl) return;
+    stopFlyover(); closeCard();
+    cardNode = node; node.classList.add('is-open');
+    var name = pt.name || TYPE_LABEL[pt.type], mi = data() ? pointMile(pt) : null;
+    var close = el('button', { type: 'button', class: 'cmap__card-close', 'aria-label': 'Close' }, '×');
+    close.addEventListener('click', function () { closeCard(); node.focus({ preventScroll: true }); });
+    cardEl.textContent = '';
+    if (pt.photo) { var img = el('img', { src: pt.photo, alt: pt.photoAlt || name, class: 'cmap__card-photo' }); img.addEventListener('error', function () { img.remove(); }); cardEl.append(img); }
+    var body = el('div', { class: 'cmap__card-body' }), head = el('p', { class: 'cmap__card-title' });
+    head.append(iconEl(pt.type, true), el('strong', null, name)); body.append(head);
+    if (mi != null && pt.plan !== 'B') body.append(el('p', { class: 'cmap__card-mile' }, 'Mile ' + fmtMi(mi) + (state.race.name ? ' · ' + state.race.name : '')));
+    if (pt.note) body.append(el('p', null, pt.note));
+    if (DIRECTIONS[pt.type]) body.append(el('a', { class: 'cmap__dir', href: 'https://www.google.com/maps/dir/?api=1&destination=' + ll[1].toFixed(6) + ',' + ll[0].toFixed(6), target: '_blank', rel: 'noopener' }, 'Directions (Google Maps)'));
+    cardEl.append(close, body); cardEl.hidden = false;
+    cardEl.setAttribute('aria-label', name);
+    if (mi != null && pt.plan !== 'B') setCursor(mi, 'card');
+    // keep the pin clear of the card, which covers the bottom of the map on phones
+    state.map.easeTo({ center: ll, offset: [0, mapEl.clientWidth < 576 ? -cardEl.offsetHeight / 2 : 0], duration: reduceMotion ? 0 : 500 });
+  }
+  function closeCard() {
+    if (cardNode) { cardNode.classList.remove('is-open'); cardNode = null; }
+    if (cardEl) { cardEl.hidden = true; cardEl.textContent = ''; }
   }
   function nearestMile(lngLat) {
     var c = data().coords, best = 0, bd = Infinity, k = Math.cos(lngLat.lat * Math.PI / 180);
@@ -444,6 +469,53 @@
     if (finished && state.mapReady) drawRoute(true);
   }
 
+  // ---------------------------------------------------------------- full screen, share, elevation
+  // Full screen takes the whole widget (race tabs, plan switch and map). iPhones have no full-screen mode for
+  // page parts, so there (and if the browser refuses) the widget covers the page instead.
+  var btnFull = $('[data-cmap-full]');
+  function setFull(on) {
+    closeCard();
+    root.classList.toggle('is-full', on); document.documentElement.classList.toggle('cmap-lock', on);
+    if (btnFull) { btnFull.textContent = on ? 'Exit full screen' : 'Full screen'; btnFull.setAttribute('aria-pressed', String(on)); }
+    // one finger moves the map in full screen (Mapbox's 'use two fingers' rule is only for a map inside a page)
+    if (state.map) {
+      var hs = [state.map.dragPan, state.map.scrollZoom];
+      hs.forEach(function (h) { h.disable(); }); state.map._cooperativeGestures = !on; hs.forEach(function (h) { h.enable(); });
+    }
+    setTimeout(function () { if (state.map) { state.map.resize(); redraw(true); } if (data()) renderProfile(); }, 60);
+  }
+  if (btnFull) btnFull.addEventListener('click', function () {
+    var on = !root.classList.contains('is-full');
+    if (on && root.requestFullscreen) root.requestFullscreen().catch(function () { /* covers the page instead */ });
+    if (!on && document.fullscreenElement) document.exitFullscreen();
+    setFull(on);
+  });
+  document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement && root.classList.contains('is-full')) setFull(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (cardEl && !cardEl.hidden) closeCard(); else if (root.classList.contains('is-full')) setFull(false);
+  });
+
+  var btnShare = $('[data-cmap-share]');
+  if (btnShare) btnShare.addEventListener('click', function () {
+    var url = location.origin + location.pathname + hashOf(state.race);
+    var title = state.race.name + ' course' + (hasPlans ? ', Plan ' + (state.race.plan || 'A') : '') + ' | ' + (cfg.eventName || document.title);
+    var copied = function () { btnShare.textContent = 'Link copied'; setTimeout(function () { btnShare.textContent = 'Share'; }, 2000); };
+    if (navigator.share && window.matchMedia('(pointer: coarse)').matches) { navigator.share({ title: title, url: url }).catch(function () { /* closed */ }); return; }
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(copied, function () { window.prompt('Copy this link:', url); });
+    else window.prompt('Copy this link:', url);
+  });
+
+  // The elevation profile starts hidden on phones, where it takes a third of the screen
+  var btnElev = $('[data-cmap-elev]');
+  function setElev(on) {
+    root.classList.toggle('is-flat', !on);
+    if (btnElev) { btnElev.textContent = on ? 'Hide elevation' : 'Elevation'; btnElev.setAttribute('aria-pressed', String(on)); }
+    if (on && data()) renderProfile();
+    if (state.map && root.classList.contains('is-full')) { state.map.resize(); redraw(true); }
+  }
+  if (btnElev) { btnElev.addEventListener('click', function () { setElev(root.classList.contains('is-flat')); }); setElev(!window.matchMedia('(max-width: 767.98px)').matches); }
+
   // "View on the map" buttons in the race details below
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-cmap-jump]');
@@ -456,8 +528,8 @@
 
   // ---------------------------------------------------------------- go
   window.addEventListener('hashchange', function () {
-    var h = (location.hash.match(/^#map-(.+)$/) || [])[1]; if (!h || (state.race && h === state.race.id)) return;
-    if (hasPlans && !/-planb$/.test(h)) state.plan = defaultPlan;
+    var h = (location.hash.match(/^#map-(.+)$/) || [])[1]; if (!h || (state.race && '#map-' + h === hashOf(state.race))) return;
+    if (hasPlans && !/-plan[ab]$/.test(h)) state.plan = defaultPlan;
     selectRace(h, false);
   });
   var first = (location.hash.match(/^#map-(.+)$/) || [])[1];

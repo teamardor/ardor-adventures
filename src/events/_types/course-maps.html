@@ -6,12 +6,13 @@
 
     {{#if event.courseMap}}
     <div class="cmap" data-cmap>
-      <script type="application/json" data-cmap-config>{"races": {{json event.courseMap.races}}, "finishPlan": {{json event.courseMap.finishPlan}}, "token": {{json site.mapbox.publicToken}}, "style": {{json site.mapbox.style}}, "version": {{json site.mapbox.version}}, "cursorColor": {{json event.theme.primary}}}</script>
+      <script type="application/json" data-cmap-config>{"races": {{json event.courseMap.races}}, "finishPlan": {{json event.courseMap.finishPlan}}, "token": {{json site.mapbox.publicToken}}, "style": {{json site.mapbox.style}}, "version": {{json site.mapbox.version}}, "cursorColor": {{json event.theme.primary}}, "eventName": {{json event.name}}}</script>
       <div class="cmap__bar">
         <div class="cmap__tabs" role="tablist" aria-label="Choose a course">
           {{#each event.courseMap.races}}<button type="button" class="cmap__tab" role="tab" data-cmap-race="{{id}}" aria-selected="false">{{name}}</button>{{/each}}
         </div>
         <div class="cmap__actions">
+          <button type="button" class="btn btn-sm btn-outline-dark" data-cmap-full aria-pressed="false">Full screen</button>
           <button type="button" class="btn btn-sm btn-outline-dark" data-cmap-sat aria-pressed="false">Satellite</button>
           <button type="button" class="btn btn-sm btn-outline-dark" data-cmap-3d aria-pressed="false">3D terrain</button>
           <button type="button" class="btn btn-sm btn-event" data-cmap-fly aria-pressed="false">Fly the course</button>
@@ -30,16 +31,23 @@
       <p class="cmap__plan">{{#if current}}<strong>Race-day finish: Plan {{current}}{{#if currentLabel}}, {{currentLabel}}{{/if}}.</strong>{{else}}<strong>Finish:</strong> {{md note}}{{/if}}</p>
       {{/with}}{{/if}}{{/if}}
       <div class="cmap__stage">
-        <div class="cmap__map"><div class="cmap__canvas" aria-label="Interactive course map"></div><div class="cmap__pending" hidden><strong>Plan B course map coming soon.</strong><span>The pins show where Plan B starts and finishes.</span></div><p class="cmap__fallback">The interactive map couldn't load. Use the elevation profile below, or download the GPX.</p></div>
+        <div class="cmap__map"><div class="cmap__canvas" aria-label="Interactive course map"></div><div class="cmap__pending" hidden><strong>Plan B course map coming soon.</strong><span>The pins show where Plan B starts and finishes.</span></div><div class="cmap__card" role="dialog" hidden></div><p class="cmap__fallback">The interactive map couldn't load. Use the elevation profile below, or download the GPX.</p></div>
       </div>
       <div class="cmap__stats" aria-live="polite"></div>
       <div class="cmap__profile-wrap">
         <div class="cmap__profile"></div>
         <div class="cmap__tip" hidden></div>
       </div>
-      <div class="cmap__legend"></div>
+      <div class="cmap__tools">
+        <div class="cmap__legend"></div>
+        <div class="cmap__links">
+          <button type="button" class="btn btn-sm btn-outline-dark" data-cmap-elev aria-pressed="true">Hide elevation</button>
+          <button type="button" class="btn btn-sm btn-outline-dark" data-cmap-share>Share</button>
+          <a class="btn btn-sm btn-outline-dark" data-cmap-print hidden>Print map</a>
+        </div>
+      </div>
       <p class="cmap__where" hidden aria-live="polite"></p>
-      <p class="cmap__help">Hover or tap the elevation profile to see where you are on the map; click it to jump there. Use two fingers (or Ctrl + scroll) to move the map. <strong>Fly the course</strong> follows the route in 3D.</p>
+      <p class="cmap__help">Tap a pin for photos, notes and directions. Hover or tap the elevation profile to see where you are on the map; click it to jump there. Use two fingers (or Ctrl + scroll) to move the map. <strong>Fly the course</strong> follows the route in 3D.</p>
     </div>
     {{/if}}
 
@@ -64,9 +72,10 @@
             <a href="#map-{{mapId}}" data-cmap-jump="{{mapId}}">View on the map</a>{{#if gpx}} · <a href="{{gpx}}" download>GPX</a>{{/if}}</div>
           {{/if}}{{/each}}
           <div class="d-flex flex-wrap gap-2">
-            {{#if course.dataUrl}}<a class="btn btn-event" href="#map-{{id}}" data-cmap-jump="{{id}}">View on the map</a>{{/if}}
+            {{#if course.dataUrl}}<a class="btn btn-event" href="{{#if course.mapHash}}{{course.mapHash}}{{else}}#map-{{id}}{{/if}}" data-cmap-jump="{{id}}">View on the map</a>{{/if}}
             {{#if course.interactiveUrl}}<a class="btn btn-event" href="{{course.interactiveUrl}}" target="_blank" rel="noopener">Interactive map</a>{{/if}}
             {{#if course.gpx}}{{#unless course.gpxMissing}}<a class="btn btn-outline-dark" href="{{course.gpx}}" download>Download GPX</a>{{/unless}}{{/if}}
+            {{#if course.sheetUrl}}<a class="btn btn-outline-dark" href="{{course.sheetUrl}}">Print map</a>{{/if}}
           </div>
         </div>
         <div class="col-lg-7 order-lg-1">
@@ -110,6 +119,7 @@
             <div class="d-flex flex-wrap gap-2 mb-3">
               <a class="btn btn-sm btn-event" href="#map-{{../id}}-planb" data-cmap-jump="{{../id}}-planb">View Plan B on the map</a>
               {{#if gpx}}{{#unless gpxMissing}}<a class="btn btn-sm btn-outline-dark" href="{{gpx}}" download>Plan B GPX</a>{{/unless}}{{/if}}
+              {{#if sheetUrl}}<a class="btn btn-sm btn-outline-dark" href="{{sheetUrl}}">Print map</a>{{/if}}
             </div>
             {{/if}}
             {{#if keyPoints}}

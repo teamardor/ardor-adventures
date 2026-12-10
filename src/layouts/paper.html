@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{page.title}}</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#003366">
+<link rel="icon" href="/assets/images/brand/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Oswald:wght@500;600&amp;display=swap">
+<link rel="stylesheet" href="{{asset "/assets/css/paper.css"}}">
+</head>
+<body class="{{page.bodyClass}}">
+{{{body}}}
+{{#each page.scripts}}<script src="{{asset this}}" defer></script>
+{{/each}}
+</body>
+</html>

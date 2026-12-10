@@ -13,6 +13,7 @@ const { createHelpers } = require('./lib/helpers');
 const { loadAll, PAGE_TYPES } = require('./lib/data');
 const { validate } = require('./lib/validate');
 const { checkCourses } = require('./lib/course-check');
+const { courseSheets, crewView } = require('./lib/paper-pages');
 
 const ROOT = path.resolve(__dirname, '..');
 const SRC = path.join(ROOT, 'src');
@@ -134,6 +135,26 @@ for (const ev of data.events) {
     renderPage({ url: p.url, out: `${p.url}index.html`, body, meta: pageMeta, ctx, file: rel(file) });
     // The check-in kiosk's service worker must sit in the page's own folder to control it offline
     if (p.id === 'check-in') write(path.join(DIST, p.url, 'sw.js'), fs.readFileSync(path.join(SRC, 'js', 'check-in-sw.js'), 'utf8'));
+  }
+
+  // Printable course sheets: /events/<slug>/course-maps/print/<race>[-plan-a]/ (one page of paper each)
+  if (ev.hasPage['course-maps']) {
+    const tpl = path.join(SRC, 'events', '_paper', 'course-sheet.html');
+    for (const sheet of courseSheets(ROOT, ev)) {
+      const { meta, body } = readTemplate(tpl);
+      renderPage({ url: sheet.url, out: `${sheet.url}index.html`, body, file: rel(tpl), ctx: { event: ev, y: ev.year, sheet },
+        meta: { title: `${sheet.raceName} course map${sheet.plan ? ` (Plan ${sheet.plan})` : ''} | ${ev.name}`, noindex: true, ...meta } });
+    }
+  }
+
+  // Crew maps: /events/<slug>/crew/. Unlisted, roles only. On GitHub's builds (staging and production) they appear
+  // only once the owner has approved them: "crew": { "approved": true }. Locally they always build, marked DRAFT.
+  const crew = ev.year?.crew?.approved || !process.env.CI ? crewView(ROOT, ev, ev.year || {}) : null;
+  if (crew) {
+    const tpl = path.join(SRC, 'events', '_paper', 'crew.html');
+    const { meta, body } = readTemplate(tpl);
+    renderPage({ url: `${ev.url}crew/`, out: `${ev.url}crew/index.html`, body, file: rel(tpl), ctx: { event: ev, y: ev.year, crew },
+      meta: { title: `Crew map | ${ev.name}`, noindex: true, ...meta } });
   }
 
   // One page per results year: /events/<slug>/results/<year>/

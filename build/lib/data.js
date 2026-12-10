@@ -293,6 +293,21 @@ function loadEvent(file, ctx) {
   const fp = ev.finishPlan ? { ...ev.finishPlan, currentLabel: ev.finishPlan.current ? ev.finishPlan.labels?.[ev.finishPlan.current] : null } : null;
   const hasPlans = !!fp && mapRaces.some((r) => r.planB);
   if (fp) { fp.currentIsA = fp.current === 'A'; fp.currentIsB = fp.current === 'B'; }
+  // Share links: #map-10k-plana and #map-10k-planb always open that exact race and plan (#map-10k follows the race-day plan).
+  // Printable sheets exist when the event has a basemap (npm run basemap -- <slug>).
+  const printable = fs.existsSync(path.join(ctx.root, 'data', 'basemaps', `${ev.slug}.json`));
+  const dress = (r, plan, race) => {
+    r.hash = `#map-${r.id}${plan === 'A' ? '-plana' : ''}`;
+    r.sheetId = plan ? `${race.id}-plan-${plan.toLowerCase()}` : r.id;
+    if (printable && r.dataUrl) r.sheetUrl = `${ev.url}course-maps/print/${r.sheetId}/`;
+  };
+  for (const r of mapRaces) { dress(r, hasPlans ? 'A' : null, r); if (r.planB) { dress(r.planB, 'B', r); r.planB.name = r.name; r.planB.start = r.start; } }
+  for (const race of y.races || []) {
+    const m = mapRaces.find((r) => r.id === race.id); if (!m || !race.course) continue;
+    m.confirmed = race.course.confirmed === yearKeys[yearKeys.length - 1];
+    race.course.mapHash = m.hash; race.course.sheetUrl = m.sheetUrl || null;
+    if (m.planB && race.course.planB) { m.planB.confirmed = race.course.planB.confirmed === yearKeys[yearKeys.length - 1]; race.course.planB.mapHash = m.planB.hash; race.course.planB.sheetUrl = m.planB.sheetUrl || null; }
+  }
   ev.courseMap = mapRaces.length ? { slug: ev.slug, races: mapRaces, finishPlan: fp, hasPlans } : null;
 
   // Years the event didn't happen: { "cancelled": true, "cancelledReason": "COVID-19" } (shown on the results page)

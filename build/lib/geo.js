@@ -13,22 +13,24 @@ function haversine(a, b) {
 // Read a route as [[lng, lat, eleMeters?], ...] from GPX (trkpt/rtept) or GeoJSON (first LineString)
 function readRoute(file) {
   const text = fs.readFileSync(file, 'utf8');
-  if (/\.gpx$/i.test(file)) {
-    const pts = [];
-    for (const m of text.matchAll(/<(?:trkpt|rtept)\b([^>]*)>([\s\S]*?)<\/(?:trkpt|rtept)>|<(?:trkpt|rtept)\b([^>]*)\/>/g)) {
-      const attrs = m[1] || m[3] || '';
-      const lat = Number((attrs.match(/lat="([-\d.]+)"/) || [])[1]);
-      const lon = Number((attrs.match(/lon="([-\d.]+)"/) || [])[1]);
-      const ele = m[2] && m[2].match(/<ele>([-\d.]+)<\/ele>/);
-      if (Number.isFinite(lat) && Number.isFinite(lon)) pts.push(ele ? [lon, lat, Number(ele[1])] : [lon, lat]);
-    }
-    return pts;
-  }
+  if (/\.gpx$/i.test(file)) return gpxPoints(text);
   const g = JSON.parse(text);
   const geoms = g.type === 'FeatureCollection' ? g.features.map((f) => f.geometry) : [g.type === 'Feature' ? g.geometry : g];
   const line = geoms.find((x) => x && (x.type === 'LineString' || x.type === 'MultiLineString'));
   if (!line) throw new Error(`${file}: no LineString found`);
   return line.type === 'LineString' ? line.coordinates : line.coordinates.flat();
+}
+
+function gpxPoints(text) {
+  const pts = [];
+  for (const m of text.matchAll(/<(?:trkpt|rtept)\b([^>]*)>([\s\S]*?)<\/(?:trkpt|rtept)>|<(?:trkpt|rtept)\b([^>]*)\/>/g)) {
+    const attrs = m[1] || m[3] || '';
+    const lat = Number((attrs.match(/lat="([-\d.]+)"/) || [])[1]);
+    const lon = Number((attrs.match(/lon="([-\d.]+)"/) || [])[1]);
+    const ele = m[2] && m[2].match(/<ele>([-\d.]+)<\/ele>/);
+    if (Number.isFinite(lat) && Number.isFinite(lon)) pts.push(ele ? [lon, lat, Number(ele[1])] : [lon, lat]);
+  }
+  return pts;
 }
 
 function cumulative(pts) {
@@ -81,4 +83,4 @@ function climb(elevFt, band = 3) {
   return { gain, loss };
 }
 
-module.exports = { haversine, readRoute, cumulative, resample, simplifyIdx, climb, M_PER_MI, FT_PER_M };
+module.exports = { haversine, readRoute, gpxPoints, cumulative, resample, simplifyIdx, climb, M_PER_MI, FT_PER_M };

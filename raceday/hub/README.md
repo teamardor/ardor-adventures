@@ -85,6 +85,7 @@ The announcer exporter on the timing laptop calls `http://192.168.50.10:8800/api
 |---|---|---|
 | `/tablet` | the 4 tablets | **Check-in** before the races, **Find your result** after (switches by itself 15 min after the last start, or from `/control`) |
 | `/screen` | big screen / LED wall | Countdown, announcements, course flyovers, start times; then finishers ticker, latest finishers, leaderboards |
+| `/flyover` | big screen, on its own | The course flyovers in a loop, without the other slides. `?plan=B`, `?race=5K` |
 | `/names` | ground LED before the finish | "Go Maria!" from the announcer timing point |
 | `/control` | your phone (staff PIN) | Tablet mode, announcements, check-in log with undo, CSV for RR14, RR14 status |
 
@@ -129,7 +130,22 @@ and last year's finishes replay 30× fast. Everything resets each time it starts
 
 ### Big screen and finish-line LED
 - A laptop or Raspberry Pi with Chrome in kiosk mode: `chrome --kiosk http://192.168.50.10:8800/screen` (or `/names`).
-- Course flyovers: put `half.mp4`, `10k.mp4` and `5k.mp4` in `raceday/hub/media/` (not in Git). Names are set in `config.json` → `screen.courseVideos`.
+
+### Course flyovers
+`/screen` flies every course in 3D before the races. It is drawn on the screen's own computer from files on the Hub PC, with **no internet**.
+
+1. **At home:** `npm run flyover -- resolution-run` in the main folder. It saves about 6 MB in `raceday/hub/media/flyover/resolution-run/` (not in Git). Run it again after any course change.
+2. **Record the fallback videos:** start the hub, open `http://127.0.0.1:8800/flyover?record=1` in Chrome on the same PC, and leave it in front until it says "All videos saved" (about 6 minutes for three races and two plans).
+3. **Copy** the `media/flyover` folder to the Hub PC.
+4. **Plan A or B:** pick it in `/control` → **Race plan**. The big screen changes straight away. Until you pick, it uses `event.plan` in `config.json`, then the website's plan from the day the files were made.
+
+If the screen's computer can't draw 3D, or manages under 12 frames a second, it switches to the videos by itself. A video only plays if it was
+recorded from the same version of that course, and a course from the other plan is never shown: with nothing to show, the slide is skipped.
+In the last 5 minutes before a start there are no flyovers, so the countdown keeps coming round.
+
+**Test on site, with the hotspot off:** open `/screen?clock=08:05`, and `/flyover?plan=B`.
+
+Events without flyover files can still use plain videos: put them in `raceday/hub/media/` and name them in `config.json` → `screen.courseVideos`.
 
 ### Printing
 Tablets never print directly. Every print goes through the hub.

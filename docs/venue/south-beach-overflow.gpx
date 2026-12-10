@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Ardor Adventures" xmlns="http://www.topografix.com/GPX/1/1">
+<trk><name>Overflow parking</name><trkseg>
+<trkpt lat="44.6016494" lon="-124.0627781"/>
+<trkpt lat="44.6010383" lon="-124.0628102"/>
+<trkpt lat="44.6008549" lon="-124.0627244"/>
+<trkpt lat="44.6008931" lon="-124.0622631"/>
+<trkpt lat="44.6010535" lon="-124.062188"/>
+<trkpt lat="44.6014049" lon="-124.0621236"/>
+<trkpt lat="44.6016112" lon="-124.0621558"/>
+<trkpt lat="44.6016876" lon="-124.0622953"/>
+<trkpt lat="44.6016647" lon="-124.06266"/>
+</trkseg></trk>
+<trk><name>To Overflow parking</name><trkseg>
+<trkpt lat="44.6006716" lon="-124.0648702"/>
+<trkpt lat="44.6006487" lon="-124.0645376"/>
+<trkpt lat="44.6006372" lon="-124.0640977"/>
+<trkpt lat="44.600641" lon="-124.0638617"/>
+<trkpt lat="44.6008244" lon="-124.0638456"/>
+<trkpt lat="44.6010803" lon="-124.0637812"/>
+<trkpt lat="44.6015501" lon="-124.0636954"/>
+<trkpt lat="44.6019855" lon="-124.0636203"/>
+<trkpt lat="44.602285" lon="-124.0635589"/>
+<trkpt lat="44.6025714" lon="-124.0634891"/>
+<trkpt lat="44.6027739" lon="-124.0634623"/>
+<trkpt lat="44.6028006" lon="-124.0630171"/>
+<trkpt lat="44.6027471" lon="-124.0623519"/>
+<trkpt lat="44.6026975" lon="-124.0621802"/>
+<trkpt lat="44.6025027" lon="-124.0622446"/>
+<trkpt lat="44.6022964" lon="-124.0622822"/>
+<trkpt lat="44.6020214" lon="-124.0624163"/>
+<trkpt lat="44.6017961" lon="-124.0625021"/>
+</trkseg></trk>
+<trk><name>walking to venue from overflow</name><trkseg>
+<trkpt lat="44.6008355" lon="-124.0626228"/>
+<trkpt lat="44.6007667" lon="-124.0626228"/>
+<trkpt lat="44.600719" lon="-124.0626362"/>
+<trkpt lat="44.6007018" lon="-124.0627274"/>
+<trkpt lat="44.6007056" lon="-124.0630037"/>
+<trkpt lat="44.6006731" lon="-124.0633282"/>
+<trkpt lat="44.6006369" lon="-124.0637493"/>
+<trkpt lat="44.6006139" lon="-124.0641329"/>
+<trkpt lat="44.6006235" lon="-124.0647364"/>
+<trkpt lat="44.6006941" lon="-124.0650448"/>
+<trkpt lat="44.6009104" lon="-124.0651971"/>
+</trkseg></trk>
+</gpx>
