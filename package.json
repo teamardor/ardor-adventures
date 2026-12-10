@@ -16,6 +16,8 @@
     "flyover": "node build/flyover.js",
     "packet": "node build/course-packet.js",
     "crew": "node build/crew-packet.js",
+    "pdfs": "node build/pdfs.js",
+    "approve": "node build/crew-approve.js",
     "photos": "node build/photos.js",
     "review": "node build/photo-review.js",
     "social": "node build/social.js",

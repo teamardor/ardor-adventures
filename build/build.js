@@ -148,8 +148,8 @@ for (const ev of data.events) {
   }
 
   // Crew maps: /events/<slug>/crew/. Unlisted, roles only. On GitHub's builds (staging and production) they appear
-  // only once the owner has approved them: "crew": { "approved": true }. Locally they always build, marked DRAFT.
-  const crew = ev.year?.crew?.approved || !process.env.CI ? crewView(ROOT, ev, ev.year || {}) : null;
+  // only when the owner wants them online: "crew": { "online": true }. Locally they always build (marked Draft until approved).
+  const crew = ev.year?.crew?.online || !process.env.CI ? crewView(ROOT, ev, ev.year || {}) : null;
   if (crew) {
     const tpl = path.join(SRC, 'events', '_paper', 'crew.html');
     const { meta, body } = readTemplate(tpl);

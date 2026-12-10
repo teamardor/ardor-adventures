@@ -41,7 +41,8 @@ After any route change: run step 5 again. Steps 1 to 4 follow by themselves.
 It isn't linked from anywhere and search engines are told to skip it, but **anyone with the link can open it, and the event file is public on
 GitHub. Roles only: no names, phone numbers, radio channels, pay or safety plans.** Cards have blank lines for those, to fill in by hand.
 
-It stays off staging and production until `crew.approved` is `true`. On this computer it always builds, marked Draft.
+**Approve it:** `npm run approve` asks which spots are right and whether the plan is final, then remakes the PDFs without "Draft".
+Approving changes only the labels. The page stays off staging and production until the event file has `"crew": { "online": true }`.
 
 ```json
 "crew": {
@@ -72,6 +73,9 @@ A plan can have several close-ups (`closeUps`).
 
 Maps, start times and "runners there" come from the event file and the routes, so after any course change just run it again.
 The text is yours: say only what is agreed, and read the PDF before sending it.
+
+## All the PDFs at once
+`npm run pdfs` remakes every crew and partner PDF for the next event (`npm run pdfs -- <slug>` for another).
 
 ## Crew map as PDFs
 `npm run crew -- <slug>` makes, in `docs/marketing/crew/` (kept on this computer): a **course lead** PDF to talk through (per plan: map, worksheet
