@@ -307,6 +307,7 @@ if (data.site.staging) {
   const pages = { 'index.html': 'index.html', 'tablet.html': 'tablet.html', 'screen.html': 'screen.html', 'names.html': 'names.html', 'control.html': 'control.html' };
   for (const f of fs.readdirSync(path.join(HUB, 'public'))) {
     const src = path.join(HUB, 'public', f);
+    if (f === 'flyover.html') continue; // needs the photo and terrain files on the Hub PC, so it isn't part of the demo
     if (pages[f]) {
       let html = fs.readFileSync(src, 'utf8')
         .replace(/(["'(])\/static\/([^"')?]+)/g, `$1/hub-demo/static/$2?v=${v}`)
