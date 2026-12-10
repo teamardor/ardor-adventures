@@ -17,7 +17,7 @@ Where things stand on December 10, 2026. Target: everything confirmed by **Decem
 | Turnarounds | none: trail loops | miles 0.4, 1.81, 4.52 | miles 0.45, 1.89 |
 | Trail | about miles 1.5 to 11.55 | none | none |
 | Climb | 1,476 ft | 39 ft | 25 ft |
-| Aid | miles 1.4, 3.8, 7.35 | miles 4.2, 4.8 | none |
+| Aid | miles 1.4, 3.8, 7.35, 11.7 | miles 4.2, 4.8 | none |
 
 The routes come from runners' recordings of the last race. Their names, times and activity titles are not in our files.
 

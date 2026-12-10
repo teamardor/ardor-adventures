@@ -573,6 +573,12 @@
                   "note": "Water, Tailwind and Gels"
                 },
                 {
+                  "type": "aid",
+                  "mile": 11.66,
+                  "name": "Aid station",
+                  "note": "Water, Tailwind and GU"
+                },
+                {
                   "type": "finish",
                   "at": "finish",
                   "name": "Finish & South Beach Marina Plunge (Plan B)",
