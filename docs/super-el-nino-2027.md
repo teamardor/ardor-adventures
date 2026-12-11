@@ -2,7 +2,7 @@
 
 **Saturday, January 30, 2027 · 9:00 AM to 3:00 PM · Wilder trails, South Beach, Newport**
 Tagline: *Six hours. One winter. Whatever the Pacific brings.*
-Event file: `data/events/super-el-nino.json` · course: `static/events/super-el-nino/assets/maps/loop.gpx` (provisional)
+Event file: `data/events/super-el-nino.json` · course: `static/events/super-el-nino/assets/maps/loop.gpx` (wheel-measured 2026-12-11)
 
 Decided 2026-12-08: clock counts up from 0:00:00 and stops at 6:00:00; prices $110 / $120 / $130; every finisher gets an oversized finisher award (ordered the week of Dec 14); parking near the Wilder gate and on nearby streets; porta-potties and warming tents at the hub; runners bring their own cups and label them at the aid station; cancellation by us = 75% credit toward any future Ardor race. Also: name "Super El Niño Endurance Run" (not "Challenge Run": it says the format and it's what trail runners search for), this tagline, 9:00 AM start.
 
@@ -16,12 +16,12 @@ Sunset on January 30 is about 5:15 PM, and under the trees on a dark rainy after
 
 ## Format
 - One division: **6 Hour**. No relays, no 2- or 4-hour options. Everyone starts together at 9:00.
-- One loop, about **1.42 mi** (GPX draft; wheel measurement pending), starting and ending at the hub.
+- One loop, **1.51 mi** (wheel-measured 2026-12-11: 7,967 ft; the Garmin track matched within a few feet), starting and ending at the hub.
 - **A lap counts if it ends on the mat by 3:00:00 PM.** Partial laps don't count. You can start a lap any time before 3:00.
 - Rest whenever you like; the clock keeps running. **Done early? Tell the timing tent** (this is how we know who's still out).
 - Finisher = at least one lap. Result = laps × lap distance.
 - Ties: the runner who finished their last lap first places ahead.
-- Milestones at 1.43 mi: 10 laps = 14.3 mi, **19 = marathon** (27.1), **22 = 50K** (31.4), 25 = 35.7, 30 = 42.9. Recheck after measuring.
+- Milestones at 1.51 mi: **9 laps = half** (13.6), 10 = 15.1, **18 = marathon** (27.2), **21 = 50K** (31.7), 25 = 37.7, 30 = 45.3.
 - Awards (decided 2026-12-09): top 3 women and top 3 men by laps, whatever the field size. Ties: whoever finished their last lap first. Milestone shout-outs at awards (surprise, not promised).
 - Cap: **200** (the course can handle it; decided 2026-12-08). Plan the budget on 75–100.
 - No dogs, no pacers on the loop. Crew welcome in the hub.
@@ -87,7 +87,6 @@ New preset `storm-warning` in `data/themes.json`: slate storm blue, near-black c
 
 ## Still to do (owner)
 - RunSignup listing (prices $110 to Dec 31, $120 to Jan 24, $130 race week; transfers to Jan 23 for $10; cap ~150; online only, closes Jan 29 8 PM; refund policy: 75% credit if we cancel). Then add `registration.url`, remove `comingSoon`, publish.
-- Wheel-measure the loop and send the GPX. Then `npm run courses -- super-el-nino`, update the lap distance and milestones in the FAQ and `numbers`.
 - Confirm the hub location.
 - Storm Plate quote and order (week of Dec 14). Medical lead. RR14 event ID into `years.2027.timing.raceresultEventId`.
 - Marketing: `docs/email/super-el-nino-2027.md`, `social/super-el-nino-2027.json`.

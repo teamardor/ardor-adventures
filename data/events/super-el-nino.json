@@ -25,16 +25,16 @@
   },
   "intro": [
     "The strongest El Niño in years is parking itself over the Pacific this winter, and on the Oregon Coast that usually means rain. Lots of it. So we're putting on a race for it, once.",
-    "Six hours on one trail loop of about 1.4 miles at Wilder. Run, walk or both. Every lap brings you back through the hub: food, hot drinks, your drop bag and your people. Your result is how many laps you finish by 3:00 PM. **Built for this winter only: it won't come back.**"
+    "Six hours on one trail loop of 1.51 miles at Wilder. Run, walk or both. Every lap brings you back through the hub: food, hot drinks, your drop bag and your people. Your result is how many laps you finish by 3:00 PM. **Built for this winter only: it won't come back.**"
   ],
   "highlights": [
     {
       "title": "Six hours, one loop",
-      "text": "A trail loop of about 1.4 miles at Wilder. Run, walk, stop for a hot drink and go again. Your result is the laps you finish by 3:00 PM."
+      "text": "A trail loop of 1.51 miles at Wilder. Run, walk, stop for a hot drink and go again. Your result is the laps you finish by 3:00 PM."
     },
     {
       "title": "The hub, every lap",
-      "text": "Every lap ends at the hub: aid table, hot drinks, warming tents, your drop bag and your crew cheering. Never more than 1.4 miles from dry socks."
+      "text": "Every lap ends at the hub: aid table, hot drinks, warming tents, your drop bag and your crew cheering. Never more than a mile and a half from dry socks."
     },
     {
       "title": "Live, lap by lap",
@@ -51,7 +51,7 @@
       "label": "on a clock that counts up from 9 AM"
     },
     {
-      "value": "~1.4 mi",
+      "value": "1.51 mi",
       "label": "trail loop, back to the hub every lap"
     },
     {
@@ -60,7 +60,7 @@
     },
     {
       "value": "50K",
-      "label": "for anyone with 22 laps in their legs"
+      "label": "for anyone with 21 laps in their legs"
     }
   ],
   "callouts": [
@@ -111,7 +111,7 @@
       "text": "On race day we record the official conditions: temperature, rain total and peak wind gust. They go up on the hub screen as the day goes on, and they stay with the results on this site for good, next to every runner's laps. Ten years from now, you'll be able to show exactly what you ran through."
     }
   ],
-  "courseIntro": "One trail loop of about 1.4 miles on the Wilder trail system in South Beach, run as many times as you like for six hours. Every lap starts and ends at the hub, where the timing mat, aid table and drop bags are. **These numbers are from GPS.** We're wheel-measuring the loop, which is more accurate, so the lap distance, section miles and milestone laps may change slightly. We'll update them here.",
+  "courseIntro": "One trail loop of 1.51 miles on the Wilder trail system in South Beach, run as many times as you like for six hours. Every lap starts and ends at the hub, where the timing mat, aid table and drop bags are. We measured it with a wheel: 7,967 feet.",
   "faq": [
     {
       "section": "Registration",
@@ -175,7 +175,7 @@
         },
         {
           "q": "How far is a marathon or a 50K?",
-          "a": "With the loop at about 1.42 miles: **10 laps** is a half marathon, **19 laps** is a marathon (27.1 miles) and **22 laps** is a 50K (31.3 miles). The [course map](/events/super-el-nino/course-maps/) has the full table, with the climb and the pace each one takes. We'll confirm the lap counts once the course is wheel-measured."
+          "a": "With the loop at 1.51 miles: **9 laps** is a half marathon (13.6 miles), **18 laps** is a marathon (27.2 miles) and **21 laps** is a 50K (31.7 miles). The [course map](/events/super-el-nino/course-maps/) has the full table, with the climb and the pace each one takes."
         },
         {
           "q": "What are the awards?",
@@ -245,7 +245,7 @@
         },
         {
           "q": "How can family follow along?",
-          "a": "Live results on our [Live page](/live/) on race day, updated every lap. Or come and cheer at the hub: everyone comes through every 1.4 miles."
+          "a": "Live results on our [Live page](/live/) on race day, updated every lap. Or come and cheer at the hub: everyone comes through every 1.51 miles."
         }
       ]
     }
@@ -269,7 +269,7 @@
           "name": "6 Hour",
           "timed": true,
           "start": "09:00",
-          "summary": "As many laps of the ~1.4-mile Wilder trail loop as you can finish by 3:00 PM.",
+          "summary": "As many laps of the 1.51-mile Wilder trail loop as you can finish by 3:00 PM.",
           "tags": [
             "Chip timed",
             "Trail loop",
@@ -290,41 +290,84 @@
             }
           ],
           "course": {
-            "summary": "Provisional: one loop of the Wilder trails, starting and ending at the hub. We're wheel-measuring it and will update the route and lap distance.",
+            "summary": "One loop of the Wilder trails, starting and ending at the hub: forest single track, two packed gravel roads and one open grassy field. Measured with a wheel at 7,967 feet.",
             "facts": {
               "Surface": "Forest trail that drains well, packed gravel road and one open grassy stretch",
               "Aid": "At the hub, every lap",
-              "Laps count until": "3:00:00 PM",
-              "Status": "Provisional route"
+              "Laps count until": "3:00:00 PM"
             },
             "gpx": "/events/super-el-nino/assets/maps/loop.gpx",
             "surfaces": [
               { "from": 0, "to": 0.24, "type": "trail" },
               { "from": 0.24, "to": 0.46, "type": "gravel" },
-              { "from": 0.46, "to": 1.31, "type": "trail" },
-              { "from": 1.31, "to": 1.43, "type": "gravel" }
+              { "from": 0.46, "to": 1.4, "type": "trail" },
+              { "from": 1.4, "to": 1.51, "type": "gravel" }
             ],
             "sections": [
               { "name": "My Humps Trail", "to": 0.24 },
               { "name": "210 Road", "to": 0.46, "note": "Packed gravel forest road, smooth and runnable" },
-              { "name": "Ballfield Trail", "to": 0.73, "note": "Open and grassy; the one spot that can get soft in heavy rain" },
-              { "name": "Leprechaun Trail", "to": 1.31 },
+              { "name": "Ballfield Trail", "to": 0.75, "note": "Open and grassy; the one spot that can get soft in heavy rain" },
+              { "name": "Leprechaun Trail", "to": 1.4 },
               { "name": "200 Road", "note": "Packed gravel, downhill back to the hub" }
             ],
             "lapMilestones": ["half", "marathon", "50k"],
-            "lapHours": 6, "distanceNote": "From GPS for now. A wheel measurement is coming, so these may change slightly.",
+            "lapHours": 6, "distanceNote": "Wheel-measured on December 11, 2026: 7,967 feet (1.51 miles).",
             "points": [
               {
                 "type": "start",
                 "at": "start",
                 "name": "The hub: start, timing mat and aid",
-                "note": "Every lap starts and ends here. Aid table, hot drinks, drop bags and the big screen."
+                "note": "Every lap starts and ends here. Aid table, hot drinks, drop bags and the big screen.",
+                "photo": "/events/super-el-nino/assets/images/course/hub-61f9d7.jpg",
+                "photoAlt": "The hub clearing where the gravel road meets the trails"
+              },
+              {
+                "type": "view",
+                "mile": 0.12,
+                "name": "My Humps Trail",
+                "note": "Forest single track out of the hub. Roots and a few puddles.",
+                "photo": "/events/super-el-nino/assets/images/course/my-humps-trail-f36942.jpg",
+                "photoAlt": "Sun through tall spruce on a forest single track"
+              },
+              {
+                "type": "view",
+                "mile": 0.35,
+                "name": "210 Road",
+                "note": "Packed gravel forest road, smooth and runnable.",
+                "photo": "/events/super-el-nino/assets/images/course/210-road-fedcb7.jpg",
+                "photoAlt": "A packed gravel road between rows of young hemlock"
+              },
+              {
+                "type": "view",
+                "mile": 0.6,
+                "name": "Ballfield Trail",
+                "note": "Open and grassy: the one spot that can get soft in heavy rain.",
+                "photo": "/events/super-el-nino/assets/images/course/ballfield-trail-0838fa.jpg",
+                "photoAlt": "An open grassy field ringed by spruce"
+              },
+              {
+                "type": "view",
+                "mile": 1.07,
+                "name": "Leprechaun Trail",
+                "note": "The longest stretch of forest single track.",
+                "photo": "/events/super-el-nino/assets/images/course/leprechaun-trail-d9b35c.jpg",
+                "photoAlt": "A wide needle-covered trail under mossy spruce"
+              },
+              {
+                "type": "view",
+                "mile": 1.45,
+                "name": "200 Road",
+                "note": "Packed gravel, downhill back to the hub.",
+                "photo": "/events/super-el-nino/assets/images/course/200-road-e2883d.jpg",
+                "photoAlt": "A curving gravel road through tall forest"
               },
               {
                 "type": "finish",
                 "at": "finish",
                 "name": "Lap ends at the hub",
-                "note": "Cross the mat, your lap counts. Go again?"
+                "note": "Cross the mat, your lap counts. Go again?",
+                "photo": "/events/super-el-nino/assets/images/course/hub-61f9d7.jpg",
+                "photoAlt": "The hub clearing where the gravel road meets the trails"
               }
             ]
           }
@@ -426,7 +469,7 @@
   },
   "seo": {
     "title": "Super El Niño Endurance Run | 6-Hour Trail Loop Race | Newport, Oregon | January 30, 2027",
-    "description": "A one-time, six-hour trail loop race on the Wilder trails in Newport, Oregon, on January 30, 2027. As many laps of a 1.4-mile loop as you can run in six hours, whatever this winter's Super El Niño brings."
+    "description": "A one-time, six-hour trail loop race on the Wilder trails in Newport, Oregon, on January 30, 2027. As many laps of a 1.51-mile loop as you can run in six hours, whatever this winter's Super El Niño brings."
   },
-  "needsReview": "RunSignup is live (race 221987, via ardor.run/elnino-reg). Still to confirm: RunSignup prices $110/$120/$130, cap 200, add-ons hoodie $55 and long-sleeve $30 closing Jan 21 and the 75% cancellation credit in its refund policy; transfer deadline Jan 23 ($10), online-only, Jan 29 8 PM close; Storm Plate ordered (week of Dec 14), and how cancelled runners pick it up; hub location; wheel-measured loop (replace loop.gpx, run npm run courses, update 1.43 mi, lap milestones and surfaces); hub big-screen lap standings and Storm Log display (raceday hub work). See docs/super-el-nino-2027.md."
+  "needsReview": "RunSignup is live (race 221987, via ardor.run/elnino-reg). Still to confirm: RunSignup prices $110/$120/$130, cap 200, add-ons hoodie $55 and long-sleeve $30 closing Jan 21 and the 75% cancellation credit in its refund policy; transfer deadline Jan 23 ($10), online-only, Jan 29 8 PM close; Storm Plate ordered (week of Dec 14), and how cancelled runners pick it up; hub location; hub big-screen lap standings and Storm Log display (raceday hub work). See docs/super-el-nino-2027.md."
 }
