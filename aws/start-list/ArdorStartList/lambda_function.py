@@ -219,13 +219,24 @@ def summarize(src):
     }
 
 
+def hold_back(data, src):
+    """Until enough people have signed up, the page shows no list, so the public file holds no details either: just the
+    total. Ages and hometowns of one or two runners would point straight at them. The list opens in race week."""
+    days_out = (date.fromisoformat(src['date']) - datetime.now(PACIFIC).date()).days
+    if data['total'] >= src.get('minShown', 25) or days_out <= 7:
+        return data
+    empty = {'runners': [], 'teams': [], 'states': [], 'cities': [], 'farthest': [], 'ageBands': [], 'ages': None,
+             'women': 0, 'men': 0, 'locals': 0, 'stateCount': 0, 'countryCount': 0}
+    return {**data, **empty}
+
+
 def lambda_handler(event, context):
     done = []
     for src in SOURCES:
         if date.fromisoformat(src['date']) < datetime.now(PACIFIC).date() - timedelta(days=1):
             continue  # race is over: leave the last list as it was
         t = time.time()
-        data = summarize(src)
+        data = hold_back(summarize(src), src)
         body = json.dumps(data, separators=(',', ':'), ensure_ascii=False).encode()
         if not (event or {}).get('dry'):
             for b in BUCKETS:

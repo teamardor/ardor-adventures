@@ -17,6 +17,9 @@ overview read that file. If it's missing, the page shows the RACE|RESULT list in
 **Public fields only:** first and last name (under 18: last initial), city, state, distance and team, plus totals.
 No ages, birthdays, emails, phones or street addresses leave the function.
 
+**Small lists stay private:** below `minShown` sign-ups (default 25; set it in `sources.json` to match the event file's `minShown`)
+the file holds only the total, no names or details, until a week before the race.
+
 **After a race** the function stops updating that race's list (the day after its date) and leaves the last file in place.
 
 ## Add a race
