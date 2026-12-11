@@ -43,12 +43,12 @@ const defs = `<defs>
   <clipPath id="backrain"><rect x="14" y="42" width="472" height="154"/></clipPath>
 </defs>`;
 
-// plate body: rim, slot for the ribbon, four rivets, cast grain
+// plate body: rim, slot for the 1.5 in ribbon (1.66 x 0.18 in opening), four rivets, cast grain
 const body = `
   <rect x="2" y="2" width="${W - 4}" height="${H - 4}" rx="22" fill="url(#rim)"/>
   <rect x="10" y="10" width="${W - 20}" height="${H - 20}" rx="16" fill="url(#metal)"/>
   <rect x="10" y="10" width="${W - 20}" height="${H - 20}" rx="16" fill="#000" filter="url(#grain)"/>
-  <rect x="190" y="20" width="120" height="14" rx="7" fill="#0B0D0F" stroke="${METAL_LT}" stroke-width="1.5"/>
+  <rect x="167" y="18" width="166" height="18" rx="9" fill="#0B0D0F" stroke="${METAL_LT}" stroke-width="1.5"/>
   ${[[28, 28], [W - 28, 28], [28, H - 28], [W - 28, H - 28]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="8" fill="url(#raised)" stroke="${METAL_DK}" stroke-width="1.5"/><circle cx="${x - 2.5}" cy="${y - 2.5}" r="2.2" fill="#fff" fill-opacity=".55"/>`).join('')}`;
 
 const rain = (x0, x1, y0, y1, gap) => {
@@ -93,19 +93,46 @@ const back = `<svg xmlns="http://www.w3.org/2000/svg" width="${W * 2}" height="$
   ${logo(316, 257, 140, METAL_LT)}
 </svg>`;
 
+// Ribbon, flat: 34 x 1.5 in, dye-sublimated, 100 px = 1 inch. Orange edges, warning stripes where it meets the
+// plate, one line of text per side. Left half reads up from the plate, right half reads down to it.
+const RW = 3400, RH = 150, TAPE = 260;
+const tape = (x) => `<g clip-path="url(#tape${x ? 'R' : 'L'})"><rect x="${x}" y="0" width="${TAPE}" height="${RH}" fill="${ORANGE}"/>${[-2, -1, 0, 1, 2, 3, 4, 5].map((i) => `<path d="M${x + i * 80} ${RH} l100 -${RH} h40 l-100 ${RH} Z" fill="${BLACK}"/>`).join('')}</g>`;
+const ribbonArt = `<defs><clipPath id="tapeL"><rect x="0" y="0" width="${TAPE}" height="${RH}"/></clipPath><clipPath id="tapeR"><rect x="${RW - TAPE}" y="0" width="${TAPE}" height="${RH}"/></clipPath></defs>
+  <rect width="${RW}" height="${RH}" fill="#2B3036"/>
+  <rect y="0" width="${RW}" height="12" fill="${ORANGE}"/><rect y="${RH - 12}" width="${RW}" height="12" fill="${ORANGE}"/>
+  ${tape(0)}${tape(RW - TAPE)}
+  <g font-family="${FONT}" font-weight="700" font-size="84" letter-spacing="5" fill="#fff">
+    <text x="${TAPE + 50}" y="105">SIX HOURS. ONE WINTER.</text>
+    <text x="${RW - TAPE - 50}" y="105" text-anchor="end">SUPER EL NIÑO 2027</text>
+  </g>`;
+const ribbon = `<svg xmlns="http://www.w3.org/2000/svg" width="2040" height="90" viewBox="0 0 ${RW} ${RH}">${ribbonArt}</svg>`;
+
+// How it hangs: both ends through the slot, seen from the front
+const worn = `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1300" viewBox="0 0 1000 1300"><rect width="1000" height="1300" fill="#ECEFF2"/>
+  <svg x="250" y="900" width="500" height="350" viewBox="0 0 ${W} ${H}">${front.replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg>
+  <defs><clipPath id="toslot"><rect x="0" y="0" width="1000" height="927"/></clipPath></defs>
+  <g clip-path="url(#toslot)">
+    <g transform="translate(500 940) rotate(-14) rotate(-90) translate(0 -75)">${ribbonArt}</g>
+    <g transform="translate(500 940) rotate(14) rotate(90) translate(-${RW} -75)">${ribbonArt}</g>
+  </g></svg>`;
+
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(path.join(OUT, 'plate-front.svg'), front);
   fs.writeFileSync(path.join(OUT, 'plate-back.svg'), back);
+  fs.writeFileSync(path.join(OUT, 'ribbon.svg'), ribbon);
   let sharp;
   try { sharp = require(path.join(ROOT, 'node_modules/sharp')); } catch { console.log('sharp not installed: SVGs only'); return; }
   const f = await sharp(Buffer.from(front)).png().toBuffer();
   const b = await sharp(Buffer.from(back)).png().toBuffer();
   fs.writeFileSync(path.join(OUT, 'plate-front.png'), f);
   fs.writeFileSync(path.join(OUT, 'plate-back.png'), b);
+  const rb = await sharp(Buffer.from(ribbon)).png().toBuffer();
+  fs.writeFileSync(path.join(OUT, 'ribbon.png'), rb);
+  await sharp(Buffer.from(worn)).png().toFile(path.join(OUT, 'plate-on-ribbon.png'));
   const label = (t, x) => `<text x="${x}" y="70" text-anchor="middle" font-family="${FONT}" font-size="34" font-weight="700" fill="#161C22">${t}</text>`;
-  const cap = `<svg xmlns="http://www.w3.org/2000/svg" width="2120" height="900"><rect width="100%" height="100%" fill="#ECEFF2"/>${label('FRONT', 530)}${label('BACK', 1590)}
-    <text x="1060" y="870" text-anchor="middle" font-family="${FONT}" font-size="26" fill="#3D5A73">The Storm Plate · concept · 5 × 3.5 in die-cast zinc, antique gunmetal, orange soft enamel · charcoal ribbon with an orange stripe</text></svg>`;
-  await sharp(Buffer.from(cap)).composite([{ input: f, left: 30, top: 110 }, { input: b, left: 1090, top: 110 }]).png().toFile(path.join(OUT, 'plate-both.png'));
+  const cap = `<svg xmlns="http://www.w3.org/2000/svg" width="2120" height="1090"><rect width="100%" height="100%" fill="#ECEFF2"/>${label('FRONT', 530)}${label('BACK', 1590)}<text x="1060" y="890" text-anchor="middle" font-family="${FONT}" font-size="34" font-weight="700" fill="#161C22">RIBBON (34 × 1.5 in, shown flat)</text>
+    <text x="1060" y="1055" text-anchor="middle" font-family="${FONT}" font-size="26" fill="#3D5A73">The Storm Plate · concept · 5 × 3.5 in die-cast zinc, antique gunmetal, orange soft enamel · charcoal and orange printed ribbon</text></svg>`;
+  await sharp(Buffer.from(cap)).composite([{ input: f, left: 30, top: 110 }, { input: b, left: 1090, top: 110 }, { input: rb, left: 40, top: 915 }]).png().toFile(path.join(OUT, 'plate-both.png'));
   console.log('wrote', OUT);
 })();
