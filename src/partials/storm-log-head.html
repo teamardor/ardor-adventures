@@ -1,0 +1,5 @@
+{{! Top of the Storm Log sheet. The day's conditions stay blank until they're recorded on race day. }}
+{{#with event.startList.laps.plate}}<div class="sl-log__head">
+  <h2>The Storm Log</h2>
+  <dl><div><dt>Date</dt><dd>{{date}}</dd></div>{{#if start}}<div><dt>Start</dt><dd>{{start}}</dd></div>{{/if}}<div><dt>Temperature</dt><dd><i>race day</i></dd></div><div><dt>Rain</dt><dd><i>race day</i></dd></div><div><dt>Peak gust</dt><dd><i>race day</i></dd></div></dl>
+</div>{{/with}}

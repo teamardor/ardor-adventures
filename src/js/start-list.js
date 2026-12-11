@@ -8,8 +8,18 @@
   if (!app || !cfgEl) return;
   var cfg = JSON.parse(cfgEl.textContent || '{}');
   if (!cfg.live) return;
+  if (cfg.laps && cfg.laps.plate) app.classList.add('sl--storm');
   // Distance colors are the same at every event (bib bins, signs, tablets, LED)
   var COLORS = { '5k': '#0a7f3f', '10k': '#c8102e', half: '#6B3FA0', 'half-marathon': '#6B3FA0', 'half-walk': '#9B7BC8', 'kids-run': '#B7791F', marathon: '#1f2937', '9-miles': '#0369a1', '20k': '#0f766e', '30k': '#b45309', '50k': '#1f2937' };
+  var LAPS = cfg.laps; // one-distance timed loop race (Super El Niño): laps instead of distances
+  // the race's finisher plate as a panel ("startListLook": "storm-plate"): orange band, black field, loop outline
+  var PLATE = LAPS && LAPS.plate, BAR = PLATE ? '#F26B1D' : '#1D4F91';
+  var plate = function (field) { // markup: src/partials/storm-plate.html
+    var w = document.createElement('div');
+    w.innerHTML = document.getElementById('slPlate').innerHTML;
+    w.querySelector('[data-plate-slot]').innerHTML = field;
+    return w.innerHTML;
+  };
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var PAGE = 50;
 
@@ -43,6 +53,18 @@
     return '<button type="button" class="sl-pick" data-pick="' + kind + '" data-v="' + esc(value) + '"><span>' + esc(value) + '</span><b>' + num(n) + '</b></button>';
   };
 
+  // Too few sign-ups for a list yet (the count stays private)
+  function early() {
+    var fb = document.getElementById('slFallback');
+    if (fb) fb.hidden = true;
+    var reg = cfg.regUrl ? '<a class="btn ' + (PLATE ? 'btn-gold' : 'btn-event btn-lg') + '" href="' + esc(cfg.regUrl) + '" target="_blank" rel="noopener">Register now</a>' : '';
+    app.innerHTML = PLATE ? '<div class="sl-storm">' + plate('<p class="sl-plate__open">The log<br>is open</p>') + '<div class="sl-storm__side"><h2>Be one of the first names in the Storm Log</h2>' +
+      '<p>The list shows up here once ' + num(cfg.minShown) + ' people have signed up. After the race, your laps and the day’s weather go in for good.</p>' + reg + '</div></div>'
+      : '<div class="sl-early"><p class="sl-early__title">' + (cfg.untimed ? 'Be one of the first to sign up' : 'Be one of the first on the list') + '</p>' +
+      '<p>This page fills in once ' + num(cfg.min) + ' people have signed up: ' + (LAPS ? 'names, hometowns and where everyone is coming from.' : 'names, hometowns, teams and who&#39;s back again.') + '</p>' + reg + '</div>';
+    app.hidden = false;
+  }
+
   function render(d, finished) {
     var races = d.races.map(function (r) { return { id: r.id, name: r.name, count: r.count, color: COLORS[r.id] || '#003366' }; });
     var raceMax = Math.max.apply(null, races.map(function (r) { return r.count; }).concat(1));
@@ -54,20 +76,35 @@
     // 1. momentum
     var chips = [];
     if (cfg.date && t <= cfg.date) { var n = days(t, cfg.date); chips.push(n === 0 ? 'Race day!' : n + (n === 1 ? ' day' : ' days') + ' to go'); }
-    if (cfg.regUrl && cfg.priceIncrease && t < cfg.priceIncrease) { var p = days(t, cfg.priceIncrease); chips.push('Price goes up ' + (p <= 1 ? 'tomorrow' : 'in ' + p + ' days') + ' (' + short(cfg.priceIncrease) + ')'); }
-    if (cfg.regUrl && cfg.shirtDeadline && t <= cfg.shirtDeadline) chips.push('Shirt orders close ' + short(cfg.shirtDeadline));
-    h.push('<div class="sl-hero"><div class="sl-hero__total"><span class="sl-hero__n">' + num(d.total) + '</span><span class="sl-hero__label">' + esc(cfg.label || 'runners registered') + '</span></div>' +
+    if (!LAPS && cfg.regUrl && cfg.priceIncrease && t < cfg.priceIncrease) { var p = days(t, cfg.priceIncrease); chips.push('Price goes up ' + (p <= 1 ? 'tomorrow' : 'in ' + p + ' days') + ' (' + short(cfg.priceIncrease) + ')'); }
+    if (LAPS && cfg.regUrl) {
+      var up = LAPS.prices.filter(function (x) { return t < x; })[0];
+      if (up) { var u = days(t, up); chips.push('Price goes up ' + (u <= 1 ? 'tomorrow' : 'in ' + u + ' days') + ' (' + short(up) + ')'); }
+      LAPS.chips.forEach(function (c) { if (t <= c.until) chips.push(c.text); });
+      // only when it's nearly full: "180 spots left" isn't news
+      if (LAPS.cap && LAPS.cap - d.total <= LAPS.cap / 4) chips.push(d.total >= LAPS.cap ? 'Full' : num(LAPS.cap - d.total) + ' spots left');
+    } else if (cfg.regUrl && cfg.shirtDeadline && t <= cfg.shirtDeadline) chips.push('Shirt orders close ' + short(cfg.shirtDeadline));
+    var btns = '<div class="sl-hero__btns">' + (cfg.regUrl ? '<a class="btn btn-gold" href="' + esc(cfg.regUrl) + '" target="_blank" rel="noopener">Join them: register</a>' : '') +
+      '<button type="button" class="btn ' + (PLATE ? 'btn-outline-dark' : 'btn-outline-light') + ' sl-share" data-share="">Share</button></div>';
+    if (PLATE) {
+      h.push('<div class="sl-storm">' + plate('<p class="sl-plate__n">' + num(d.total) + '</p><p class="sl-plate__label">in for ' + LAPS.hours + ' hours</p>') +
+        '<div class="sl-storm__side">' + (d.last7Days >= 5 ? '<p class="sl-hero__lead"><strong>' + num(d.last7Days) + ' joined this week</strong></p>' : '') +
+        '<ul class="sl-notices">' + chips.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' + btns + '</div></div>');
+    } else h.push('<div class="sl-hero"><div class="sl-hero__total"><span class="sl-hero__n">' + num(d.total) + '</span><span class="sl-hero__label">' + esc(cfg.label || (LAPS ? 'in for ' + LAPS.hours + ' hours' : 'runners registered')) + '</span></div>' +
       '<div class="sl-hero__more">' +
       // same wording as the momentum line elsewhere: no comparison with last year on public pages
       (d.last7Days >= 5 ? '<p class="sl-hero__lead"><strong>' + num(d.last7Days) + ' joined this week</strong></p>' : '') +
       (backCount >= 5 ? '<p>' + num(backCount) + ' finished it in ' + esc(cfg.lastResults.year) + ' and are back again 👋</p>' : '') +
       (chips.length ? '<ul class="sl-chips">' + chips.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' : '') +
-      '<div class="sl-hero__btns">' + (cfg.regUrl ? '<a class="btn btn-gold" href="' + esc(cfg.regUrl) + '" target="_blank" rel="noopener">Join them: register</a>' : '') +
-      '<button type="button" class="btn btn-outline-light sl-share" data-share="">Share</button></div>' +
-      '</div></div>');
+      btns + '</div></div>');
 
     // 2. races
-    h.push('<div class="sl-grid"><section class="sl-card"><h2>' + (cfg.untimed ? 'Planning to run' : 'By race') + '</h2>' +
+    if (LAPS) {
+      h.push('<div class="sl-grid"><section class="sl-card"><h2>What the laps add up to</h2><p class="sl-big">One lap is about <strong>' + esc((+LAPS.lap).toFixed(1)) + ' miles</strong></p>' +
+        '<ul class="sl-laps"><li><b>1</b><span>lap makes you a finisher</span></li>' +
+        LAPS.rows.map(function (m) { return '<li><b>' + num(m.laps) + '</b><span>laps: ' + esc(m.label) + ' <small>' + esc(m.distance) + ' mi</small></span></li>'; }).join('') + '</ul>' +
+        '<p class="sl-note">' + (LAPS.note ? esc(LAPS.note) + ' ' : '') + '<a href="' + esc(LAPS.courseUrl) + '">See the loop</a></p></section>');
+    } else h.push('<div class="sl-grid"><section class="sl-card"><h2>' + (cfg.untimed ? 'Planning to run' : 'By race') + '</h2>' +
       races.map(function (r) { return bar(r.name, r.count, raceMax, r.color); }).join('') + '</section>');
 
     // 3. where from
@@ -86,7 +123,7 @@
     if (g) who += '<div class="sl-split" role="img" aria-label="' + pct(d.women, g) + '% women, ' + pct(d.men, g) + '% men"><span class="sl-split__w" style="width:' + pct(d.women, g) + '%">' + pct(d.women, g) + '% women</span><span class="sl-split__m">' + pct(d.men, g) + '% men</span></div>';
     if (d.ages) who += '<p>Ages <strong>' + d.ages.min + ' to ' + d.ages.max + '</strong> · typical runner ' + d.ages.median + '</p>';
     var bandMax = Math.max.apply(null, d.ageBands.map(function (b) { return b[1]; }).concat(1));
-    who += d.ageBands.map(function (b) { return bar(b[0], b[1], bandMax, '#1D4F91'); }).join('');
+    who += d.ageBands.map(function (b) { return bar(b[0], b[1], bandMax, BAR); }).join('');
     h.push(who + '</section>');
 
     // 5. teams
@@ -99,11 +136,11 @@
     h.push('</div>');
 
     // 6. find a runner
-    h.push('<section class="sl-find" id="slFind"><h2>Find a runner</h2><div class="sl-find__bar">' +
+    h.push('<section class="sl-find" id="slFind">' + (PLATE ? document.getElementById('slLogHead').innerHTML : '<h2>Find a runner</h2>') + '<div class="sl-find__bar">' +
       '<input type="search" class="form-control" id="slQ" placeholder="Search by name, town or team" aria-label="Search the start list">' +
-      '<div class="sl-filter" role="group" aria-label="Distance"><button type="button" class="active" data-r="">All</button>' +
-      races.map(function (r, i) { return '<button type="button" data-r="' + i + '">' + esc(r.name) + '</button>'; }).join('') + '</div></div>' +
-      '<div id="slPick" class="sl-pickbar" hidden></div><div class="table-responsive"><table class="table sl-table"><thead><tr><th>Name</th><th>Hometown</th><th>' + (cfg.untimed ? 'Planning' : 'Race') + '</th>' + (hasTeams ? '<th>Team</th>' : '') + '</tr></thead><tbody id="slRows"></tbody></table></div>' +
+      (LAPS ? '' : '<div class="sl-filter" role="group" aria-label="Distance"><button type="button" class="active" data-r="">All</button>' +
+      races.map(function (r, i) { return '<button type="button" data-r="' + i + '">' + esc(r.name) + '</button>'; }).join('') + '</div>') + '</div>' +
+      '<div id="slPick" class="sl-pickbar" hidden></div><div class="table-responsive"><table class="table sl-table"><thead><tr><th>Name</th><th>Hometown</th>' + (LAPS ? '' : '<th>' + (cfg.untimed ? 'Planning' : 'Race') + '</th>') + (hasTeams ? '<th>Team</th>' : '') + '</tr></thead><tbody id="slRows"></tbody></table></div>' +
       '<p id="slCount" class="sl-note"></p><button type="button" class="btn btn-outline-secondary btn-sm" id="slMore" hidden>Show all</button></section>');
 
     h.push('<p class="sl-updated"><span class="live-dot" aria-hidden="true"></span>Updated ' + esc(ago(d.generated)) + ' from registration. ' + (d.source === 'raceresult' ? 'New sign-ups are added a few times a week.' : 'New sign-ups show up within about 5 minutes.') + '</p>');
@@ -144,8 +181,8 @@
         var rc = races[r[4]] || {};
         var back = isBack(r);
         return '<tr><td>' + esc(r[0] + ' ' + r[1]) + (back ? ' <span class="sl-back" title="Finished it in ' + esc(cfg.lastResults.year) + '">Back again</span>' : '') +
-          ' <button type="button" class="sl-share-row" data-share="' + esc(r[0]) + '" aria-label="Share: ' + esc(r[0] + ' ' + r[1]) + ' is running">Share</button></td><td>' + esc([r[2], r[3]].filter(Boolean).join(', ')) + '</td><td><span class="sl-tag" style="background:' + (rc.color || '#003366') + '">' + esc(rc.name || '') + '</span></td>' + (hasTeams ? '<td>' + (r[5] ? '<button type="button" class="sl-teamlink" data-pick="team" data-v="' + esc(r[5]) + '">' + esc(r[5]) + '</button>' : '') + '</td>' : '') + '</tr>';
-      }).join('') || '<tr><td colspan="' + (hasTeams ? 4 : 3) + '" class="sl-empty">Nothing in this tide pool yet. ' + (cfg.regUrl ? '<a href="' + esc(cfg.regUrl) + '" target="_blank" rel="noopener">Register</a> and it could be you.' : '') + '</td></tr>';
+          ' <button type="button" class="sl-share-row" data-share="' + esc(r[0]) + '" aria-label="Share: ' + esc(r[0] + ' ' + r[1]) + ' is running">Share</button></td><td>' + esc([r[2], r[3]].filter(Boolean).join(', ')) + '</td>' + (LAPS ? '' : '<td><span class="sl-tag" style="background:' + (rc.color || '#003366') + '">' + esc(rc.name || '') + '</span></td>') + (hasTeams ? '<td>' + (r[5] ? '<button type="button" class="sl-teamlink" data-pick="team" data-v="' + esc(r[5]) + '">' + esc(r[5]) + '</button>' : '') + '</td>' : '') + '</tr>';
+      }).join('') || '<tr><td colspan="' + ((hasTeams ? 4 : 3) - (LAPS ? 1 : 0)) + '" class="sl-empty">Nothing in this tide pool yet. ' + (cfg.regUrl ? '<a href="' + esc(cfg.regUrl) + '" target="_blank" rel="noopener">Register</a> and it could be you.' : '') + '</td></tr>';
       countEl.textContent = pick && !words.length && race === '' ? '' : hits.length === d.runners.length ? 'Showing ' + shown.length + ' of ' + num(hits.length) + ' runners' : num(hits.length) + ' match';
       more.hidden = shown.length >= hits.length;
     }
@@ -206,13 +243,7 @@
       var d = res[0], min = cfg.min || 1;
       if (d && d.total >= min) return render(d, res[1]);
       if (!d || !cfg.min) return; // no live data yet: the RACE|RESULT list stays
-      // Below the minimum: a short "be one of the first" note instead of a thin list (the count stays private too)
-      var fb = document.getElementById('slFallback');
-      if (fb) fb.hidden = true;
-      app.innerHTML = '<div class="sl-early"><p class="sl-early__title">' + (cfg.untimed ? 'Be one of the first to sign up' : 'Be one of the first on the list') + '</p>' +
-        '<p>This page fills in once ' + num(cfg.min) + ' people have signed up: names, hometowns, teams and who&#39;s back again.</p>' +
-        (cfg.regUrl ? '<a class="btn btn-event btn-lg" href="' + esc(cfg.regUrl) + '" target="_blank" rel="noopener">Register now</a>' : '') + '</div>';
-      app.hidden = false;
+      early(); // below the minimum: a short "be one of the first" note instead of a thin list
     })
-    .catch(function () { /* no live data yet: the RACE|RESULT list stays */ });
+    .catch(function () { if (PLATE && !cfg.hasRr) early(); /* otherwise the RACE|RESULT list stays */ });
 })();

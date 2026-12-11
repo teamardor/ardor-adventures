@@ -6,6 +6,9 @@
   "image": "/assets/images/events/super-el-nino.jpg",
   "hero": "/events/super-el-nino/assets/images/hero.jpg",
   "oneTime": true,
+  "minShown": 10,
+  "startListLook": "storm-plate",
+  "startListTagline": "Whatever the Pacific brings",
   "theme": {
     "preset": "storm-warning"
   },
@@ -102,6 +105,7 @@
       "imageBackAlt": "Concept art of the back of the Storm Plate: One winter. Six hours. One loop at a time. Finisher, one time only, 2027, with the Ardor Adventures logo"
     },
     {
+      "stormLog": true,
       "eyebrow": "The Storm Log",
       "title": "We'll write down the weather you ran in",
       "text": "On race day we record the official conditions: temperature, rain total and peak wind gust. They go up on the hub screen as the day goes on, and they stay with the results on this site for good, next to every runner's laps. Ten years from now, you'll be able to show exactly what you ran through."
@@ -252,6 +256,8 @@
       "date": "2027-01-30",
       "registration": {
         "provider": "runsignup",
+        "liveStartList": "runsignup",
+        "cap": 200,
         "url": "https://ardor.run/elnino-reg",
         "closes": "2027-01-29T20:00:00-08:00",
         "note": "Online registration only, capped at 200 runners. The Storm Plate finisher award is included. Optional add-ons: the BUILT FOR JANUARY. hoodie ($55) and long-sleeve shirt ($30), printed to order: order by January 21, 2027.",
@@ -388,11 +394,13 @@
     },
     {
       "date": "2027-01-10",
-      "label": "Register by today to be sure your Storm Plate is waiting at the finish"
+      "label": "Register by today to be sure your Storm Plate is waiting at the finish",
+      "chip": "Storm Plate guaranteed if you register by Jan\u00a010"
     },
     {
       "date": "2027-01-21",
-      "label": "Last day to order a hoodie or long-sleeve"
+      "label": "Last day to order a hoodie or long-sleeve",
+      "chip": "Hoodie and shirt orders close Jan\u00a021"
     },
     {
       "date": "2027-01-24",

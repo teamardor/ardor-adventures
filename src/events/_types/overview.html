@@ -226,7 +226,27 @@
 {{/if}}
 
 {{#each event.callouts}}{{#if ../event.is.beforeRace}}
-{{#if image}}
+{{#if stormLog}}
+<section class="section section--tint">
+  <div class="container">
+    <div class="row g-4 g-lg-5 align-items-center">
+      <div class="col-lg-5">
+        {{#if eyebrow}}<p class="eyebrow">{{eyebrow}}</p>{{/if}}
+        <h2 class="section-title">{{title}}</h2>
+        {{#if text}}<p class="lead-copy">{{md text}}</p>{{/if}}
+        {{#if ../event.hasPage.start-list}}<a class="btn btn-outline-dark" href="{{../event.url}}start-list/">Open the Storm Log</a>{{/if}}
+      </div>
+      <div class="col-lg-7">
+        <div class="log-sheet sl">
+          {{> storm-log-head}}
+          <table class="table sl-table"><thead><tr><th scope="col">Name</th><th scope="col">Laps</th><th scope="col">Miles</th></tr></thead>
+            <tbody><tr><td><i>Your name here</i></td><td></td><td></td></tr><tr aria-hidden="true"><td>&nbsp;</td><td></td><td></td></tr><tr aria-hidden="true"><td>&nbsp;</td><td></td><td></td></tr></tbody></table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{{else}}{{#if image}}
 <section class="section feature-split">
   <div class="container">
     <div class="row g-4 g-lg-5 align-items-center">
@@ -278,7 +298,7 @@
     {{#if items}}<div class="row g-4 mt-1">{{#each items}}<div class="col-md-4"><div class="feature h-100"><h3>{{title}}</h3><p>{{md text}}</p></div></div>{{/each}}</div>{{/if}}
   </div>
 </section>
-{{/if}}
+{{/if}}{{/if}}
 {{/if}}{{/each}}
 
 {{#if event.numbers}}

@@ -29,6 +29,8 @@
     "secondary": "#161C22",
     "accent": "#F26B1D",
     "light": "#ECEFF2",
+    "button": "#F26B1D",
+    "heroStripe": ["#F26B1D", "#121518"],
     "motif": "rain"
   },
   "valentines": {

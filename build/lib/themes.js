@@ -86,6 +86,13 @@ function resolveTheme(input, presets, where) {
     '--event-on-primary': t.onPrimary, '--event-on-dark': t.onDark, '--event-secondary-rgb': `${r}, ${g}, ${b}`,
     '--event-bar': t.bar, '--event-bar-line': t.barLine, '--event-ink': t.ink,
   };
+  // Optional: Register buttons in their own colour, and a warning stripe under the page header
+  if (t.button) {
+    const on = contrast(t.button, '#ffffff') >= contrast(t.button, NAVY_DARK) ? '#ffffff' : NAVY_DARK;
+    if (!HEX.test(t.button) || contrast(t.button, on) < 4.5) errors.push(`${where}: theme.button ${t.button} must be #rrggbb with readable text (4.5:1)`);
+    vars['--event-btn'] = t.button; vars['--event-on-btn'] = on;
+  }
+  if (t.heroStripe) vars['--event-hero-line'] = `repeating-linear-gradient(-55deg,${t.heroStripe[0]} 0 14px,${t.heroStripe[1]} 14px 28px)`;
   if (t.motif && MOTIFS[t.motif]) {
     const op = { rainbow: [0.45, 0.4], splash: [0.22, 0.12] }[t.motif] || [0.1, 0.09];
     vars['--event-motif-hero'] = motifUrl(t.motif, '#ffffff', op[0]);

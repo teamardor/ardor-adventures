@@ -83,5 +83,19 @@
         "match": "kid"
       }
     ]
+  },
+  {
+    "slug": "super-el-nino",
+    "name": "Super El Niño Endurance Run",
+    "raceId": 221987,
+    "date": "2027-01-30",
+    "keyParam": "/ardor/runsignup/race-221987",
+    "races": [
+      {
+        "id": "6hr",
+        "name": "6 Hour",
+        "match": "6hour"
+      }
+    ]
   }
 ]

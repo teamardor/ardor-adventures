@@ -29,6 +29,10 @@ No ages, birthdays, emails, phones or street addresses leave the function.
 3. Add the race to `sources.json` (slug as on the site, race date, last year's date, and a `match` word for each distance's RunSignup event name), then deploy.
 4. Each new year: update `date` and `lastYearDate`.
 
+A one-distance timed loop race (Super El Niño: `course.lapHours` and `lapMilestones`) gets its own version of the page:
+what the laps add up to instead of distances, and no Race column. Set `registration.liveStartList: "runsignup"` so the page
+is built before the race has a RACE|RESULT event, and `minShown` in the event file for a small field (default 25).
+
 ## RACE|RESULT source (UltraSignup races)
 UltraSignup has no API: registrations are imported into RR14 with `raceday/ultrasignup/import.js`, and the start list reads
 the event's Simple API list (fields Bib, FirstName, Lastname, City, State, Race, Gender, Age, Club, Created). Store its key as

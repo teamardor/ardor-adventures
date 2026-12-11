@@ -25,7 +25,7 @@ const PAGE_TYPES = [
   { id: 'schedule',    label: 'Schedule',    path: 'schedule/',    has: (e, y) => !!y.schedule?.length },
   { id: 'course-maps', label: 'Course Maps', path: 'course-maps/', has: (e, y) => (y.races || []).some((r) => r.course) },
   { id: 'faq',         label: 'FAQ',         path: 'faq/',         has: (e) => !!e.faq?.length },
-  { id: 'start-list',  label: "Who's Running",  path: 'start-list/',  has: (e, y, s) => !!y.timing?.raceresultEventId && ['registration', 'race-week', 'race-day'].includes(s) },
+  { id: 'start-list',  label: "Who's Running",  path: 'start-list/',  has: (e, y, s) => !!(y.timing?.raceresultEventId || y.registration?.liveStartList) && ['registration', 'race-week', 'race-day'].includes(s) },
   { id: 'results',     label: 'Results',     path: 'results/',     has: (e) => e.resultYears.length > 0 },
   { id: 'photos',      label: 'Photos',      path: 'photos/',      has: (e) => !!e.photos?.archiveUrl || Object.values(e.years).some((y) => y.photos) },
   { id: 'volunteer',   label: 'Volunteer',   path: 'volunteer/',   has: (e, y) => !e.retired && !!(e.volunteer || y.volunteer?.url) },
@@ -103,6 +103,36 @@ function computeStatus(ev, y, now) {
   const r = y.registration || {};
   const open = r.url && (!r.opens || now >= r.opens) && (!r.closes || now <= r.closes.slice(0, 10));
   return open ? 'registration' : 'upcoming';
+}
+
+// Start list settings for a one-distance timed loop race (course.lapHours + lapMilestones): no distances to compare,
+// so "Who's Running" shows what the laps add up to, plus the deadlines that matter (price steps, keyDates with "chip").
+// "startListLook": "storm-plate" dresses the page as the race's Storm Plate and Storm Log.
+function lapsFor(ev, y, root) {
+  const race = y.races?.length === 1 ? y.races[0] : null, c = race?.course;
+  if (!c?.lapHours || !c.milestoneRows) return null;
+  return {
+    hours: c.lapHours, lap: c.lapStats.distance, note: c.distanceNote || null, courseUrl: `${ev.url}course-maps/`,
+    rows: c.milestoneRows.map((m) => ({ label: m.label, laps: m.laps, distance: m.distance })),
+    prices: (race.tiers || []).slice(0, -1).map((t) => addDays(t.until, 1)), // the days the price goes up
+    chips: (ev.keyDates || []).filter((k) => k.chip).map((k) => ({ until: k.date, text: k.chip })),
+    cap: y.registration?.cap || null,
+    plate: ev.startListLook === 'storm-plate' ? {
+      name: ev.shortName || ev.name, tagline: ev.startListTagline || null, start: race.start ? time(race.start) : null,
+      place: ev.location?.city || null, date: y.date ? parseDay(y.date).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' }) : null,
+      outline: loopOutline(readJson(path.join(root, 'data', 'courses', ev.slug, `${race.id}.json`)).coords, 100, 150),
+    } : null,
+  };
+}
+
+// A course line as a small SVG path, fitted and centered in w x h
+function loopOutline(coords, w, h) {
+  const k = Math.cos((coords[0][1] * Math.PI) / 180);
+  const pts = coords.map(([lng, lat]) => [lng * k, -lat]);
+  const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+  const minX = Math.min(...xs), minY = Math.min(...ys), sw = Math.max(...xs) - minX, sh = Math.max(...ys) - minY;
+  const s = Math.min(w / sw, h / sh), ox = (w - sw * s) / 2, oy = (h - sh * s) / 2;
+  return pts.map(([x, y], i) => `${i ? 'L' : 'M'}${(ox + (x - minX) * s).toFixed(1)} ${(oy + (y - minY) * s).toFixed(1)}`).join('') + 'Z';
 }
 
 function loadEvent(file, ctx) {
@@ -370,8 +400,8 @@ function loadEvent(file, ctx) {
   }
   // Registration momentum: "155 runners registered · price goes up in 3 days" (or "· 23 joined this week").
   // The build writes the count it knows; site.js (ArdorMomentum) fills in the live count and the second half.
-  // Below 25 runners the count is left out ("Registration is open").
-  const MIN_SHOWN = 25;
+  // Below 25 runners (or the event's own "minShown", for small fields) the count is left out ("Registration is open").
+  const MIN_SHOWN = ev.minShown || 25;
   const liveList = y.registration?.provider === 'runsignup' || !!y.registration?.liveStartList;
   if (ev.is.beforeRace && (ev.momentum?.registered || (liveList && ev.is.regOpen))) {
     const n = ev.momentum?.registered || 0;
@@ -390,14 +420,16 @@ function loadEvent(file, ctx) {
     regUrl: ev.is.regOpen ? y.registration.url : null,
     priceIncrease: y.registration?.priceIncrease ? addDays(y.registration.priceIncrease, 1) : null, // the day the price goes up
     shirtDeadline: y.registration?.shirtDeadline || null,
-    showRr: !ev.untimed && (ev.is.raceWeek || ev.is.raceDay),
+    hasRr: !!y.timing?.raceresultEventId,
+    showRr: !ev.untimed && !!y.timing?.raceresultEventId && (ev.is.raceWeek || ev.is.raceDay),
+    laps: lapsFor(ev, y, ctx.root),
     // last year's finishers (saved results archive): the page tags runners who finished it ("Back again")
     lastResults: (() => { const r = ev.resultYears.find((x) => x.archive && x.year < ev.currentYear); return r ? { url: r.archive, year: r.year } : null; })(),
     name: ev.name,
     // untimed events (Perpetua Fatass): bibs exist only because RACE|RESULT needs them, so the page never shows them
     untimed: !!ev.untimed, label: ev.startListLabel || null,
     // below this many sign-ups the page shows a "be one of the first" note instead of a thin list (not in race week)
-    min: ev.is.raceWeek || ev.is.raceDay ? 0 : MIN_SHOWN,
+    minShown: MIN_SHOWN, min: ev.is.raceWeek || ev.is.raceDay ? 0 : MIN_SHOWN,
   };
   // After the race: a "thank you" landing page (src/partials/event-after-race.html) from the day after the race
   // until next year's registration opens, when the event's data file has an "afterRace" block.
