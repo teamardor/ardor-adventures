@@ -19,11 +19,12 @@
     plunge: '<path d="M3 15q3-3 6 0t6 0 6 0M3 20q3-3 6 0t6 0 6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="6" r="2.5" fill="currentColor"/>',
     parking: '<path d="M9 19V5h4.5a4 4 0 0 1 0 8H9" fill="none" stroke="currentColor" stroke-width="2.4"/>',
     water: '<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z" fill="none" stroke="currentColor" stroke-width="2"/>',
+    corner: '<path d="M7 20v-7a3 3 0 0 1 3-3h8m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
     view: '<circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/>',
   };
   // points people drive or walk to get a Google Maps directions link
   var DIRECTIONS = { start: 1, finish: 1, parking: 1, plunge: 1, restroom: 1, water: 0, aid: 0 };
-  var TYPE_LABEL = { start: 'Start', finish: 'Finish', aid: 'Aid station', turnaround: 'Turnaround', restroom: 'Restrooms', plunge: 'Plunge', parking: 'Parking', water: 'Water', view: 'Viewpoint' };
+  var TYPE_LABEL = { start: 'Start', finish: 'Finish', aid: 'Aid station', turnaround: 'Turnaround', restroom: 'Restrooms', plunge: 'Plunge', parking: 'Parking', water: 'Water', corner: 'Turn', view: 'Viewpoint' };
 
   // state.base = the race tab; state.race = what's drawn (the race itself, or its Plan B route)
   var state = { base: null, race: null, plan: 'A', data: {}, map: null, mapReady: false, is3d: false, fly: null, markers: [], cursorMi: null };
@@ -297,7 +298,9 @@
     map.getSource('miles').setData({ type: 'FeatureCollection', features: miles });
     // points of interest as HTML markers (icons + popups)
     state.markers.forEach(function (mk) { mk.remove(); }); state.markers = [];
-    (race().points || []).forEach(function (pt) {
+    // pins drawn later sit on top: where they crowd together, the start and finish cover parking and restrooms
+    var rank = { parking: 0, restroom: 0, view: 0, finish: 2, start: 3 }, over = function (pt) { return rank[pt.type] == null ? 1 : rank[pt.type]; };
+    (race().points || []).slice().sort(function (a, b) { return over(a) - over(b); }).forEach(function (pt) {
       var ll = pointLngLat(pt); if (!ll) return;
       state.markers.push(addMarker(pt, ll));
     });
@@ -323,7 +326,8 @@
     var plan = cfg.finishPlan && cfg.finishPlan.current;
     var node = iconEl(pt.type);
     if (pt.plan) node.classList.add(plan && plan !== pt.plan ? 'is-inactive' : 'is-plan');
-    node.setAttribute('role', 'img'); node.setAttribute('aria-label', pt.name || TYPE_LABEL[pt.type]);
+    if (pt.photo) node.classList.add('has-photo'); // small camera badge
+    node.setAttribute('aria-label', (pt.name || TYPE_LABEL[pt.type]) + (pt.photo ? ' (photo)' : ''));
     node.setAttribute('role', 'button'); node.setAttribute('tabindex', '0');
     node.addEventListener('click', function (e) { e.stopPropagation(); openCard(pt, ll, node); });
     node.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCard(pt, ll, node); } });
@@ -340,7 +344,7 @@
     var close = el('button', { type: 'button', class: 'cmap__card-close', 'aria-label': 'Close' }, '×');
     close.addEventListener('click', function () { closeCard(); node.focus({ preventScroll: true }); });
     cardEl.textContent = '';
-    if (pt.photo) { var img = el('img', { src: pt.photo, alt: pt.photoAlt || name, class: 'cmap__card-photo' }); img.addEventListener('error', function () { img.remove(); }); cardEl.append(img); }
+    if (pt.photo) { var img = el('img', { src: pt.photo, alt: pt.photoAlt || name, class: 'cmap__card-photo' }); var big = el('a', { href: pt.photo, target: '_blank', rel: 'noopener', title: 'See the whole photo' }); img.addEventListener('error', function () { big.remove(); }); big.append(img); cardEl.append(big); }
     var body = el('div', { class: 'cmap__card-body' }), head = el('p', { class: 'cmap__card-title' });
     head.append(iconEl(pt.type, true), el('strong', null, name)); body.append(head);
     if (mi != null && pt.plan !== 'B') body.append(el('p', { class: 'cmap__card-mile' }, 'Mile ' + fmtMi(mi) + (state.race.name ? ' · ' + state.race.name : '')));

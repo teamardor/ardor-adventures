@@ -537,12 +537,21 @@
                 "type": "finish",
                 "at": "finish",
                 "name": "Finish & Pacific Ocean Plunge (Plan A)",
-                "note": "About 300 feet of sand to the finish line at the shoreline, then plunge straight in."
+                "note": "About 300 feet of sand to the finish line at the shoreline, then plunge straight in.",
+                "photo": "/events/resolution-run/assets/images/carousel/13.jpg",
+                "photoAlt": "Two runners splashing into the ocean after the finish"
               },
               {
                 "type": "restroom",
                 "mile": 1.7,
                 "name": "Restrooms"
+              },
+              {
+                "type": "parking",
+                "lng": -124.06468,
+                "lat": 44.60066,
+                "name": "Parking",
+                "note": "South Beach State Park Day Use lot. A State Parks permit is required. Volunteers will direct you."
               }
             ],
             "planB": {
@@ -558,25 +567,25 @@
                   "type": "aid",
                   "mile": 1.37,
                   "name": "Aid station",
-                  "note": "Water, Tailwind and GU"
+                  "note": "Water, Tailwind and GU."
                 },
                 {
                   "type": "aid",
                   "mile": 3.77,
                   "name": "Aid station",
-                  "note": "Water, Tailwind and GU"
+                  "note": "Water, Tailwind and GU."
                 },
                 {
                   "type": "aid",
                   "mile": 7.35,
                   "name": "Aid station",
-                  "note": "Water, Tailwind and Gels"
+                  "note": "Water, Tailwind and GU."
                 },
                 {
                   "type": "aid",
                   "mile": 11.66,
                   "name": "Aid station",
-                  "note": "Water, Tailwind and GU"
+                  "note": "Water, Tailwind and GU."
                 },
                 {
                   "type": "finish",
@@ -691,6 +700,13 @@
                 "at": "finish",
                 "name": "Finish & Pacific Ocean Plunge (Plan A)",
                 "note": "About 300 feet of sand to the finish line at the shoreline, then plunge straight in."
+              },
+              {
+                "type": "parking",
+                "lng": -124.06468,
+                "lat": 44.60066,
+                "name": "Parking",
+                "note": "South Beach State Park Day Use lot. A State Parks permit is required. Volunteers will direct you."
               }
             ],
             "planB": {
@@ -718,7 +734,7 @@
                   "type": "aid",
                   "mile": 4.19,
                   "name": "Aid station",
-                  "note": "Water, Tailwind and Gel"
+                  "note": "Water, Tailwind and GU."
                 },
                 {
                   "type": "turnaround",
@@ -730,7 +746,7 @@
                   "type": "aid",
                   "mile": 4.84,
                   "name": "Aid station",
-                  "note": "Water, Tailwind and Gel"
+                  "note": "Water, Tailwind and GU."
                 },
                 {
                   "type": "finish",
@@ -824,6 +840,13 @@
                 "at": "finish",
                 "name": "Finish & Pacific Ocean Plunge (Plan A)",
                 "note": "About 300 feet of sand to the finish line at the shoreline, then plunge straight in."
+              },
+              {
+                "type": "parking",
+                "lng": -124.06468,
+                "lat": 44.60066,
+                "name": "Parking",
+                "note": "South Beach State Park Day Use lot. A State Parks permit is required. Volunteers will direct you."
               }
             ],
             "planB": {

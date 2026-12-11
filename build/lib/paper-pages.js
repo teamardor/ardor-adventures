@@ -6,9 +6,10 @@
 const fs = require('fs');
 const path = require('path');
 const { drawMap, drawProfile, pointAt, passes, iconSvg, SURFACE, ICON_COLOR } = require('./paper-map');
+const { allSpots, stationSpot, stationPhoto } = require('./spot-photos');
 
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
-const LABEL = { start: 'Start', finish: 'Finish', aid: 'Aid station', turnaround: 'Turnaround', restroom: 'Restrooms', plunge: 'Plunge', parking: 'Parking', water: 'Water', view: 'Viewpoint' };
+const LABEL = { start: 'Start', finish: 'Finish', aid: 'Aid station', turnaround: 'Turnaround', restroom: 'Restrooms', plunge: 'Plunge', parking: 'Parking', water: 'Water', corner: 'Turn', view: 'Viewpoint' };
 const STATION = { // crew station types: name, colour
   venue: ['Race site', '#003366'], finish: ['Finish', '#001a33'], aid: ['Aid station', '#0369a1'], marshal: ['Course marshal', '#b45309'],
   medical: ['Medical', '#c8102e'], plunge: ['Plunge and water', '#0e7490'], sweep: ['Moves with the runners', '#6b3fa0'], sign: ['Sign, nobody there', '#4b5563'],
@@ -61,6 +62,7 @@ function crewView(root, ev, y) {
   if (!crew?.stations?.length || !basemap) return null;
   const hasPlans = !!ev.finishPlan;
   const races = (y.races || []).filter((r) => r.course && !r.courseOf);
+  const spots = allSpots(root, ev.slug, y);
   const numbers = {}; let n = 0, s = 0; // a station keeps its number in both plans
   for (const st of crew.stations) numbers[st.id] = st.type === 'sign' ? `S${++s}` : String(++n);
 
@@ -70,14 +72,7 @@ function crewView(root, ev, y) {
     const missing = routes.filter((r) => !r.c).map((r) => r.race.name);
     const drawn = routes.filter((r) => r.c).map((r) => ({ coords: r.c.coords, distanceMi: r.c.distanceMi, color: r.color }));
     const stations = crew.stations.filter((st) => !st.plans || st.plans.includes(plan)).map((st) => {
-      // Plan B uses its own position when it has one ("atB"); null = waits for the Plan B route
-      const at = B && st.atB !== undefined ? st.atB : st.at;
-      let ll = null, waiting = false;
-      if (at?.lng != null) ll = [at.lng, at.lat];
-      else if (at?.race) {
-        const c = loadCourse(root, ev.slug, B ? `${at.race}-planb` : at.race);
-        if (c) ll = pointAt(c.coords, at.at === 'finish' ? c.distanceMi : at.mile); else waiting = true;
-      } else if (B && st.atB === null) waiting = true;
+      const { ll, waiting } = stationSpot(root, ev.slug, st, plan), shot = stationPhoto(root, ev.slug, st, plan, spots);
       const onCourse = ll && ['aid', 'marshal', 'sign', 'medical'].includes(st.type) && !st.offCourse;
       const runners = onCourse ? routes.filter((r) => r.c).map((r) => {
         const at = passes(r.c.coords, ll, st.reachM || 45).filter((m) => m > 0.05 && m < r.c.distanceMi - 0.05);
@@ -89,7 +84,7 @@ function crewView(root, ev, y) {
       const [typeName, color] = STATION[st.type] || STATION.venue;
       const approx = B ? st.approxB : st.approx;
       return {
-        ...st, role: (B && st.roleB) || st.role, people: (B && st.peopleB) || st.people, n: numbers[st.id], plan, key: `${plan.toLowerCase()}-${st.id}`, typeName, color, ll, waiting, approx, isSign: st.type === 'sign', runners, hasRunners: runners.length > 0,
+        ...st, photo: shot?.photo || null, role: (B && st.roleB) || st.role, people: (B && st.peopleB) || st.people, n: numbers[st.id], plan, key: `${plan.toLowerCase()}-${st.id}`, typeName, color, ll, waiting, approx, isSign: st.type === 'sign', runners, hasRunners: runners.length > 0,
         offRoute: !!(ll && B && onCourse && !missing.length && !runners.length),
         where: (B && st.whereB) || st.where || '', jobs: [...(st.jobs || []), ...((B ? st.jobsB : st.jobsA) || [])],
         shift: (B && st.shiftB) || st.shift || '', coords: ll ? `${ll[1].toFixed(5)}, ${ll[0].toFixed(5)}` : null,
@@ -104,7 +99,8 @@ function crewView(root, ev, y) {
     // the whole course with the course stations, and a close-up of the race site where the rest sit side by side
     const overview = drawMap({ ...base, title: `Crew map, Plan ${plan}`, width: 720, height: 640, marks: [...away.map((st) => mark(st)), ...(site.length ? [{ ...mark(site[0]), text: 'Site', title: 'Race site: see the close-up', color: '#003366', r: 14, href: `#site-${plan.toLowerCase()}`, ...centre(site) }] : [])] });
     const siteMap = site.length ? drawMap({ ...base, title: `Race site, Plan ${plan}`, width: 720, height: 420, view: fit(site), marks: site.map((st) => mark(st)) }) : null;
-    for (const st of placed) if (!st.isSign) st.map = drawMap({ ...base, title: `Station ${st.n}: ${st.role}`, width: 720, height: 430, view: { center: st.ll, spanM: site.includes(st) ? 190 : 360 }, marks: [mark(st, { r: 18, href: null })] });
+    // with a photo, the map and the photo sit side by side: a smaller drawing, so its names stay readable
+    for (const st of placed) if (!st.isSign) st.map = drawMap({ ...base, title: `Station ${st.n}: ${st.role}`, ...(st.photo ? { width: 440, height: 400 } : { width: 720, height: 430 }), view: { center: st.ll, spanM: site.includes(st) ? 190 : 360 }, marks: [mark(st, { r: 18, href: null })] });
     const staffed = stations.filter((st) => !st.isSign), signs = stations.filter((st) => st.isSign);
     return { plan, lower: plan.toLowerCase(), isB: B, name: ev.finishPlan?.labels?.[plan] || null, venue: ev.finishPlan?.venues?.[plan] || null, current: ev.finishPlan?.current === plan,
       staffed, signs, hasSigns: signs.length > 0, overview, siteMap, missing: missing.join(', '), hasMissing: missing.length > 0,

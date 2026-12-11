@@ -4,15 +4,17 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const { spawn } = require('child_process');
 const { checkRace, planBRace } = require('../lib/course-check');
 const { gpxPoints } = require('../lib/geo');
+const { allSpots, photoNear, stationSpot, stationPhoto } = require('../lib/spot-photos');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const EVENTS = path.join(ROOT, 'data', 'events');
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const RACE = /^[a-z0-9][a-z0-9-]*$/;
-const TYPES = ['start', 'finish', 'aid', 'water', 'turnaround', 'restroom', 'parking', 'plunge', 'view'];
+const TYPES = ['start', 'finish', 'aid', 'water', 'turnaround', 'restroom', 'parking', 'plunge', 'corner', 'view'];
 const SURFACES = ['road', 'trail', 'gravel', 'sand', 'boardwalk'];
 
 const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date());
@@ -58,6 +60,58 @@ function cleanGpx(text, name) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Ardor Adventures" xmlns="http://www.topografix.com/GPX/1/1">\n<trk><name>${esc}</name><trkseg>\n${pts.join('\n')}\n</trkseg></trk>\n</gpx>\n`;
 }
 
+// Photos. The browser has already shrunk them; here every hidden block (where and when it was taken, which phone,
+// comments) is cut out, because these files are public. Only the picture, its size and its color profile stay.
+function cleanJpeg(buf) {
+  const bad = () => httpError(400, 'that file is not a JPEG photo');
+  if (buf.length < 100 || buf[0] !== 0xff || buf[1] !== 0xd8) throw bad();
+  const keep = [buf.subarray(0, 2)];
+  for (let i = 2; i + 4 <= buf.length;) {
+    if (buf[i] !== 0xff) throw bad();
+    const marker = buf[i + 1];
+    if (marker === 0xff) { i++; continue; }
+    if (marker === 0xda) { // the picture itself, up to its end mark: nothing after that is kept
+      const end = buf.lastIndexOf(Buffer.from([0xff, 0xd9]));
+      if (end < i) throw bad();
+      keep.push(buf.subarray(i, end + 2)); return Buffer.concat(keep);
+    }
+    const next = i + 2 + buf.readUInt16BE(i + 2);
+    const hidden = (marker >= 0xe1 && marker <= 0xef && marker !== 0xe2 && marker !== 0xee) || marker === 0xfe || (marker === 0xe2 && buf.toString('latin1', i + 4, i + 15) !== 'ICC_PROFILE');
+    if (!hidden) keep.push(buf.subarray(i, next));
+    i = next;
+  }
+  throw bad();
+}
+const photoFolder = (slug) => `/events/${slug}/assets/images/course/`;
+const slugify = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'spot';
+function savePhoto(slug, name, buf) {
+  const jpg = cleanJpeg(buf), rel = `${photoFolder(slug)}${slugify(name)}-${crypto.createHash('sha1').update(jpg).digest('hex').slice(0, 6)}.jpg`;
+  const file = path.join(ROOT, 'static', rel);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, jpg);
+  return rel;
+}
+// Save an event, then delete course photos it used before and no longer does (a replaced photo shouldn't stay public).
+// Only this tool's own folder: photos from elsewhere on the site are left alone.
+function saveEvent(file, ev) {
+  const inUse = (text) => new Set(text.split('"').filter((s) => s.startsWith(photoFolder(ev.slug)) && !s.includes('..')));
+  const before = inUse(fs.readFileSync(file, 'utf8')), text = JSON.stringify(ev, null, 2) + '\n', after = inUse(text);
+  fs.writeFileSync(file, text);
+  for (const rel of before) if (!after.has(rel)) fs.rmSync(path.join(ROOT, 'static', rel), { force: true });
+}
+// The crew stations that stand somewhere, once per place: [{ id, plan, plans, role, where, photo, own, from }]
+function crewSpots(slug, ev, y) {
+  const spots = allSpots(ROOT, slug, y), plans = ev.finishPlan ? ['A', 'B'] : ['A'];
+  return (y.crew?.stations || []).filter((st) => st.type !== 'sign').flatMap((st) => {
+    const rows = plans.filter((plan) => !st.plans || st.plans.includes(plan)).map((plan) => {
+      const B = plan === 'B', at = stationSpot(ROOT, slug, st, plan).ll, shot = stationPhoto(ROOT, slug, st, plan, spots);
+      return at && { id: st.id, plan, plans: [plan], at: at.join(), role: (B && st.roleB) || st.role, where: (B && st.whereB) || st.where || '', photo: shot?.photo || '', own: !!shot?.own, from: shot?.from || '' };
+    }).filter(Boolean);
+    if (rows.length === 2 && rows[0].at === rows[1].at && !rows[1].own) { rows[0].plans = ['A', 'B']; rows.pop(); }
+    return rows;
+  });
+}
+
 // Only what the editor manages is replaced; anything else on the course (Plan B, variants, mapName...) stays.
 function cleanCourse(input, year) {
   const points = (Array.isArray(input.points) ? input.points : []).slice(0, 100).map((p) => {
@@ -81,6 +135,12 @@ function cleanCourse(input, year) {
   return out;
 }
 
+// For each point without a photo of its own: the one it shows from the same spot in another race, or null
+function sharedPhotos(slug, y, id) {
+  const spots = allSpots(ROOT, slug, y);
+  return spots.filter((s) => s.id === id).map((s) => (s.pt.photo ? null : photoNear(spots, [s.pt.type], s.ll)));
+}
+
 function raceInfo(slug, ev, year, y, race) {
   const dataFile = path.join(ROOT, 'data', 'courses', slug, `${race.id}.json`);
   const src = race.course && (race.course.route || race.course.gpx);
@@ -90,6 +150,7 @@ function raceInfo(slug, ev, year, y, race) {
     course: race.course || null,
     data: src && fs.existsSync(dataFile) ? JSON.parse(fs.readFileSync(dataFile, 'utf8')) : null,
     checks: checkRace(ROOT, ev, year, y, race, today()),
+    shared: sharedPhotos(slug, y, race.id),
   };
 }
 
@@ -135,8 +196,33 @@ async function handle(req, res, url) {
     race.course = { ...(race.course || {}) };
     for (const k of ['summary', 'surfaces', 'points', 'facts', 'confirmed']) { if (clean[k] === undefined) delete race.course[k]; else race.course[k] = clean[k]; }
     found.put(race.course);
-    fs.writeFileSync(file, JSON.stringify(ev, null, 2) + '\n');
+    saveEvent(file, ev);
     return send(res, 200, raceInfo(input.slug, ev, year, y, race));
+  }
+  // a photo for a point: saved as a file here; the point gets its path when the course is saved
+  if (req.method === 'POST' && p === '/photo') {
+    const slug = url.searchParams.get('slug'); readEvent(slug);
+    return send(res, 200, { photo: savePhoto(slug, url.searchParams.get('name'), await body(req, 8 * 1024 * 1024)) });
+  }
+  // thumbnails, straight from static/ (a new photo isn't in dist/ until the next rebuild)
+  if (req.method === 'GET' && p === '/photo') {
+    const rel = url.searchParams.get('path') || '', file = path.join(ROOT, 'static', rel);
+    if (!/^\/[\w./-]+\.(jpe?g|png|webp)$/i.test(rel) || rel.includes('..') || !fs.existsSync(file)) throw httpError(404, 'no such photo');
+    res.writeHead(200, { 'Content-Type': /png$/i.test(rel) ? 'image/png' : /webp$/i.test(rel) ? 'image/webp' : 'image/jpeg', 'Cache-Control': 'no-store' });
+    return fs.createReadStream(file).pipe(res);
+  }
+  if (req.method === 'GET' && p === '/crew') {
+    const slug = url.searchParams.get('slug'), { ev } = readEvent(slug);
+    return send(res, 200, crewSpots(slug, ev, newest(ev).y));
+  }
+  // a crew station's own photo: saved right away. An empty body takes it off.
+  if (req.method === 'POST' && p === '/crew-photo') {
+    const slug = url.searchParams.get('slug'), buf = await body(req, 8 * 1024 * 1024), { file, ev } = readEvent(slug), { y } = newest(ev);
+    const st = (y.crew?.stations || []).find((s) => s.id === url.searchParams.get('station')), key = url.searchParams.get('plan') === 'B' ? 'photoB' : 'photo';
+    if (!st) throw httpError(404, 'no such station');
+    if (buf.length) st[key] = savePhoto(slug, `crew-${st.id}`, buf); else delete st[key];
+    saveEvent(file, ev);
+    return send(res, 200, crewSpots(slug, ev, y));
   }
   if (req.method === 'POST' && p === '/route') {
     const slug = url.searchParams.get('slug'), id = url.searchParams.get('race');

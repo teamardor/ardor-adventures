@@ -16,9 +16,10 @@ const ICONS = {
   plunge: '<path d="M3 15q3-3 6 0t6 0 6 0M3 20q3-3 6 0t6 0 6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="6" r="2.5" fill="currentColor"/>',
   parking: '<path d="M9 19V5h4.5a4 4 0 0 1 0 8H9" fill="none" stroke="currentColor" stroke-width="2.4"/>',
   water: '<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z" fill="none" stroke="currentColor" stroke-width="2"/>',
+  corner: '<path d="M7 20v-7a3 3 0 0 1 3-3h8m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
   view: '<circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/>',
 };
-const ICON_COLOR = { start: '#15803d', finish: '#001a33', aid: '#0369a1', water: '#0369a1', plunge: '#0e7490', turnaround: '#b45309' };
+const ICON_COLOR = { start: '#15803d', finish: '#001a33', aid: '#0369a1', water: '#0369a1', plunge: '#0e7490', turnaround: '#b45309', corner: '#b45309' };
 const iconSvg = (type, size = 22) => `<svg class="pm-icon" width="${size}" height="${size}" viewBox="0 0 24 24" style="color:${ICON_COLOR[type] || '#003366'}" aria-hidden="true">${ICONS[type] || ICONS.view}</svg>`;
 
 // point on a measured line ([[lng, lat, mile], ...]) at a mile

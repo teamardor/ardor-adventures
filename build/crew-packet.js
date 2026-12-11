@@ -23,7 +23,7 @@ const css = fs.readFileSync(path.join(ROOT, 'src', 'css', 'paper.css'), 'utf8') 
   .cw td { height: 2.9rem; font-size: .82rem; } .cw td.w { border-left: 1px solid #c8d0d9; min-width: 1.35in; } .cw .sg td { height: auto; }
   .cw small { display: block; color: #4b5563; } .cq { margin: .2rem 0 0; padding: 0; list-style: none; font-size: .86rem; } .cq li { padding: .22rem 0 .22rem 1.5rem; position: relative; border-bottom: 1px solid #e3e7ed; }
   .cq li::before { content: ""; position: absolute; left: 0; top: .38rem; width: .85rem; height: .85rem; border: 1.5px solid #14202e; } .pp-write { display: grid !important; } .pp-card__head button, .pp-screen { display: none; }
-  .ln { height: 2.4in; background: repeating-linear-gradient(#fff 0 .36in, #c8d0d9 .36in calc(.36in + 1px)); } .cq li { padding-right: 2.6in; min-height: 2.1rem; } .pp-card .pp-map svg { max-height: 4.2in; }
+  .ln { height: 2.4in; background: repeating-linear-gradient(#fff 0 .36in, #c8d0d9 .36in calc(.36in + 1px)); } .cq li { padding-right: 2.6in; min-height: 2.1rem; } .pp-card > .pp-map svg { max-height: 4.2in; }
   h2 { font-size: 1.12rem; color: #003366; margin: .55rem 0 .15rem; } @media print { .pp-sheet:last-of-type { break-after: auto; } }`;
 
 function pdf(name, title, pages) {
@@ -45,6 +45,7 @@ const notesFile = path.join(DIR, `${slug}.json`), notes = fs.existsSync(notesFil
 const tag = (p) => (v.hasPlans ? ` <span class="pp-plan pp-plan--${p.plan}">Plan ${p.plan}</span>` : '');
 const head = (p, title) => `<header class="pp-head"><div><p class="pp-event">${esc(ev.name)}</p><h1>${title}${tag(p)}</h1></div><p class="pp-when">${h.date(ev.year.date)}${p.venue?.name ? `<br><strong>${esc(p.venue.name)}</strong>` : ''}</p></header>`;
 const draft = v.draft ? '<p class="pp-draft"><strong>Draft to talk through.</strong> Stations, times and numbers of people are proposals.</p>' : '';
+const photoUrl = (p) => `file:///${path.join(ROOT, 'static', p).replace(/\\/g, '/')}`; // the PDF is made from a file on this computer
 const ask = (s) => (s.approx ? ' <em>Exact spot to confirm.</em>' : '') + (s.waiting ? ' <em>Spot not set yet.</em>' : '');
 
 pdf(`${slug}-course-lead`, `${ev.shortName || ev.name}: course lead`, v.plans.flatMap((p) => {
@@ -62,6 +63,7 @@ for (const p of v.plans) pdf(`${slug}-cards-plan-${p.lower}`, `${ev.shortName ||
   <header class="pp-card__head"><b>${s.n}</b><div><p>${esc(s.typeName)}${v.hasPlans ? ` · Plan ${p.plan}` : ''}</p><h2 style="color:#fff;margin:0;font-size:1.7rem">${esc(s.role)}</h2></div></header>
   ${v.draft ? '<p class="pp-draft"><strong>Draft</strong>, not approved yet.</p>' : ''}
   <dl class="pp-card__facts"><dt>Where</dt><dd>${esc(s.where)}${ask(s)}</dd><dt>Be there</dt><dd>${esc(s.shift)}</dd>${s.people ? `<dt>People</dt><dd>${esc(s.people)}</dd>` : ''}</dl>
-  ${s.map ? `<div class="pp-map">${s.map}</div><p class="pp-key"><span><strong>Location:</strong> ${s.coords}</span><span class="pp-credit">Map data © OpenStreetMap contributors.</span></p>` : ''}
+  ${s.photo ? `<div class="pp-duo">${s.map ? `<div class="pp-map">${s.map}</div>` : ''}<figure class="pp-photo"><img src="${esc(photoUrl(s.photo))}" alt=""><figcaption>The spot</figcaption></figure></div>` : s.map ? `<div class="pp-map">${s.map}</div>` : ''}
+  ${s.map ? `<p class="pp-key"><span><strong>Location:</strong> ${s.coords}</span><span class="pp-credit">Map data © OpenStreetMap contributors.</span></p>` : ''}
   <div class="pp-card__cols"><section><h3>What to do</h3><ul>${s.jobs.map((j) => `<li>${esc(j)}</li>`).join('')}</ul></section>${s.hasRunners ? `<section><h3>Runners here (about)</h3><table><thead><tr><th>Race</th><th>Mile</th><th>First</th><th>Last</th></tr></thead><tbody>${s.runners.map((r) => `<tr><td><i style="background:${r.color}"></i>${esc(r.race)}</td><td>${r.miles}</td><td>${r.first}</td><td>${r.last}</td></tr>`).join('')}</tbody></table></section>` : ''}</div>
   ${v.emergency ? `<p class="pp-911">${esc(v.emergency)}</p>` : ''}<div class="pp-write"><span>Your name</span><span>Radio channel</span><span>Captain's phone</span></div></article>`));

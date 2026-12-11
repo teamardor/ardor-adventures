@@ -4,6 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const { parseDay, time } = require('./helpers');
 const { resolveTheme } = require('./themes');
+const { sharePhotos } = require('./spot-photos');
 
 const readJson = (file) => {
   try { return JSON.parse(fs.readFileSync(file, 'utf8')); }
@@ -219,6 +220,7 @@ function loadEvent(file, ctx) {
   // Course maps: data/courses/<slug>/<race>.json (made by `npm run courses`) -> stats on each race,
   // plus a small config for the interactive map (the full line/profile is fetched by the browser).
   const mapRaces = [];
+  sharePhotos(ctx.root, ev.slug, y); // a photo of a cone or an aid station shows in every race that uses that spot
   for (const race of y.races || []) {
     // a GPX named in the data but not yet in static/ gets no download link
     if (race.course?.gpx && !fs.existsSync(path.join(ctx.root, 'static', race.course.gpx))) race.course.gpxMissing = true;
@@ -228,7 +230,7 @@ function loadEvent(file, ctx) {
     const ft = (n) => `${Number(n).toLocaleString('en-US')} ft`;
     race.course.stats = { distance: `${c.distanceMi.toFixed(2)} mi`, gain: ft(c.gainFt), loss: ft(c.lossFt), high: ft(c.maxFt), steepest: `${c.maxGradePct}%` };
     race.course.dataUrl = `/data/courses/${ev.slug}/${race.id}.json`;
-    const LABEL = { start: 'Start', finish: 'Finish', aid: 'Aid station', turnaround: 'Turnaround', restroom: 'Restrooms', plunge: 'Plunge', parking: 'Parking', water: 'Water', view: 'Viewpoint' };
+    const LABEL = { start: 'Start', finish: 'Finish', aid: 'Aid station', turnaround: 'Turnaround', restroom: 'Restrooms', plunge: 'Plunge', parking: 'Parking', water: 'Water', corner: 'Turn', view: 'Viewpoint' };
     const DIRECTIONS = new Set(['start', 'finish', 'parking', 'plunge', 'restroom']);
     // Key points table rows for one route (cd = its course data, or null while the route isn't mapped yet)
     const keyPointsFor = (points, cd, { planLabels } = {}) => {

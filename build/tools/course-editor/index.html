@@ -22,6 +22,7 @@
     <div id="ceEditing">
       <section class="ce-box">
         <h2>Points <small>click the route or the profile to set the cursor</small></h2>
+        <p class="ce-note">Photos: stand where the runner comes from, phone sideways, no kids' faces. They go on the public site.</p>
         <div id="cePoints"></div>
         <div class="ce-row">
           <select id="ceNewType"></select>
@@ -39,6 +40,13 @@
         <h2>Facts <small>shown in the table under the map</small></h2>
         <div id="ceFacts"></div>
         <div class="ce-row"><button type="button" id="ceAddFact">Add a fact</button></div>
+      </section>
+      <section class="ce-box" id="ceCrewBox" hidden>
+        <details>
+          <summary>Crew photos: where each person stands</summary>
+          <p class="ce-note">Shown on the crew cards. Aid stations and turnarounds use the runner map's photo unless you add one here. Saved right away.</p>
+          <div id="ceCrew"></div>
+        </details>
       </section>
       <section class="ce-box ce-save">
         <label class="ce-check"><input type="checkbox" id="ceConfirmed"> <span id="ceConfirmLabel">Course confirmed</span></label>

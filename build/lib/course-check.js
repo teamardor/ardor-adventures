@@ -4,6 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const { WANT_PHOTO, allSpots, photoNear } = require('./spot-photos');
 
 const M_PER_KM = 1000, M_PER_MI = 1609.344;
 const TOLERANCE = 0.03;        // measured route may differ from the advertised distance by 3%
@@ -57,6 +58,12 @@ function checkRace(root, ev, year, y, race, today) {
     if (p.mile != null && (p.mile < 0 || p.mile > dist + 0.05)) add('warn', `${label} at mile ${p.mile} is past the end of the route (${dist.toFixed(2)} mi)`);
     if (p.mile == null && p.at == null && (p.lng == null || p.lat == null)) add('warn', `${label} has no position`);
   }
+  // photos are optional, so this is a reminder and never a warning
+  const spots = (c.points || []).some((p) => WANT_PHOTO.includes(p.type) && !p.photo) ? allSpots(root, ev.slug, y) : [];
+  const bare = spots.filter((x) => x.id === race.id && WANT_PHOTO.includes(x.pt.type) && !x.pt.photo && !photoNear(spots, [x.pt.type], x.ll));
+  if (bare.length) add('info', `no photo yet: ${[...new Set(bare.map((x) => x.pt.name || x.pt.type))].join(', ')}`);
+  const gone = [...new Set((c.points || []).map((p) => p.photo).filter((f) => f && !fs.existsSync(path.join(root, 'static', f))))];
+  if (gone.length) add('warn', `photo file missing: static${gone.join(', static')}`);
   const s = [...(c.surfaces || [])].sort((a, b) => a.from - b.from);
   if (s.length) {
     if (s[0].from > 0.05) add('warn', `surfaces start at mile ${s[0].from}, not at the start`);

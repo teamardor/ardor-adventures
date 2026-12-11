@@ -80,11 +80,13 @@ function courseData() {
   (y.races || []).filter((r) => r.course).forEach((r, i) => {
     const add = (plan, id, info) => {
       const c = read(id); if (!c) { if (plan === 'B') console.warn(`  note: ${r.name} has no Plan B route yet, so it has no Plan B flyover`); return; }
+      const points = (info.points || []).filter((p) => p.type !== 'corner' && !(plan === 'A' && p.plan === 'B')).map(({ type, name, mile, at, lng, lat }) => ({ type, name, mile: mile ?? (at === 'finish' ? c.distanceMi : at === 'start' ? 0 : undefined), lng, lat }));
       // version: a recorded video belongs to this exact route, points and start time, so an old one never plays after a change
-      const version = crypto.createHash('sha1').update(JSON.stringify([c.coords, info.points, r.start, ev.finishPlan?.labels])).digest('hex').slice(0, 8);
+      // (notes and photos aren't in the video, so they don't count)
+      const version = crypto.createHash('sha1').update(JSON.stringify([c.coords, points, r.start, ev.finishPlan?.labels])).digest('hex').slice(0, 8);
       courses.push({ id: `${r.id}${plan ? `-${plan.toLowerCase()}` : ''}`, version, race: r.name, plan, color: r.color || RACE_COLOR[i % RACE_COLOR.length], start: r.start || null,
         distanceMi: c.distanceMi, gainFt: c.gainFt, coords: c.coords, profile: c.profile,
-        points: (info.points || []).filter((p) => !(plan === 'A' && p.plan === 'B')).map(({ type, name, mile, at, lng, lat }) => ({ type, name, mile: mile ?? (at === 'finish' ? c.distanceMi : at === 'start' ? 0 : undefined), lng, lat })) });
+        points });
     };
     add(hasPlans ? 'A' : null, r.id, r.course);
     if (hasPlans && r.course.planB) add('B', `${r.id}-planb`, r.course.planB);

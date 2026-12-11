@@ -22,8 +22,7 @@ The course maps page, race cards, GPX download, printed maps, crew maps and the 
 ## A new event, start to finish
 1. **Routes:** upload a GPX per race in the course editor (below). With a Plan A / Plan B finish, each race that has a
    `planB` block also shows up as "(Plan B)" in the editor's race list, with its own route, points and confirmation.
-2. **Points:** start, turnaround, aid, restrooms, finish, parking. Each can have a photo (a path such as
-   `/events/<slug>/assets/images/…jpg`): runners see it when they tap the pin. No photos of minors' faces.
+2. **Points:** start, turnaround, aid, restrooms, finish, parking, and "Turn" for a corner people miss. Then the photos (below).
 3. **Printed maps:** `npm run basemap -- <slug>` once. Every race and plan then gets a one-page map at
    `/events/<slug>/course-maps/print/<race>[-plan-a]/`, and a **Print map** button. Optional place names: `mapLabels` in the event file.
 4. **Crew maps:** add `crew` to the year in the event file (below).
@@ -31,6 +30,22 @@ The course maps page, race cards, GPX download, printed maps, crew maps and the 
 6. Confirm each course in the editor, `npm run check`, and look at it on a phone and on paper.
 
 After any route change: run step 5 again. Steps 1 to 4 follow by themselves.
+
+## Photos of the course
+**The standard set, 8 to 10 per plan:** start, finish, every turnaround, confusing corners, aid stations, the parking entrance, and one or two
+viewpoints with a line of local story. More than that buries the aid stations. No photos for restrooms.
+
+**Taking them:** stand where the runner comes from, phone sideways, the whole spot in view. No kids' faces: these are public.
+
+**Adding them:** in the course editor, drop the photo on the point (or "Add photo…"), say in a few words what it shows, **Save**, **Rebuild preview**.
+- The editor shrinks it to about 200 KB and removes the hidden details (location, time, phone). It saves as
+  `static/events/<slug>/assets/images/course/<point>-<code>.jpg`. Replace or remove a photo and the old file is deleted.
+- **Add each spot once.** Every race and plan with the same kind of point within 40 meters shows the same photo.
+- iPhone photos that arrive as HEIC don't open: email them as JPG, or set Camera > Formats > Most Compatible.
+- Pins with a photo get a small camera badge. "Checks" lists the spots that still have none; it never blocks a build.
+
+**Crew cards:** aid stations, turnarounds and corners use the runner map's photo. For anyone else, or a better angle for the crew, open
+"Crew photos" at the bottom of the editor: it saves right away. Then `npm run pdfs`. The files are public too, so show the place, not people.
 
 ## Links to share
 `…/course-maps/#map-10k-plana` and `#map-10k-planb` always open that exact race and plan. `#map-10k` opens the race-day plan

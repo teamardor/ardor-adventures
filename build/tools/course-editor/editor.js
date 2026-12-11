@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var SURFACE = { road: ['Paved', '#2563eb'], trail: ['Trail', '#15803d'], gravel: ['Gravel', '#a16207'], sand: ['Sand', '#d4a72c'], boardwalk: ['Boardwalk', '#7c3aed'] };
-  var TYPES = { start: 'Start', finish: 'Finish', aid: 'Aid station', water: 'Water', turnaround: 'Turnaround', restroom: 'Restrooms', parking: 'Parking', plunge: 'Plunge', view: 'Viewpoint' };
+  var TYPES = { start: 'Start', finish: 'Finish', aid: 'Aid station', water: 'Water', turnaround: 'Turnaround', restroom: 'Restrooms', parking: 'Parking', plunge: 'Plunge', corner: 'Turn', view: 'Viewpoint' };
   // drawn the same as on the public course map
   var ICONS = {
     start: '<path d="M6 3v18M6 4h11l-2.5 4L17 12H6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
@@ -14,6 +14,7 @@
     plunge: '<path d="M3 15q3-3 6 0t6 0 6 0M3 20q3-3 6 0t6 0 6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="6" r="2.5" fill="currentColor"/>',
     parking: '<path d="M9 19V5h4.5a4 4 0 0 1 0 8H9" fill="none" stroke="currentColor" stroke-width="2.4"/>',
     water: '<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z" fill="none" stroke="currentColor" stroke-width="2"/>',
+    corner: '<path d="M7 20v-7a3 3 0 0 1 3-3h8m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
     view: '<circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/>',
   };
   var $ = function (id) { return document.getElementById(id); };
@@ -48,6 +49,58 @@
   function lngLatOf(p) { if (p.mode === 'free') return [Number(p.lng), Number(p.lat)]; var m = mileOf(p); return m == null || !isFinite(m) ? null : pointAt(m); }
   function touch() { S.dirty = true; status('Unsaved changes'); }
 
+  // ---------------------------------------------------------------- photos
+  // Shrinks a phone photo in the browser and turns it the right way up. Drawing it again also leaves behind the hidden
+  // details (where and when it was taken); the save API cuts out anything left.
+  function shrink(file) {
+    return createImageBitmap(file, { imageOrientation: 'from-image' }).catch(function () {
+      throw new Error(/hei[cf]/i.test(file.type + file.name) ? 'This is an iPhone HEIC photo, which the browser can\'t open. Email it to yourself as a JPG, or set Camera > Formats > Most Compatible on the phone.' : 'The browser can\'t open that file. Use a JPG or PNG photo.');
+    }).then(function (bmp) {
+      var k = Math.min(1, 1400 / Math.max(bmp.width, bmp.height)), c = el('canvas', { width: Math.round(bmp.width * k), height: Math.round(bmp.height * k) }), g = c.getContext('2d');
+      g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.imageSmoothingQuality = 'high'; g.drawImage(bmp, 0, 0, c.width, c.height);
+      return new Promise(function (ok, no) { c.toBlob(function (b) { if (b) ok(b); else no(new Error('That photo could not be shrunk.')); }, 'image/jpeg', 0.82); });
+    });
+  }
+  function thumb(path) { return '/api/editor/photo?path=' + encodeURIComponent(path); }
+  // A place to drop or pick a photo. o: { src, note, own, onFile(blob), onRemove }
+  function photoBox(o) {
+    var input = el('input', { type: 'file', accept: 'image/*', onchange: function () { if (input.files[0]) take(input.files[0]); } });
+    var take = function (file) { status('Shrinking the photo…'); shrink(file).then(o.onFile).catch(function (e) { status(e.message, 'err'); }); };
+    var box = el('div', { class: 'ce-photo' }, [
+      o.src ? el('img', { src: o.src, alt: '' }) : null,
+      el('div', { class: 'ce-photo__side' }, [
+        el('label', { class: 'ce-file' }, [input, el('span', { text: o.own ? 'Replace photo…' : 'Add photo…' })]),
+        o.own ? el('button', { type: 'button', class: 'ce-x', text: 'Remove', onclick: o.onRemove }) : null,
+        el('span', { class: 'ce-note', text: o.note || 'or drop it here' }),
+      ]),
+    ]);
+    box.addEventListener('dragover', function (e) { e.preventDefault(); box.classList.add('is-over'); });
+    box.addEventListener('dragleave', function () { box.classList.remove('is-over'); });
+    box.addEventListener('drop', function (e) { e.preventDefault(); e.stopPropagation(); box.classList.remove('is-over'); if (e.dataTransfer.files[0]) take(e.dataTransfer.files[0]); });
+    return box;
+  }
+  function postPhoto(path, blob) { return api(path, { method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: blob }); }
+  // New point photos are kept in the page until Save, then go up first so the course can name their files
+  function uploadPhotos() {
+    var slug = S.info.event.slug;
+    return Promise.all(S.points.filter(function (p) { return p.blob; }).map(function (p) {
+      return postPhoto('/photo?slug=' + encodeURIComponent(slug) + '&name=' + encodeURIComponent(p.name || p.type), p.blob).then(function (r) { p.photo = r.photo; p.blob = null; });
+    }));
+  }
+  function loadCrew(slug) { $('ceCrewBox').hidden = true; api('/crew?slug=' + encodeURIComponent(slug)).then(function (list) { if ($('ceEvent').value === slug) renderCrew(slug, list); }).catch(function (e) { status(e.message, 'err'); }); }
+  function renderCrew(slug, list) {
+    var box = $('ceCrew'); box.textContent = ''; $('ceCrewBox').hidden = !list.length;
+    var plans = list.some(function (s) { return s.plan === 'B'; });
+    list.forEach(function (s) {
+      var url = '/crew-photo?slug=' + encodeURIComponent(slug) + '&station=' + encodeURIComponent(s.id) + '&plan=' + s.plan;
+      var set = function (blob) { return postPhoto(url, blob).then(function (l) { renderCrew(slug, l); status('Crew photo saved. Make the PDFs again to see it on the card.', 'ok'); }).catch(function (e) { status('Photo not saved: ' + e.message, 'err'); }); };
+      box.appendChild(el('div', { class: 'ce-crew' }, [
+        el('strong', { text: s.role + (plans ? ' (Plan ' + s.plans.join(' and ') + ')' : '') }), el('div', { class: 'ce-note', text: s.where }),
+        photoBox({ src: s.photo && thumb(s.photo), own: s.own, note: s.photo && !s.own ? 'Uses the photo from ' + s.from : '', onFile: set, onRemove: function () { set(new Blob([])); } }),
+      ]));
+    });
+  }
+
   // ---------------------------------------------------------------- loading
   function loadEvents() {
     return api('/events').then(function (list) {
@@ -70,6 +123,7 @@
       var mark = r.courseOf ? '  (uses ' + r.courseOf + ')' : r.checks.some(function (c) { return c.level === 'warn'; }) ? '  ⚠' : r.checks.some(function (c) { return /no course map/.test(c.text); }) ? '  (no map)' : '  ✓';
       sel.appendChild(el('option', { value: r.id, text: r.name + mark }));
     });
+    loadCrew(ev.slug);
     if (want && ev.races.some(function (r) { return r.id === want; })) sel.value = want;
     loadRace();
   }
@@ -84,9 +138,9 @@
   function setInfo(info) {
     S.info = info; S.dirty = false; S.active = -1; S.cursor = null;
     var c = info.course || {};
-    S.points = (c.points || []).map(function (p) {
+    S.points = (c.points || []).map(function (p, i) {
       var mode = p.at ? p.at : (p.lng != null && p.lat != null) ? 'free' : 'mile';
-      return { type: p.type, name: p.name || '', note: p.note || '', mode: mode, mile: p.mile != null ? p.mile : '', lng: p.lng, lat: p.lat, photo: p.photo || '', photoAlt: p.photoAlt || '', plan: p.plan };
+      return { type: p.type, name: p.name || '', note: p.note || '', mode: mode, mile: p.mile != null ? p.mile : '', lng: p.lng, lat: p.lat, photo: p.photo || '', photoAlt: p.photoAlt || '', plan: p.plan, shared: (info.shared || [])[i] || null };
     });
     S.surfaces = (c.surfaces || []).map(function (s) { return { from: s.from, to: s.to, type: s.type }; }).sort(function (a, b) { return a.from - b.from; });
     if (!S.surfaces.length && data()) S.surfaces = [{ from: 0, to: round(dist()), type: 'road' }];
@@ -146,11 +200,16 @@
         : el('input', { value: p.mode === 'free' ? (p.lat != null ? round6(p.lat) + ', ' + round6(p.lng) : 'drag the marker') : '', disabled: 'disabled' });
       var note = el('textarea', { rows: '1', placeholder: 'Note (e.g. Water, Tailwind, gels)', oninput: function () { p.note = note.value; touch(); } });
       note.value = p.note;
-      var photo = el('input', { value: p.photo, placeholder: 'Photo: /events/…/photo.jpg (optional)', oninput: function () { p.photo = photo.value.trim(); touch(); } });
+      var has = p.photo || p.blob, shared = !has && p.shared;
+      var photo = photoBox({ src: p.blob ? (p.blobUrl = p.blobUrl || URL.createObjectURL(p.blob)) : has ? thumb(p.photo) : shared ? thumb(p.shared.photo) : '', own: !!has,
+        note: p.blob ? 'New: press Save to keep it' : shared ? 'Uses the photo from ' + p.shared.from : '',
+        onFile: function (blob) { p.blob = blob; p.blobUrl = null; if (p.photo) p.photoAlt = ''; p.photo = ''; touch(); renderPoints(); },
+        onRemove: function () { p.blob = p.blobUrl = null; p.photo = p.photoAlt = ''; touch(); renderPoints(); } });
+      var alt = has ? el('input', { value: p.photoAlt, placeholder: 'What the photo shows (for blind runners)', oninput: function () { p.photoAlt = alt.value; touch(); } }) : null;
       var row = el('div', { class: 'ce-pt' + (i === S.active ? ' is-active' : ''), onclick: function () { if (S.active !== i) { S.active = i; highlight(); } } }, [
         el('div', { class: 'ce-pt__head' }, [typeSel, name, del]),
         el('div', { class: 'ce-pt__pos' }, [mode, where]),
-        note, photo,
+        note, photo, alt,
       ]);
       box.appendChild(row);
     });
@@ -322,8 +381,8 @@
   }
   function save() {
     status('Saving…');
-    return api('/course', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload()) })
-      .then(function (info) { var keep = S.cursor; setInfo(info); if (keep != null) setCursor(keep); status('Saved to data/events/' + info.event.slug + '.json. Rebuild to see it on the site.', 'ok'); refreshEventList(); })
+    return uploadPhotos().then(function () { return api('/course', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload()) }); })
+      .then(function (info) { var keep = S.cursor; setInfo(info); if (keep != null) setCursor(keep); loadCrew(info.event.slug); status('Saved to data/events/' + info.event.slug + '.json. Rebuild to see it on the site.', 'ok'); refreshEventList(); })
       .catch(function (e) { status('Not saved: ' + e.message, 'err'); });
   }
   function uploadRoute(file) {
@@ -354,6 +413,8 @@
   $('ceSave').addEventListener('click', save);
   $('ceRebuild').addEventListener('click', rebuild);
   window.addEventListener('resize', drawProfile);
+  // a photo dropped beside its box shouldn't open in place of the page
+  ['dragover', 'drop'].forEach(function (t) { window.addEventListener(t, function (e) { e.preventDefault(); }); });
   window.addEventListener('beforeunload', function (e) { if (S.dirty) { e.preventDefault(); e.returnValue = ''; } });
   api('/config').then(function (cfg) {
     S.cfg = cfg;

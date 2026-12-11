@@ -26,6 +26,11 @@ a { color: #0b57a4; }
 .pp-note { font-size: .85rem; margin-bottom: .45rem; }
 .pp-draft { background: #fff3cd; border-left: 5px solid #F8B400; padding: .35rem .6rem; font-size: .88rem; margin: .4rem 0; }
 .pp-map svg { display: block; width: 100%; height: auto; border: 1px solid #c8d0d9; }
+/* station card with a photo: the map and the real spot side by side */
+.pp-duo { display: grid; grid-template-columns: 1fr 1fr; gap: .12in; }
+.pp-duo .pp-map svg { height: 3.3in; } .pp-photo { margin: 0; position: relative; }
+.pp-photo img { display: block; width: 100%; height: 3.3in; object-fit: contain; background: #eef1f5; border: 1px solid #c8d0d9; }
+.pp-photo figcaption { position: absolute; left: .4rem; top: .4rem; padding: .05rem .5rem; border-radius: .25rem; background: rgba(0, 26, 51, .85); color: #fff; font-size: .8rem; font-weight: 700; }
 .pm-halo { paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
 .pp-key { display: flex; flex-wrap: wrap; gap: .1rem .9rem; align-items: center; font-size: .78rem; margin: .3rem 0 .5rem; }
 .pp-key i, .pp-card td i { display: inline-block; width: 18px; height: 5px; border-radius: 3px; margin-right: .35rem; vertical-align: .2em; }
@@ -62,6 +67,7 @@ td em { color: #8a4b00; }
 .pp-write span { border-top: 1.5px solid #14202e; font-size: .78rem; padding-top: .15rem; }
 @media screen { .pp-write { display: none; } }
 @media (max-width: 600px) {
+  .pp-duo { grid-template-columns: 1fr; } .pp-duo .pp-map svg, .pp-photo img { height: auto; }
   .pp-bar [data-print] { display: none; } .pp-course .pp-bar [data-print] { display: block; }
   .pp-sheet { margin: .5rem 0; padding: .8rem; }
   .pp-head h1 { font-size: 1.5rem; } .pp-points { columns: 1; font-size: .9rem; }
