@@ -68,7 +68,7 @@
           {{#if course.summary}}<p>{{md course.summary}}</p>{{/if}}
           <dl class="facts">
             {{#with course.stats}}
-            <dt>Distance (GPS)</dt><dd>{{distance}}</dd>
+            <dt>{{#if distanceLabel}}{{distanceLabel}}{{else}}Distance (GPS){{/if}}</dt><dd>{{distance}}</dd>
             <dt>Elevation gain</dt><dd>{{gain}}</dd>
             <dt>High point</dt><dd>{{high}}</dd>
             <dt>Steepest stretch</dt><dd>{{steepest}}</dd>

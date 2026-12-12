@@ -228,7 +228,8 @@ function loadEvent(file, ctx) {
     if (!race.course || !fs.existsSync(f)) continue;
     const c = readJson(f);
     const ft = (n) => `${Number(n).toLocaleString('en-US')} ft`;
-    race.course.stats = { distance: `${c.distanceMi.toFixed(2)} mi`, gain: ft(c.gainFt), loss: ft(c.lossFt), high: ft(c.maxFt), steepest: `${c.maxGradePct}%` };
+    // "distance": "about 12 mi" overrides the GPS figure when the GPX is a simplified line that cuts corners
+    race.course.stats = { distance: race.course.distance || `${c.distanceMi.toFixed(2)} mi`, distanceLabel: race.course.distance ? 'Distance' : null, gain: ft(c.gainFt), loss: ft(c.lossFt), high: ft(c.maxFt), steepest: `${c.maxGradePct}%` };
     race.course.dataUrl = `/data/courses/${ev.slug}/${race.id}.json`;
     const LABEL = { start: 'Start', finish: 'Finish', aid: 'Aid station', turnaround: 'Turnaround', restroom: 'Restrooms', plunge: 'Plunge', parking: 'Parking', water: 'Water', corner: 'Turn', view: 'Viewpoint' };
     const DIRECTIONS = new Set(['start', 'finish', 'parking', 'plunge', 'restroom']);
@@ -317,7 +318,7 @@ function loadEvent(file, ctx) {
       if (!fs.existsSync(vf)) continue;
       const vc = readJson(vf);
       v.mapId = id;
-      v.stats = { distance: `${vc.distanceMi.toFixed(2)} mi`, gain: ft(vc.gainFt), loss: ft(vc.lossFt), high: ft(vc.maxFt), steepest: `${vc.maxGradePct}%` };
+      v.stats = { distance: v.distance || `${vc.distanceMi.toFixed(2)} mi`, gain: ft(vc.gainFt), loss: ft(vc.lossFt), high: ft(vc.maxFt), steepest: `${vc.maxGradePct}%` };
       mapRaces.push({ id, name: v.name, dataUrl: `/data/courses/${ev.slug}/${id}.json`, gpx: v.gpx || v.route,
         surfaces: v.surfaces || race.course.surfaces || [], points: v.points || race.course.points || [], start: race.start || null });
     }

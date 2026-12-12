@@ -1,6 +1,6 @@
 {
   "slug": "perpetua-fatass",
-  "name": "Perpetua Fatass",
+  "name": "Perpetua Fat Ass",
   "untimed": true,
   "startListLabel": "heading to the Cape",
   "years": {
@@ -140,7 +140,7 @@
         {
           "id": "9-miles",
           "name": "9 Miler",
-          "summary": "Climb from Yachats to the Cape Perpetua Lookout, take in the view, then head back to the Commons.",
+          "summary": "Up Amanda's Trail to the Cape Perpetua Lookout, take in the view, and back down to the Commons.",
           "tags": [
             "Untimed",
             "Self-supported"
@@ -154,7 +154,7 @@
                 "type": "trail"
               }
             ],
-            "summary": "Climb from Yachats to the Cape Perpetua Lookout, take in the view, then retrace your steps to the Commons.",
+            "summary": "Up Amanda's Trail to the Cape Perpetua Lookout, take in the view, then back the way you came.",
             "points": [
               {
                 "type": "start",
@@ -164,10 +164,17 @@
               },
               {
                 "type": "view",
-                "lng": -124.0979049,
-                "lat": 44.2867119,
+                "lng": -124.11036,
+                "lat": 44.28737,
                 "name": "Cape Perpetua Lookout",
-                "note": "Turnaround. On a clear day you can see 37 miles out to sea."
+                "note": "Turnaround at the stone West Shelter. On a clear day you can see 37 miles out to sea."
+              },
+              {
+                "type": "water",
+                "lng": -124.10914,
+                "lat": 44.28689,
+                "name": "Cape Perpetua Lookout",
+                "note": "Water drop. Not an aid station: carry your own too."
               },
               {
                 "type": "finish",
@@ -181,7 +188,7 @@
         {
           "id": "20k",
           "name": "20K",
-          "summary": "Continue past the Lookout and drop to the Cape Perpetua Visitor Center before turning back toward Yachats.",
+          "summary": "Past the Lookout and down to the Cape Perpetua Visitor Center, then back to Yachats.",
           "tags": [
             "Untimed",
             "Self-supported"
@@ -195,7 +202,7 @@
                 "type": "trail"
               }
             ],
-            "summary": "Past the Lookout and down to the Cape Perpetua Visitor Center, then back to Yachats.",
+            "summary": "Past the Lookout and down the Saint Perpetua Trail to the Visitor Center, then back the way you came.",
             "points": [
               {
                 "type": "start",
@@ -205,10 +212,17 @@
               },
               {
                 "type": "water",
+                "lng": -124.10914,
+                "lat": 44.28689,
+                "name": "Cape Perpetua Lookout",
+                "note": "Water drop. Not an aid station: carry your own too."
+              },
+              {
+                "type": "turnaround",
                 "lng": -124.108484,
                 "lat": 44.281053,
-                "name": "Cape Perpetua Visitor Center (turnaround)",
-                "note": "Water available (not an aid station)."
+                "name": "Cape Perpetua Visitor Center",
+                "note": "Turnaround."
               },
               {
                 "type": "finish",
@@ -221,11 +235,11 @@
         },
         {
           "id": "30k",
-          "name": "30K-ish",
-          "summary": "Reach the Visitor Center, then let your legs decide: the classic 30K via Gwynn Creek, or about 20 miles via the Cummins Creek loop.",
+          "name": "30K or 20 Miler",
+          "summary": "Down to the Visitor Center, then see how you feel: the Gwynn Creek 30K, or the longer Cummins Creek 20 Miler.",
           "tags": [
             "Untimed",
-            "Choose at the Cape"
+            "Decide at the Visitor Center"
           ],
           "course": {
             "gpx": "/events/perpetua-fatass/assets/maps/30k-classic.gpx",
@@ -236,8 +250,8 @@
                 "type": "trail"
               }
             ],
-            "mapName": "30K-ish: Classic",
-            "summary": "Decide at the Visitor Center. **Classic 30K:** Cooks Ridge, Gwynn Creek and the Oregon Coast Trail back to Yachats.",
+            "mapName": "Gwynn Creek 30K",
+            "summary": "Decide at the Visitor Center. **Gwynn Creek 30K:** up Cooks Ridge, down Gwynn Creek, the Oregon Coast Trail back to the Visitor Center, then home the way you came.",
             "points": [
               {
                 "type": "start",
@@ -247,10 +261,24 @@
               },
               {
                 "type": "water",
+                "lng": -124.10914,
+                "lat": 44.28689,
+                "name": "Cape Perpetua Lookout",
+                "note": "Water drop. Not an aid station: carry your own too."
+              },
+              {
+                "type": "corner",
                 "lng": -124.108484,
                 "lat": 44.281053,
-                "name": "Cape Perpetua Visitor Center: decision point",
-                "note": "Water available. Choose the Classic 30K or the 20-mile Cummins Creek option."
+                "name": "Cape Perpetua Visitor Center: pick your loop",
+                "note": "Gwynn Creek 30K or Cummins Creek 20 Miler."
+              },
+              {
+                "type": "water",
+                "lng": -124.10571,
+                "lat": 44.26683,
+                "name": "Oregon Coast Trail at Forest Road 1050",
+                "note": "Water drop, where FS Road 1050 becomes the Cummins Creek Trail (west trailhead)."
               },
               {
                 "type": "finish",
@@ -262,9 +290,9 @@
             "variants": [
               {
                 "id": "20-mile",
-                "name": "30K-ish: 20-mile option",
+                "name": "Cummins Creek 20 Miler",
                 "gpx": "/events/perpetua-fatass/assets/maps/30k-20-mile.gpx",
-                "summary": "Feeling good? Cummins Creek loop instead of Gwynn Creek."
+                "summary": "Feeling good? Go further out Cooks Ridge and come down Cummins Creek instead, then the Oregon Coast Trail back to the Visitor Center and home."
               }
             ]
           }
@@ -272,7 +300,7 @@
         {
           "id": "50k",
           "name": "50K",
-          "summary": "The full tour: Cooks Ridge, Cummins Peak Road, Cummins Ridge, a short stretch of Highway 101 and the Oregon Coast Trail. About 31 miles.",
+          "summary": "The long one: Cooks Ridge, Cummins Peak Road, Cummins Ridge, a short stretch of Highway 101 and the Oregon Coast Trail. About 33 miles.",
           "tags": [
             "Untimed",
             "Self-supported"
@@ -296,10 +324,24 @@
               },
               {
                 "type": "water",
-                "lng": -124.108484,
-                "lat": 44.281053,
-                "name": "Cape Perpetua Visitor Center",
-                "note": "Water available (not an aid station)."
+                "lng": -124.10914,
+                "lat": 44.28689,
+                "name": "Cape Perpetua Lookout",
+                "note": "Water drop. Not an aid station: carry your own too."
+              },
+              {
+                "type": "water",
+                "lng": -124.0516,
+                "lat": 44.28212,
+                "name": "Cooks Ridge Trail east trailhead (FS Road 55)",
+                "note": "50K water drop. Not on the 30K or 20 Miler routes."
+              },
+              {
+                "type": "water",
+                "lng": -124.10571,
+                "lat": 44.26683,
+                "name": "Oregon Coast Trail at Forest Road 1050",
+                "note": "Water drop, where FS Road 1050 becomes the Cummins Creek Trail (west trailhead)."
               },
               {
                 "type": "finish",
@@ -318,25 +360,25 @@
           "items": [
             {
               "time": "7:00 AM",
-              "title": "Commons opens & early starts",
-              "text": "Leave drop bags and dry clothes inside. Some 50K runners start around now. Sign out at the tablet before you go.",
+              "title": "The Commons opens",
+              "text": "Drop your bag and dry clothes inside. Going long? Some 50K runners head out around now. Sign out at the tablet before you go.",
               "key": true
             },
             {
               "time": "8:00 AM",
-              "title": "Coffee is ready",
-              "text": "January trail decisions are better with coffee."
+              "title": "Coffee's on",
+              "text": "Catch up with friends while everyone rolls in."
             },
             {
               "time": "9:00 AM",
-              "title": "Group photo & official start",
-              "text": "The annual Perpetua family photo, then one big group send-off.",
+              "title": "Group photo and start",
+              "text": "Everyone in for the group photo, then we head out together.",
               "key": true
             },
             {
               "time": "After",
-              "title": "Sign back in & potluck",
-              "text": "Sign back in at the tablet, then food and stories in the Commons kitchen. [Potluck sign-up](https://ardor.run/perpetua-potluck).",
+              "title": "Sign back in, then potluck",
+              "text": "Sign back in at the tablet, change into something dry, and eat. Bring a dish to share: [potluck sign-up](https://ardor.run/perpetua-potluck).",
               "key": true
             }
           ]
@@ -350,23 +392,23 @@
   "image": "/assets/images/events/perpetua-fatass.jpg",
   "highlights": [
     {
-      "title": "Free, registration required",
-      "text": "No entry fee. Register so we know who is out on the trail."
+      "title": "Free, but please register",
+      "text": "No entry fee. Registering tells us who's out on the trail."
     },
     {
-      "title": "Start when it suits you",
-      "text": "Commons opens at 7:00 AM. The official group start is 9:00 AM, and longer distances may start earlier."
+      "title": "Start together, or early",
+      "text": "The Commons opens at 7:00 AM. Group photo and start at 9:00 AM. Doing the 50K? You can head out earlier."
     },
     {
       "title": "Sign out, sign back in",
-      "text": "Sign out at the check-in tablet before you leave and sign back in when you return. It's how we know everyone is off the trail."
+      "text": "Tap out at the tablet before you leave and back in when you're done, even if you cut it short. It's how we know everyone is off the trail."
     },
     {
-      "title": "Post-run potluck",
-      "text": "Come back to the Commons, put on something warm and bring a dish to share."
+      "title": "Potluck after",
+      "text": "Change into something dry and bring a dish to share. [Potluck sign-up](https://ardor.run/perpetua-potluck)."
     }
   ],
-  "tagline": "No fees. No frills. Just trails and community.",
+  "tagline": "A free winter trail run with friends, then a potluck",
   "format": "untimed",
   "location": {
     "name": "Yachats Commons",
@@ -374,25 +416,25 @@
     "city": "Yachats, OR"
   },
   "intro": [
-    "Perpetua Fatass is a free, no-frills, **self-supported** winter trail run from Yachats to Cape Perpetua. There are no medals, no swag, no timing and no traditional aid stations: bring your own food, water, layers and navigation, and take care of yourself on the trail.",
-    "Every route starts and finishes at Yachats Commons. How much Cape Perpetua you want in between is up to you. Registration is free, and **registration is required** so we know who is out on the trail."
+    "Every January since 2015, trail runners from all over the Pacific Northwest meet at Yachats Commons, run up to Cape Perpetua and back, and finish around a potluck table. Some are fast, some are on their first long trail run, and some are mostly there for the food after. It's the same love of trails either way.",
+    "It's a fat ass, so it's free and there's no timing, no medals and no aid stations. You carry what you need and look after yourself out there. Registration is free but **required**, and you **sign out and back in at the tablet** in the Commons, so we know everyone is off the trail."
   ],
   "callouts": [
     {
       "title": "Self-supported means self-supported",
-      "text": "January on the Oregon Coast is part trail run, part weather lottery. Hope for bluebird; pack for January.",
+      "text": "It's January on the Oregon Coast: it might be bluebird, it might be sideways rain. Plan for both.",
       "items": [
         {
-          "title": "Carry your own fuel and water",
-          "text": "Water is available at two spots on course and at the Cape Perpetua Visitor Center, but these are not aid stations."
+          "title": "Carry your own food and water",
+          "text": "There are water drops at the Cape Perpetua Lookout (every route passes it twice), where the Oregon Coast Trail meets Forest Road 1050 (20 Miler and 50K, a short side trip on the 30K), and at the east end of Cooks Ridge (50K only). No aid stations: bring what you need."
         },
         {
           "title": "Know your route",
-          "text": "Download your map, GPX and route notes before the morning. Cell service around the Cape is unreliable."
+          "text": "Download the GPX to your watch or phone before you come. Cell service around the Cape comes and goes."
         },
         {
-          "title": "Dress for the lottery",
-          "text": "Rain, wind, mud and cold are all on the table. Layers and trail shoes."
+          "title": "Pack for January",
+          "text": "Rain, wind, mud and cold are all possible. Layers, a shell and trail shoes."
         }
       ]
     }
@@ -403,24 +445,52 @@
       "items": [
         {
           "q": "Is this a race?",
-          "a": "No. It's a fat ass: a free, untimed, self-supported group run. No results, no medals, no swag."
+          "a": "Not really. It's a fat ass: a free, untimed group run. No results, no medals, no swag. Run with friends or on your own, stop for photos at the Lookout, take your time."
         },
         {
-          "q": "Why do I have to sign in and out?",
-          "a": "For safety. The check-in tablet at the Commons tells us who is still out on the trail. Please sign out before you leave and back in when you return, even if you cut your run short."
+          "q": "What is a fat ass?",
+          "a": "A trail-running tradition: low-key group runs with no fees, no awards and no aid. Ours has met in Yachats every January since 2015."
+        },
+        {
+          "q": "Who comes?",
+          "a": "Trail runners from all over the Pacific Northwest and plenty of locals. Fast, slow, first long run, fiftieth ultra. You'll fit right in."
+        },
+        {
+          "q": "It's free. Why register?",
+          "a": "So we know who's out on the trail. Your name is on the check-in tablet when you arrive."
+        },
+        {
+          "q": "Why do I sign out and back in?",
+          "a": "For safety. The tablet at the Commons tells us who is still out on the trail. Please sign out before you leave and back in when you return, even if you cut your run short."
         },
         {
           "q": "Do I have to pick my distance in advance?",
-          "a": "No. The 30K-ish route lets you decide at the Cape Perpetua Visitor Center: the classic 30K via Gwynn Creek, or about 20 miles via the Cummins Creek loop."
+          "a": "No. Decide on the day. On the 30K or 20 Miler you choose at the Cape Perpetua Visitor Center: the Gwynn Creek 30K, or the longer Cummins Creek 20 Miler. Whatever you do, sign back in when you're done."
+        },
+        {
+          "q": "Can I start early?",
+          "a": "Yes. The Commons opens at 7:00 AM and some 50K runners head out then. Sign out at the tablet before you go."
+        },
+        {
+          "q": "How long are the routes, really?",
+          "a": "Close to the names. From runners’ watches last January: 9 Miler about 9.8 miles, 20K about 12.6 (20.4 km), Gwynn Creek 30K about 18.8 (30 km), 50K about 33. The Cummins Creek 20 Miler is about 21."
+        },
+        {
+          "q": "Where is the water?",
+          "a": "Three water drops, no aid stations. **Cape Perpetua Lookout**, which every route passes twice. **Oregon Coast Trail at Forest Road 1050**: on the 20 Miler and 50K, and about a quarter mile off the Gwynn Creek 30K where it meets the Oregon Coast Trail. **East end of Cooks Ridge (Forest Road 55)**: 50K only, so 30K and 20 Miler runners don't need to go looking for it. Carry enough for your whole run anyway."
+        },
+        {
+          "q": "What should I bring to the potluck?",
+          "a": "Something to share if you can. Soup, bread, dessert, whatever you'd want after a cold run. [Potluck sign-up](https://ardor.run/perpetua-potluck)."
         },
         {
           "q": "Where do I park?",
-          "a": "Around Yachats Commons and on the surrounding streets. Please don't block driveways."
+          "a": "Around Yachats Commons and on the nearby streets. Please don't block driveways."
         }
       ]
     }
   ],
-  "needsReview": "Course maps use routes extracted from the old GPS Visualizer pages (simplified, ~100-300 points): replace with the original GPX files when available. Confirm the two on-course water spots, any road/Highway 101 sections, and the check-in \"check on\" hours (9 Miler 4, 20K 5, 30K-ish 7, 50K 10).",
+  "needsReview": "Routes rebuilt Dec 12, 2026 from 2026 runners' Strava tracks (9 Miler, 20K, Gwynn Creek 30K, 50K; start/finish town section from the 9 Miler track; the 50K runner's own way home along Hwy 101 replaced with the usual route). The Cummins Creek 20 Miler line is built from the Gwynn Creek 30K line, the 2026 \"whale tale\" track run backwards around Cummins Creek, and about 1.7 mi of OpenStreetMap trail (Cummins Creek Trail, FS Road 1050, Oregon Coast Trail) where she bushwhacked. Water drops set Dec 12 (Lookout, OCT/FS 1050, Cooks Ridge E TH/FS 55 for the 50K). Confirm whether the Visitor Center has water in January, the Highway 101 stretches (bridge over the Yachats River each way; near the Amanda's Trail trailhead on the way back; 50K south of Cummins Creek), coffee at 8:00, and the check-in \"check on\" hours (9 Miler 4, 20K 5, 30K or 20 Miler 7, 50K 10).",
   "checkIn": {
     "checkAfterHours": {
       "9-miles": 4,
@@ -432,7 +502,7 @@
   "theme": {
     "preset": "winter-trail"
   },
-  "courseIntro": "Every route starts and finishes at **Yachats Commons**. Cell service around the Cape is unreliable: **download the GPX before you come** and load it into your watch or phone app. These maps are for planning; it is a self-supported run and you are responsible for your own navigation.",
+  "courseIntro": "Every route starts and finishes at **Yachats Commons** (441 Hwy 101 N) and climbs Amanda's Trail to Cape Perpetua. How far you go from there is up to you. Cell service around the Cape comes and goes, so **download the GPX before you come** and load it into your watch or phone. These maps are for planning, and you're responsible for your own navigation. The routes come from runners' watches last January; your watch may read a little different.",
   "photos": {
     "archiveUrl": "https://photos.ardoradventures.com/PFA",
     "stripTitle": "Last January on the Cape",
@@ -451,5 +521,11 @@
       "2026/PXL_20260110_203539818.jpg",
       "2026/PXL_20260110_203559942.jpg"
     ]
+  },
+  "labels": {
+    "races": "Pick your route",
+    "highlights": "How it works",
+    "schedule": "Saturday schedule",
+    "scheduleIntro": "Everything starts and ends at **Yachats Commons**, 441 Hwy 101 N. Come early, grab a coffee, say hi."
   }
 }

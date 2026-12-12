@@ -71,7 +71,7 @@ async function buildCourse(ev, race, src) {
   // Elevation profile: a sample every 40 m, lightly smoothed
   const prof = resample(pts, PROFILE_STEP);
   console.log(`  ${ev.slug}/${race.id}: ${(prof.total / M_PER_MI).toFixed(2)} mi, ${prof.points.length} elevation samples`);
-  const elev = await mapLimit(prof.points, 4, (p) => elevationFt(p.lng, p.lat));
+  const elev = await mapLimit(prof.points, Number(process.env.ELEV_PARALLEL) || 4, (p) => elevationFt(p.lng, p.lat));
   saveCache();
   const missing = elev.filter((v) => v == null).length;
   if (missing > elev.length * 0.05) throw new Error(`${ev.slug}/${race.id}: ${missing} of ${elev.length} elevation lookups failed; run it again later`);

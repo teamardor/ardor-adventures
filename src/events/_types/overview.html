@@ -77,7 +77,7 @@
 {{#if y.races}}
 <section class="section section--tint">
   <div class="container">
-    <h2 class="section-title text-center">Choose your race</h2>
+    <h2 class="section-title text-center">{{#if event.labels.races}}{{event.labels.races}}{{else}}Choose your race{{/if}}</h2>
     <div class="row g-4 justify-content-center">
       {{#each y.races}}
       <div class="col-md-6 col-lg-4">
@@ -120,7 +120,7 @@
     {{#if y.registration.raceDayExtra}}{{#if event.is.beforeRace}}<p class="race-day-note">Online registration stays open until {{#if y.registration.closes}}{{timeOf y.registration.closes}} on race morning{{else}}race morning{{/if}}. Signing up at the venue on race day costs {{money y.registration.raceDayExtra}} more, so please register online, even from your phone that morning: it keeps the line short and the start on time.</p>{{/if}}{{/if}}
     <p class="text-center mt-4">
       {{#if event.hasPage.course-maps}}<a class="btn btn-outline-dark" href="{{event.url}}course-maps/">{{event.courseMapLabel}}</a>{{/if}}
-      {{#if event.hasPage.schedule}}<a class="btn btn-outline-dark" href="{{event.url}}schedule/">Race day schedule</a>{{/if}}
+      {{#if event.hasPage.schedule}}<a class="btn btn-outline-dark" href="{{event.url}}schedule/">{{#if event.labels.schedule}}{{event.labels.schedule}}{{else}}Race day schedule{{/if}}</a>{{/if}}
     </p>
   </div>
 </section>
@@ -314,7 +314,7 @@
 {{#if event.highlights}}
 <section class="section">
   <div class="container">
-    <h2 class="section-title text-center">Why runners love it</h2>
+    <h2 class="section-title text-center">{{#if event.labels.highlights}}{{event.labels.highlights}}{{else}}Why runners love it{{/if}}</h2>
     <div class="highlights-grid">
       {{#each event.highlights}}<div class="feature"><h3>{{title}}</h3>{{#if text}}<p>{{md text}}</p>{{/if}}</div>{{/each}}
     </div>
