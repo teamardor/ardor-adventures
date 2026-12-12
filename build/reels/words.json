@@ -1,0 +1,82 @@
+{
+  "_about": "On-screen words and hashtags per reel style. Lines starting with * are drawn in the accent colour. {cap}, {date}, {short} come from the event file. Every line must stay true for any footage: no weather promises.",
+  "events": {
+    "super-el-nino": {
+      "hashtags": "#SuperElNino #ArdorAdventures #NewportOregon #OregonCoast #TrailRunning #UltraRunning #RunInTheRain",
+      "endImage": "static/events/super-el-nino/assets/images/storm-plate.png",
+      "end": [
+        "SIX HOURS. RUN IT OR WALK IT.",
+        "*{cap} SPOTS. ONE WINTER ONLY."
+      ],
+      "moods": [
+        {
+          "match": "rain|pour|wet|storm|drizzl|downpour|soak|shower|deluge",
+          "beats": [
+            [
+              "MOST PEOPLE SEE THIS",
+              "AND STAY INSIDE."
+            ],
+            [
+              "WE’RE HOPING",
+              "*FOR MORE."
+            ],
+            [
+              "SO WE BUILT",
+              "*A RACE FOR IT."
+            ]
+          ]
+        }
+      ],
+      "beats": [
+        [
+          "THE WILDER TRAILS.",
+          "*ONE LOOP."
+        ],
+        [
+          "AS MANY LAPS",
+          "*AS YOU WANT."
+        ],
+        [
+          "{date}"
+        ]
+      ]
+    }
+  },
+  "eventDefault": {
+    "hashtags": "#ArdorAdventures #NewportOregon #OregonCoast #Running",
+    "beats": [
+      [
+        "{short}"
+      ],
+      [
+        "*{date}"
+      ]
+    ]
+  },
+  "team": {
+    "hashtags": "#TeamArdor #NewportOregon #OregonCoast #RunningCommunity #GroupRun",
+    "beats": [
+      [
+        "TEAM ARDOR"
+      ],
+      [
+        "*NOBODY RUNS ALONE."
+      ]
+    ]
+  },
+  "seals": {
+    "hashtags": "#RogueSeals #ColdPlunge #NewportOregon #OregonCoast #ColdWaterSwimming",
+    "beats": [
+      [
+        "ROGUE SEALS"
+      ],
+      [
+        "*SUNDAY PLUNGE."
+      ]
+    ]
+  },
+  "personal": {
+    "hashtags": "",
+    "beats": []
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "_about": "Reel maker settings. Paths are on the reel computer. Times in seconds. See docs/reels.md.",
+  "drive": "G:/My Drive/Reels",
+  "work": "E:/Reel Maker",
+  "ready": "Ready",
+  "types": { "Ardor Events": "event", "Team Ardor": "team", "Rogue Seals": "seals", "Personal": "personal" },
+  "checkEverySeconds": 30,
+  "settleSeconds": 180,
+  "clip": { "minSeconds": 3, "maxSeconds": 600, "maxClips": 20 },
+  "reel": { "minSeconds": 8, "maxSeconds": 60, "maxShots": 10 },
+  "analysis": { "darkMean": 18, "blurFloor": 40, "quickPassOver": 90, "rejectDark": 0.85, "rejectBlur": 0.85, "rejectShake": 12, "stabiliseOver": 2.2 },
+  "render": { "preset": "slow", "crf": 17, "loudness": -15 },
+  "home": { "name": "Newport, Oregon", "lat": 44.6368, "lng": -124.0535, "radiusMiles": 20 },
+  "noaa": { "station": "9435380", "label": "Yaquina Bay" },
+  "minFreeGB": 5
+}
